@@ -1,0 +1,151 @@
+{
+  "capturedAt": "2026-12-26T20:45:00+09:00",
+  "placeId": 103715566036741,
+  "baseCommit": "5433629",
+  "scriptParity": {
+    "studioTotal": 167,
+    "diskTotal": 167,
+    "shared": 148,
+    "server": 10,
+    "client": 9,
+    "onlyInStudio": [],
+    "onlyOnDisk": [],
+    "diffCount": 0
+  },
+  "meshTemplates": [
+    {
+      "name": "Tree_Deciduous",
+      "publishedAssetId": "109322007512747",
+      "meshId": "rbxassetid://135085993809192",
+      "textureId": "rbxassetid://93919379766470",
+      "forwardYawDeg": 0,
+      "scale": 1,
+      "bbSizeStuds": [15.86, 18.96, 16.0],
+      "material": "Enum.Material.Plastic",
+      "colorRGB": [163, 162, 165],
+      "renderFidelity": "Enum.RenderFidelity.Automatic",
+      "collisionFidelity": "Enum.CollisionFidelity.Default",
+      "doubleSided": false,
+      "rbxAiGenerationId": "83a021e7-7775-4390-8e2a-0d34c6220ed5"
+    },
+    {
+      "name": "Tree_Ginkgo",
+      "publishedAssetId": "73019363453865",
+      "meshId": "rbxassetid://88080907108574",
+      "textureId": "rbxassetid://87474885149798",
+      "forwardYawDeg": 0,
+      "scale": 1,
+      "bbSizeStuds": [13.0, 15.11, 12.55],
+      "material": "Enum.Material.Plastic",
+      "colorRGB": [163, 162, 165],
+      "renderFidelity": "Enum.RenderFidelity.Automatic",
+      "collisionFidelity": "Enum.CollisionFidelity.Default",
+      "doubleSided": false,
+      "rbxAiGenerationId": "474600c6-e38f-4b23-aa26-639ccbd2b954"
+    },
+    {
+      "name": "Tree_Pine",
+      "publishedAssetId": "124167655744965",
+      "meshId": "rbxassetid://132007849459394",
+      "textureId": "rbxassetid://81295411837216",
+      "forwardYawDeg": 0,
+      "scale": 1,
+      "bbSizeStuds": [14.14, 19.99, 14.84],
+      "material": "Enum.Material.Plastic",
+      "colorRGB": [163, 162, 165],
+      "renderFidelity": "Enum.RenderFidelity.Automatic",
+      "collisionFidelity": "Enum.CollisionFidelity.Default",
+      "doubleSided": false,
+      "rbxAiGenerationId": "4e3077d6-39d7-42a9-ae1e-28866b8dab7c"
+    },
+    {
+      "name": "Car_Sedan",
+      "publishedAssetId": "76914800095563",
+      "meshId": "rbxassetid://113313980071157",
+      "textureId": "rbxassetid://126697158130868",
+      "forwardYawDeg": 0,
+      "scale": 1,
+      "bbSizeStuds": [6.5, 4.43, 11.27],
+      "material": "Enum.Material.Plastic",
+      "colorRGB": [163, 162, 165],
+      "renderFidelity": "Enum.RenderFidelity.Automatic",
+      "collisionFidelity": "Enum.CollisionFidelity.Default",
+      "doubleSided": false,
+      "rbxAiGenerationId": "f193f125-ec07-4739-99c5-fa0cd447048d"
+    },
+    {
+      "name": "Car_SUV",
+      "publishedAssetId": "87058947700673",
+      "meshId": "rbxassetid://102905382589727",
+      "textureId": "rbxassetid://130123454651907",
+      "forwardYawDeg": 0,
+      "scale": 1,
+      "bbSizeStuds": [6.7, 5.07, 10.29],
+      "material": "Enum.Material.Plastic",
+      "colorRGB": [163, 162, 165],
+      "renderFidelity": "Enum.RenderFidelity.Automatic",
+      "collisionFidelity": "Enum.CollisionFidelity.Default",
+      "doubleSided": false,
+      "rbxAiGenerationId": "1f80e2d4-00a5-45bf-bbb9-61e1b2b983f0"
+    },
+    {
+      "name": "Car_Porter",
+      "publishedAssetId": "114963337819421",
+      "meshId": "rbxassetid://103501571713171",
+      "textureId": "rbxassetid://106788508881752",
+      "forwardYawDeg": 0,
+      "scale": 1,
+      "bbSizeStuds": [6.2, 6.76, 10.04],
+      "material": "Enum.Material.Plastic",
+      "colorRGB": [163, 162, 165],
+      "renderFidelity": "Enum.RenderFidelity.Automatic",
+      "collisionFidelity": "Enum.CollisionFidelity.Default",
+      "doubleSided": false,
+      "rbxAiGenerationId": "add91abf-ee86-411a-9106-18452c47fbfa"
+    }
+  ],
+  "lightingStudioOnly": [
+    {
+      "name": "ColorGrading",
+      "class": "ColorGradingEffect",
+      "enabled": true,
+      "tonemapperPreset": "Enum.TonemapperPreset.Retro"
+    }
+  ],
+  "serverStorageStudioOnly": [
+    { "name": "ApartmentSurveyBackup_20261225", "class": "Folder", "descendants": 4761 },
+    { "name": "ApartmentSurveyBackup_Hyunjin12_20261225", "class": "Folder", "descendants": 2456 },
+    { "name": "Gangnam1NorthJunctionBackup_Round8", "class": "Folder", "descendants": 5 },
+    { "name": "Gangnam2InternalRound9_JunctionBackup", "class": "Folder", "descendants": 26 },
+    { "name": "__Rojo_SessionLock", "class": "ObjectValue", "descendants": 0 }
+  ],
+  "workspaceBaseline": {
+    "streamingEnabled": false,
+    "streamingMinRadius": 64,
+    "streamingTargetRadius": 1024,
+    "streamingIntegrityMode": "Enum.StreamingIntegrityMode.Default",
+    "streamOutBehavior": "Enum.StreamOutBehavior.Default",
+    "districtBaseParts": 137126,
+    "districtMeshParts": 587,
+    "districtDescendants": 163107,
+    "districtChildren": 421,
+    "unexpectedDistrictChildren": [],
+    "hardGates": {
+      "walkCrossingRoad": 0,
+      "poleInRoad": 0,
+      "seamGaps": 0,
+      "lineThroughJunction": 0,
+      "propsOnRoad": 0
+    },
+    "infoMetrics": {
+      "sidewalkOnRoad": 304,
+      "firstOverlap": "SidewalkPaving@(390,112)m in Road_001_강남9길 over RoadNetwork",
+      "built": 407,
+      "skipped": 32,
+      "interiors": 136,
+      "backdropParts": 193,
+      "barrierParts": 568,
+      "barrierGates": 16
+    }
+  }
+}

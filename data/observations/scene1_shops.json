@@ -1,0 +1,4067 @@
+{
+  "schema_version": "1.0.0",
+  "scene": "Scene 1 — Gangnam 1-gil in front of Andong Gangnam Elementary School, Jeongha-dong, Andong",
+  "box_m": {
+    "x_min": 60,
+    "x_max": 175,
+    "z_min": -110,
+    "z_max": 110
+  },
+  "coordinate_system": "Metres; origin at school gate side (36.549777, 128.731262), +X east, +Z south, +Y up",
+  "generated_date": "2026-12-26",
+  "counts": {
+    "total_shophouses": 40,
+    "verified": 40,
+    "unverified": 0,
+    "no_sign_residential": 2,
+    "hero_five": 5,
+    "hero_secondary": 3,
+    "total_shopfront_items": 95
+  },
+  "hero_five_addresses": [
+    "강남1길 75",
+    "강남1길 77",
+    "강남1길 81",
+    "강남1길 83",
+    "강남7길 1"
+  ],
+  "hero_secondary_addresses": [
+    "강남1길 69",
+    "강남1길 88-3",
+    "강남1길 88-5"
+  ],
+  "shops": [
+    {
+      "id": "vw-204-016871",
+      "address": "강남5길 54",
+      "street": "강남5길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 168.3,
+        "z": -103.0,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 10.5,
+        "depth": 16.2,
+        "rotationY_deg": 5.8,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "gray_stucco",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "방가전",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            35,
+            65,
+            135
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            242
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": false,
+            "color_rgb": null,
+            "striped": false
+          },
+          "window_treatment": "frosted_lower",
+          "outside_goods": []
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "좋은치과 · 강남한의원",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            44,
+            48,
+            56
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            246
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau"
+        ],
+        "roadview_date": "2024-03 (Naver pano; needs 2026 check)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "pano=kH1A0n4w5U3_k_H82W9xAA. 3층 회색 석재 상가건물, 1층 방가전 및 메디컬 간판 확인.",
+        "needs_2026_check": true
+      }
+    },
+    {
+      "id": "vw-206-014817",
+      "address": "강남5길 58",
+      "street": "강남5길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 156.4,
+        "z": -102.3,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 10.4,
+        "depth": 11.7,
+        "rotationY_deg": 5.8,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "beige_tile",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "강남한의원",
+          "sub_text": null,
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            240,
+            242,
+            245
+          ],
+          "fg_rgb": [
+            28,
+            30,
+            36
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": false,
+            "color_rgb": null,
+            "striped": false
+          },
+          "window_treatment": "frosted_lower",
+          "outside_goods": []
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "좋은치과 · 방가전",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            44,
+            48,
+            56
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            246
+          ],
+          "night_lit": true
+        },
+        {
+          "floor": 2,
+          "face": "corner",
+          "name_as_seen": "좋은치과",
+          "sub_text": null,
+          "sign_type": "projecting",
+          "bg_rgb": [
+            240,
+            242,
+            245
+          ],
+          "fg_rgb": [
+            28,
+            30,
+            36
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau"
+        ],
+        "roadview_date": "2024-03 (Naver pano; needs 2026 check)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "pano=_u0lX8s6a07lB-O4yW7p2A, kH1A0n4w5U3_k_H82W9xAA. 3층 베이지 타일 클리닉 빌딩, 강남한의원·좋은치과·방가전 입점 확인.",
+        "needs_2026_check": true
+      }
+    },
+    {
+      "id": "vw-208-011866",
+      "address": "강남5길 60",
+      "street": "강남5길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": true,
+      "position_m": {
+        "x": 145.0,
+        "z": -101.7,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 9.6,
+        "depth": 11.3,
+        "rotationY_deg": 6.9,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 2,
+        "style": "charcoal_panel",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": false
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": null,
+          "sub_text": null,
+          "sign_type": "none",
+          "bg_rgb": null,
+          "fg_rgb": null,
+          "night_lit": false,
+          "window_treatment": "neutral_curtain",
+          "outside_goods": []
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau"
+        ],
+        "roadview_date": "2024-03 (Naver pano; needs 2026 check)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "pano=zPViYf8O2MwZNvWI_shuHQ. 2층 차콜 벽돌 및 우드 사이딩 모던 단독주택(상가 간판 없음).",
+        "needs_2026_check": true
+      }
+    },
+    {
+      "id": "vw-210-013299",
+      "address": "강남5길 62",
+      "street": "강남5길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 132.0,
+        "z": -99.7,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 10.2,
+        "depth": 14.7,
+        "rotationY_deg": 5.7,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "beige_stone",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "맛닭꼬",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            42,
+            38,
+            36
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            242
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": true,
+            "color_rgb": [
+              200,
+              35,
+              35
+            ],
+            "striped": false
+          },
+          "window_treatment": "warm_cafe",
+          "outside_goods": []
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "베이크치킨 전문점",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            44,
+            48,
+            56
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            246
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau"
+        ],
+        "roadview_date": "2024-03 (Naver pano; needs 2026 check)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "pano=grkR3cBqcdrrq_RCopeUzg, afYrq3H7Wt5xqfLWijuf_A. 베이지 석재 3층 상가주택, 1층 적색 어닝 및'맛닭꼬' 간판 확인.",
+        "needs_2026_check": true
+      }
+    },
+    {
+      "id": "vw-058-016870",
+      "address": "강남1길 57",
+      "street": "강남1길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 120.0,
+        "z": -97.8,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 13.6,
+        "depth": 11.2,
+        "rotationY_deg": -85.8,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "gray_stucco",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "비어오크",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            215,
+            215,
+            218
+          ],
+          "fg_rgb": [
+            195,
+            35,
+            35
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": false,
+            "color_rgb": null,
+            "striped": false
+          },
+          "window_treatment": "warm_cafe",
+          "outside_goods": [],
+          "redacted_phone_line": true
+        },
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "BEER OAK",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            30,
+            30,
+            35
+          ],
+          "fg_rgb": [
+            245,
+            245,
+            245
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone1_gangnam1gil.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "Verified via panos tlwaV44JVMkiPqcfpkSOcQ & 2z304DNrKnojgUljfIXxXQ. 3F light-gray stone/stucco building with flat roof and 3F metal balcony rail. 1F corner pub'비어오크' (BEER OAK) with red channel letters on gray stone fascia and dark-framed glass storefront."
+      }
+    },
+    {
+      "id": "vw-205-000001",
+      "address": "강남5길 55",
+      "street": "강남5길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 164.6,
+        "z": -60.4,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 14.1,
+        "depth": 9.5,
+        "rotationY_deg": 6.7,
+        "kit_facing": "north",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "white_stucco",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "롯데리아",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            205,
+            32,
+            38
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            242
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": true,
+            "color_rgb": [
+              205,
+              32,
+              38
+            ],
+            "striped": false
+          },
+          "window_treatment": "warm_cafe",
+          "outside_goods": []
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "ZUMBA 줌바피트니스",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            44,
+            48,
+            56
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            246
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau"
+        ],
+        "roadview_date": "2024-03 (Naver pano; needs 2026 check)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "pano=_u0lX8s6a07lB-O4yW7p2A. VWorld f=1이나 실제 3층 백색 석재/스터코 상가건물, 1층 롯데리아(안동강남점), 상부 ZUMBA 줌바피트니스 확인.",
+        "needs_2026_check": true
+      }
+    },
+    {
+      "id": "vw-207-023023",
+      "address": "강남5길 59",
+      "street": "강남5길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 149.3,
+        "z": -59.8,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 10.3,
+        "depth": 10.0,
+        "rotationY_deg": 5.2,
+        "kit_facing": "north",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "charcoal_panel",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "(주)에스에너지",
+          "sub_text": null,
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            242,
+            244,
+            248
+          ],
+          "fg_rgb": [
+            28,
+            30,
+            36
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": false,
+            "color_rgb": null,
+            "striped": false
+          },
+          "window_treatment": "frosted_lower",
+          "outside_goods": []
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "태양광 · 신재생에너지전문기업",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            44,
+            48,
+            56
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            246
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau"
+        ],
+        "roadview_date": "2024-03 (Naver pano; needs 2026 check)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "pano=zPViYf8O2MwZNvWI_shuHQ, _u0lX8s6a07lB-O4yW7p2A. VWorld f=1이나 실제 3층 차콜/석재 사옥형 건물, 1층 백색 파시아'(주)에스에너지 태양광·신재생에너지전문기업' 확인.",
+        "needs_2026_check": true
+      }
+    },
+    {
+      "id": "vw-209-015325",
+      "address": "강남5길 61",
+      "street": "강남5길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 136.4,
+        "z": -58.5,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 14.8,
+        "depth": 11.0,
+        "rotationY_deg": -82.7,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "gray_stucco",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "강남왕족발",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            32,
+            36,
+            44
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            242
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": false,
+            "color_rgb": null,
+            "striped": false
+          },
+          "window_treatment": "warm_cafe",
+          "outside_goods": []
+        },
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "빅스타피자",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            32,
+            36,
+            44
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            242
+          ],
+          "night_lit": true
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "WAVE home study · 아담가정과",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            44,
+            48,
+            56
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            246
+          ],
+          "night_lit": true
+        },
+        {
+          "floor": 2,
+          "face": "corner",
+          "name_as_seen": "미래공부교실",
+          "sub_text": null,
+          "sign_type": "projecting",
+          "bg_rgb": [
+            32,
+            36,
+            44
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            242
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau"
+        ],
+        "roadview_date": "2024-03 (Naver pano; needs 2026 check)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "pano=RYMucZX(100-126deg), afYrq3H7Wt5xqfLWijuf_A. 회색 석재 3층 상가주택, 1층 강남왕족발·빅스타피자, 2층 WAVE home study·아담가정과, 세로간판 미래공부교실 확인.",
+        "needs_2026_check": true
+      }
+    },
+    {
+      "id": "vw-059-000001",
+      "address": "강남1길 67",
+      "street": "강남1길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 122.9,
+        "z": -55.5,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 9.3,
+        "depth": 11.5,
+        "rotationY_deg": 97.0,
+        "kit_facing": "north",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "beige_stone",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": null,
+          "sub_text": null,
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            245,
+            245,
+            248
+          ],
+          "fg_rgb": [
+            35,
+            85,
+            185
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": false,
+            "color_rgb": null,
+            "striped": false
+          },
+          "window_treatment": "academy_bright",
+          "outside_goods": [],
+          "redacted_phone_line": true
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "초중고 수학전문 권민성수학",
+          "sub_text": null,
+          "sign_type": "window_lettering",
+          "bg_rgb": [
+            240,
+            240,
+            245
+          ],
+          "fg_rgb": [
+            30,
+            60,
+            140
+          ],
+          "night_lit": false
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone1_gangnam1gil.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "Verified via pano 2RtXEmBuaSyINTORGnbytA (blue address plate 67 on SW pillar). 3F beige stone-cladded commercial building with flat roof. 1F has white SK Telecom'' fascia sign wrapping the corner; 2F windows have'초중고 수학전문 권민성수학' decals."
+      }
+    },
+    {
+      "id": "vw-161-015865",
+      "address": "강남6길 9",
+      "street": "강남6길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 165.5,
+        "z": -45.0,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 13.5,
+        "depth": 14.2,
+        "rotationY_deg": 7.0,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "beige_stone",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "키위학원",
+          "sub_text": null,
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            245,
+            245,
+            242
+          ],
+          "fg_rgb": [
+            28,
+            30,
+            36
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": true,
+            "color_rgb": [
+              95,
+              165,
+              65
+            ],
+            "striped": false
+          },
+          "window_treatment": "academy_bright",
+          "outside_goods": [],
+          "redacted_phone_line": true
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "키위 박쌤수학 · 초중고 영어 수학 전문",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            44,
+            48,
+            56
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            246
+          ],
+          "night_lit": true
+        },
+        {
+          "floor": 2,
+          "face": "corner",
+          "name_as_seen": "키위\n초중고\n영어\n수학\n전문",
+          "sub_text": null,
+          "sign_type": "projecting",
+          "bg_rgb": [
+            245,
+            245,
+            242
+          ],
+          "fg_rgb": [
+            28,
+            30,
+            36
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone_gangnam6.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "pano=6Q-qpaonQ6bXhEXaNcmE7g (33.9deg, 16.2m), pG_qawmwjfvNSnwbXrtjHg (52.5deg, 23.7m). 1층 좌측 출입구 우측 석재 기둥에 도로명주소 건물번호판'9 강남6길' 직접 확인. 1층 전면 백색 가로간판'키위학원 고등전문관·초중등관', 좌측 출입문'키위 서울대 박쌤수학', 우측 코너 세로 돌출간판'키위 초중고 영어 수학 전문' 확인. 좌측 코너 곡면 녹색 유리 커튼월 계단실 및 2~3층 베이지 석재(beige_stone) 외장."
+      }
+    },
+    {
+      "id": "vw-160-000001",
+      "address": "강남6길 7",
+      "street": "강남6길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 150.9,
+        "z": -43.7,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 12.6,
+        "depth": 11.5,
+        "rotationY_deg": 6.5,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "white_stucco",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": false
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "미장원.7",
+          "sub_text": null,
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            245,
+            243,
+            240
+          ],
+          "fg_rgb": [
+            28,
+            30,
+            36
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": true,
+            "color_rgb": [
+              235,
+              232,
+              228
+            ],
+            "striped": false
+          },
+          "window_treatment": "open_display",
+          "outside_goods": [
+            "sign_ball"
+          ],
+          "redacted_phone_line": true
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "헤이미쉬.H",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            44,
+            48,
+            56
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            246
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone_gangnam6.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "pano=pG_qawmwjfvNSnwbXrtjHg (17.0deg, 13.8m), 6Q-qpaonQ6bXhEXaNcmE7g (334.5deg, 13.4m). 1층 좌측 백색 기둥에 마름모형 도로명주소 건물번호판'7' 직접 확인. 1층 전면은 화이트 스터코 파사드로 리모델링되어 좌측에'미장원.7 Hair Salon'(가위 로고 및 삼색 사인볼), 우측에 의류매장'헤이미쉬.H' 입점. 2~3층 우측은 청색 반사유리 커튼월, 좌측은 베이지그레이 화강석 마감."
+      }
+    },
+    {
+      "id": "vw-158-000001",
+      "address": "강남6길 5",
+      "street": "강남6길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 137.5,
+        "z": -41.1,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 11.5,
+        "depth": 9.8,
+        "rotationY_deg": 6.1,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "dark_slate",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "느티목식당",
+          "sub_text": null,
+          "sign_type": "banner",
+          "bg_rgb": [
+            42,
+            118,
+            62
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            242
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": true,
+            "color_rgb": [
+              235,
+              205,
+              55
+            ],
+            "striped": false
+          },
+          "window_treatment": "warm_cafe",
+          "outside_goods": [],
+          "redacted_phone_line": true
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "오리백숙 · 김치찌개 · 두부찌개 · 정식(백반)",
+          "sub_text": null,
+          "sign_type": "banner",
+          "bg_rgb": [
+            44,
+            48,
+            56
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            246
+          ],
+          "night_lit": false
+        },
+        {
+          "floor": 2,
+          "face": "corner",
+          "name_as_seen": "느티목\n식당",
+          "sub_text": null,
+          "sign_type": "projecting",
+          "bg_rgb": [
+            42,
+            118,
+            62
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            242
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone_gangnam6.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "pano=uYR8pHk9XY0XxILqXQyU7A (5.1deg, 11.7m), zPViYf8O2MwZNvWI_shuHQ (41.0deg, 16.9m), pG_qawmwjfvNSnwbXrtjHg (319.9deg, 13.8m). 1층 좌측 흑석 기둥에 도로명주소 건물번호판'5 강남6길' 직접 확인. 1층 흑색 화강석 파시아 및 우측 백색 간판'일반음식점 느티목식당', 하단 노란 현수막'오리백숙 75,000 / 김치찌개 12,000 / 두부찌개 12,000 / 정식(백반) 10,000', 좌측 2층 코너 세로 돌출간판'느티목식당' 확인. 2~3층은 진회색 석재 타일(dark_slate) 및 옥상 평지붕 난간 구조. (참고: 프롬프트 힌트의'We Pharm 정하우리약국 병원처방조제'는 본 건물 서쪽 인접 코너 건물인'강남1길 69' [X=125.4, Z=-40.5, f=3, beige_stone, flat]에 위치함)"
+      }
+    },
+    {
+      "id": "vw-060-016869",
+      "address": "강남1길 69",
+      "street": "강남1길 × 강남6길",
+      "hero_tier": "hero_secondary",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 124.6,
+        "z": -40.57,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 12.9,
+        "depth": 12.6,
+        "rotationY_deg": -83.1,
+        "kit_facing": "south",
+        "street_faces": [
+          "front",
+          "east"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "beige_stone",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "slot": "left",
+          "name_as_seen": "강남미래의원",
+          "sub_text": "소아과·이비인후과·내과·피부과",
+          "sign_type": "channel",
+          "bg_rgb": [
+            35,
+            42,
+            68
+          ],
+          "fg_rgb": [
+            242,
+            244,
+            248
+          ],
+          "accent_rgb": null,
+          "night_lit": true,
+          "awning": {
+            "present": false,
+            "color_rgb": null,
+            "striped": false
+          },
+          "window_treatment": "frosted_lower",
+          "outside_goods": [
+            "potted_plants"
+          ],
+          "interior_mood": "bright_clinic"
+        },
+        {
+          "floor": 1,
+          "face": "front",
+          "slot": "right",
+          "name_as_seen": "정하 우리약국",
+          "sub_text": "병원처방조제",
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            215,
+            175,
+            35
+          ],
+          "fg_rgb": [
+            250,
+            250,
+            246
+          ],
+          "accent_rgb": [
+            36,
+            118,
+            66
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone1_gangnam1gil.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": "Zone1 confirms 정하 우리약국 is 1F south corner wing in gold/yellow [215,175,35], NOT a 2F red strip.",
+        "note": "Verified via panos DyGVLZoE4i_hn4h38-an4w & zGy9evfvuWonMrAt8jNX_A (blue address plate 69 at main clinic entrance). 3F beige stone building with recessed vertical window bays and flat roof. 1F houses'강남미래의원' (소아과·이비인후과·내과·피부과) with dark navy fascia and'정하 우리약국' on the south corner wing."
+      }
+    },
+    {
+      "id": "vw-162-098602",
+      "address": "강남6길 10",
+      "street": "강남6길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 168.2,
+        "z": -20.8,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 14.8,
+        "depth": 12.4,
+        "rotationY_deg": 7.1,
+        "kit_facing": "north",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "white_stucco",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": false
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "윤선생 IGSE아카데미",
+          "sub_text": null,
+          "sign_type": "banner",
+          "bg_rgb": [
+            205,
+            38,
+            45
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            242
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": true,
+            "color_rgb": [
+              155,
+              52,
+              42
+            ],
+            "striped": false
+          },
+          "window_treatment": "academy_bright",
+          "outside_goods": [],
+          "redacted_phone_line": true
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "피아노 뮤직클래스",
+          "sub_text": null,
+          "sign_type": "banner",
+          "bg_rgb": [
+            44,
+            48,
+            56
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            246
+          ],
+          "night_lit": false,
+          "redacted_phone_line": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone_gangnam6.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "pano=6Q-qpaonQ6bXhEXaNcmE7g (133.9deg, 15.6m), _a4KugCZC_w-n_CsbJdBBA (24.6deg, 22.3m), AsV_3FuJ4w35WpCKjcBR_Q (212.4deg, 15.1m). 북측 출입구 우측 기둥에 도로명주소 건물번호판'10 강남6길' 직접 확인. VWorldBlocks에는 f=1로 되어 있으나 실제로는 3층 백색 비닐사이딩(white_stucco 계열) 코너 상가건물임. 1~2층 코너에 대형 백색 간판'YS윤선생 IGSE academy 강남학원' 및'2026 윤선생 새학기 페스타' 현수막, 2층 상단 분홍색 현수막'2층 상가임대', 3층 상단 갈색 간판'피아노 뮤직클래스'(동측면 노란 간판'예닮실용음악학원'), 1층 북측 출입구 적갈색 어닝'뮤직클래스' 확인."
+      }
+    },
+    {
+      "id": "vw-159-000001",
+      "address": "강남6길 6",
+      "street": "강남6길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 143.3,
+        "z": -20.0,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 13.1,
+        "depth": 9.1,
+        "rotationY_deg": 6.4,
+        "kit_facing": "north",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "dark_slate",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "SL수학학원",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            24,
+            48,
+            98
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            242
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": true,
+            "color_rgb": [
+              36,
+              40,
+              48
+            ],
+            "striped": false
+          },
+          "window_treatment": "academy_bright",
+          "outside_goods": [],
+          "redacted_phone_line": true
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "Sindoh 신도OS판매(주) · 클라비스 과학전문",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            44,
+            48,
+            56
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            246
+          ],
+          "night_lit": true
+        },
+        {
+          "floor": 2,
+          "face": "corner",
+          "name_as_seen": "SL\n수학",
+          "sub_text": null,
+          "sign_type": "projecting",
+          "bg_rgb": [
+            24,
+            48,
+            98
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            242
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone_gangnam6.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "pano=uYR8pHk9XY0XxILqXQyU7A (148.6deg, 11.0m), pG_qawmwjfvNSnwbXrtjHg (201.7deg, 11.3m). 1층 기둥 도로명주소 건물번호판'6 강남6길' 및 2층 현수막'위치 강남6길 6, 정하동' 직접 확인. 1층 우측 출입구 상단 백색 간판'SL수학학원 Smart Learning 2F', 1층 중앙 남색 간판'Sindoh 신도OS판매(주) 하나정보시스템', 1층 좌측(동측) 창문 시트 및 돌출간판'클라비스 과학전문', 2층 서측 외벽 흑색 채널간판'SL수학학원' 확인. 1층 연회색 화강석, 2층 진회색 현무암/석재 타일, 3층 차콜 징크 패널 마감."
+      }
+    },
+    {
+      "id": "vw-061-000001",
+      "address": "강남1길 75",
+      "street": "강남1길",
+      "hero_tier": "hero_five",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 128.3,
+        "z": -17.3,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 9.3,
+        "depth": 14.1,
+        "rotationY_deg": 96.5,
+        "kit_facing": "north",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "beige_stone",
+        "roofType": "flat",
+        "piloti": true,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "DAICLO 다이클로 안동강남점",
+          "sub_text": "함께 사면 더 좋은 우리 가게",
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            242,
+            242,
+            245
+          ],
+          "fg_rgb": [
+            25,
+            25,
+            30
+          ],
+          "accent_rgb": [
+            210,
+            48,
+            42
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": false,
+            "color_rgb": null,
+            "striped": false
+          },
+          "window_treatment": "open_display",
+          "outside_goods": [
+            "baskets",
+            "cones"
+          ],
+          "interior_mood": "bright_mart"
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "지앤미 에스테틱",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            35,
+            35,
+            40
+          ],
+          "fg_rgb": [
+            165,
+            215,
+            155
+          ],
+          "accent_rgb": null,
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone1_gangnam1gil.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "Verified via panos 6je_Y4hRJMGPjlwLWy5AuQ & wumDEtUx12CIbo32Xn7H3A. 3F beige stone building with flat roof and right-side piloti driveway passage. 1F has large white'DAICLO 함께 사면 더 좋은 우리 가게 다이클로 안동강남점' sign; 2F has dark fascia'지앤미 에스테틱'."
+      }
+    },
+    {
+      "id": "vw-062-016867",
+      "address": "강남1길 77",
+      "street": "강남1길",
+      "hero_tier": "hero_five",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 130.9,
+        "z": -2.5,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 13.5,
+        "depth": 14.5,
+        "rotationY_deg": 96.7,
+        "kit_facing": "north",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 1,
+        "style": "white_stucco",
+        "roofType": "gable_red",
+        "piloti": false,
+        "deck": true,
+        "stoneFascia": false
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "slot": "right",
+          "name_as_seen": "Lucy's Englishbuddy",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            242,
+            244,
+            246
+          ],
+          "fg_rgb": [
+            36,
+            46,
+            112
+          ],
+          "accent_rgb": [
+            15,
+            115,
+            85
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": true,
+            "color_rgb": [
+              15,
+              115,
+              85
+            ],
+            "striped": false
+          },
+          "window_treatment": "academy_bright",
+          "outside_goods": [
+            "wooden_deck",
+            "potted_plants"
+          ],
+          "interior_mood": "warm_academy"
+        },
+        {
+          "floor": 1,
+          "face": "front",
+          "slot": "left",
+          "name_as_seen": "푸르넷 & 잉글리시버디",
+          "sub_text": null,
+          "sign_type": "awning_text",
+          "bg_rgb": [
+            15,
+            115,
+            85
+          ],
+          "fg_rgb": [
+            245,
+            245,
+            245
+          ],
+          "accent_rgb": null,
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone1_gangnam1gil.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "Verified via panos DinCYGB6-nThfrMXe6v1VQ & DlPs12G8z5Yxtle6UuL7Ug (blue address plate 77 on right pillar). 1F white stucco house-style academy with pitched red-brown shingle roof (gable_red), front steps/wooden rail on left, and green awning'푸르넷 & 잉글리시버디''bd Lucy's Englishbuddy'."
+      }
+    },
+    {
+      "id": "vw-364-000001",
+      "address": "강남7길 7-8",
+      "street": "강남7길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": true,
+      "position_m": {
+        "x": 172.1,
+        "z": 6.4,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 10.8,
+        "depth": 12.6,
+        "rotationY_deg": 96.4,
+        "kit_facing": "north",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "beige_stone",
+        "roofType": "gable_red",
+        "piloti": true,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "아이파크",
+          "sub_text": null,
+          "sign_type": "nameplate",
+          "bg_rgb": [
+            195,
+            200,
+            208
+          ],
+          "fg_rgb": [
+            28,
+            30,
+            36
+          ],
+          "night_lit": false,
+          "window_treatment": "neutral_curtain",
+          "outside_goods": []
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zone5_gil7.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "강남7길 내부 골목 동측의 3층 필로티 빌라. 서측(-X) 필로티 상단 인방석에 은색 입체문자'아이파크', 우측 기둥에 건물번호판'7-8', 좌측에 계단실 청색 수직 통창."
+      }
+    },
+    {
+      "id": "vw-345-000001",
+      "address": "강남7길 7-7",
+      "street": "강남7길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 148.1,
+        "z": 9.4,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 10.7,
+        "depth": 13.7,
+        "rotationY_deg": 96.7,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "terracotta_tile",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "momo",
+          "sub_text": null,
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            235,
+            195,
+            45
+          ],
+          "fg_rgb": [
+            28,
+            30,
+            36
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": false,
+            "color_rgb": null,
+            "striped": false
+          },
+          "window_treatment": "open_display",
+          "outside_goods": []
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "무지개빌 · BELLAMI NAIL",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            44,
+            48,
+            56
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            246
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zone5_gil7.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "VWorld f=1이나 실제로는 3층 상가주택('무지개빌'). 현관 상단 명판에'무지개빌 안동시 강남7길 7-7' 명시. 동측(+X) 1층 우측에 노란색 라운드 간판'momo BEAUTY', 좌측에'BELLAMI NAIL'."
+      }
+    },
+    {
+      "id": "vw-063-000001",
+      "address": "강남1길 81",
+      "street": "강남1길",
+      "hero_tier": "hero_five",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 132.9,
+        "z": 11.2,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 10.4,
+        "depth": 10.9,
+        "rotationY_deg": 96.9,
+        "kit_facing": "north",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "dark_slate",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "Mellow Black COFFEE",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            205,
+            175,
+            65
+          ],
+          "fg_rgb": [
+            42,
+            36,
+            28
+          ],
+          "accent_rgb": [
+            32,
+            32,
+            36
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": false,
+            "color_rgb": null,
+            "striped": false
+          },
+          "window_treatment": "warm_cafe",
+          "outside_goods": [
+            "a_stand",
+            "potted_plants"
+          ],
+          "interior_mood": "warm_cafe"
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "눈높이 예스클래스",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            46,
+            48,
+            52
+          ],
+          "fg_rgb": [
+            245,
+            245,
+            248
+          ],
+          "accent_rgb": [
+            210,
+            35,
+            45
+          ],
+          "night_lit": true
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "눈높이",
+          "sub_text": "예스클래스",
+          "sign_type": "window_lettering",
+          "bg_rgb": [
+            210,
+            35,
+            45
+          ],
+          "fg_rgb": [
+            248,
+            248,
+            250
+          ],
+          "accent_rgb": [
+            248,
+            248,
+            250
+          ],
+          "night_lit": false
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone1_gangnam1gil.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "Verified via panos DlPs12G8z5Yxtle6UuL7Ug & sDS3Ow-5GpP-TmD8DvsqKw (blue address plate 81 on left pillar). 3F dark charcoal/slate tile building with flat roof. 1F has yellow signboard'Mellow Black COFFEE'; 2F has'눈높이 예스클래스' channel letters and 5 red/white DAEKYO window signs."
+      }
+    },
+    {
+      "id": "vw-363-015320",
+      "address": "강남7길 7-6",
+      "street": "강남7길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 173.4,
+        "z": 19.8,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 8.3,
+        "depth": 14.3,
+        "rotationY_deg": 97.0,
+        "kit_facing": "north",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 2,
+        "style": "white_stucco",
+        "roofType": "gable_blue",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": false
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "강남세탁소",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            198,
+            38,
+            38
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            242
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": false,
+            "color_rgb": null,
+            "striped": false
+          },
+          "window_treatment": "frosted_lower",
+          "outside_goods": []
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "강남세탁 · 강남세탁소",
+          "sub_text": null,
+          "sign_type": "window_lettering",
+          "bg_rgb": [
+            44,
+            48,
+            56
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            246
+          ],
+          "night_lit": false,
+          "redacted_phone_line": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zone5_gil7.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "강남7길 내부 골목 동측의 2층 주택 겸 상가. 서측(-X) 정면 출입문에 건물번호판'7-6' 확인. 1층 창문 상단에 진녹색 어닝 2개 설치, 남서 코너에 적색 세로 돌출간판'강남세탁소'."
+      }
+    },
+    {
+      "id": "vw-362-015859",
+      "address": "강남7길 7-5",
+      "street": "강남7길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 149.7,
+        "z": 23.0,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 11.3,
+        "depth": 14.1,
+        "rotationY_deg": 96.8,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 2,
+        "style": "beige_tile",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": false
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "비너스헤어샵",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            198,
+            38,
+            38
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            242
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": false,
+            "color_rgb": null,
+            "striped": false
+          },
+          "window_treatment": "open_display",
+          "outside_goods": [
+            "sign_ball"
+          ]
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "수오서당 · 美容室 TOTAL HAIR SALON 비너스헤어샵",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            44,
+            48,
+            56
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            246
+          ],
+          "night_lit": true,
+          "redacted_phone_line": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zone5_gil7.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "강남7길 내부 남북 골목 서측의 2층 건물. 동측(+X) 골목면에'비너스헤어샵'(적색/백색 간판 + 회전 싸인볼) 및 건물번호판'7-5' 확인. 북측(-Z) 면에는 검정 어닝과'수오서당' 한문교습소 입점."
+      }
+    },
+    {
+      "id": "vw-064-014810",
+      "address": "강남1길 83",
+      "street": "강남1길",
+      "hero_tier": "hero_five",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 133.5,
+        "z": 25.2,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 10.6,
+        "depth": 15.5,
+        "rotationY_deg": 96.2,
+        "kit_facing": "north",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 1,
+        "style": "white_stucco",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": false
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "slot": "left",
+          "name_as_seen": "강남피아노클래스",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            238,
+            238,
+            236
+          ],
+          "fg_rgb": [
+            36,
+            36,
+            40
+          ],
+          "accent_rgb": [
+            218,
+            182,
+            48
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": true,
+            "color_rgb": [
+              224,
+              190,
+              58
+            ],
+            "striped": true,
+            "stripe_rgb": [
+              230,
+              226,
+              218
+            ]
+          },
+          "window_treatment": "curtain_sheer",
+          "outside_goods": [
+            "potted_plants"
+          ],
+          "interior_mood": "warm_studio"
+        },
+        {
+          "floor": 1,
+          "face": "front",
+          "slot": "right",
+          "name_as_seen": "안동점",
+          "sub_text": null,
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            242,
+            238,
+            230
+          ],
+          "fg_rgb": [
+            148,
+            42,
+            42
+          ],
+          "accent_rgb": [
+            218,
+            182,
+            48
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone1_gangnam1gil.json",
+          "data/observations/roadview_2026-12-16_pass1_shots/06_crossing_west_shops.webp"
+        ],
+        "roadview_date": "2026-03",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "Verified via panos sDS3Ow-5GpP-TmD8DvsqKw & 8GdGWgbvT79AbXTuYFrr7Q (blue address plate 83 on bottom right). 1F white commercial building with flat roof, yellow window frames on right with yellow-and-grey striped awning ('안동점' oval sign), and'강남피아노클래스' in the center bay."
+      }
+    },
+    {
+      "id": "vw-236-000001",
+      "address": "강남7길 11",
+      "street": "강남7길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 173.1,
+        "z": 35.1,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 11.7,
+        "depth": 11.6,
+        "rotationY_deg": -82.7,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "gray_stucco",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "LUMINØIR by YEON",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            32,
+            34,
+            38
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            242
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": false,
+            "color_rgb": null,
+            "striped": false
+          },
+          "window_treatment": "open_display",
+          "outside_goods": []
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "미용실 루미누아 · 코치영어",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            44,
+            48,
+            56
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            246
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zone5_gil7.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "강남7길과 내부 골목이 만나는 북동 코너의 3층 석재 상가건물. 서측 출입구 옆 건물번호판'11' 확인. 1층 남측·남서 코너에 검정 간판'LUMINØIR by YEON (미용실 루미누아)', 2층에'코치영어'."
+      }
+    },
+    {
+      "id": "vw-233-014808",
+      "address": "강남7길 5",
+      "street": "강남7길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 150.4,
+        "z": 36.7,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 13.8,
+        "depth": 11.3,
+        "rotationY_deg": 7.4,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "dark_slate",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": false
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "모니카 영어교습소",
+          "sub_text": null,
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            242,
+            242,
+            245
+          ],
+          "fg_rgb": [
+            28,
+            30,
+            36
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": false,
+            "color_rgb": null,
+            "striped": false
+          },
+          "window_treatment": "academy_bright",
+          "outside_goods": []
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "모니카 Monica 영어교습소 · 주황색 원형 돌출간판'영어'",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            44,
+            48,
+            56
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            246
+          ],
+          "night_lit": true,
+          "redacted_phone_line": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zone5_gil7.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "강남7길 북측에 면한 3층 건물. 1층 전면 목재 외장 및 데크, 우측(동측)에 계단실 수직 통창 배치. 상부 파라펫이 경사형으로 디자인된 평지붕."
+      }
+    },
+    {
+      "id": "vw-232-014781",
+      "address": "강남7길 1",
+      "street": "강남1길 × 강남7길",
+      "hero_tier": "hero_five",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 134.8,
+        "z": 38.3,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 15.1,
+        "depth": 10.4,
+        "rotationY_deg": 5.5,
+        "kit_facing": "south",
+        "street_faces": [
+          "front",
+          "west"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "gray_stucco",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "채야쌤 수학",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            62,
+            102,
+            54
+          ],
+          "fg_rgb": [
+            244,
+            246,
+            242
+          ],
+          "accent_rgb": null,
+          "night_lit": true,
+          "awning": {
+            "present": false,
+            "color_rgb": null,
+            "striped": false
+          },
+          "window_treatment": "posters_rental",
+          "outside_goods": [],
+          "interior_mood": "warm_academy",
+          "redacted_phone_line": true
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "미래엔 영어",
+          "sub_text": "초·중·고 수학교습소",
+          "sign_type": "window_lettering",
+          "bg_rgb": [
+            242,
+            244,
+            248
+          ],
+          "fg_rgb": [
+            28,
+            46,
+            98
+          ],
+          "accent_rgb": [
+            34,
+            56,
+            118
+          ],
+          "night_lit": false
+        },
+        {
+          "floor": 2,
+          "face": "corner",
+          "name_as_seen": "채야쌤\n수학",
+          "sub_text": null,
+          "sign_type": "projecting",
+          "bg_rgb": [
+            242,
+            242,
+            244
+          ],
+          "fg_rgb": [
+            48,
+            86,
+            46
+          ],
+          "accent_rgb": null,
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zone5_gil7.json",
+          "data/observations/roadview_2026-12-16_pass1_shots/05_junction_north_end.webp",
+          "data/observations/roadview_2026-12-16_pass1_shots/06_crossing_west_shops.webp"
+        ],
+        "roadview_date": "2026-03",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": "2026-03 Kakao shot 06 shows weathered narrow green fascia bar above 1F corner glass, white/navy 2F window lettering panels ('미래엔 영어'), and'상가임대' posters inside 1F glass; replaces giant white/green plastic slabs.",
+        "note": "VWorld f=1이나 실제로는 3층 석재 상가건물. 건물 남동측 기둥에 도로명주소 명판'강남7길 1' 확인. 강남1길×강남7길 북동 코너 건물로 남측(+Z)과 서측(-X) 양면이 도로에 접함. (모니카 영어교습소는 동쪽 옆 건물인 강남7길 5임)"
+      }
+    },
+    {
+      "id": "vw-235-015318",
+      "address": "강남7길 8",
+      "street": "강남7길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 164.8,
+        "z": 57.6,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 12.0,
+        "depth": 13.6,
+        "rotationY_deg": 5.9,
+        "kit_facing": "north",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "charcoal_panel",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "김은영 영어",
+          "sub_text": null,
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            242,
+            242,
+            245
+          ],
+          "fg_rgb": [
+            28,
+            30,
+            36
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": false,
+            "color_rgb": null,
+            "striped": false
+          },
+          "window_treatment": "academy_bright",
+          "outside_goods": []
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "신경북디자인 · 문구야 2호점 입점예정",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            44,
+            48,
+            56
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            246
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zone5_gil7.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "강남7길 남측에 면한 3층 모던 상가주택. 북측(-Z) 정면 우측 기둥에 건물번호판'8' 확인. 1층 좌측'김은영 영어', 우측'신경북디자인(주)'."
+      }
+    },
+    {
+      "id": "vw-234-011863",
+      "address": "강남7길 6",
+      "street": "강남7길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 150.0,
+        "z": 59.6,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 13.6,
+        "depth": 10.6,
+        "rotationY_deg": -83.5,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 1,
+        "style": "white_stucco",
+        "roofType": "gable_blue",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": false
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "샘틀방앗간",
+          "sub_text": null,
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            242,
+            242,
+            245
+          ],
+          "fg_rgb": [
+            28,
+            30,
+            36
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": false,
+            "color_rgb": null,
+            "striped": false
+          },
+          "window_treatment": "frosted_lower",
+          "outside_goods": []
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zone5_gil7.json"
+        ],
+        "roadview_date": "2026-03",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "강남7길 남측 코너의 1층 박공지붕 건물. 서측(-X) 박공면 출입구 옆에 건물번호판'강남7길 6' 확인. 북측(-Z) 처마 및 서측(-X) 박공면에'샘틀방앗간' 간판 설치. | 2026-03 카카오 로드뷰(B09) 교차확인: 하늘색 골강판 박공지붕, 낡은 흰/회색 미장벽, 긴 처마 간판'방앗간' 일치. 옆 공터(녹색 메시 펜스+노란 안내판)."
+      }
+    },
+    {
+      "id": "vw-312-000001",
+      "address": "강남1길 88-3",
+      "street": "강남1길 (학교 남측)",
+      "hero_tier": "hero_secondary",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 108.6,
+        "z": 62.9,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 11.3,
+        "depth": 12.0,
+        "rotationY_deg": 96.3,
+        "kit_facing": "south",
+        "street_faces": [
+          "front",
+          "east"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "beige_stone",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "명성미술",
+          "sub_text": null,
+          "sign_type": "awning_text",
+          "bg_rgb": [
+            25,
+            58,
+            115
+          ],
+          "fg_rgb": [
+            244,
+            246,
+            250
+          ],
+          "accent_rgb": null,
+          "night_lit": true,
+          "awning": {
+            "present": true,
+            "color_rgb": [
+              25,
+              58,
+              115
+            ],
+            "striped": false
+          },
+          "window_treatment": "curtain_sheer",
+          "outside_goods": [
+            "potted_plants",
+            "cones"
+          ],
+          "interior_mood": "warm_studio",
+          "redacted_phone_line": true
+        },
+        {
+          "floor": 2,
+          "face": "corner",
+          "name_as_seen": "명성미술\n교습소\n",
+          "sub_text": "유아동미술전문",
+          "sign_type": "projecting",
+          "bg_rgb": [
+            28,
+            48,
+            86
+          ],
+          "fg_rgb": [
+            245,
+            245,
+            248
+          ],
+          "accent_rgb": [
+            242,
+            242,
+            240
+          ],
+          "night_lit": true,
+          "redacted_phone_line": true
+        },
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "오페라빌",
+          "sub_text": null,
+          "sign_type": "nameplate",
+          "bg_rgb": [
+            42,
+            44,
+            48
+          ],
+          "fg_rgb": [
+            224,
+            226,
+            230
+          ],
+          "accent_rgb": null,
+          "night_lit": false
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone_south88.json",
+          "data/observations/roadview_2026-12-16_pass1_shots/05_junction_north_end.webp",
+          "data/observations/roadview_2026-12-16_pass1_shots/07_corner_shop_NE.webp"
+        ],
+        "roadview_date": "2026-03",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "pano=gFc8Lgw7EMden9fCdcD84Q (155~205deg), -Aj2qjXVwGptZlOhStAaLA (166.5deg, 10.4m). 도로명주소명판'강남1길 88-3' 직접 확인. 동측 1층 청색 어닝'명성미술' 및 돌출 세로간판'명성미술교습소(유아동미술전문)', 서측 주출입구 석재 프레임 상단'오페라빌' 명패 확인. ('에젤'은 88-3이 아니라 인접 88-5 좌측 코너 입구임)"
+      }
+    },
+    {
+      "id": "vw-313-000001",
+      "address": "강남1길 88-5",
+      "street": "강남1길 (학교 남측)",
+      "hero_tier": "hero_secondary",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 95.9,
+        "z": 65.4,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 10.7,
+        "depth": 12.1,
+        "rotationY_deg": 6.7,
+        "kit_facing": "north",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "red_brick",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "slot": "right",
+          "name_as_seen": "비바체 음악학원",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            44,
+            46,
+            50
+          ],
+          "fg_rgb": [
+            244,
+            246,
+            248
+          ],
+          "accent_rgb": null,
+          "night_lit": true,
+          "awning": {
+            "present": false,
+            "color_rgb": null,
+            "striped": false
+          },
+          "window_treatment": "frosted_lower",
+          "outside_goods": [
+            "cones"
+          ],
+          "interior_mood": "warm_studio",
+          "redacted_phone_line": true
+        },
+        {
+          "floor": 1,
+          "face": "front",
+          "slot": "left",
+          "name_as_seen": "에젤",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            48,
+            50,
+            54
+          ],
+          "fg_rgb": [
+            242,
+            244,
+            246
+          ],
+          "accent_rgb": null,
+          "night_lit": true
+        },
+        {
+          "floor": 2,
+          "face": "corner",
+          "name_as_seen": "비바체\n음악학원\n",
+          "sub_text": null,
+          "sign_type": "projecting",
+          "bg_rgb": [
+            226,
+            186,
+            54
+          ],
+          "fg_rgb": [
+            42,
+            34,
+            24
+          ],
+          "accent_rgb": [
+            240,
+            238,
+            232
+          ],
+          "night_lit": true,
+          "redacted_phone_line": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone_south88.json",
+          "data/observations/roadview_2026-12-16_pass1_shots/03_lane_shopfronts_east.webp",
+          "data/observations/roadview_2026-12-16_pass1_shots/04_gangnam1gil_north.webp",
+          "data/observations/roadview_2026-12-16_pass1_shots/19_east_side_shops.jpg"
+        ],
+        "roadview_date": "2026-03",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "pano=XoYkicII4wcNB8DTvJdFlQ (185.1deg, 11.6m), aenQa7KYTEHx92uuJuKlng (141.0deg, 13.5m). 좌측 코너 기둥 도로명주소명판'강남1길 88-5' 및 상단'에젤' 간판 확인. 1층 중앙 흑회색 간판' Vivace 비바체 음악학원', 2층 창 상단'美' 현판, 우측 코너 황색 세로간판'비바체 음악학원' 확인. 1층 진회색 석재 마감 및 2~3층 적벽돌 외장. | 2026-03 카카오 로드뷰(B02·B05) 교차확인: 노란 세로간판'…체 음악학원' 일치, 1층 회색 적층석 타일 + 흰 프레임 유리문, 2~3층 적벽돌·흰 창틀, 벽면 빨간 우체통·실외기."
+      }
+    },
+    {
+      "id": "vw-314-015315",
+      "address": "강남1길 88-7",
+      "street": "강남1길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 83.0,
+        "z": 68.0,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 11.6,
+        "depth": 13.9,
+        "rotationY_deg": 7.7,
+        "kit_facing": "north",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 2,
+        "style": "beige_tile",
+        "roofType": "gable_green",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": false
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "안동강남교회",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            70,
+            95,
+            135
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            242
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": true,
+            "color_rgb": [
+              92,
+              68,
+              50
+            ],
+            "striped": false
+          },
+          "window_treatment": "academy_bright",
+          "outside_goods": []
+        },
+        {
+          "floor": 2,
+          "face": "corner",
+          "name_as_seen": "안동\n강남\n교회",
+          "sub_text": null,
+          "sign_type": "projecting",
+          "bg_rgb": [
+            70,
+            95,
+            135
+          ],
+          "fg_rgb": [
+            244,
+            244,
+            242
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone_south88.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "pano=zn1ZhoKTfUaHnY5L9uXFlA (154.6deg, 13.7m), 52XdOqFa9bE3uwUpZdqLKA (125.1deg, 19.4m). 전면 외벽 도로명주소명판'강남1길 88-7' 직접 확인. 비바체 음악학원은 88-5이며, 88-7은 베이지 타일/벽돌 외벽에 청색 코너 커튼월과 노란 첨탑, 세로 입체문자'안동강남교회' 및 서측 2층 박공지붕 별관으로 구성된 교회 건물임."
+      }
+    },
+    {
+      "id": "vw-069-022066",
+      "address": "강남1길 105",
+      "street": "강남1길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 166.2,
+        "z": 73.7,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 9.4,
+        "depth": 10.0,
+        "rotationY_deg": 6.2,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "beige_stone",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "미장원 뜰",
+          "sub_text": null,
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            242,
+            238,
+            232
+          ],
+          "fg_rgb": [
+            65,
+            55,
+            50
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": true,
+            "color_rgb": [
+              205,
+              135,
+              105
+            ],
+            "striped": false
+          },
+          "window_treatment": "open_display",
+          "outside_goods": []
+        },
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "백설공주 Nail & Beauty",
+          "sub_text": null,
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            242,
+            242,
+            245
+          ],
+          "fg_rgb": [
+            85,
+            65,
+            95
+          ],
+          "night_lit": true
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "청담자하연학원",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            55,
+            55,
+            60
+          ],
+          "fg_rgb": [
+            245,
+            225,
+            50
+          ],
+          "night_lit": true,
+          "redacted_phone_line": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone1_gangnam1gil.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "Verified via pano rSYwnBn6oBEenLETqx_E3g (blue address plate 105 on left wood-slat entrance wall). 3F beige stone building with flat roof and 3F balcony railing. 1F has'미장원 뜰' with peach-terracotta awning and'백설공주 Nail & Beauty' on right wing; 2F has'초·중·고 수학전문 청담자하연학원'."
+      }
+    },
+    {
+      "id": "vw-067-015855",
+      "address": "강남1길 101",
+      "street": "강남1길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 153.6,
+        "z": 76.6,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 11.3,
+        "depth": 15.4,
+        "rotationY_deg": 7.4,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 4,
+        "style": "gray_stucco",
+        "roofType": "flat",
+        "piloti": true,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "현명한 국어",
+          "sub_text": null,
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            240,
+            200,
+            45
+          ],
+          "fg_rgb": [
+            30,
+            30,
+            30
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": true,
+            "color_rgb": [
+              175,
+              55,
+              75
+            ],
+            "striped": false
+          },
+          "window_treatment": "academy_bright",
+          "outside_goods": [],
+          "redacted_phone_line": true
+        },
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "드림 부동산",
+          "sub_text": null,
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            245,
+            245,
+            248
+          ],
+          "fg_rgb": [
+            30,
+            30,
+            35
+          ],
+          "night_lit": true,
+          "redacted_phone_line": true
+        },
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "OSO Aesthetic & Headspa",
+          "sub_text": null,
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            245,
+            245,
+            245
+          ],
+          "fg_rgb": [
+            45,
+            45,
+            50
+          ],
+          "night_lit": true
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "생각하는 국어전문",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            35,
+            45,
+            55
+          ],
+          "fg_rgb": [
+            245,
+            245,
+            245
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone1_gangnam1gil.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "Verified via pano 4f73uObjbSZLKrK5d6wlVg. 4F light-gray stone/stucco building with flat roof and left-side piloti driveway passage. 1F has yellow'현명한 국어', white'드림 부동산' (with reddish-pink awning), and white'OSO Aesthetic & Headspa'; 2F has'생각하는 국어전문 / 토론하는아이들'."
+      }
+    },
+    {
+      "id": "vw-065-000001",
+      "address": "강남1길 95",
+      "street": "강남1길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 139.0,
+        "z": 79.9,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 13.9,
+        "depth": 12.5,
+        "rotationY_deg": 6.7,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "beige_stone",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "7-ELEVEN",
+          "sub_text": null,
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            245,
+            245,
+            245
+          ],
+          "fg_rgb": [
+            20,
+            125,
+            75
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": true,
+            "color_rgb": [
+              15,
+              95,
+              65
+            ],
+            "striped": false
+          },
+          "window_treatment": "academy_bright",
+          "outside_goods": []
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "A+ 에이원영어",
+          "sub_text": null,
+          "sign_type": "window_lettering",
+          "bg_rgb": [
+            245,
+            245,
+            248
+          ],
+          "fg_rgb": [
+            25,
+            35,
+            95
+          ],
+          "night_lit": false
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone1_gangnam1gil.json"
+        ],
+        "roadview_date": "2026-03",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "Verified via panos XlbOlouBqH0pfSMcaxCt6w & 4noeitrhWmtMGwLDtc4ICg. 3F beige stone corner building with flat roof and top terrace railing. 1F corner has'7-ELEVEN' convenience store with green awning; 1F/2F has'A+ 에이원영어' signboard and yellow 2F window signage. | 2026-03 카카오 로드뷰(Session 3 B52, ~36.5488,) 교차확인: 1층 편의점(적·녹·주황 띠 간판, 유리 전면), 상층 베이지 석재 타일 + 어두운 프레임 띠창, 평지붕 — 기존 값과 일치."
+      }
+    },
+    {
+      "id": "vw-318-000001",
+      "address": "강남1길 98-6",
+      "street": "강남1길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 97.5,
+        "z": 81.2,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 11.4,
+        "depth": 10.6,
+        "rotationY_deg": 6.9,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "charcoal_panel",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": true,
+        "stoneFascia": false
+      },
+      "shopfronts": [
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "와이즈학원",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            43,
+            43,
+            43
+          ],
+          "fg_rgb": [
+            255,
+            255,
+            255
+          ],
+          "night_lit": true,
+          "redacted_phone_line": true
+        },
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "Tupperware",
+          "sub_text": "타파웨어",
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            244,
+            244,
+            242
+          ],
+          "fg_rgb": [
+            34,
+            34,
+            34
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone3_gangnam1_98.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "3층 모던 상가주택(회색 메탈 패널 및 좌측 우드 포인트 외장, 1층 전면 데크). 실제 간판은 1층 Tupperware(타파웨어), 2층 와이즈학원. 기존 힌트의 BHC치킨(정하점)/해질녘/이지미용실은 동쪽 인접 코너 건물인 강남1길 96(X=110.2, Z=82.6, 건물기둥 도로명판 96 확인)에 위치함."
+      }
+    },
+    {
+      "id": "vw-319-013797",
+      "address": "강남1길 98-10",
+      "street": "강남1길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 84.6,
+        "z": 82.3,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 11.4,
+        "depth": 11.3,
+        "rotationY_deg": 6.4,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 2,
+        "style": "white_stucco",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": false
+      },
+      "shopfronts": [
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "잉글리시아이",
+          "sub_text": "파닉스 기초영어 내신대비",
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            245,
+            245,
+            245
+          ],
+          "fg_rgb": [
+            30,
+            107,
+            184
+          ],
+          "night_lit": true
+        },
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "타코비 타코야끼",
+          "sub_text": "TAKOBI",
+          "sign_type": "channel",
+          "bg_rgb": [
+            200,
+            40,
+            40
+          ],
+          "fg_rgb": [
+            255,
+            255,
+            255
+          ],
+          "night_lit": true
+        },
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "아이스크림 할인매장",
+          "sub_text": "아이스크림 & 세계과자",
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            255,
+            255,
+            255
+          ],
+          "fg_rgb": [
+            0,
+            136,
+            204
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone3_gangnam1_98.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "2층 밝은 스터코 상가건물(옥상 난간, 1층 주황색 어닝 2개). 1층 좌측 타코비 타코야끼, 1층 우측 아이스크림 할인매장, 2층 잉글리시아이 영어학원."
+      }
+    },
+    {
+      "id": "vw-066-011862",
+      "address": "강남1길 96",
+      "street": "강남1길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 110.8,
+        "z": 82.6,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 12.3,
+        "depth": 12.8,
+        "rotationY_deg": 7.5,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "gray_stucco",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "bhc CHICKEN 정하점",
+          "sub_text": null,
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            245,
+            245,
+            248
+          ],
+          "fg_rgb": [
+            235,
+            155,
+            35
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": true,
+            "color_rgb": [
+              95,
+              65,
+              55
+            ],
+            "striped": false
+          },
+          "window_treatment": "warm_cafe",
+          "outside_goods": [],
+          "redacted_phone_line": true
+        },
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "해질녘",
+          "sub_text": null,
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            225,
+            220,
+            220
+          ],
+          "fg_rgb": [
+            165,
+            35,
+            45
+          ],
+          "night_lit": true,
+          "redacted_phone_line": true
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "이지 미용실",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            215,
+            85,
+            45
+          ],
+          "fg_rgb": [
+            240,
+            240,
+            240
+          ],
+          "night_lit": true,
+          "redacted_phone_line": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone1_gangnam1gil.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "Verified via panos XlbOlouBqH0pfSMcaxCt6w & 8_KJij7FoS6VvEVm-OBGMg (blue address plate 96 on SE corner pillar). 3F light-gray stone/stucco corner building with flat roof. 1F right has'bhc CHICKEN 정하점' with brown awning; 1F left has'해질녘 (해질녘엔 한잔어때?)'; 2F has orange/charcoal'이지 미용실' sign."
+      }
+    },
+    {
+      "id": "vw-321-011860",
+      "address": "강남1길 98-14",
+      "street": "강남1길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 61.5,
+        "z": 86.2,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 10.4,
+        "depth": 11.4,
+        "rotationY_deg": 5.7,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 1,
+        "style": "red_brick",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": false
+      },
+      "shopfronts": [
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "보오그 미용실",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            58,
+            53,
+            50
+          ],
+          "fg_rgb": [
+            255,
+            255,
+            255
+          ],
+          "night_lit": true,
+          "awning": {
+            "present": true,
+            "color_rgb": [
+              106,
+              56,
+              66
+            ],
+            "striped": true
+          },
+          "window_treatment": "open_display",
+          "outside_goods": [],
+          "redacted_phone_line": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone3_gangnam1_98.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "1층 단층 적벽돌 상가건물. 자주색/흰색 스트라이프 어닝 및 상부 다크바 위 흰색 입체문자'보오그 미용실'."
+      }
+    },
+    {
+      "id": "vw-320-011861",
+      "address": "강남1길 98-12",
+      "street": "강남1길",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 72.4,
+        "z": 90.6,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 9.3,
+        "depth": 4.9,
+        "rotationY_deg": 9.4,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 3,
+        "style": "dark_slate",
+        "roofType": "flat",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": true
+      },
+      "shopfronts": [
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "피아노 칸타빌레",
+          "sub_text": "CANTABILE",
+          "sign_type": "window_lettering",
+          "bg_rgb": [
+            43,
+            43,
+            43
+          ],
+          "fg_rgb": [
+            245,
+            209,
+            66
+          ],
+          "night_lit": false,
+          "redacted_phone_line": true
+        },
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "네오",
+          "sub_text": "NEO",
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            240,
+            240,
+            240
+          ],
+          "fg_rgb": [
+            34,
+            34,
+            34
+          ],
+          "night_lit": true
+        },
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "복권판매점",
+          "sub_text": "제일복권판매점",
+          "sign_type": "channel",
+          "bg_rgb": [
+            212,
+            44,
+            44
+          ],
+          "fg_rgb": [
+            255,
+            255,
+            255
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone3_gangnam1_98.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "3층 진회색 석재 타일 마감 상가건물. 상부 파시아 및 2층 창문에 피아노 칸타빌레, 1층 중앙 네오(NEO), 1층 우측 제일복권판매점."
+      }
+    },
+    {
+      "id": "vw-068-014807",
+      "address": "화성드림파크",
+      "street": "화성드림파크",
+      "hero_tier": "scene1_standard",
+      "verified": true,
+      "no_sign": false,
+      "position_m": {
+        "x": 147.57,
+        "z": 108.13,
+        "source": "VWorldBlocks + BuildingPlacement + SurveyedFootprintOffsets",
+        "confidence": "high"
+      },
+      "footprint_m": {
+        "width": 9.0,
+        "depth": 42.5,
+        "rotationY_deg": 96.3,
+        "kit_facing": "south",
+        "street_faces": [
+          "front"
+        ],
+        "source": "VWorldBlocks + BuildingPlacement",
+        "confidence": "high"
+      },
+      "building": {
+        "floors": 2,
+        "style": "beige_tile",
+        "roofType": "gable_red",
+        "piloti": false,
+        "deck": false,
+        "stoneFascia": false
+      },
+      "shopfronts": [
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "피아노 교습소",
+          "sub_text": null,
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            255,
+            255,
+            255
+          ],
+          "fg_rgb": [
+            34,
+            34,
+            34
+          ],
+          "night_lit": true,
+          "redacted_phone_line": true
+        },
+        {
+          "floor": 2,
+          "face": "front",
+          "name_as_seen": "유니시티",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            29,
+            78,
+            137
+          ],
+          "fg_rgb": [
+            255,
+            255,
+            255
+          ],
+          "night_lit": true
+        },
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "릴리",
+          "sub_text": null,
+          "sign_type": "lightbox",
+          "bg_rgb": [
+            255,
+            255,
+            255
+          ],
+          "fg_rgb": [
+            34,
+            34,
+            34
+          ],
+          "night_lit": true
+        },
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "화성세탁소",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            30,
+            90,
+            168
+          ],
+          "fg_rgb": [
+            255,
+            255,
+            255
+          ],
+          "night_lit": true
+        },
+        {
+          "floor": 1,
+          "face": "front",
+          "name_as_seen": "댓잎갈비",
+          "sub_text": null,
+          "sign_type": "channel",
+          "bg_rgb": [
+            30,
+            90,
+            168
+          ],
+          "fg_rgb": [
+            255,
+            255,
+            255
+          ],
+          "night_lit": true
+        }
+      ],
+      "evidence": {
+        "sources": [
+          "src/shared/Data/RoadviewShops.luau",
+          "src/shared/Data/VWorldBlocks.luau",
+          "data/observations/zones/zone3_gangnam1_98.json"
+        ],
+        "roadview_date": "2024-03 (Naver pano)",
+        "licence": "Observation-only modelling from public Naver/Kakao road view & VWorld GIS (no imagery baked as textures; text-only, no logos)",
+        "confidence": "high",
+        "conflicts_resolved": null,
+        "note": "화성드림파크 2층 상가동(연베이지 벽돌+박공지붕). 서측 끝단 2층'피아노 교습소', 1층'릴리', 북면 1층'화성세탁소', 2층'유니시티', 동측 돌출간판'댓잎갈비' 확인."
+      }
+    }
+  ]
+}

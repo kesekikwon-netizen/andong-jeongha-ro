@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  lint:
+    name: Format & Lint (stylua / selene)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run StyLua check
+        uses: JohnnyMorganz/stylua-action@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          version: v2.5.2
+          args: --check src
+
+      - name: Install selene via cargo
+        shell: bash
+        run: |
+          cargo install selene --locked --version 0.31.0
+
+      - name: Run selene
+        shell: bash
+        run: |
+          selene src
+
+  build:
+    name: Rojo build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rojo via cargo
+        shell: bash
+        run: |
+          cargo install rojo --locked --version ^7
+
+      - name: Build place to temp output
+        shell: bash
+        run: |
+          rojo build -o "$RUNNER_TEMP/build.rbxl"
+          test -s "$RUNNER_TEMP/build.rbxl"
+
+  tests:
+    name: Python unit tests (qa scorer)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Syntax check all python tooling
+        shell: bash
+        run: |
+          python -m py_compile ci/verify.py qa/score_cycle.py perf/profile_scene.py scripts/sync_all_studio.py
+
+      - name: qa/score_cycle.py self-test (pass sample -> exit 0)
+        shell: bash
+        run: |
+          python qa/score_cycle.py qa/scores/cycle1_selftest.json
+
+      - name: qa/score_cycle.py negative test (X + regression -> exit 1)
+        shell: bash
+        run: |
+          python - <<'EOF'
+          import json, subprocess, sys, tempfile, os
+          good = json.load(open("qa/scores/cycle1_selftest.json", encoding="utf-8"))
+          wps = good["waypoints"]
+          first = next(iter(wps))
+          cl = wps[first]["checklist"]
+          cl[next(iter(cl))] = "X"
+          wps[first]["regressions"] = ["ci negative sample"]
+          tmp = tempfile.mkdtemp()
+          bad = os.path.join(tmp, "bad.json")
+          open(bad, "w", encoding="utf-8").write(json.dumps(good, ensure_ascii=False))
+          r = subprocess.run([sys.executable, "qa/score_cycle.py", bad], capture_output=True, text=True)
+          assert r.returncode == 1, f"expected exit 1, got {r.returncode}"
+          print("negative test OK: exit 1")
+          EOF
+
+      - name: ci/verify.py full gate (stylua/selene/rojo installed on runner)
+        shell: bash
+        run: |
+          cargo install stylua --locked --version 2.5.2
+          cargo install selene --locked --version 0.31.0
+          cargo install rojo --locked --version ^7
+          python ci/verify.py

@@ -1,0 +1,859 @@
+{
+  "schemaVersion": "1.0",
+  "purpose": "owner_apartment_exterior — observed Korean apartment exterior architecture, balcony/sash/railing/AC details, north window/shaft layouts, gable finishes, flat roofs, and Hyeonjin 3 main gate specification for all 5 Jeongha-dong complexes (28 residential dongs).",
+  "generatedDate": "2026-12-27",
+  "referencePhotos": [
+    "ref/apartment_real.png (3-panel composite: top=Seokmi 102/101 + Hyunjin1 background, middle=Hyeonjin 3rd 302동 + Everville3MainGate, bottom=Seokmi south balcony detail + Hyunjin1 background)",
+    "ref/apartment_now.png (current Roblox capture showing defects to eliminate: fake dark-green/beige gable stripes, rough grey granite 3F podium, fake green front horizontal bands, uniform pale-blue panes, zero AC units)",
+    "data/observations/roadview_2026-12-16_pass1_shots/13_south_apartment_parking.jpg",
+    "data/observations/roadview_2026-12-16_pass1_shots/14_school_building_south.jpg",
+    "data/observations/roadview_2026-12-16_pass1_shots/15_school_gate_south.jpg",
+    "data/observations/roadview_2026-12-16_pass1_shots/16_school_gate_shop.jpg",
+    "data/observations/roadview_2026-12-16_pass1_shots/17_school_SE_corner_junction.jpg",
+    "data/observations/roadview_2026-12-16_pass1_shots/18_school_east_gate_daycare.jpg",
+    "data/observations/roadview_2026-12-16_pass1_shots/20_gangnam1gil_south_junction.jpg",
+    "data/observations/roadview_full_audit.json",
+    "data/observations/roadview_2026-12-16_pass1.md"
+  ],
+  "sharedArchitectureStandards": {
+    "partBudgetGuideline": {
+      "currentStudioParts": 100712,
+      "hardLimit": 175000,
+      "maxExtraPartsAllApartments": 35000,
+      "railingTechnique": "NEVER emit 1 Part per railing bar. Use 1 thin transparent Part per balcony bay/stack carrying a SurfaceGui vertical-bar railing (top rail + close vertical bars at ~12 cm pitch) OR repeated thin bar-strip texture.",
+      "lodNote": "Full balcony sash/railing/AC detail on near & prominent complexes (seokmi, hyunjin3, front dongs of hyunjin1 & hwaseong); leaner merged bay stacks on far outer dongs."
+    },
+    "southBalconySystem": {
+      "wallFins": {
+        "widthM": 0.62,
+        "projectionM": 0.22,
+        "colour": [
+          244,
+          243,
+          240
+        ],
+        "description": "Full-height vertical off-white concrete fins dividing flats/bays cleanly."
+      },
+      "slabEdges": {
+        "thicknessM": 0.22,
+        "projectionM": 0.2,
+        "colour": [
+          242,
+          241,
+          238
+        ],
+        "description": "Thin crisp horizontal off-white concrete floor slab edges at every storey."
+      },
+      "sashFrames": {
+        "panesPerBay": [
+          2,
+          4
+        ],
+        "frameColour": [
+          238,
+          239,
+          236
+        ],
+        "frameThicknessM": 0.08,
+        "description": "Crisp white PVC sliding sash frames dividing each balcony opening into 2-4 panes."
+      },
+      "paneStatePalette": [
+        {
+          "name": "teal_tinted_glass",
+          "rgb": [
+            96,
+            154,
+            152
+          ],
+          "transparency": 0.36,
+          "reflectance": 0.42,
+          "weight": 0.28,
+          "note": "Signature Korean apartment teal-green tinted sliding balcony glass seen in ref/apartment_real.png."
+        },
+        {
+          "name": "dark_open_recess",
+          "rgb": [
+            38,
+            48,
+            52
+          ],
+          "transparency": 0.22,
+          "reflectance": 0.26,
+          "weight": 0.2,
+          "note": "Deep shaded balcony interior / open sliding pane contrast."
+        },
+        {
+          "name": "half_blinds_warm_grey",
+          "rgb": [
+            178,
+            174,
+            164
+          ],
+          "transparency": 0.14,
+          "reflectance": 0.16,
+          "weight": 0.16,
+          "note": "Half-drawn warm beige/grey interior blinds behind glass."
+        },
+        {
+          "name": "sky_teal_reflective",
+          "rgb": [
+            138,
+            182,
+            192
+          ],
+          "transparency": 0.34,
+          "reflectance": 0.48,
+          "weight": 0.16,
+          "note": "Sunlit sky-reflecting teal-blue balcony pane."
+        },
+        {
+          "name": "sheer_offwhite_curtain",
+          "rgb": [
+            212,
+            210,
+            204
+          ],
+          "transparency": 0.12,
+          "reflectance": 0.14,
+          "weight": 0.12,
+          "note": "Sheer off-white residential curtain behind balcony glass."
+        },
+        {
+          "name": "mid_slate_glass",
+          "rgb": [
+            72,
+            102,
+            112
+          ],
+          "transparency": 0.32,
+          "reflectance": 0.38,
+          "weight": 0.08,
+          "note": "Shaded cool teal-slate glass pane."
+        }
+      ],
+      "railing": {
+        "style": "vertical_bar_metal_surfacegui",
+        "heightM": 1.05,
+        "barColour": [
+          224,
+          226,
+          224
+        ],
+        "topRailColour": [
+          232,
+          234,
+          232
+        ],
+        "barSpacingM": 0.12,
+        "description": "Close vertical metal balustrade bars + crisp top rail across lower half of every balcony bay."
+      },
+      "acOutdoorUnits": {
+        "densityRatio": 0.45,
+        "placement": "irregular_seeded_per_flat",
+        "sizeM": [
+          0.85,
+          0.62,
+          0.34
+        ],
+        "colour": [
+          232,
+          230,
+          224
+        ],
+        "grilleColour": [
+          68,
+          72,
+          76
+        ],
+        "description": "Hung outside the balcony railing/lower slab edge on ~45% of near balconies, scattered irregularly per flat (never uniform columns)."
+      },
+      "downpipes": {
+        "present": true,
+        "diameterM": 0.11,
+        "colour": [
+          216,
+          218,
+          216
+        ],
+        "placement": "recessed_beside_wall_fins"
+      }
+    },
+    "northWallSystem": {
+      "style": "separate_small_windows_in_columns",
+      "windowWidthRangeM": [
+        0.6,
+        1.5
+      ],
+      "windowHeightM": 1.15,
+      "frameColour": [
+        236,
+        237,
+        234
+      ],
+      "glassRgb": [
+        84,
+        118,
+        128
+      ],
+      "glassReflectance": 0.38,
+      "protrudingShafts": {
+        "present": true,
+        "projectionM": 1.2,
+        "widthM": 3.4,
+        "riseAboveRoofM": 3.2,
+        "hasCorridorWindows": true,
+        "description": "Protruding stair/elevator shaft volumes rising cleanly above the flat roof parapet, seen in ref/apartment_real.png middle panel."
+      }
+    },
+    "roofSystem": {
+      "type": "flat_parapet",
+      "noTriangularWedges": true,
+      "parapetHeightM": 2.2,
+      "thinDarkEdgeCoping": {
+        "heightM": 0.14,
+        "colour": [
+          74,
+          78,
+          82
+        ]
+      },
+      "shaftHeadRiseM": 3.2
+    },
+    "forbiddenFakeFeatures": [
+      "NO broad green or beige vertical stripes on Hyeonjin 3 gables",
+      "NO fake dark-green horizontal bands across south balcony fronts",
+      "NO fake rough dark-grey granite 2-3F podium cladding where real photos show smooth painted concrete",
+      "NO triangular pitched wedge hats on flat-roofed complexes",
+      "NO identical uniform pastel-blue panes across all flats"
+    ]
+  },
+  "complexes": {
+    "seokmi": {
+      "key": "seokmi",
+      "name": "석미한아름아파트",
+      "dongs": [
+        "vw-222-014318",
+        "vw-220-047325",
+        "vw-223-047324"
+      ],
+      "dongNumbers": [
+        "101",
+        "102",
+        "103"
+      ],
+      "verified": true,
+      "date": "2026-03 / 2026-04",
+      "sources": [
+        "Naver 2026-04 panos: OC6Aw3C, x0roizE, a0-29L_, 0cRVCrW, dDrF3gh, U3XaIj8, Dviypfh, 2ceZJRh, CAqlt4F, 3WiEQi1, ZprSeZ0, wXBEDXU, ia8USZL, Umkctjb, DU-1Pdm, DONY7gI, rTGrIul",
+        "ref/apartment_real.png (top & bottom panels)",
+        "data/observations/roadview_2026-12-16_pass1_shots/13_south_apartment_parking.jpg",
+        "data/observations/roadview_2026-12-16_pass1_shots/14_school_building_south.jpg",
+        "data/observations/roadview_2026-12-16_pass1_shots/15_school_gate_south.jpg"
+      ],
+      "body": {
+        "material": "painted_concrete",
+        "colour": [
+          244,
+          242,
+          238
+        ],
+        "floorSeamColour": [
+          232,
+          231,
+          228
+        ],
+        "hasFrontHorizontalAccentBands": false,
+        "lowerBaseStyle": "smooth_painted_concrete",
+        "lowerBaseFloors": 3,
+        "lowerBaseColourByDong": {
+          "101": [
+            168,
+            134,
+            128
+          ],
+          "102": [
+            212,
+            136,
+            158
+          ],
+          "103": [
+            120,
+            152,
+            186
+          ]
+        },
+        "roughGranitePodium": false
+      },
+      "southBalcony": {
+        "openBayRatio": 0.72,
+        "panesPerBay": 3,
+        "railingStyle": "vertical_bar_metal_surfacegui",
+        "acDensity": 0.48,
+        "downpipes": true,
+        "verified": true
+      },
+      "northWall": {
+        "smallWindowColumns": true,
+        "windowWidthRangeM": [
+          0.7,
+          1.4
+        ],
+        "protrudingShafts": true,
+        "coloredRibbedCores": true,
+        "northCorridorBands102_103": true,
+        "lobbyHeaderFormat": "8  <dong>  1",
+        "verified": true
+      },
+      "gable": {
+        "baseColour": [
+          244,
+          242,
+          238
+        ],
+        "faintFloorJoints": true,
+        "edgeStripeWidthRatio": 0.0,
+        "edgeStripePlacement": "per_block_colored_top_band_and_3F_base",
+        "perDongEdgeStripe": {
+          "101": {
+            "colour": [
+              196,
+              224,
+              210
+            ],
+            "verified": true,
+            "note": "Delicate pale mint edge stripe + Wellbeing Life"
+          },
+          "102": {
+            "colour": [
+              236,
+              204,
+              212
+            ],
+            "verified": true,
+            "note": "Delicate pale pink edge stripe seen in ref/apartment_real.png top panel + Beautiful People"
+          },
+          "103": {
+            "colour": [
+              196,
+              218,
+              236
+            ],
+            "verified": true,
+            "note": "Delicate pale sky-blue edge stripe + Heritage Town"
+          }
+        },
+        "verified": true
+      },
+      "roof": {
+        "style": "flat_parapet",
+        "copingColour": [
+          76,
+          80,
+          84
+        ],
+        "shaftHeads": true,
+        "verified": true
+      }
+    },
+    "hyunjin3": {
+      "key": "hyunjin3",
+      "name": "현진에버빌 3차",
+      "dongs": [
+        "vw-332-015851",
+        "vw-334-048492",
+        "vw-331-048494",
+        "vw-336-048493",
+        "vw-330-049306",
+        "vw-329-049304",
+        "vw-326-049305",
+        "vw-335-050506"
+      ],
+      "dongNumbers": [
+        "301",
+        "302",
+        "303",
+        "304",
+        "305",
+        "306",
+        "307",
+        "308"
+      ],
+      "verified": true,
+      "date": "2026-03",
+      "sources": [
+        "ref/apartment_real.png (middle panel — 302동 north/west wall & Everville3MainGate)",
+        "data/observations/roadview_2026-12-16_pass1_shots/20_gangnam1gil_south_junction.jpg",
+        "data/observations/roadview_2026-12-16_pass1.md (B34, B36, B40, B42, B45)"
+      ],
+      "body": {
+        "material": "painted_concrete",
+        "colour": [
+          242,
+          240,
+          236
+        ],
+        "floorSeamColour": [
+          226,
+          224,
+          220
+        ],
+        "hasFrontHorizontalAccentBands": false,
+        "lowerBaseStyle": "smooth_grey_beige_render",
+        "lowerBaseFloors": 3,
+        "lowerBaseColour": [
+          204,
+          198,
+          190
+        ],
+        "roughGranitePodium": false,
+        "note": "Real photo (ref/apartment_real.png middle panel) shows smooth pale grey-beige lower 1-3F render with crisp white '302' directly on the west gable; NO rough dark granite podium and NO broad green/beige stripes."
+      },
+      "southBalcony": {
+        "openBayRatio": 0.72,
+        "panesPerBay": 3,
+        "railingStyle": "vertical_bar_metal_surfacegui",
+        "acDensity": 0.45,
+        "downpipes": true,
+        "verified": true
+      },
+      "northWall": {
+        "smallWindowColumns": true,
+        "windowWidthRangeM": [
+          0.65,
+          1.45
+        ],
+        "protrudingShafts": true,
+        "verified": true,
+        "note": "Verified directly on 302동 north wall in ref/apartment_real.png middle panel: crisp columns of small separate white-framed rectangular windows + protruding stair/lift shaft tower rising above roof."
+      },
+      "gable": {
+        "baseColour": [
+          242,
+          240,
+          236
+        ],
+        "faintFloorJoints": true,
+        "broadStripes": false,
+        "lowerBaseBand": {
+          "floors": 3,
+          "colour": [
+            204,
+            198,
+            190
+          ],
+          "smooth": true
+        },
+        "lowDongNumberOn302West": {
+          "text": "302",
+          "yFrac": 0.18,
+          "letterHeightM": 3.5,
+          "colour": [
+            244,
+            242,
+            236
+          ],
+          "verified": true
+        },
+        "verified": true
+      },
+      "roof": {
+        "style": "flat_parapet",
+        "copingColour": [
+          72,
+          76,
+          80
+        ],
+        "shaftHeads": true,
+        "verified": true
+      },
+      "realMainGate": {
+        "gateName": "Everville3MainGate",
+        "verified": true,
+        "date": "2026-03",
+        "source": "ref/apartment_real.png middle panel + 20_gangnam1gil_south_junction.jpg + roadview_2026-12-16_pass1.md B42 + nature HyeonjinEverville3.luau",
+        "gatePos": [
+          7.8,
+          114.5
+        ],
+        "gateYawDeg": 7.0,
+        "clearWidthM": 7.8,
+        "portalPosts": {
+          "material": "granite_panel",
+          "colour": [
+            168,
+            164,
+            158
+          ],
+          "sizeM": [
+            1.05,
+            4.0,
+            1.05
+          ],
+          "offsetX": 4.65
+        },
+        "trussBeam": {
+          "style": "light_open_steel_truss",
+          "spanM": 10.6,
+          "heightM": 0.85,
+          "depthM": 0.65,
+          "elevationY": 4.0,
+          "colour": [
+            182,
+            186,
+            190
+          ],
+          "signText": "EVERVILL",
+          "koreanSubText": "현진에버빌 3차",
+          "signBgColour": [
+            238,
+            238,
+            236
+          ],
+          "signTextColour": [
+            42,
+            48,
+            52
+          ]
+        },
+        "evervillPlatePost": {
+          "pos": [
+            14.65,
+            113.66
+          ],
+          "yawDeg": 7.0,
+          "totalHeightM": 3.8,
+          "topPlateColour": [
+            42,
+            48,
+            52
+          ],
+          "bandColour": [
+            236,
+            236,
+            232
+          ],
+          "text": "EVERVILL",
+          "textColour": [
+            44,
+            50,
+            54
+          ],
+          "postColour": [
+            172,
+            176,
+            180
+          ],
+          "note": "Dark rounded upper sign panel over pale horizontal 'EVERVILL' bar mounted on twin metal posts beside the gate entrance."
+        },
+        "lanterns": {
+          "present": true,
+          "count": 2,
+          "mount": "gate_pier_caps",
+          "frameColour": [
+            54,
+            58,
+            62
+          ],
+          "glowColour": [
+            255,
+            224,
+            166
+          ]
+        },
+        "adjacentBrickWall": {
+          "side": "west_of_gate_along_sidewalk",
+          "startOffsetLocalX": -6.2,
+          "lengthM": 14.0,
+          "heightM": 2.2,
+          "thicknessM": 0.36,
+          "brickColour": [
+            98,
+            92,
+            88
+          ],
+          "hasLatticeOpenings": true,
+          "tiledCoping": {
+            "material": "roof_tile",
+            "colour": [
+              68,
+              72,
+              76
+            ],
+            "overhangM": 0.16,
+            "heightM": 0.32
+          },
+          "note": "Dark grey-brown brick perimeter wall with open-lattice window recesses and Korean pitched grey clay-tile coping seen on the right of shot 20."
+        }
+      },
+      "c2Audit202604": "Preserved 302 east EVERVILL/HYUNJIN (A3); upgraded 301/303/305/306/307/308 gables with mint/sky EVERVILL panels + lower white dong numbers, 301/304 lower gable wood screens, dark-brown gable 1F lobby canopies; iconic Phase 3 main gate with brick/granite piers, X-lattice west tower, open truss bridge, asymmetric curved roof wing, and EVERVILL totem."
+    },
+    "hyunjin1": {
+      "key": "hyunjin1",
+      "name": "현진에버빌 1차",
+      "dongs": [
+        "vw-215-015876",
+        "vw-211-050523",
+        "vw-216-049314",
+        "vw-218-049319",
+        "vw-217-049316",
+        "vw-214-049317"
+      ],
+      "dongNumbers": [
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "106"
+      ],
+      "verified": true,
+      "date": "2026-03",
+      "sources": [
+        "ref/apartment_real.png (top & bottom background right)",
+        "data/observations/roadview_2026-12-16_pass1_shots/14_school_building_south.jpg",
+        "data/observations/roadview_2026-12-16_pass1_shots/15_school_gate_south.jpg",
+        "data/observations/roadview_2026-12-16_pass1_shots/16_school_gate_shop.jpg",
+        "data/observations/roadview_2026-12-16_pass1_shots/17_school_SE_corner_junction.jpg",
+        "data/observations/roadview_2026-12-16_pass1_shots/18_school_east_gate_daycare.jpg",
+        "data/observations/roadview_2026-12-16_pass1.md (B28)"
+      ],
+      "body": {
+        "material": "painted_concrete",
+        "colour": [
+          244,
+          244,
+          240
+        ],
+        "floorSeamColour": [
+          228,
+          228,
+          224
+        ],
+        "hasFrontHorizontalAccentBands": false,
+        "lowerBaseStyle": "smooth_warm_beige_render",
+        "lowerBaseFloors": 2,
+        "lowerBaseColour": [
+          212,
+          206,
+          196
+        ],
+        "roughGranitePodium": false
+      },
+      "southBalcony": {
+        "openBayRatio": 0.7,
+        "panesPerBay": 3,
+        "railingStyle": "vertical_bar_metal_surfacegui",
+        "acDensity": 0.42,
+        "downpipes": true,
+        "verified": true
+      },
+      "northWall": {
+        "smallWindowColumns": true,
+        "windowWidthRangeM": [
+          0.65,
+          1.4
+        ],
+        "protrudingShafts": true,
+        "verified": false
+      },
+      "gable": {
+        "baseColour": [
+          244,
+          244,
+          240
+        ],
+        "faintFloorJoints": true,
+        "broadStripes": false,
+        "verified": false
+      },
+      "roof": {
+        "style": "flat_parapet",
+        "copingColour": [
+          78,
+          84,
+          86
+        ],
+        "shaftHeads": true,
+        "verified": true
+      },
+      "c2Audit202604": "Cool off-white body + medium grey 3F podium, upper pale mint EVERVILL + dong gables, lower slate-blue band + white dong numbers, dark-brown triangular gable 1F lobby canopies & stair tower caps, open entry (no gantry) + stone monument + tile guardhouse + tiled perimeter walls."
+    },
+    "hyunjin2": {
+      "key": "hyunjin2",
+      "name": "현진에버빌 2차",
+      "dongs": [
+        "vw-228-015875",
+        "vw-229-047333",
+        "vw-227-047929",
+        "vw-230-049310"
+      ],
+      "dongNumbers": [
+        "201",
+        "202",
+        "203",
+        "204"
+      ],
+      "verified": true,
+      "date": "2026-12-26",
+      "sources": [
+        "VWorldBlocks.luau (footprints & storeys); exterior typology aligned with Everville sibling complexes (unobserved in close road view)"
+      ],
+      "body": {
+        "material": "painted_concrete",
+        "colour": [
+          245,
+          242,
+          236
+        ],
+        "floorSeamColour": [
+          230,
+          226,
+          218
+        ],
+        "hasFrontHorizontalAccentBands": false,
+        "lowerBaseStyle": "smooth_warm_beige_render",
+        "lowerBaseFloors": 2,
+        "lowerBaseColour": [
+          210,
+          200,
+          188
+        ],
+        "roughGranitePodium": false
+      },
+      "southBalcony": {
+        "openBayRatio": 0.68,
+        "panesPerBay": 3,
+        "railingStyle": "vertical_bar_metal_surfacegui",
+        "acDensity": 0.35,
+        "downpipes": false,
+        "lodTier": "far_lean",
+        "verified": false
+      },
+      "northWall": {
+        "smallWindowColumns": true,
+        "windowWidthRangeM": [
+          0.7,
+          1.35
+        ],
+        "protrudingShafts": true,
+        "verified": false
+      },
+      "gable": {
+        "baseColour": [
+          245,
+          242,
+          236
+        ],
+        "faintFloorJoints": true,
+        "broadStripes": false,
+        "verified": false
+      },
+      "roof": {
+        "style": "flat_parapet",
+        "copingColour": [
+          86,
+          80,
+          76
+        ],
+        "shaftHeads": true,
+        "verified": false
+      },
+      "c2Audit202604": "Corrected from inferred terracotta to verified cool off-white + slate-blue + medium grey 3F podium matching phase 1; upper pale mint EVERVILL + dong gables, lower slate-blue band + white dong numbers, dark-brown gable 1F lobby canopies, twin tiled-cap brick gateposts + west stone monument + west tile guardhouse + tiled wall."
+    },
+    "hwaseong": {
+      "key": "hwaseong",
+      "name": "화성드림파크",
+      "dongs": [
+        "vw-079-046919",
+        "vw-075-048496",
+        "vw-072-046530",
+        "vw-081-016345",
+        "vw-080-049904",
+        "vw-076-048495",
+        "vw-077-046918"
+      ],
+      "dongNumbers": [
+        "101",
+        "102",
+        "103",
+        "105",
+        "106",
+        "107",
+        "108"
+      ],
+      "verified": true,
+      "date": "2026-03",
+      "sources": [
+        "data/observations/roadview_2026-12-16_pass1.md (B54: 105동 white/light-grey render, balcony grid, '드림파크' on roof parapet, flat roof)",
+        "ref/owner_2150.png (sightline check for 105/106/103/102)",
+        "VWorldBlocks.luau"
+      ],
+      "body": {
+        "material": "painted_concrete",
+        "colour": [
+          245,
+          242,
+          236
+        ],
+        "floorSeamColour": [
+          230,
+          226,
+          218
+        ],
+        "hasFrontHorizontalAccentBands": false,
+        "lowerBaseStyle": "smooth_warm_stone_render",
+        "lowerBaseFloors": 2,
+        "lowerBaseColour": [
+          206,
+          198,
+          188
+        ],
+        "roughGranitePodium": false,
+        "topParapetTrimColour": [
+          196,
+          126,
+          92
+        ],
+        "note": "Clean bright warm-white body with subtle top parapet accent trim only; NO fake horizontal bands across front floors and NO pitched wedge roof."
+      },
+      "southBalcony": {
+        "openBayRatio": 0.7,
+        "panesPerBay": 3,
+        "railingStyle": "vertical_bar_metal_surfacegui",
+        "acDensity": 0.42,
+        "downpipes": true,
+        "verified": true
+      },
+      "northWall": {
+        "smallWindowColumns": true,
+        "windowWidthRangeM": [
+          0.65,
+          1.45
+        ],
+        "protrudingShafts": true,
+        "verified": false
+      },
+      "gable": {
+        "baseColour": [
+          245,
+          242,
+          236
+        ],
+        "faintFloorJoints": true,
+        "broadStripes": false,
+        "verified": false
+      },
+      "roof": {
+        "style": "flat_parapet",
+        "copingColour": [
+          86,
+          74,
+          70
+        ],
+        "shaftHeads": true,
+        "verified": true
+      },
+      "c1Audit202604": "Warm pinkish-beige body + crisp white protruding stair towers (106동 corrected to 2 cores/units=4; 101/102/103/105/107/108동 verified 3 cores/units=6), upper Dream Park + dong and lower dong on all east/west gables, ochre-gold unit-range lobby headers (2-105-1, 5-105-3, 7-105-6, 2-106-1, 4-106-3), car park exit retaining wall + curved green shelter, east Gangnam8 split-face stone wall + welded white picket fence, pines & May-green cherry trees."
+    }
+  }
+}

@@ -1,0 +1,7295 @@
+{
+  "schemaVersion": "1.0",
+  "block": "BlockGangnam1",
+  "description": "All remaining unprofiled Gangnam 1-gil buildings inside the Jeongha-dong perimeter barrier (outside Scene 1).",
+  "boxMeters": {
+    "xMin": 11.0,
+    "xMax": 397.9,
+    "zMin": -206.8,
+    "zMax": 95.1
+  },
+  "generatedDate": "2026-12-26",
+  "count": 54,
+  "verifiedCount": 46,
+  "unverifiedCount": 8,
+  "claddingLegend": [
+    "brick_beige",
+    "brick_red",
+    "dryvit",
+    "granite_panel",
+    "metal_panel",
+    "painted_concrete",
+    "slate_stone",
+    "tile_large",
+    "tile_small",
+    "wood_slat"
+  ],
+  "buildings": [
+    {
+      "id": "vw-052-000001",
+      "name": "강남1길 37",
+      "address": "강남1길 37",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 106.9,
+      "z": -206.8,
+      "width": 12.3,
+      "depth": 10.2,
+      "rotationY": -84.1,
+      "facing": "south",
+      "storeys": 2,
+      "floorHeight": 3.4,
+      "cladding": "brick_beige",
+      "groundCladding": "granite_panel",
+      "colour": [
+        220,
+        202,
+        176
+      ],
+      "groundColour": [
+        194,
+        188,
+        178
+      ],
+      "trimColour": [
+        232,
+        224,
+        210
+      ],
+      "frameColour": [
+        76,
+        78,
+        82
+      ],
+      "parapetColour": [
+        212,
+        194,
+        168
+      ],
+      "copingColour": [
+        146,
+        144,
+        138
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 4,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          76,
+          78,
+          82
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "gable_red",
+        "parapetHeight": 0.0,
+        "copingColour": [
+          146,
+          144,
+          138
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": "shingle",
+        "roofColour": [
+          154,
+          70,
+          54
+        ],
+        "pitchDeg": 24
+      },
+      "age": "mid",
+      "weathering": 0.16,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 1,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": false,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "VWorld LT_C_SPBD (unobserved facade)",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public) — deterministic unverified typology",
+          "confidence": "low"
+        },
+        "windowBalconyStairwell": {
+          "source": "unknown (deterministic typology)",
+          "date": "2026-10-24",
+          "licence": "unverified deterministic estimate",
+          "confidence": "low"
+        }
+      },
+      "notes": "Unobserved 2F low-rise residential-commercial building along northern Gangnam 1-gil; beige brick and pitched shingle roof assigned deterministically."
+    },
+    {
+      "id": "vw-053-016359",
+      "name": "강남1길 39",
+      "address": "강남1길 39",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 109.6,
+      "z": -189.2,
+      "width": 13.7,
+      "depth": 11.2,
+      "rotationY": -82.3,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        226,
+        218,
+        204
+      ],
+      "groundColour": [
+        196,
+        190,
+        178
+      ],
+      "trimColour": [
+        180,
+        174,
+        164
+      ],
+      "frameColour": [
+        64,
+        68,
+        74
+      ],
+      "parapetColour": [
+        218,
+        210,
+        196
+      ],
+      "copingColour": [
+        122,
+        124,
+        126
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.0,
+        "windowHeight": 1.65,
+        "frameColour": [
+          64,
+          68,
+          74
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          122,
+          124,
+          126
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "pilotiSide": null,
+      "entranceSide": "right",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": false,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "VWorld LT_C_SPBD (unobserved facade)",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public) — deterministic unverified typology",
+          "confidence": "low"
+        },
+        "windowBalconyStairwell": {
+          "source": "unknown (deterministic typology)",
+          "date": "2026-10-24",
+          "licence": "unverified deterministic estimate",
+          "confidence": "low"
+        }
+      },
+      "notes": "Unobserved 3F street-front shophouse along northern Gangnam 1-gil; warm limestone panel cladding with flat roof."
+    },
+    {
+      "id": "vw-054-016357",
+      "name": "강남1길 45",
+      "address": "강남1길 45",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 112.7,
+      "z": -155.6,
+      "width": 7.3,
+      "depth": 4.0,
+      "rotationY": 5.4,
+      "facing": "south",
+      "storeys": 1,
+      "floorHeight": 3.4,
+      "cladding": "painted_concrete",
+      "groundCladding": "painted_concrete",
+      "colour": [
+        216,
+        214,
+        208
+      ],
+      "groundColour": [
+        212,
+        210,
+        204
+      ],
+      "trimColour": [
+        182,
+        182,
+        178
+      ],
+      "frameColour": [
+        82,
+        86,
+        90
+      ],
+      "parapetColour": [
+        208,
+        206,
+        200
+      ],
+      "copingColour": [
+        132,
+        134,
+        136
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "storefront_band",
+        "columns": 2,
+        "windowWidth": 1.65,
+        "windowHeight": 1.6,
+        "frameColour": [
+          82,
+          86,
+          90
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.1
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": false,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          132,
+          134,
+          136
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "old",
+      "weathering": 0.22,
+      "pilotiSide": null,
+      "entranceSide": "center",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 1,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": false,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "VWorld LT_C_SPBD (unobserved facade)",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public) — deterministic unverified typology",
+          "confidence": "low"
+        },
+        "windowBalconyStairwell": {
+          "source": "unknown (deterministic typology)",
+          "date": "2026-10-24",
+          "licence": "unverified deterministic estimate",
+          "confidence": "low"
+        }
+      },
+      "notes": "Unobserved compact 1F annex structure on parcel Gangnam 1-gil 45 (south lot); light concrete render with flat roof."
+    },
+    {
+      "id": "vw-055-047335",
+      "name": "강남1길 45",
+      "address": "강남1길 45",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 112.9,
+      "z": -164.4,
+      "width": 9.7,
+      "depth": 8.1,
+      "rotationY": 5.3,
+      "facing": "south",
+      "storeys": 1,
+      "floorHeight": 3.4,
+      "cladding": "dryvit",
+      "groundCladding": "dryvit",
+      "colour": [
+        238,
+        234,
+        224
+      ],
+      "groundColour": [
+        234,
+        230,
+        220
+      ],
+      "trimColour": [
+        206,
+        202,
+        194
+      ],
+      "frameColour": [
+        70,
+        74,
+        80
+      ],
+      "parapetColour": [
+        230,
+        226,
+        216
+      ],
+      "copingColour": [
+        144,
+        146,
+        150
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "storefront_band",
+        "columns": 3,
+        "windowWidth": 1.9,
+        "windowHeight": 1.7,
+        "frameColour": [
+          70,
+          74,
+          80
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.1
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": false,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "gable_blue",
+        "parapetHeight": 0.0,
+        "copingColour": [
+          144,
+          146,
+          150
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": "metal",
+        "roofColour": [
+          66,
+          108,
+          154
+        ],
+        "pitchDeg": 22
+      },
+      "age": "mid",
+      "weathering": 0.16,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 1,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": false,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "VWorld LT_C_SPBD (unobserved facade)",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public) — deterministic unverified typology",
+          "confidence": "low"
+        },
+        "windowBalconyStairwell": {
+          "source": "unknown (deterministic typology)",
+          "date": "2026-10-24",
+          "licence": "unverified deterministic estimate",
+          "confidence": "low"
+        }
+      },
+      "notes": "Unobserved 1F neighborhood building on parcel Gangnam 1-gil 45 (north lot); warm cream dryvit with blue metal gable roof."
+    },
+    {
+      "id": "vw-056-000001",
+      "name": "강남1길 49",
+      "address": "강남1길 49",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 114.5,
+      "z": -145.5,
+      "width": 14.2,
+      "depth": 11.6,
+      "rotationY": -82.9,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "brick_red",
+      "groundCladding": "granite_panel",
+      "colour": [
+        184,
+        104,
+        78
+      ],
+      "groundColour": [
+        188,
+        184,
+        176
+      ],
+      "trimColour": [
+        228,
+        222,
+        212
+      ],
+      "frameColour": [
+        72,
+        74,
+        78
+      ],
+      "parapetColour": [
+        178,
+        98,
+        72
+      ],
+      "copingColour": [
+        142,
+        138,
+        132
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 4,
+        "windowWidth": 1.8,
+        "windowHeight": 1.55,
+        "frameColour": [
+          72,
+          74,
+          78
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          142,
+          138,
+          132
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.18,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": false,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "VWorld LT_C_SPBD (unobserved facade)",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public) — deterministic unverified typology",
+          "confidence": "low"
+        },
+        "windowBalconyStairwell": {
+          "source": "unknown (deterministic typology)",
+          "date": "2026-10-24",
+          "licence": "unverified deterministic estimate",
+          "confidence": "low"
+        }
+      },
+      "notes": "Unobserved 3F shophouse north of Gangnam 1-gil 55; warm terracotta red brick over granite 1F podium."
+    },
+    {
+      "id": "vw-057-016872",
+      "name": "강남1길 55",
+      "address": "강남1길 55",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 116.2,
+      "z": -116.8,
+      "width": 16.0,
+      "depth": 9.9,
+      "rotationY": -83.2,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        214,
+        216,
+        218
+      ],
+      "groundColour": [
+        156,
+        160,
+        166
+      ],
+      "trimColour": [
+        176,
+        178,
+        182
+      ],
+      "frameColour": [
+        54,
+        58,
+        64
+      ],
+      "parapetColour": [
+        204,
+        206,
+        208
+      ],
+      "copingColour": [
+        116,
+        118,
+        122
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 5,
+        "windowWidth": 2.1,
+        "windowHeight": 1.65,
+        "frameColour": [
+          54,
+          58,
+          64
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          116,
+          118,
+          122
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "new",
+      "weathering": 0.1,
+      "pilotiSide": null,
+      "entranceSide": "right",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View panos afYrq3H7Wt5xqfLWijuf_A, grkR3cBqcdrrq_RCopeUzg (address plate 55)",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View panos afYrq3H7Wt5xqfLWijuf_A, grkR3cBqcdrrq_RCopeUzg (address plate 55)",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "3F modern light-grey granite stone-tile commercial-residential building with flat roof and stone 1F fascia."
+    },
+    {
+      "id": "vw-070-012305",
+      "name": "강남1길 107",
+      "address": "강남1길 107",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 180.0,
+      "z": 73.4,
+      "width": 14.5,
+      "depth": 11.8,
+      "rotationY": -84.5,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        230,
+        220,
+        202
+      ],
+      "groundColour": [
+        194,
+        186,
+        172
+      ],
+      "trimColour": [
+        178,
+        170,
+        156
+      ],
+      "frameColour": [
+        60,
+        64,
+        70
+      ],
+      "parapetColour": [
+        220,
+        210,
+        192
+      ],
+      "copingColour": [
+        122,
+        120,
+        116
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.05,
+        "windowHeight": 1.65,
+        "frameColour": [
+          60,
+          64,
+          70
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          122,
+          120,
+          116
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.12,
+      "pilotiSide": null,
+      "entranceSide": "right",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano Y0DghZSOqMaqgMqgLZkCgg (address plate 107)",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano Y0DghZSOqMaqgMqgLZkCgg (address plate 107)",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "3F warm beige stone commercial-residential building with flat roof and 1F stone fascia."
+    },
+    {
+      "id": "vw-082-015856",
+      "name": "강남1길 109",
+      "address": "강남1길 109",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 193.7,
+      "z": 72.4,
+      "width": 12.5,
+      "depth": 12.9,
+      "rotationY": 6.0,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "tile_large",
+      "groundCladding": "granite_panel",
+      "colour": [
+        236,
+        235,
+        230
+      ],
+      "groundColour": [
+        204,
+        202,
+        196
+      ],
+      "trimColour": [
+        196,
+        194,
+        190
+      ],
+      "frameColour": [
+        64,
+        68,
+        74
+      ],
+      "parapetColour": [
+        228,
+        226,
+        222
+      ],
+      "copingColour": [
+        128,
+        130,
+        134
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.0,
+        "windowHeight": 1.65,
+        "frameColour": [
+          64,
+          68,
+          74
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "left",
+        "glazed": true,
+        "glassTint": [
+          160,
+          190,
+          214
+        ]
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          128,
+          130,
+          134
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.12,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": true,
+        "stoneFascia": true,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano ZryAbn557sxabN9TGTsprA (address plate 109)",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano ZryAbn557sxabN9TGTsprA (address plate 109)",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "3F off-white/light-grey stone-tile building with tall left glazed stairwell window grid, flat roof, and 1F wooden front deck."
+    },
+    {
+      "id": "vw-083-000001",
+      "name": "강남1길 113",
+      "address": "강남1길 113",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 207.7,
+      "z": 69.0,
+      "width": 12.2,
+      "depth": 12.3,
+      "rotationY": -83.1,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        224,
+        214,
+        198
+      ],
+      "groundColour": [
+        188,
+        180,
+        168
+      ],
+      "trimColour": [
+        174,
+        166,
+        154
+      ],
+      "frameColour": [
+        58,
+        62,
+        68
+      ],
+      "parapetColour": [
+        216,
+        206,
+        190
+      ],
+      "copingColour": [
+        118,
+        118,
+        116
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 1.95,
+        "windowHeight": 1.65,
+        "frameColour": [
+          58,
+          62,
+          68
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": true,
+        "floors": [
+          3
+        ],
+        "railing": "metal",
+        "side": "front"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          118,
+          118,
+          116
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.12,
+      "pilotiSide": null,
+      "entranceSide": "center",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View panos ZryAbn557sxabN9TGTsprA, S5gLlzSrsXd7Q8slrsJs9g (address plate 113)",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View panos ZryAbn557sxabN9TGTsprA, S5gLlzSrsXd7Q8slrsJs9g (address plate 113)",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "3F warm beige/grey grooved stone building with flat roof and 3F left iron balcony rail."
+    },
+    {
+      "id": "vw-084-016347",
+      "name": "강남1길 115",
+      "address": "강남1길 115",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 221.7,
+      "z": 67.4,
+      "width": 12.6,
+      "depth": 12.3,
+      "rotationY": 6.3,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        206,
+        208,
+        210
+      ],
+      "groundColour": [
+        178,
+        180,
+        184
+      ],
+      "trimColour": [
+        168,
+        170,
+        174
+      ],
+      "frameColour": [
+        74,
+        78,
+        84
+      ],
+      "parapetColour": [
+        198,
+        200,
+        202
+      ],
+      "copingColour": [
+        118,
+        120,
+        124
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 4,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          74,
+          78,
+          84
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          118,
+          120,
+          124
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.16,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano AaP-NFN_DVoeuFoqwul6cw (161.2 deg)",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano AaP-NFN_DVoeuFoqwul6cw (161.2 deg)",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "3F light-grey stone multi-family residential-commercial building with flat roof."
+    },
+    {
+      "id": "vw-085-016348",
+      "name": "강남1길 119",
+      "address": "강남1길 119",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 235.8,
+      "z": 68.8,
+      "width": 12.6,
+      "depth": 12.2,
+      "rotationY": 6.8,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        202,
+        206,
+        210
+      ],
+      "groundColour": [
+        166,
+        170,
+        176
+      ],
+      "trimColour": [
+        162,
+        166,
+        172
+      ],
+      "frameColour": [
+        56,
+        62,
+        68
+      ],
+      "parapetColour": [
+        194,
+        198,
+        202
+      ],
+      "copingColour": [
+        114,
+        118,
+        122
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.0,
+        "windowHeight": 1.65,
+        "frameColour": [
+          56,
+          62,
+          68
+        ],
+        "glassTint": [
+          166,
+          196,
+          210
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          114,
+          118,
+          122
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "pilotiSide": null,
+      "entranceSide": "right",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano UHTfn2S3n4kE_CfFtMUkTg (240.3 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano UHTfn2S3n4kE_CfFtMUkTg (240.3 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        }
+      },
+      "notes": "3F corner building with 1F glazed storefront, right glass entrance door, grey granite tile upper facade and teal-tinted windows."
+    },
+    {
+      "id": "vw-086-015317",
+      "name": "강남1길 123",
+      "address": "강남1길 123",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 261.5,
+      "z": 65.7,
+      "width": 16.8,
+      "depth": 11.6,
+      "rotationY": 6.6,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "tile_large",
+      "groundCladding": "granite_panel",
+      "colour": [
+        216,
+        216,
+        214
+      ],
+      "groundColour": [
+        184,
+        186,
+        190
+      ],
+      "trimColour": [
+        178,
+        180,
+        184
+      ],
+      "frameColour": [
+        60,
+        64,
+        70
+      ],
+      "parapetColour": [
+        208,
+        208,
+        206
+      ],
+      "copingColour": [
+        122,
+        124,
+        128
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 5,
+        "windowWidth": 2.1,
+        "windowHeight": 1.65,
+        "frameColour": [
+          60,
+          64,
+          70
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          122,
+          124,
+          128
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View panos MmpngJNHMmcvoA_MmTavCQ (5.0 deg), ZvkRi4TJlaCrN4zJnTy4HA",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View panos MmpngJNHMmcvoA_MmTavCQ (5.0 deg), ZvkRi4TJlaCrN4zJnTy4HA",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        }
+      },
+      "notes": "3F south-facing corner commercial building with light-grey tile upper facade, 1F convenience store glazing, and flat roof."
+    },
+    {
+      "id": "vw-087-015854",
+      "name": "강남1길 124",
+      "address": "강남1길 124",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 262.8,
+      "z": 94.6,
+      "width": 13.4,
+      "depth": 12.6,
+      "rotationY": 6.4,
+      "facing": "south",
+      "storeys": 2,
+      "floorHeight": 3.4,
+      "cladding": "brick_red",
+      "groundCladding": "brick_red",
+      "colour": [
+        182,
+        100,
+        74
+      ],
+      "groundColour": [
+        174,
+        94,
+        70
+      ],
+      "trimColour": [
+        224,
+        218,
+        208
+      ],
+      "frameColour": [
+        228,
+        228,
+        224
+      ],
+      "parapetColour": [
+        176,
+        94,
+        68
+      ],
+      "copingColour": [
+        146,
+        138,
+        130
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 4,
+        "windowWidth": 1.7,
+        "windowHeight": 1.6,
+        "frameColour": [
+          228,
+          228,
+          224
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          146,
+          138,
+          130
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "old",
+      "weathering": 0.22,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 1,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano -9cX2YlHMP-qPTVlSo0s1A (58.1 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano -9cX2YlHMP-qPTVlSo0s1A (58.1 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        }
+      },
+      "notes": "2F red-brick building with arched/punched windows, 1F garage bay and white steel gate, flat roof."
+    },
+    {
+      "id": "vw-088-000001",
+      "name": "강남1길 127",
+      "address": "강남1길 127",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 279.0,
+      "z": 63.1,
+      "width": 15.0,
+      "depth": 13.6,
+      "rotationY": 6.6,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "granite_panel",
+      "groundCladding": "slate_stone",
+      "colour": [
+        210,
+        212,
+        214
+      ],
+      "groundColour": [
+        96,
+        100,
+        106
+      ],
+      "trimColour": [
+        172,
+        174,
+        178
+      ],
+      "frameColour": [
+        56,
+        60,
+        66
+      ],
+      "parapetColour": [
+        202,
+        204,
+        206
+      ],
+      "copingColour": [
+        116,
+        118,
+        122
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.0,
+        "windowHeight": 1.65,
+        "frameColour": [
+          56,
+          60,
+          66
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": true,
+        "floors": [
+          2,
+          3
+        ],
+        "railing": "metal",
+        "side": "front"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "right",
+        "glazed": true,
+        "glassTint": [
+          160,
+          190,
+          214
+        ]
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          116,
+          118,
+          122
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "pilotiSide": null,
+      "entranceSide": "right",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano Uviyhq7WUg8l-mfTOqXGdA (357.8 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano Uviyhq7WUg8l-mfTOqXGdA (357.8 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        }
+      },
+      "notes": "3F multi-unit streetfront building with grey stone-tile upper facade, upper balcony windows, right glazed stair tower, and dark 1F storefronts."
+    },
+    {
+      "id": "vw-089-000001",
+      "name": "강남1길 128",
+      "address": "강남1길 128",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 276.5,
+      "z": 92.4,
+      "width": 12.0,
+      "depth": 12.0,
+      "rotationY": 7.2,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "brick_red",
+      "groundCladding": "brick_red",
+      "colour": [
+        178,
+        96,
+        72
+      ],
+      "groundColour": [
+        164,
+        90,
+        68
+      ],
+      "trimColour": [
+        222,
+        214,
+        202
+      ],
+      "frameColour": [
+        64,
+        66,
+        72
+      ],
+      "parapetColour": [
+        170,
+        90,
+        66
+      ],
+      "copingColour": [
+        136,
+        130,
+        124
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 4,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          64,
+          66,
+          72
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          136,
+          130,
+          124
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.18,
+      "pilotiSide": "right",
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": true,
+        "pilotiSide": "right",
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano ZvkRi4TJlaCrN4zJnTy4HA (151.0 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano ZvkRi4TJlaCrN4zJnTy4HA (151.0 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "3F red-brick corner building with 1F restaurant storefront, open parking passage on right side, and flat roof."
+    },
+    {
+      "id": "vw-090-000001",
+      "name": "강남1길 130",
+      "address": "강남1길 130",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 290.6,
+      "z": 93.8,
+      "width": 12.7,
+      "depth": 11.2,
+      "rotationY": 7.2,
+      "facing": "south",
+      "storeys": 1,
+      "floorHeight": 3.4,
+      "cladding": "tile_large",
+      "groundCladding": "tile_large",
+      "colour": [
+        238,
+        236,
+        232
+      ],
+      "groundColour": [
+        238,
+        236,
+        232
+      ],
+      "trimColour": [
+        210,
+        208,
+        204
+      ],
+      "frameColour": [
+        68,
+        72,
+        78
+      ],
+      "parapetColour": [
+        232,
+        230,
+        226
+      ],
+      "copingColour": [
+        134,
+        136,
+        140
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "storefront_band",
+        "columns": 4,
+        "windowWidth": 2.1,
+        "windowHeight": 1.8,
+        "frameColour": [
+          68,
+          72,
+          78
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.1
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": false,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          134,
+          136,
+          140
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "pilotiSide": null,
+      "entranceSide": "center",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 1,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano VyaSJm6tg7gBr4TboMLq8A (175.4 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano VyaSJm6tg7gBr4TboMLq8A (175.4 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        }
+      },
+      "notes": "1F white-tile single-storey shop building with parapet flat roof and dual glass entrance bays."
+    },
+    {
+      "id": "vw-091-000001",
+      "name": "강남1길 132",
+      "address": "강남1길 132",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 304.0,
+      "z": 88.6,
+      "width": 12.7,
+      "depth": 11.1,
+      "rotationY": 6.3,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        218,
+        200,
+        194
+      ],
+      "groundColour": [
+        186,
+        174,
+        168
+      ],
+      "trimColour": [
+        174,
+        164,
+        160
+      ],
+      "frameColour": [
+        56,
+        62,
+        70
+      ],
+      "parapetColour": [
+        210,
+        192,
+        186
+      ],
+      "copingColour": [
+        124,
+        120,
+        118
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.0,
+        "windowHeight": 1.65,
+        "frameColour": [
+          56,
+          62,
+          70
+        ],
+        "glassTint": [
+          168,
+          194,
+          218
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          124,
+          120,
+          118
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano mR1lc2RuML7afe9zMW93mg (157.5 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano mR1lc2RuML7afe9zMW93mg (157.5 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        }
+      },
+      "notes": "3F pinkish-grey granite commercial building with blue-tinted 2F windows and flat roof."
+    },
+    {
+      "id": "vw-092-016346",
+      "name": "강남1길 136",
+      "address": "강남1길 136",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 317.8,
+      "z": 87.2,
+      "width": 13.0,
+      "depth": 11.8,
+      "rotationY": 6.1,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        222,
+        198,
+        190
+      ],
+      "groundColour": [
+        192,
+        178,
+        172
+      ],
+      "trimColour": [
+        178,
+        164,
+        158
+      ],
+      "frameColour": [
+        54,
+        60,
+        68
+      ],
+      "parapetColour": [
+        214,
+        190,
+        182
+      ],
+      "copingColour": [
+        126,
+        120,
+        118
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.05,
+        "windowHeight": 1.65,
+        "frameColour": [
+          54,
+          60,
+          68
+        ],
+        "glassTint": [
+          168,
+          194,
+          218
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          126,
+          120,
+          118
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "pilotiSide": null,
+      "entranceSide": "right",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano wksU9L4mT3lLokBZv_49ig (183.2 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano wksU9L4mT3lLokBZv_49ig (183.2 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "3F rose/pink granite shophouse with 1F restaurant storefront, blue-tinted 2F windows, and flat roof."
+    },
+    {
+      "id": "vw-093-000001",
+      "name": "강남1길 140",
+      "address": "강남1길 140",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 332.2,
+      "z": 87.1,
+      "width": 14.0,
+      "depth": 11.7,
+      "rotationY": -83.6,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "brick_beige",
+      "groundCladding": "slate_stone",
+      "colour": [
+        216,
+        192,
+        174
+      ],
+      "groundColour": [
+        78,
+        82,
+        88
+      ],
+      "trimColour": [
+        224,
+        206,
+        146
+      ],
+      "frameColour": [
+        54,
+        58,
+        64
+      ],
+      "parapetColour": [
+        208,
+        184,
+        166
+      ],
+      "copingColour": [
+        112,
+        114,
+        118
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.0,
+        "windowHeight": 1.65,
+        "frameColour": [
+          54,
+          58,
+          64
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          112,
+          114,
+          118
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "pilotiSide": null,
+      "entranceSide": "right",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano AABfcCb_HqF7TIdUUGQK3Q (163.5 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano AABfcCb_HqF7TIdUUGQK3Q (163.5 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        }
+      },
+      "notes": "3F pinkish-beige granite and brick upper facade with warm yellow accent trim over black granite 1F storefront."
+    },
+    {
+      "id": "vw-094-015859",
+      "name": "강남1길 143",
+      "address": "강남1길 143",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 353.2,
+      "z": 45.8,
+      "width": 15.6,
+      "depth": 11.4,
+      "rotationY": -20.4,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "painted_concrete",
+      "groundCladding": "granite_panel",
+      "colour": [
+        204,
+        206,
+        208
+      ],
+      "groundColour": [
+        172,
+        176,
+        180
+      ],
+      "trimColour": [
+        168,
+        170,
+        174
+      ],
+      "frameColour": [
+        64,
+        68,
+        74
+      ],
+      "parapetColour": [
+        196,
+        198,
+        200
+      ],
+      "copingColour": [
+        116,
+        118,
+        122
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 5,
+        "windowWidth": 2.0,
+        "windowHeight": 1.65,
+        "frameColour": [
+          64,
+          68,
+          74
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          116,
+          118,
+          122
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.16,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano j6BW6JUp_ghGmAmhScfRMw (293 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano j6BW6JUp_ghGmAmhScfRMw (293 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        }
+      },
+      "notes": "3F grey rendered commercial building with rooftop railing and flat roof."
+    },
+    {
+      "id": "vw-095-015860",
+      "name": "강남1길 143",
+      "address": "강남1길 143",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 347.6,
+      "z": 58.3,
+      "width": 13.7,
+      "depth": 13.0,
+      "rotationY": -20.4,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "dryvit",
+      "groundCladding": "granite_panel",
+      "colour": [
+        218,
+        220,
+        218
+      ],
+      "groundColour": [
+        182,
+        186,
+        190
+      ],
+      "trimColour": [
+        186,
+        188,
+        190
+      ],
+      "frameColour": [
+        60,
+        64,
+        70
+      ],
+      "parapetColour": [
+        210,
+        212,
+        210
+      ],
+      "copingColour": [
+        120,
+        122,
+        126
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.0,
+        "windowHeight": 1.65,
+        "frameColour": [
+          60,
+          64,
+          70
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": true,
+        "floors": [
+          2,
+          3
+        ],
+        "railing": "metal",
+        "side": "front"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          120,
+          122,
+          126
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano i4hr4qOrCb5Kh3vM50aJ-A (359 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano i4hr4qOrCb5Kh3vM50aJ-A (359 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "3F corner building with 1F convenience store, light grey stucco upper facade with balconies, and flat roof."
+    },
+    {
+      "id": "vw-096-013295",
+      "name": "강남1길 144",
+      "address": "강남1길 144",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 347.8,
+      "z": 86.2,
+      "width": 14.6,
+      "depth": 11.4,
+      "rotationY": 3.1,
+      "facing": "south",
+      "storeys": 2,
+      "floorHeight": 3.4,
+      "cladding": "painted_concrete",
+      "groundCladding": "painted_concrete",
+      "colour": [
+        196,
+        196,
+        192
+      ],
+      "groundColour": [
+        188,
+        188,
+        184
+      ],
+      "trimColour": [
+        158,
+        160,
+        164
+      ],
+      "frameColour": [
+        52,
+        56,
+        62
+      ],
+      "parapetColour": [
+        188,
+        188,
+        184
+      ],
+      "copingColour": [
+        114,
+        116,
+        120
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.2,
+        "windowHeight": 1.75,
+        "frameColour": [
+          52,
+          56,
+          62
+        ],
+        "glassTint": [
+          168,
+          194,
+          218
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          114,
+          116,
+          120
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "new",
+      "weathering": 0.1,
+      "pilotiSide": null,
+      "entranceSide": "center",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 1,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano i4hr4qOrCb5Kh3vM50aJ-A (190 deg, address plate 144)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano i4hr4qOrCb5Kh3vM50aJ-A (190 deg, address plate 144)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "2F exposed architectural concrete church building with wide/curved 2F glazing and flat roof."
+    },
+    {
+      "id": "vw-097-000001",
+      "name": "강남1길 150",
+      "address": "강남1길 150",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 372.8,
+      "z": 95.1,
+      "width": 12.4,
+      "depth": 8.1,
+      "rotationY": 69.2,
+      "facing": "south",
+      "storeys": 1,
+      "floorHeight": 3.4,
+      "cladding": "metal_panel",
+      "groundCladding": "metal_panel",
+      "colour": [
+        226,
+        220,
+        206
+      ],
+      "groundColour": [
+        222,
+        216,
+        202
+      ],
+      "trimColour": [
+        174,
+        170,
+        162
+      ],
+      "frameColour": [
+        76,
+        78,
+        84
+      ],
+      "parapetColour": [
+        96,
+        100,
+        106
+      ],
+      "copingColour": [
+        82,
+        86,
+        92
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "storefront_band",
+        "columns": 4,
+        "windowWidth": 1.85,
+        "windowHeight": 1.6,
+        "frameColour": [
+          76,
+          78,
+          84
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.1
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": false,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          82,
+          86,
+          92
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.16,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 1,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano WYpc-8cdw0_R0-ujU-Eltw (108 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano WYpc-8cdw0_R0-ujU-Eltw (108 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        }
+      },
+      "notes": "1F light-beige prefabricated panel building with steel door, awning, and dark flat roof."
+    },
+    {
+      "id": "vw-311-000001",
+      "name": "강남1길 88-13",
+      "address": "강남1길 88-13",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 58.0,
+      "z": 71.8,
+      "width": 12.3,
+      "depth": 9.9,
+      "rotationY": -82.7,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "dryvit",
+      "groundCladding": "granite_panel",
+      "colour": [
+        220,
+        218,
+        212
+      ],
+      "groundColour": [
+        186,
+        184,
+        178
+      ],
+      "trimColour": [
+        206,
+        152,
+        92
+      ],
+      "frameColour": [
+        232,
+        232,
+        228
+      ],
+      "parapetColour": [
+        212,
+        210,
+        204
+      ],
+      "copingColour": [
+        124,
+        126,
+        128
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.0,
+        "windowHeight": 1.65,
+        "frameColour": [
+          232,
+          232,
+          228
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          124,
+          126,
+          128
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View panos yDqQ_Cx5cXv0fg2w1pDjzQ, 52XdOqFa9bE3uwUpZdqLKA (plate 88-13) + Kakao Road View 2026-03 B01",
+          "date": "2026-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View panos yDqQ_Cx5cXv0fg2w1pDjzQ, 52XdOqFa9bE3uwUpZdqLKA (plate 88-13) + Kakao Road View 2026-03 B01",
+          "date": "2026-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "3F light-grey stucco commercial-residential building with white-framed full-height 1F glass storefront and flat roof (plate-verified 3F)."
+    },
+    {
+      "id": "vw-315-000001",
+      "name": "강남1길 88-15",
+      "address": "강남1길 88-15",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 45.5,
+      "z": 71.7,
+      "width": 14.5,
+      "depth": 9.8,
+      "rotationY": -83.1,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "metal_panel",
+      "groundCladding": "slate_stone",
+      "colour": [
+        96,
+        102,
+        110
+      ],
+      "groundColour": [
+        80,
+        84,
+        90
+      ],
+      "trimColour": [
+        138,
+        142,
+        148
+      ],
+      "frameColour": [
+        50,
+        54,
+        60
+      ],
+      "parapetColour": [
+        88,
+        94,
+        102
+      ],
+      "copingColour": [
+        74,
+        78,
+        84
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.05,
+        "windowHeight": 1.65,
+        "frameColour": [
+          50,
+          54,
+          60
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          74,
+          78,
+          84
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "new",
+      "weathering": 0.08,
+      "pilotiSide": "left",
+      "entranceSide": "right",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": true,
+        "pilotiSide": "left",
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View panos RwwcZV4E0rhJyZpxlEQnIQ, VCG2y6dRai1s7AOF00qrDg",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View panos RwwcZV4E0rhJyZpxlEQnIQ, VCG2y6dRai1s7AOF00qrDg",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "3F dark charcoal metal-panel building with 1F piloti parking bay and flat roof."
+    },
+    {
+      "id": "vw-316-003180",
+      "name": "강남1길 88-17",
+      "address": "강남1길 88-17",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 33.5,
+      "z": 74.3,
+      "width": 6.8,
+      "depth": 6.2,
+      "rotationY": -83.3,
+      "facing": "south",
+      "storeys": 2,
+      "floorHeight": 3.4,
+      "cladding": "granite_panel",
+      "groundCladding": "wood_slat",
+      "colour": [
+        178,
+        182,
+        188
+      ],
+      "groundColour": [
+        118,
+        84,
+        56
+      ],
+      "trimColour": [
+        146,
+        150,
+        156
+      ],
+      "frameColour": [
+        54,
+        60,
+        68
+      ],
+      "parapetColour": [
+        168,
+        172,
+        178
+      ],
+      "copingColour": [
+        96,
+        100,
+        106
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "curtainwall",
+        "columns": 2,
+        "windowWidth": 1.75,
+        "windowHeight": 1.75,
+        "frameColour": [
+          54,
+          60,
+          68
+        ],
+        "glassTint": [
+          168,
+          194,
+          218
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          96,
+          100,
+          106
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.12,
+      "pilotiSide": null,
+      "entranceSide": "center",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 1,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": true,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View panos VCG2y6dRai1s7AOF00qrDg, Y84GSjxwzHCSl3XAQSAEKA + roadview_full_audit.json (2026-04, plate 88-17)",
+          "date": "2026-04",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View panos VCG2y6dRai1s7AOF00qrDg, Y84GSjxwzHCSl3XAQSAEKA + roadview_full_audit.json (2026-04, plate 88-17)",
+          "date": "2026-04",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "2F building with dark brown horizontal wood-slat 1F and front timber deck, 2F blue-tinted reflective glass curtain wall framed by medium-grey stone-tile piers, and flat roof."
+    },
+    {
+      "id": "vw-317-000001",
+      "name": "강남1길 88-21",
+      "address": "강남1길 88-21",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 21.2,
+      "z": 76.8,
+      "width": 11.4,
+      "depth": 10.0,
+      "rotationY": 6.5,
+      "facing": "south",
+      "storeys": 1,
+      "floorHeight": 3.4,
+      "cladding": "metal_panel",
+      "groundCladding": "metal_panel",
+      "colour": [
+        92,
+        96,
+        104
+      ],
+      "groundColour": [
+        92,
+        96,
+        104
+      ],
+      "trimColour": [
+        132,
+        136,
+        142
+      ],
+      "frameColour": [
+        44,
+        48,
+        54
+      ],
+      "parapetColour": [
+        86,
+        90,
+        98
+      ],
+      "copingColour": [
+        68,
+        72,
+        78
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "storefront_band",
+        "columns": 3,
+        "windowWidth": 2.0,
+        "windowHeight": 1.8,
+        "frameColour": [
+          44,
+          48,
+          54
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.1
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": false,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "gable_dark",
+        "parapetHeight": 0.0,
+        "copingColour": [
+          68,
+          72,
+          78
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": "metal",
+        "roofColour": [
+          62,
+          66,
+          72
+        ],
+        "pitchDeg": 22
+      },
+      "age": "new",
+      "weathering": 0.1,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 1,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View panos VTTPpo6yZIk_p2HFNOuj5g, DO5d25wAVmXyeMzpfUQN5g + roadview_full_audit.json (2026-04)",
+          "date": "2026-04",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View panos VTTPpo6yZIk_p2HFNOuj5g, DO5d25wAVmXyeMzpfUQN5g + roadview_full_audit.json (2026-04)",
+          "date": "2026-04",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "1F dark charcoal metal-panel commercial shop with dark pitched metal gable roof, left glass door, and black-framed full storefront window."
+    },
+    {
+      "id": "vw-322-024581",
+      "name": "강남1길 98-16",
+      "address": "강남1길 98-16",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 49.3,
+      "z": 88.0,
+      "width": 10.7,
+      "depth": 11.4,
+      "rotationY": -83.5,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "brick_beige",
+      "groundCladding": "wood_slat",
+      "colour": [
+        208,
+        186,
+        162
+      ],
+      "groundColour": [
+        110,
+        78,
+        54
+      ],
+      "trimColour": [
+        182,
+        162,
+        142
+      ],
+      "frameColour": [
+        66,
+        62,
+        58
+      ],
+      "parapetColour": [
+        198,
+        176,
+        152
+      ],
+      "copingColour": [
+        136,
+        126,
+        116
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 3,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          66,
+          62,
+          58
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "gable_red",
+        "parapetHeight": 0.0,
+        "copingColour": [
+          136,
+          126,
+          116
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": "shingle",
+        "roofColour": [
+          154,
+          70,
+          54
+        ],
+        "pitchDeg": 24
+      },
+      "age": "mid",
+      "weathering": 0.16,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": true,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View panos gejxTprBCAAg5J91_MtEQw, skADvkxtzTbKG5zMXvQkjQ (zone3_gangnam1_98.json)",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View panos gejxTprBCAAg5J91_MtEQw, skADvkxtzTbKG5zMXvQkjQ (zone3_gangnam1_98.json)",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "3F variegated beige/brown brick shophouse with pitched red shingle gable roof, dark timber 1F facade, and front wooden deck."
+    },
+    {
+      "id": "vw-323-024580",
+      "name": "강남1길 98-18",
+      "address": "강남1길 98-18",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 36.6,
+      "z": 88.6,
+      "width": 9.5,
+      "depth": 11.5,
+      "rotationY": -83.3,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "granite_panel",
+      "groundCladding": "dryvit",
+      "colour": [
+        228,
+        220,
+        204
+      ],
+      "groundColour": [
+        242,
+        240,
+        236
+      ],
+      "trimColour": [
+        188,
+        182,
+        170
+      ],
+      "frameColour": [
+        54,
+        58,
+        64
+      ],
+      "parapetColour": [
+        220,
+        212,
+        196
+      ],
+      "copingColour": [
+        126,
+        124,
+        120
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 3,
+        "windowWidth": 1.9,
+        "windowHeight": 1.65,
+        "frameColour": [
+          54,
+          58,
+          64
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "left",
+        "glazed": true,
+        "glassTint": [
+          160,
+          190,
+          214
+        ]
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          126,
+          124,
+          120
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "new",
+      "weathering": 0.1,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano M42_EaujaIY00QvUDmpemQ (349.2 deg, zone3_gangnam1_98.json)",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano M42_EaujaIY00QvUDmpemQ (349.2 deg, zone3_gangnam1_98.json)",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "3F warm light-beige granite building with left glazed stairwell curtain wall, white modern 1F cafe facade, and flat roof."
+    },
+    {
+      "id": "vw-325-012786",
+      "name": "강남1길 98-22",
+      "address": "강남1길 98-22",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 23.8,
+      "z": 91.4,
+      "width": 13.7,
+      "depth": 11.5,
+      "rotationY": -83.9,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        230,
+        226,
+        216
+      ],
+      "groundColour": [
+        206,
+        202,
+        194
+      ],
+      "trimColour": [
+        186,
+        182,
+        174
+      ],
+      "frameColour": [
+        60,
+        64,
+        70
+      ],
+      "parapetColour": [
+        222,
+        218,
+        208
+      ],
+      "copingColour": [
+        128,
+        126,
+        122
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.05,
+        "windowHeight": 1.65,
+        "frameColour": [
+          60,
+          64,
+          70
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          128,
+          126,
+          122
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.12,
+      "pilotiSide": null,
+      "entranceSide": "right",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano taAruVMXFkuag4SLAYzZGw (339.0 deg, address plate 98-22)",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano taAruVMXFkuag4SLAYzZGw (339.0 deg, address plate 98-22)",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "3F bright off-white/beige stone-clad commercial building with 1F stone fascia and flat roof."
+    },
+    {
+      "id": "vw-337-011859",
+      "name": "강남1길 98-24",
+      "address": "강남1길 98-24",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 11.0,
+      "z": 93.5,
+      "width": 12.4,
+      "depth": 11.0,
+      "rotationY": -83.3,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "granite_panel",
+      "groundCladding": "wood_slat",
+      "colour": [
+        222,
+        212,
+        196
+      ],
+      "groundColour": [
+        132,
+        96,
+        68
+      ],
+      "trimColour": [
+        180,
+        172,
+        158
+      ],
+      "frameColour": [
+        56,
+        62,
+        70
+      ],
+      "parapetColour": [
+        214,
+        204,
+        188
+      ],
+      "copingColour": [
+        124,
+        120,
+        116
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.0,
+        "windowHeight": 1.65,
+        "frameColour": [
+          56,
+          62,
+          70
+        ],
+        "glassTint": [
+          168,
+          194,
+          218
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "left",
+        "glazed": true,
+        "glassTint": [
+          168,
+          194,
+          218
+        ]
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          124,
+          120,
+          116
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.12,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": true,
+        "stoneFascia": true,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View panos 4vEJuplKRc9DwUOWsk2-jg, ZVxqtR9LvzxU5f5WfEnUoA (plate 98-24) + Kakao 2026-03 B48",
+          "date": "2026-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View panos 4vEJuplKRc9DwUOWsk2-jg, ZVxqtR9LvzxU5f5WfEnUoA (plate 98-24) + Kakao 2026-03 B48",
+          "date": "2026-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "3F beige stone corner commercial building with blue glass corner curtainwall, timber 1F shopfront with small front deck, and flat roof."
+    },
+    {
+      "id": "vw-338-015319",
+      "name": "강남1길 121-5",
+      "address": "강남1길 121-5",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 233.6,
+      "z": 49.7,
+      "width": 12.4,
+      "depth": 12.4,
+      "rotationY": 5.8,
+      "facing": "south",
+      "storeys": 2,
+      "floorHeight": 3.4,
+      "cladding": "tile_large",
+      "groundCladding": "granite_panel",
+      "colour": [
+        204,
+        206,
+        208
+      ],
+      "groundColour": [
+        174,
+        176,
+        180
+      ],
+      "trimColour": [
+        168,
+        170,
+        174
+      ],
+      "frameColour": [
+        72,
+        76,
+        82
+      ],
+      "parapetColour": [
+        196,
+        198,
+        200
+      ],
+      "copingColour": [
+        118,
+        120,
+        124
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 4,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          72,
+          76,
+          82
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          118,
+          120,
+          124
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.16,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 1,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano AaP-NFN_DVoeuFoqwul6cw (113.4 deg)",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano AaP-NFN_DVoeuFoqwul6cw (113.4 deg)",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "2F light-grey stone-tile multi-family residential building with flat roof."
+    },
+    {
+      "id": "vw-339-012307",
+      "name": "강남1길 133-3",
+      "address": "강남1길 133-3",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 289.7,
+      "z": 53.5,
+      "width": 14.9,
+      "depth": 12.5,
+      "rotationY": -22.2,
+      "facing": "south",
+      "storeys": 2,
+      "floorHeight": 3.4,
+      "cladding": "tile_large",
+      "groundCladding": "tile_large",
+      "colour": [
+        238,
+        236,
+        232
+      ],
+      "groundColour": [
+        214,
+        214,
+        210
+      ],
+      "trimColour": [
+        168,
+        170,
+        174
+      ],
+      "frameColour": [
+        56,
+        60,
+        66
+      ],
+      "parapetColour": [
+        230,
+        228,
+        224
+      ],
+      "copingColour": [
+        120,
+        122,
+        126
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 4,
+        "windowWidth": 1.85,
+        "windowHeight": 1.6,
+        "frameColour": [
+          56,
+          60,
+          66
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "gable_dark",
+        "parapetHeight": 0.0,
+        "copingColour": [
+          120,
+          122,
+          126
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": "metal",
+        "roofColour": [
+          62,
+          66,
+          72
+        ],
+        "pitchDeg": 22
+      },
+      "age": "mid",
+      "weathering": 0.12,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 1,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano fEFyMY4eNuV4XvrDtWXgrA (275.2 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano fEFyMY4eNuV4XvrDtWXgrA (275.2 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "2F white-tile commercial building with grey brick horizontal trim band and dark metal gable roof."
+    },
+    {
+      "id": "vw-340-000001",
+      "name": "강남1길 133-4",
+      "address": "강남1길 133-4",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 330.0,
+      "z": 48.1,
+      "width": 33.7,
+      "depth": 14.5,
+      "rotationY": 69.5,
+      "facing": "south",
+      "storeys": 2,
+      "floorHeight": 3.4,
+      "cladding": "painted_concrete",
+      "groundCladding": "granite_panel",
+      "colour": [
+        208,
+        210,
+        212
+      ],
+      "groundColour": [
+        166,
+        170,
+        174
+      ],
+      "trimColour": [
+        218,
+        186,
+        86
+      ],
+      "frameColour": [
+        56,
+        60,
+        66
+      ],
+      "parapetColour": [
+        202,
+        204,
+        206
+      ],
+      "copingColour": [
+        120,
+        122,
+        126
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 10,
+        "windowWidth": 2.3,
+        "windowHeight": 1.7,
+        "frameColour": [
+          56,
+          60,
+          66
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          120,
+          122,
+          126
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "pilotiSide": null,
+      "entranceSide": "center",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano d3QnQrYAnGZGmRo3IKm3VA (96 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano d3QnQrYAnGZGmRo3IKm3VA (96 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "Wide 2F grey commercial block with yellow upper louver accent band and flat roof with small rooftop stairhouse."
+    },
+    {
+      "id": "vw-341-000001",
+      "name": "강남1길 133-5",
+      "address": "강남1길 133-5",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 294.4,
+      "z": 40.6,
+      "width": 12.1,
+      "depth": 9.7,
+      "rotationY": 70.6,
+      "facing": "south",
+      "storeys": 1,
+      "floorHeight": 3.4,
+      "cladding": "painted_concrete",
+      "groundCladding": "painted_concrete",
+      "colour": [
+        212,
+        212,
+        208
+      ],
+      "groundColour": [
+        204,
+        204,
+        200
+      ],
+      "trimColour": [
+        166,
+        168,
+        170
+      ],
+      "frameColour": [
+        52,
+        56,
+        60
+      ],
+      "parapetColour": [
+        204,
+        204,
+        200
+      ],
+      "copingColour": [
+        78,
+        82,
+        86
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "storefront_band",
+        "columns": 4,
+        "windowWidth": 2.0,
+        "windowHeight": 1.8,
+        "frameColour": [
+          52,
+          56,
+          60
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.1
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": false,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          78,
+          82,
+          86
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.16,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 1,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": true,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano d3QnQrYAnGZGmRo3IKm3VA (288.2 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano d3QnQrYAnGZGmRo3IKm3VA (288.2 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "1F grey restaurant building with flat roof, dark rooftop railing, glass entrance, and front wooden terrace."
+    },
+    {
+      "id": "vw-342-000001",
+      "name": "강남1길 133-9",
+      "address": "강남1길 133-9",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 298.3,
+      "z": 27.0,
+      "width": 12.5,
+      "depth": 10.9,
+      "rotationY": 69.7,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "dryvit",
+      "groundCladding": "granite_panel",
+      "colour": [
+        214,
+        216,
+        214
+      ],
+      "groundColour": [
+        180,
+        182,
+        186
+      ],
+      "trimColour": [
+        174,
+        176,
+        180
+      ],
+      "frameColour": [
+        64,
+        68,
+        74
+      ],
+      "parapetColour": [
+        206,
+        208,
+        206
+      ],
+      "copingColour": [
+        122,
+        124,
+        128
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 4,
+        "windowWidth": 1.8,
+        "windowHeight": 1.55,
+        "frameColour": [
+          64,
+          68,
+          74
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": true,
+        "floors": [
+          2,
+          3
+        ],
+        "railing": "metal",
+        "side": "front"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          122,
+          124,
+          128
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.16,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano El6C-G8ibLe0AzryriTy7g (300.5 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano El6C-G8ibLe0AzryriTy7g (300.5 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        }
+      },
+      "notes": "3F grey stucco commercial-residential building with 2F-3F balconies, rooftop parapet rail, and dual 1F shops."
+    },
+    {
+      "id": "vw-343-098602",
+      "name": "강남1길 133-11",
+      "address": "강남1길 133-11",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 303.6,
+      "z": 13.5,
+      "width": 12.3,
+      "depth": 11.3,
+      "rotationY": 70.4,
+      "facing": "south",
+      "storeys": 4,
+      "floorHeight": 3.4,
+      "cladding": "metal_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        176,
+        180,
+        186
+      ],
+      "groundColour": [
+        154,
+        158,
+        164
+      ],
+      "trimColour": [
+        146,
+        150,
+        156
+      ],
+      "frameColour": [
+        54,
+        58,
+        64
+      ],
+      "parapetColour": [
+        168,
+        172,
+        178
+      ],
+      "copingColour": [
+        108,
+        112,
+        118
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.0,
+        "windowHeight": 1.65,
+        "frameColour": [
+          54,
+          58,
+          64
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          108,
+          112,
+          118
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano I3wcBAqUKVop_EBc3BM9fg (283.6 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano I3wcBAqUKVop_EBc3BM9fg (283.6 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        }
+      },
+      "notes": "4F medium-grey composite panel commercial building with rooftop decorative railing and flat roof."
+    },
+    {
+      "id": "vw-344-000234",
+      "name": "강남1길 133-13",
+      "address": "강남1길 133-13",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 310.1,
+      "z": -0.1,
+      "width": 13.2,
+      "depth": 10.3,
+      "rotationY": -19.9,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        226,
+        216,
+        198
+      ],
+      "groundColour": [
+        194,
+        186,
+        172
+      ],
+      "trimColour": [
+        178,
+        170,
+        156
+      ],
+      "frameColour": [
+        56,
+        60,
+        66
+      ],
+      "parapetColour": [
+        218,
+        208,
+        190
+      ],
+      "copingColour": [
+        122,
+        120,
+        116
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.05,
+        "windowHeight": 1.65,
+        "frameColour": [
+          56,
+          60,
+          66
+        ],
+        "glassTint": [
+          166,
+          196,
+          210
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          122,
+          120,
+          116
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano homCX0ovCECCWZ6R6I6Htg (302.6 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano homCX0ovCECCWZ6R6I6Htg (302.6 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        }
+      },
+      "notes": "3F warm beige granite panel commercial building with reflective upper glazing and flat roof."
+    },
+    {
+      "id": "vw-346-000001",
+      "name": "강남1길 133-16",
+      "address": "강남1길 133-16",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 342.3,
+      "z": 20.9,
+      "width": 22.7,
+      "depth": 18.1,
+      "rotationY": 70.2,
+      "facing": "south",
+      "storeys": 1,
+      "floorHeight": 3.4,
+      "cladding": "wood_slat",
+      "groundCladding": "wood_slat",
+      "colour": [
+        134,
+        98,
+        68
+      ],
+      "groundColour": [
+        122,
+        88,
+        60
+      ],
+      "trimColour": [
+        232,
+        228,
+        220
+      ],
+      "frameColour": [
+        64,
+        54,
+        46
+      ],
+      "parapetColour": [
+        124,
+        90,
+        62
+      ],
+      "copingColour": [
+        92,
+        74,
+        58
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "storefront_band",
+        "columns": 7,
+        "windowWidth": 2.2,
+        "windowHeight": 1.85,
+        "frameColour": [
+          64,
+          54,
+          46
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.1
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": false,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          92,
+          74,
+          58
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "pilotiSide": null,
+      "entranceSide": "center",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano I3wcBAqUKVop_EBc3BM9fg (98.5 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano I3wcBAqUKVop_EBc3BM9fg (98.5 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        }
+      },
+      "notes": "High-ceiling 1F timber-siding and white-trim restaurant building with flat roof and gabled entrance canopy."
+    },
+    {
+      "id": "vw-347-000002",
+      "name": "강남1길 133-17",
+      "address": "강남1길 133-17",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 313.8,
+      "z": -12.4,
+      "width": 12.4,
+      "depth": 10.9,
+      "rotationY": -19.9,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        232,
+        222,
+        204
+      ],
+      "groundColour": [
+        202,
+        194,
+        180
+      ],
+      "trimColour": [
+        182,
+        174,
+        160
+      ],
+      "frameColour": [
+        58,
+        62,
+        68
+      ],
+      "parapetColour": [
+        224,
+        214,
+        196
+      ],
+      "copingColour": [
+        126,
+        124,
+        120
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.0,
+        "windowHeight": 1.65,
+        "frameColour": [
+          58,
+          62,
+          68
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          126,
+          124,
+          120
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "new",
+      "weathering": 0.1,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano doMSPX4Ac5Jblr-WBamImQ (277.4 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano doMSPX4Ac5Jblr-WBamImQ (277.4 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "3F warm beige granite panel commercial building with rooftop stairhouse/penthouse and flat roof."
+    },
+    {
+      "id": "vw-348-016349",
+      "name": "강남1길 133-19",
+      "address": "강남1길 133-19",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 319.7,
+      "z": -26.0,
+      "width": 13.9,
+      "depth": 11.3,
+      "rotationY": -21.0,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "granite_panel",
+      "groundCladding": "wood_slat",
+      "colour": [
+        208,
+        210,
+        212
+      ],
+      "groundColour": [
+        124,
+        90,
+        62
+      ],
+      "trimColour": [
+        168,
+        172,
+        176
+      ],
+      "frameColour": [
+        56,
+        60,
+        66
+      ],
+      "parapetColour": [
+        200,
+        202,
+        204
+      ],
+      "copingColour": [
+        116,
+        118,
+        122
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.05,
+        "windowHeight": 1.65,
+        "frameColour": [
+          56,
+          60,
+          66
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          116,
+          118,
+          122
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.12,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View panos Tv8rXgyypmH2BZ7g6P-6Rg (262.3 deg), GR6qFYZAW6LEioZCIxkBnA",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View panos Tv8rXgyypmH2BZ7g6P-6Rg (262.3 deg), GR6qFYZAW6LEioZCIxkBnA",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        }
+      },
+      "notes": "3F grey granite-panel building with 1F timber-louver restaurant entrance and flat roof."
+    },
+    {
+      "id": "vw-349-047323",
+      "name": "강남1길 133-20",
+      "address": "강남1길 133-20",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 349.7,
+      "z": -0.2,
+      "width": 13.8,
+      "depth": 11.1,
+      "rotationY": -20.7,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "tile_large",
+      "groundCladding": "granite_panel",
+      "colour": [
+        222,
+        214,
+        200
+      ],
+      "groundColour": [
+        188,
+        182,
+        172
+      ],
+      "trimColour": [
+        174,
+        168,
+        158
+      ],
+      "frameColour": [
+        64,
+        68,
+        74
+      ],
+      "parapetColour": [
+        214,
+        206,
+        192
+      ],
+      "copingColour": [
+        126,
+        124,
+        120
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 4,
+        "windowWidth": 1.8,
+        "windowHeight": 1.55,
+        "frameColour": [
+          64,
+          68,
+          74
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          126,
+          124,
+          120
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.15,
+      "pilotiSide": null,
+      "entranceSide": "right",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": false,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "VWorld LT_C_SPBD (unobserved facade; south sibling parcel of 133-20)",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public) — deterministic unverified typology",
+          "confidence": "low"
+        },
+        "windowBalconyStairwell": {
+          "source": "unknown (deterministic typology)",
+          "date": "2026-10-24",
+          "licence": "unverified deterministic estimate",
+          "confidence": "low"
+        }
+      },
+      "notes": "Unobserved 3F building on southern Gangnam 1-gil 133-20 lot; light warm tile upper facade over granite 1F base, varied from verified north neighbor."
+    },
+    {
+      "id": "vw-350-047322",
+      "name": "강남1길 133-20",
+      "address": "강남1길 133-20",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 354.9,
+      "z": -14.1,
+      "width": 13.8,
+      "depth": 11.1,
+      "rotationY": -20.7,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        224,
+        212,
+        194
+      ],
+      "groundColour": [
+        192,
+        184,
+        170
+      ],
+      "trimColour": [
+        184,
+        96,
+        82
+      ],
+      "frameColour": [
+        60,
+        64,
+        70
+      ],
+      "parapetColour": [
+        216,
+        204,
+        186
+      ],
+      "copingColour": [
+        122,
+        120,
+        116
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 4,
+        "windowWidth": 1.85,
+        "windowHeight": 1.6,
+        "frameColour": [
+          60,
+          64,
+          70
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": true,
+        "floors": [
+          2,
+          3
+        ],
+        "railing": "metal",
+        "side": "front"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          122,
+          120,
+          116
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano GR6qFYZAW6LEioZCIxkBnA (104.8 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano GR6qFYZAW6LEioZCIxkBnA (104.8 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        }
+      },
+      "notes": "3F beige granite commercial-residential building with red/grey vertical accent bands, 2F-3F balconies, and flat roof."
+    },
+    {
+      "id": "vw-351-047323",
+      "name": "강남1길 133-26",
+      "address": "강남1길 133-26",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 364.8,
+      "z": -27.5,
+      "width": 16.6,
+      "depth": 9.3,
+      "rotationY": 81.2,
+      "facing": "south",
+      "storeys": 1,
+      "floorHeight": 3.4,
+      "cladding": "dryvit",
+      "groundCladding": "dryvit",
+      "colour": [
+        236,
+        232,
+        222
+      ],
+      "groundColour": [
+        230,
+        226,
+        216
+      ],
+      "trimColour": [
+        196,
+        192,
+        184
+      ],
+      "frameColour": [
+        68,
+        72,
+        78
+      ],
+      "parapetColour": [
+        228,
+        224,
+        214
+      ],
+      "copingColour": [
+        132,
+        134,
+        138
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "storefront_band",
+        "columns": 5,
+        "windowWidth": 2.1,
+        "windowHeight": 1.75,
+        "frameColour": [
+          68,
+          72,
+          78
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.1
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": false,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "hip_dark",
+        "parapetHeight": 0.0,
+        "copingColour": [
+          132,
+          134,
+          138
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": "tile",
+        "roofColour": [
+          72,
+          76,
+          82
+        ],
+        "pitchDeg": 20
+      },
+      "age": "mid",
+      "weathering": 0.16,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 1,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": false,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "VWorld LT_C_SPBD (unobserved facade; south lot of 133-26)",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public) — deterministic unverified typology",
+          "confidence": "low"
+        },
+        "windowBalconyStairwell": {
+          "source": "unknown (deterministic typology)",
+          "date": "2026-10-24",
+          "licence": "unverified deterministic estimate",
+          "confidence": "low"
+        }
+      },
+      "notes": "Unobserved 1F commercial structure on southern Gangnam 1-gil 133-26 lot; warm ivory dryvit with dark hip roof."
+    },
+    {
+      "id": "vw-352-014317",
+      "name": "강남1길 133-26",
+      "address": "강남1길 133-26",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 363.2,
+      "z": -41.6,
+      "width": 16.1,
+      "depth": 10.1,
+      "rotationY": -9.2,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "granite_panel",
+      "groundCladding": "slate_stone",
+      "colour": [
+        214,
+        216,
+        218
+      ],
+      "groundColour": [
+        78,
+        82,
+        88
+      ],
+      "trimColour": [
+        168,
+        172,
+        176
+      ],
+      "frameColour": [
+        52,
+        58,
+        66
+      ],
+      "parapetColour": [
+        206,
+        208,
+        210
+      ],
+      "copingColour": [
+        114,
+        118,
+        122
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 5,
+        "windowWidth": 2.1,
+        "windowHeight": 1.65,
+        "frameColour": [
+          52,
+          58,
+          66
+        ],
+        "glassTint": [
+          166,
+          196,
+          210
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          114,
+          118,
+          122
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "new",
+      "weathering": 0.1,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano AhFRx4MnvqGELvGrgOZM7g (172.0 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano AhFRx4MnvqGELvGrgOZM7g (172.0 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        }
+      },
+      "notes": "3F corner commercial building with black granite 1F showroom, light-grey stone upper floors, teal windows, and flat roof."
+    },
+    {
+      "id": "vw-353-003633",
+      "name": "강남1길 133-32",
+      "address": "강남1길 133-32",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 369.5,
+      "z": -71.1,
+      "width": 18.3,
+      "depth": 12.9,
+      "rotationY": 6.7,
+      "facing": "south",
+      "storeys": 2,
+      "floorHeight": 3.4,
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        222,
+        218,
+        210
+      ],
+      "groundColour": [
+        194,
+        190,
+        184
+      ],
+      "trimColour": [
+        176,
+        172,
+        166
+      ],
+      "frameColour": [
+        58,
+        62,
+        68
+      ],
+      "parapetColour": [
+        214,
+        210,
+        202
+      ],
+      "copingColour": [
+        122,
+        122,
+        120
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 5,
+        "windowWidth": 2.25,
+        "windowHeight": 1.8,
+        "frameColour": [
+          58,
+          62,
+          68
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          122,
+          122,
+          120
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.12,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano nZX6de-zX3jbfQMWsGnjQw (352.4 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano nZX6de-zX3jbfQMWsGnjQw (352.4 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "2F corner light grey-beige stone restaurant building with large 2F glazed windows and flat roof."
+    },
+    {
+      "id": "vw-354-015874",
+      "name": "강남1길 133-33",
+      "address": "강남1길 133-33",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 331.4,
+      "z": -81.2,
+      "width": 14.9,
+      "depth": 10.3,
+      "rotationY": -83.5,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "painted_concrete",
+      "groundCladding": "granite_panel",
+      "colour": [
+        208,
+        210,
+        212
+      ],
+      "groundColour": [
+        178,
+        182,
+        186
+      ],
+      "trimColour": [
+        170,
+        174,
+        178
+      ],
+      "frameColour": [
+        56,
+        62,
+        70
+      ],
+      "parapetColour": [
+        200,
+        202,
+        204
+      ],
+      "copingColour": [
+        116,
+        120,
+        124
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.05,
+        "windowHeight": 1.65,
+        "frameColour": [
+          56,
+          62,
+          70
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "left",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          116,
+          120,
+          124
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano P6tJIDQm2vgGBdEQluQEjg (286.4 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano P6tJIDQm2vgGBdEQluQEjg (286.4 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        }
+      },
+      "notes": "3F grey corner commercial-residential building with 1F corner bakery storefront, left residential entrance, and flat roof."
+    },
+    {
+      "id": "vw-355-014812",
+      "name": "강남1길 145-7",
+      "address": "강남1길 145-7",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 359.4,
+      "z": 32.7,
+      "width": 18.8,
+      "depth": 13.4,
+      "rotationY": -21.2,
+      "facing": "south",
+      "storeys": 1,
+      "floorHeight": 3.4,
+      "cladding": "slate_stone",
+      "groundCladding": "slate_stone",
+      "colour": [
+        118,
+        122,
+        126
+      ],
+      "groundColour": [
+        112,
+        116,
+        120
+      ],
+      "trimColour": [
+        164,
+        166,
+        168
+      ],
+      "frameColour": [
+        56,
+        62,
+        68
+      ],
+      "parapetColour": [
+        108,
+        112,
+        116
+      ],
+      "copingColour": [
+        86,
+        90,
+        94
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "storefront_band",
+        "columns": 6,
+        "windowWidth": 2.1,
+        "windowHeight": 1.75,
+        "frameColour": [
+          56,
+          62,
+          68
+        ],
+        "glassTint": [
+          166,
+          196,
+          210
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.1
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": false,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "hip_dark",
+        "parapetHeight": 0.0,
+        "copingColour": [
+          86,
+          90,
+          94
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": "tile",
+        "roofColour": [
+          72,
+          76,
+          82
+        ],
+        "pitchDeg": 20
+      },
+      "age": "mid",
+      "weathering": 0.16,
+      "pilotiSide": null,
+      "entranceSide": "center",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 1,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View panos XlomMoKXrzOpU0QkXUz6_g (306.3 deg), PhGXFC",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View panos XlomMoKXrzOpU0QkXUz6_g (306.3 deg), PhGXFC",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "1F natural grey-slate stone-clad restaurant with dark tiled hip roof and teal glass entrance canopy."
+    },
+    {
+      "id": "vw-356-000001",
+      "name": "강남1길 145-10",
+      "address": "강남1길 145-10",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 393.8,
+      "z": 46.5,
+      "width": 23.2,
+      "depth": 10.0,
+      "rotationY": -20.5,
+      "facing": "south",
+      "storeys": 4,
+      "floorHeight": 3.4,
+      "cladding": "metal_panel",
+      "groundCladding": "slate_stone",
+      "colour": [
+        94,
+        100,
+        108
+      ],
+      "groundColour": [
+        84,
+        88,
+        94
+      ],
+      "trimColour": [
+        134,
+        138,
+        144
+      ],
+      "frameColour": [
+        48,
+        52,
+        58
+      ],
+      "parapetColour": [
+        86,
+        92,
+        100
+      ],
+      "copingColour": [
+        72,
+        76,
+        82
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 7,
+        "windowWidth": 2.15,
+        "windowHeight": 1.65,
+        "frameColour": [
+          48,
+          52,
+          58
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          72,
+          76,
+          82
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "new",
+      "weathering": 0.08,
+      "pilotiSide": "left",
+      "entranceSide": "right",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": true,
+        "pilotiSide": "left",
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano XlomMoKXrzOpU0QkXUz6_g (96 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano XlomMoKXrzOpU0QkXUz6_g (96 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "4F modern dark perforated metal-panel commercial building with 1F piloti parking and flat roof."
+    },
+    {
+      "id": "vw-357-014811",
+      "name": "강남1길 145-11",
+      "address": "강남1길 145-11",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 361.2,
+      "z": 18.9,
+      "width": 12.1,
+      "depth": 9.8,
+      "rotationY": 72.6,
+      "facing": "south",
+      "storeys": 1,
+      "floorHeight": 3.4,
+      "cladding": "slate_stone",
+      "groundCladding": "slate_stone",
+      "colour": [
+        108,
+        112,
+        118
+      ],
+      "groundColour": [
+        104,
+        108,
+        114
+      ],
+      "trimColour": [
+        152,
+        156,
+        162
+      ],
+      "frameColour": [
+        50,
+        54,
+        60
+      ],
+      "parapetColour": [
+        100,
+        104,
+        110
+      ],
+      "copingColour": [
+        78,
+        82,
+        88
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "storefront_band",
+        "columns": 4,
+        "windowWidth": 2.0,
+        "windowHeight": 1.75,
+        "frameColour": [
+          50,
+          54,
+          60
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.1
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": false,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "gable_dark",
+        "parapetHeight": 0.0,
+        "copingColour": [
+          78,
+          82,
+          88
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": "metal",
+        "roofColour": [
+          62,
+          66,
+          72
+        ],
+        "pitchDeg": 22
+      },
+      "age": "mid",
+      "weathering": 0.16,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 1,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano -s2SAgyNXUELn7j2VdFaTA (290.4 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano -s2SAgyNXUELn7j2VdFaTA (290.4 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        }
+      },
+      "notes": "1F dark slate single-storey restaurant building with dark gable roof."
+    },
+    {
+      "id": "vw-358-000002",
+      "name": "강남1길 145-12",
+      "address": "강남1길 145-12",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 397.9,
+      "z": 35.5,
+      "width": 23.1,
+      "depth": 10.0,
+      "rotationY": -20.4,
+      "facing": "south",
+      "storeys": 1,
+      "floorHeight": 3.4,
+      "cladding": "tile_small",
+      "groundCladding": "tile_small",
+      "colour": [
+        214,
+        196,
+        174
+      ],
+      "groundColour": [
+        204,
+        186,
+        166
+      ],
+      "trimColour": [
+        182,
+        168,
+        152
+      ],
+      "frameColour": [
+        70,
+        74,
+        80
+      ],
+      "parapetColour": [
+        206,
+        188,
+        166
+      ],
+      "copingColour": [
+        132,
+        128,
+        122
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "storefront_band",
+        "columns": 7,
+        "windowWidth": 2.2,
+        "windowHeight": 1.75,
+        "frameColour": [
+          70,
+          74,
+          80
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.1
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": false,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          132,
+          128,
+          122
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.16,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 1,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": false,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "VWorld LT_C_SPBD (unobserved facade)",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public) — deterministic unverified typology",
+          "confidence": "low"
+        },
+        "windowBalconyStairwell": {
+          "source": "unknown (deterministic typology)",
+          "date": "2026-10-24",
+          "licence": "unverified deterministic estimate",
+          "confidence": "low"
+        }
+      },
+      "notes": "Unobserved 1F wide commercial building on Gangnam 1-gil 145-12; warm small ceramic wall tile with flat roof."
+    },
+    {
+      "id": "vw-359-000001",
+      "name": "강남1길 145-15",
+      "address": "강남1길 145-15",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 371.1,
+      "z": 0.7,
+      "width": 25.8,
+      "depth": 17.7,
+      "rotationY": 68.8,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "metal_panel",
+      "groundCladding": "slate_stone",
+      "colour": [
+        144,
+        148,
+        156
+      ],
+      "groundColour": [
+        74,
+        78,
+        84
+      ],
+      "trimColour": [
+        188,
+        174,
+        128
+      ],
+      "frameColour": [
+        50,
+        56,
+        64
+      ],
+      "parapetColour": [
+        136,
+        140,
+        148
+      ],
+      "copingColour": [
+        92,
+        96,
+        102
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 8,
+        "windowWidth": 1.65,
+        "windowHeight": 1.8,
+        "frameColour": [
+          50,
+          56,
+          64
+        ],
+        "glassTint": [
+          168,
+          194,
+          218
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          92,
+          96,
+          102
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.12,
+      "pilotiSide": null,
+      "entranceSide": "center",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano 0_89gpboMWGiUv1s5Ney0Q (292.8 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano 0_89gpboMWGiUv1s5Ney0Q (292.8 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        }
+      },
+      "notes": "3F lodging building with black granite 1F base, medium-grey diamond metal-panel upper facade, vertical blue-tinted windows, and flat roof."
+    },
+    {
+      "id": "vw-360-017403",
+      "name": "강남1길 145-19",
+      "address": "강남1길 145-19",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 378.1,
+      "z": -18.5,
+      "width": 17.7,
+      "depth": 10.9,
+      "rotationY": -18.9,
+      "facing": "south",
+      "storeys": 2,
+      "floorHeight": 3.4,
+      "cladding": "dryvit",
+      "groundCladding": "dryvit",
+      "colour": [
+        244,
+        242,
+        236
+      ],
+      "groundColour": [
+        244,
+        242,
+        236
+      ],
+      "trimColour": [
+        210,
+        208,
+        202
+      ],
+      "frameColour": [
+        56,
+        60,
+        66
+      ],
+      "parapetColour": [
+        236,
+        234,
+        228
+      ],
+      "copingColour": [
+        92,
+        96,
+        102
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 5,
+        "windowWidth": 2.1,
+        "windowHeight": 1.75,
+        "frameColour": [
+          56,
+          60,
+          66
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "gable_dark",
+        "parapetHeight": 0.0,
+        "copingColour": [
+          92,
+          96,
+          102
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": "metal",
+        "roofColour": [
+          62,
+          66,
+          72
+        ],
+        "pitchDeg": 22
+      },
+      "age": "new",
+      "weathering": 0.08,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 1,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano 5cPwYm1_Y59AXfFbt9FHZA (295.0 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano 5cPwYm1_Y59AXfFbt9FHZA (295.0 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "medium"
+        }
+      },
+      "notes": "2F bright white dryvit cafe/office/guesthouse with front-facing dark grey gable roof and 1F full-height glazing."
+    },
+    {
+      "id": "vw-361-017404",
+      "name": "강남1길 145-23",
+      "address": "강남1길 145-23",
+      "kind": "shophouse",
+      "hero": false,
+      "x": 382.6,
+      "z": -39.0,
+      "width": 19.9,
+      "depth": 18.3,
+      "rotationY": 79.9,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        228,
+        218,
+        200
+      ],
+      "groundColour": [
+        196,
+        188,
+        174
+      ],
+      "trimColour": [
+        158,
+        162,
+        168
+      ],
+      "frameColour": [
+        58,
+        62,
+        68
+      ],
+      "parapetColour": [
+        220,
+        210,
+        192
+      ],
+      "copingColour": [
+        122,
+        122,
+        120
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 6,
+        "windowWidth": 2.15,
+        "windowHeight": 1.65,
+        "frameColour": [
+          58,
+          62,
+          68
+        ],
+        "glassTint": [
+          174,
+          198,
+          216
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          122,
+          122,
+          120
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          128,
+          132,
+          130
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.12,
+      "pilotiSide": null,
+      "entranceSide": "left",
+      "entranceRecess": 0.36,
+      "entranceStairs": true,
+      "acUnits": 2,
+      "gasMeter": true,
+      "pipes": true,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "Naver Road View pano cTVkob_6eUsnAcTzLqguUw (175.5 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "Naver Road View pano cTVkob_6eUsnAcTzLqguUw (175.5 deg)",
+          "date": "2026-11-15",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        }
+      },
+      "notes": "3F warm beige granite panel commercial building with grey horizontal trim bands and flat roof."
+    }
+  ]
+}

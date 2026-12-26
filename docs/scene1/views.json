@@ -1,0 +1,98 @@
+{
+  "scene": "Scene 1: Gangnam 1-gil in front of Andong Gangnam Elementary School, Jeongha-dong",
+  "boxMeters": { "xMin": 60, "xMax": 175, "zMin": -110, "zMax": 110 },
+  "studsPerMeter": 3.5714,
+  "dayClockTime": 15.0,
+  "nightClockTime": 22.0,
+  "eyeHeightMeters": 1.7,
+  "views": [
+    {
+      "id": "v01_gate_school",
+      "title": "School Main Gate & Brick Main Wing (West across Gangnam 1-gil)",
+      "cameraMeters": [118.5, 1.9, 6.0],
+      "lookAtMeters": [72.0, 4.5, -6.0],
+      "cameraStuds": [423.2, 6.8, 21.4],
+      "lookAtStuds": [257.1, 16.1, -21.4],
+      "surface": "SchoolEast.Asphalt",
+      "lanes": ["facade", "nature", "street", "life"],
+      "realPlace": "Standing on the east carriageway edge of Gangnam 1-gil looking WNW toward Andong Gangnam Elementary School main gate. Foreground shows weathered grey-red school-zone asphalt with yellow kerb edge lines, interlocking concrete block sidewalk, stainless pedestrian guard rails with decorative panels, and white steel picket fencing on a low brick/concrete wall. Behind the brick gate piers and sliding metal gate stand the beige-panel entrance canopy with green Korean lettering ('안동강남초등학교', '병설유치원'), small grey guard annex, mature red pines and early-spring bare deciduous trees. Rising behind is the 3-4F red-brown brick school building with crisp white concrete floor bands, white aluminium sliding window grids, and yellow-framed round porthole windows on stair bays; high-rise white/pink apartment slabs rise beyond in the far west."
+    },
+    {
+      "id": "v02_gate_shops_east",
+      "title": "Gate-Opposite Verified Shophouses (강남1길 77, 81, 83)",
+      "cameraMeters": [111.0, 2.1, 6.0],
+      "lookAtMeters": [132.5, 4.0, 5.5],
+      "cameraStuds": [396.4, 7.5, 21.4],
+      "lookAtStuds": [473.2, 14.3, 19.6],
+      "surface": "SchoolEast.Sidewalk",
+      "lanes": ["facade", "signs", "street", "life"],
+      "realPlace": "Standing on the west sidewalk by the school fence looking directly east across Gangnam 1-gil at the three nearest verified shopfronts. Left (north): 강남1길 77, a 1F white stucco house-style academy with pitched red-brown shingle gable roof, left front wooden deck/steps, and dark-green fabric awning ('Lucy's Englishbuddy / 푸르넷 & 잉글리시버디'). Center: 강남1길 81, a 3F dark charcoal slate-tile commercial building with flat roof, yellow 1F fascia ('Mellow Black COFFEE'), and 2F channel letters ('눈높이 예스클래스') with red/white window decals. Right (south): 강남1길 83, a 1F white stucco shop with flat roof, yellow-and-grey striped awning, and '강남피아노클래스' signage. Curbside has grey concrete pavers, granite kerbs, orange traffic cones, utility poles with dense overhead wires, and parallel-parked Korean sedans/SUVs."
+    },
+    {
+      "id": "v03_gangnam1_north",
+      "title": "Gangnam 1-gil Northbound Corridor (School East Fence & Shop Row)",
+      "cameraMeters": [115.2, 1.9, 4.0],
+      "lookAtMeters": [108.5, 4.0, -55.0],
+      "cameraStuds": [411.4, 6.8, 14.3],
+      "lookAtStuds": [387.5, 14.3, -196.4],
+      "surface": "SchoolEast.Asphalt",
+      "lanes": ["facade", "signs", "nature", "street", "life"],
+      "realPlace": "Looking north up Gangnam 1-gil from near the school gate. The street is a tight ~6-9 m Korean neighborhood lane with weathered pale asphalt, red-tinted school-zone surface, white painted '강남1길' road lettering, yellow edge lines, and sedans parked along both curbs. Left (west): white vertical picket school fence, young street trees and pines over the school yard, concrete utility poles with transformers and bundled sagging overhead wires. Right (east): continuous row of 1-3F mixed commercial-residential shophouses with distinct claddings—강남1길 77 (white stucco/red gable), 강남1길 75 (3F beige stone, piloti driveway, white 'DAICLO 다이클로' 1F sign and dark '지앤미 에스테틱' 2F fascia), 강남1길 69 (3F beige stone '강남미래의원 / 정하 우리약국'), and 강남1길 67 (beige stone corner with white 'T' fascia)—under a bright Korean afternoon sky with zero visible mountains outside the barrier."
+    },
+    {
+      "id": "v04_gangnam1_south",
+      "title": "Gangnam 1-gil Southbound Corridor (From 강남6길 toward Gate & South Shops)",
+      "cameraMeters": [113.5, 1.9, -20.0],
+      "lookAtMeters": [122.0, 3.8, 45.0],
+      "cameraStuds": [405.4, 6.8, -71.4],
+      "lookAtStuds": [435.7, 13.6, 160.7],
+      "surface": "SchoolEast.Asphalt",
+      "lanes": ["facade", "signs", "nature", "street", "life"],
+      "realPlace": "Looking south down Gangnam 1-gil from just south of the 강남6길 T-junction toward the school gate and southern shophouses. Foreground shows the red school-zone carriageway, yellow zebra crosswalk markings, coloured-orb school-zone guardrails on the school side, and grey-beige block sidewalk on the east side. Right (west): school eastern brick facade behind white picket fencing, young street trees, and pines. Left (east): varied low-rise commercial facades (강남1길 75, 77, 81, 83) stepping down toward the 강남7길 corner (강남7길 1) and the 3-4F southern commercial strip (강남1길 95/96), crisscrossed overhead by dark bundled power/telecom cables between concrete poles."
+    },
+    {
+      "id": "v05_gil6_junction",
+      "title": "강남1길 × 강남6길 T-Junction & Side Alley Entrance",
+      "cameraMeters": [112.5, 1.9, -30.5],
+      "lookAtMeters": [144.0, 3.8, -28.0],
+      "cameraStuds": [401.8, 6.8, -108.9],
+      "lookAtStuds": [514.3, 13.6, -100.0],
+      "surface": "SchoolEast.Asphalt",
+      "lanes": ["facade", "signs", "street", "life"],
+      "realPlace": "Standing on the west edge of the 강남1길 × 강남6길 T-junction looking east into the side alley 강남6길. Foreground features the red school-zone asphalt, crisp yellow zebra crosswalk, yellow tactile-paving kerb ramps, rounded granite corners, and blue pedestrian-crossing / green '어린이보호구역' pole signage. Flanking the alley mouth are 3F beige stone-clad commercial buildings: north corner 강남1길 69 ('강남미래의원' dark navy fascia and '정하 우리약국') and south corner 강남1길 75 ('다이클로' white fascia and piloti entry), leading into a narrow 6 m residential-commercial side street (강남6길 5, 6, 7, 10) lined with parked cars, gas meters, AC outdoor units, and overhanging wires."
+    },
+    {
+      "id": "v06_north_junction_gangnam5",
+      "title": "강남5길 × 강남1길 North School-Zone Junction",
+      "cameraMeters": [95.0, 2.1, -64.5],
+      "lookAtMeters": [132.0, 4.5, -68.0],
+      "cameraStuds": [339.3, 7.5, -230.4],
+      "lookAtStuds": [471.4, 16.1, -242.9],
+      "surface": "SchoolNorth.Sidewalk",
+      "lanes": ["facade", "signs", "nature", "street", "life"],
+      "realPlace": "Standing on the south sidewalk of 강남5길 (SchoolNorth) just west of the 강남1길 intersection looking east across the wide 15 m 4-lane school-zone arterial. The south half of the carriageway carries faded red school-zone anti-skid surfacing with '30' speed markings, yellow solid centre line, white dashed lane lines, yellow zebra crosswalk, stainless orb-topped guardrails, and green-wrapped traffic/school-zone poles. On the NE/SE corners stand modern 3F stone-and-stucco commercial blocks (강남1길 67 'T / 권민성수학', 강남1길 57 '비어오크 858-5005', 강남5길 61/62) with distinct cladding tones, ground-floor glass storefronts with curtains/posters, and overhead signals."
+    },
+    {
+      "id": "v07_school_south_corner",
+      "title": "School SE Corner & 강남1길 South School-Perimeter Street",
+      "cameraMeters": [121.0, 1.9, 48.0],
+      "lookAtMeters": [80.0, 4.5, 40.0],
+      "cameraStuds": [432.1, 6.8, 171.4],
+      "lookAtStuds": [285.7, 16.1, 142.9],
+      "surface": "SchoolEast.Asphalt",
+      "lanes": ["facade", "nature", "street", "life"],
+      "realPlace": "Standing near the 강남1길 × SchoolSouth / 강남7길 junction looking WNW toward the southeast corner of Andong Gangnam Elementary School and the narrow south perimeter street (SchoolSouth). Right (north): the school grounds raised behind a concrete/stone retaining wall topped with white vertical picket fencing, mature pines and deciduous trees, and the 3-4F red-brick school wing with white floor bands and stacked round yellow-framed stair windows. Left (south): 3F mixed brick/stone commercial-residential shophouses (강남1길 88-3, 88-5, 88-7) lining the south edge of the 6 m street with yellow centre line, narrow grey sidewalks, parked cars, and concrete utility poles."
+    },
+    {
+      "id": "v08_south_commercial",
+      "title": "South Commercial Strip (강남1길 95 7-ELEVEN, 96 bhc CHICKEN, 101)",
+      "cameraMeters": [126.0, 1.9, 92.0],
+      "lookAtMeters": [118.0, 4.5, 58.0],
+      "cameraStuds": [450.0, 6.8, 328.6],
+      "lookAtStuds": [421.4, 16.1, 207.1],
+      "surface": "SchoolEast.Asphalt",
+      "lanes": ["facade", "signs", "street", "life"],
+      "realPlace": "Standing near the southern junction of 강남1길 and SouthLane looking NNW up the busy southern commercial strip. Flanking the 9 m carriageway with yellow centre line, crosswalk, concrete block pavements, granite kerbs, orange cones, and concrete poles are verified 3-4F stone-clad shophouses: right (east) 강남1길 95 (3F beige stone corner with '7-ELEVEN' green awning and 'A+ 에이원영어' 2F signage) and 강남1길 101 (4F light-grey stone with piloti, yellow '현명한 국어', pink awning); left (west) 강남1길 96 (3F light-grey stone with 'bhc CHICKEN 정하점' brown awning, '해질녘', and 2F '이지 미용실') and the 강남1길 88-row leading toward the school beyond."
+    }
+  ]
+}

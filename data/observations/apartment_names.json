@@ -1,0 +1,2418 @@
+{
+  "schemaVersion": "1.0",
+  "purpose": "owner_apartment_names — real wall-painted apartment brand names, dong numbers, verified mottos, and main entrance monuments for all 5 Jeongha-dong complexes (28 residential dongs).",
+  "generatedDate": "2026-12-27",
+  "renderingRules": {
+    "paintDirectlyOnWall": true,
+    "carrierOffsetM": 0.02,
+    "carrierTransparency": 1.0,
+    "surfaceGuiBackgroundTransparency": 1.0,
+    "maxDistanceStuds": 2500,
+    "lightInfluence": 0.35,
+    "noOpaqueSignBoards": true,
+    "mottoPolicy": "ONLY render gable motto where mottoVerified=true (seokmi 101/102/103 only). Zero unverified mottos.",
+    "entranceMonumentPolicy": "Place stone monument on clear +X roadside flank of each complex main gate (offset +(gateWidthM/2 + 3.0)m) so zero overlap with nature ApartmentSite piers, beam, barrier arm, guardhouse, driveways, or bays."
+  },
+  "summary": {
+    "complexCount": 5,
+    "dongCount": 28,
+    "verifiedDongs": 28,
+    "unverifiedDongs": 0,
+    "verifiedEntrances": 5,
+    "verifiedMottos": 0
+  },
+  "complexes": {
+    "seokmi": {
+      "key": "seokmi",
+      "brandText": "석미한아름",
+      "shortMark": "한아름",
+      "brandColour": [
+        88,
+        72,
+        70
+      ],
+      "dongColour": [
+        96,
+        76,
+        74
+      ],
+      "paintDirectlyOnWall": true,
+      "verifiedSummary": "All 3 dongs (101 taupe, 102 dusty rose-pink, 103 steel-blue) gables, per-block 1-3F colored podiums, north corridor bands, dark charcoal unit-range lobby headers (8 101 1 / 8 102 1 / 8 103 1), and open north entrance with east guardhouse, basalt rockery, blue bus shelter, and south ornate fence verified via Naver 2026-04 panos (OC6Aw3C, x0roizE, a0-29L_, dDrF3gh, U3XaIj8, Dviypfh, 2ceZJRh, CAqlt4F, 3WiEQi1, ZprSeZ0, wXBEDXU, ia8USZL, DU-1Pdm) and Landmarks/SeokmiGate.luau.",
+      "mainEntrance": {
+        "gateName": "SeokmiMainGateNorth",
+        "anchorDongId": "vw-222-014318",
+        "roadName": "강남5길",
+        "roadSide": "north",
+        "style": "open_driveway_crosswalk_east_guardhouse_basalt_berm",
+        "text": "석미한아름아파트",
+        "subText": "101 · 102 · 103동",
+        "gatePos": [
+          -75.0,
+          -43.5
+        ],
+        "gateYawDeg": 6.5,
+        "gateWidthM": 5.6,
+        "monumentPos": [
+          -69.6,
+          -33.6
+        ],
+        "monumentYawDeg": 6.5,
+        "stoneColour": [
+          52,
+          56,
+          62
+        ],
+        "textColour": [
+          240,
+          240,
+          236
+        ],
+        "verified": true,
+        "source": "Naver 2026-04 (OC6Aw3C, x0roizE, a0-29L_, dDrF3gh) + Landmarks/SeokmiGate.luau",
+        "date": "2026-04"
+      }
+    },
+    "hyunjin1": {
+      "key": "hyunjin1",
+      "brandText": "현진에버빌",
+      "shortMark": "EVERVILL",
+      "brandColour": [
+        36,
+        78,
+        60
+      ],
+      "dongColour": [
+        36,
+        78,
+        60
+      ],
+      "paintDirectlyOnWall": true,
+      "verifiedSummary": "Verified via Naver 2026-04 panos (-mc31y4z, 572TScX, WZtrWu6, pVge3hM, VfN3M9Y, WHuBPsX): upper pale mint EVERVILL + dong number, lower slate-blue band with crisp white dong number; open entrance with west-flank stone monument, Korean clay-tile guardhouse, and tiled perimeter wall (EvervilleGates.luau).",
+      "mainEntrance": {
+        "gateName": "H1_MainGateSouth",
+        "anchorDongId": "vw-215-015876",
+        "roadName": "강남5길",
+        "roadSide": "south",
+        "style": "open_entry_stone_monument_and_tile_guardhouse",
+        "text": "현진에버빌 1차",
+        "subText": "EVERVILL",
+        "gatePos": [
+          -18.5,
+          -75.14
+        ],
+        "gateYawDeg": 6.0,
+        "gateWidthM": 7.6,
+        "monumentPos": [
+          -11.74,
+          -75.85
+        ],
+        "monumentYawDeg": 6.0,
+        "stoneColour": [
+          192,
+          188,
+          180
+        ],
+        "textColour": [
+          34,
+          74,
+          56
+        ],
+        "verified": true,
+        "source": "Naver 2026-04 (-mc31y4zEMX, 572TScX7PG) + Landmarks/EvervilleGates.luau",
+        "date": "2026-12-26"
+      }
+    },
+    "hyunjin2": {
+      "key": "hyunjin2",
+      "brandText": "현진에버빌",
+      "shortMark": "EVERVILL",
+      "brandColour": [
+        54,
+        72,
+        76
+      ],
+      "dongColour": [
+        54,
+        72,
+        76
+      ],
+      "paintDirectlyOnWall": true,
+      "verifiedSummary": "Verified via Naver 2026-04 panos (RYMucZX, _aPFj9j, qNPP04B, 9Q-pJVy, 41_qC38, WvEbotx, nri9v9C): cool off-white + slate-blue palette matching phase 1 (NOT terracotta), upper pale mint EVERVILL + dong number, lower slate-blue band with white dong number; twin tiled-cap brick gateposts, west stone monument, west tile guardhouse (EvervilleGates.luau).",
+      "mainEntrance": {
+        "gateName": "H2_MainGateEast",
+        "anchorDongId": "vw-228-015875",
+        "roadName": "강남5길",
+        "roadSide": "south",
+        "style": "brick_tile_gateposts_monument_and_east_guardhouse",
+        "text": "현진에버빌 2차",
+        "subText": "EVERVILL",
+        "gatePos": [
+          -114.78,
+          -61.78
+        ],
+        "gateYawDeg": 6.0,
+        "gateWidthM": 7.2,
+        "monumentPos": [
+          -108.22,
+          -62.47
+        ],
+        "monumentYawDeg": 6.0,
+        "stoneColour": [
+          188,
+          178,
+          166
+        ],
+        "textColour": [
+          96,
+          60,
+          42
+        ],
+        "verified": true,
+        "source": "Naver 2026-04 (RYMucZX-fu, _aPFj9jZTk, qNPP04B3Bm, 9Q-pJVySgF) + Landmarks/EvervilleGates.luau",
+        "date": "2026-12-26"
+      }
+    },
+    "hyunjin3": {
+      "key": "hyunjin3",
+      "brandText": "현진에버빌",
+      "shortMark": "EVERVILL",
+      "brandColour": [
+        40,
+        76,
+        64
+      ],
+      "dongColour": [
+        46,
+        68,
+        60
+      ],
+      "paintDirectlyOnWall": true,
+      "verifiedSummary": "Verified via Naver 2026-04 panos (4vEJupl, y9xG-LY, aOafYXY, zVk_OAa, GlHJWVi, rurD7dH, TyRGWF7, a-POnLZ, ybGfoSm) & shot 20: 302 east EVERVILL/HYUNJIN preserved, 301/303/305/306/307/308 upper mint/sky EVERVILL panels + lower crisp white dong numbers on 3F grey podium, 301/304 wood gable screen accents; iconic asymmetric curved-wing Phase 3 main gate with open truss + EVERVILL totem (EvervilleGates.luau).",
+      "mainEntrance": {
+        "gateName": "Everville3MainGate",
+        "anchorDongId": "vw-334-048492",
+        "roadName": "강남1길 (학교 남측)",
+        "roadSide": "north",
+        "style": "asymmetric_curved_wing_truss_portal_and_totem",
+        "text": "현진에버빌 3차",
+        "subText": "EVERVILL",
+        "gatePos": [
+          7.8,
+          114.5
+        ],
+        "gateYawDeg": 7.0,
+        "gateWidthM": 7.8,
+        "monumentPos": [
+          14.65,
+          113.66
+        ],
+        "monumentYawDeg": 7.0,
+        "stoneColour": [
+          184,
+          180,
+          174
+        ],
+        "textColour": [
+          38,
+          72,
+          60
+        ],
+        "verified": true,
+        "source": "Naver 2026-04 (4vEJuplKRc, y9xG-LYXEZ, aOafYXYB0b) + shot 20 + Landmarks/EvervilleGates.luau",
+        "date": "2026-03",
+        "note": "Real entrance shows stone pillars + horizontal arch beam with EVERVILL (built by nature ApartmentSite) plus dark rounded side-pillar sign 'EVERVILL' beside the driveway."
+      }
+    },
+    "hwaseong": {
+      "key": "hwaseong",
+      "brandText": "화성드림파크",
+      "shortMark": "드림파크",
+      "brandColour": [
+        74,
+        76,
+        80
+      ],
+      "dongColour": [
+        74,
+        76,
+        80
+      ],
+      "paintDirectlyOnWall": true,
+      "verifiedSummary": "Verified via Naver 2026-04 panos (9y0Ljhq, jYCAUbC, Xo4CkXK, 0JDdR6D, B92Jir0, Uk08CkL, 1k947hW, nn1dOA-, ATC9-OY, epDqHiv, VvRD-qA, naydO3b): warm pale pinkish-beige walls + crisp white stair towers (106동 2 cores [units=4], 101/102/103/105/107/108동 3 cores [units=6]), upper Dream Park + dong and lower dong on both east & west gables, ochre-gold unit-range lobby headers, car park exit wall + curved green shelter, east Gangnam8 split-face stone + white picket fence, pines & May-green cherry trees (DreamParkGate.luau).",
+      "mainEntrance": {
+        "gateName": "DreamParkMainGate",
+        "anchorDongId": "vw-081-016345",
+        "roadName": "강남1길 (학교 남측)",
+        "roadSide": "north",
+        "style": "open_entry_stone_namewall_white_fence_exit_wall",
+        "text": "화성드림파크",
+        "subText": "DREAM PARK",
+        "gatePos": [
+          171.8,
+          99.0
+        ],
+        "gateYawDeg": 6.7,
+        "gateWidthM": 7.8,
+        "monumentPos": [
+          178.65,
+          98.19
+        ],
+        "monumentYawDeg": 6.7,
+        "stoneColour": [
+          188,
+          174,
+          160
+        ],
+        "textColour": [
+          38,
+          62,
+          108
+        ],
+        "verified": true,
+        "source": "Naver 2026-04 (9y0LjhqMmT, jYCAUbCZqE, Xo4CkXKvM0, 1itg-Lu9QID, 4noeitrhWm) + Landmarks/DreamParkGate.luau",
+        "date": "2026-12-26"
+      }
+    }
+  },
+  "dongs": [
+    {
+      "id": "vw-222-014318",
+      "complexKey": "seokmi",
+      "dongNumber": "101",
+      "storeys": 13,
+      "approxWallHeightM": 38.35,
+      "position_m": {
+        "x": -44.6,
+        "z": -31.9
+      },
+      "rotationY": 7.3,
+      "brandWalls": [
+        {
+          "wall": "east",
+          "text": "석미한아름",
+          "yFrac": 0.84,
+          "letterHeightM": 2.6,
+          "textColour": [
+            46,
+            70,
+            58
+          ],
+          "direction": "horizontal",
+          "verified": true,
+          "heightM": 32.21
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "east",
+          "text": "101",
+          "yFrac": 0.92,
+          "letterHeightM": 3.6,
+          "textColour": [
+            46,
+            70,
+            58
+          ],
+          "align": "center",
+          "verified": true,
+          "heightM": 35.28
+        },
+        {
+          "wall": "south",
+          "text": "101",
+          "yFrac": 0.92,
+          "letterHeightM": 3.5,
+          "textColour": [
+            46,
+            70,
+            58
+          ],
+          "align": "right",
+          "verified": false,
+          "heightM": 35.28
+        }
+      ],
+      "motto": {
+        "wall": "east",
+        "text": "Wellbeing\nLife",
+        "yFrac": 0.72,
+        "letterHeightM": 2.1,
+        "textColour": [
+          46,
+          70,
+          58
+        ],
+        "direction": "horizontal",
+        "verified": true,
+        "heightM": 27.61
+      },
+      "mottoVerified": true,
+      "verified": true,
+      "source": "roadview_full_audit.json (Naver 2026-04 panos DlPs12G8z5Yxtle6UuL7Ug, DinCYGB6-nThfrMXe6v1VQ) + Kakao 2026-03 shots 13-18 + ref/apartment_real.png",
+      "date": "2026-04",
+      "licence": "visual observation only (no image baked)",
+      "confidence": "high",
+      "note": "East gable facing school carries '석미' mark / '석미한아름', dong '101' near top, and verified two-line English motto 'Wellbeing Life' painted directly on pastel gable band."
+    },
+    {
+      "id": "vw-220-047325",
+      "complexKey": "seokmi",
+      "dongNumber": "102",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": -50.5,
+        "z": 22.9
+      },
+      "rotationY": 5.8,
+      "brandWalls": [
+        {
+          "wall": "east",
+          "text": "석미한아름",
+          "yFrac": 0.84,
+          "letterHeightM": 2.6,
+          "textColour": [
+            64,
+            50,
+            58
+          ],
+          "direction": "horizontal",
+          "verified": true,
+          "heightM": 37.17
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "east",
+          "text": "102",
+          "yFrac": 0.92,
+          "letterHeightM": 3.6,
+          "textColour": [
+            64,
+            50,
+            58
+          ],
+          "align": "center",
+          "verified": true,
+          "heightM": 40.71
+        },
+        {
+          "wall": "south",
+          "text": "102",
+          "yFrac": 0.92,
+          "letterHeightM": 3.5,
+          "textColour": [
+            64,
+            50,
+            58
+          ],
+          "align": "right",
+          "verified": false,
+          "heightM": 40.71
+        }
+      ],
+      "motto": {
+        "wall": "east",
+        "text": "Beautiful\nPeople",
+        "yFrac": 0.72,
+        "letterHeightM": 2.1,
+        "textColour": [
+          64,
+          50,
+          58
+        ],
+        "direction": "horizontal",
+        "verified": true,
+        "heightM": 31.86
+      },
+      "mottoVerified": true,
+      "verified": true,
+      "source": "roadview_full_audit.json (Naver 2026-04 panos DlPs12G8z5Yxtle6UuL7Ug, DinCYGB6-nThfrMXe6v1VQ) + Kakao 2026-03 shots 13-18 + ref/apartment_real.png",
+      "date": "2026-04",
+      "licence": "visual observation only (no image baked)",
+      "confidence": "high",
+      "note": "East gable facing school carries '석미' mark / '석미한아름', dong '102' near top, and verified two-line English motto 'Beautiful People' painted directly on pastel gable band."
+    },
+    {
+      "id": "vw-223-047324",
+      "complexKey": "seokmi",
+      "dongNumber": "103",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": -44.5,
+        "z": 75.2
+      },
+      "rotationY": 6.1,
+      "brandWalls": [
+        {
+          "wall": "east",
+          "text": "석미한아름",
+          "yFrac": 0.84,
+          "letterHeightM": 2.6,
+          "textColour": [
+            46,
+            64,
+            82
+          ],
+          "direction": "horizontal",
+          "verified": true,
+          "heightM": 37.17
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "east",
+          "text": "103",
+          "yFrac": 0.92,
+          "letterHeightM": 3.6,
+          "textColour": [
+            46,
+            64,
+            82
+          ],
+          "align": "center",
+          "verified": true,
+          "heightM": 40.71
+        },
+        {
+          "wall": "south",
+          "text": "103",
+          "yFrac": 0.92,
+          "letterHeightM": 3.5,
+          "textColour": [
+            46,
+            64,
+            82
+          ],
+          "align": "right",
+          "verified": false,
+          "heightM": 40.71
+        }
+      ],
+      "motto": {
+        "wall": "east",
+        "text": "Heritage\nTown",
+        "yFrac": 0.72,
+        "letterHeightM": 2.1,
+        "textColour": [
+          46,
+          64,
+          82
+        ],
+        "direction": "horizontal",
+        "verified": true,
+        "heightM": 31.86
+      },
+      "mottoVerified": true,
+      "verified": true,
+      "source": "roadview_full_audit.json (Naver 2026-04 panos DlPs12G8z5Yxtle6UuL7Ug, DinCYGB6-nThfrMXe6v1VQ) + Kakao 2026-03 shots 13-18 + ref/apartment_real.png",
+      "date": "2026-04",
+      "licence": "visual observation only (no image baked)",
+      "confidence": "high",
+      "note": "East gable facing school carries '석미' mark / '석미한아름', dong '103' near top, and verified two-line English motto 'Heritage Town' painted directly on pastel gable band."
+    },
+    {
+      "id": "vw-215-015876",
+      "complexKey": "hyunjin1",
+      "dongNumber": "101",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": 38.9,
+        "z": -94.4
+      },
+      "rotationY": 6.6,
+      "brandWalls": [
+        {
+          "wall": "east",
+          "text": "현진에버빌",
+          "yFrac": 0.82,
+          "letterHeightM": 2.5,
+          "textColour": [
+            36,
+            78,
+            60
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.28
+        },
+        {
+          "wall": "west",
+          "text": "현진에버빌",
+          "yFrac": 0.82,
+          "letterHeightM": 2.5,
+          "textColour": [
+            36,
+            78,
+            60
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.28
+        },
+        {
+          "wall": "south",
+          "text": "현진에버빌",
+          "yFrac": 0.93,
+          "letterHeightM": 2.6,
+          "textColour": [
+            36,
+            78,
+            60
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "east",
+          "text": "101",
+          "yFrac": 0.91,
+          "letterHeightM": 3.5,
+          "textColour": [
+            36,
+            78,
+            60
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        },
+        {
+          "wall": "south",
+          "text": "101",
+          "yFrac": 0.93,
+          "letterHeightM": 3.6,
+          "textColour": [
+            36,
+            78,
+            60
+          ],
+          "align": "right",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "Kakao 2026-03 shots 14-18 (complex slabs visible, lettering unreadable at distance) + VWorldBlocks orientation",
+      "date": "2026-03",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "Road-facing gable (east, west) brand 2.5m and dong '101' 3.5m painted directly on wall; no motto."
+    },
+    {
+      "id": "vw-211-050523",
+      "complexKey": "hyunjin1",
+      "dongNumber": "102",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": -63.5,
+        "z": -95.1
+      },
+      "rotationY": 6.8,
+      "brandWalls": [
+        {
+          "wall": "east",
+          "text": "현진에버빌",
+          "yFrac": 0.82,
+          "letterHeightM": 2.5,
+          "textColour": [
+            36,
+            78,
+            60
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.28
+        },
+        {
+          "wall": "west",
+          "text": "현진에버빌",
+          "yFrac": 0.82,
+          "letterHeightM": 2.5,
+          "textColour": [
+            36,
+            78,
+            60
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.28
+        },
+        {
+          "wall": "south",
+          "text": "현진에버빌",
+          "yFrac": 0.93,
+          "letterHeightM": 2.6,
+          "textColour": [
+            36,
+            78,
+            60
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "east",
+          "text": "102",
+          "yFrac": 0.91,
+          "letterHeightM": 3.5,
+          "textColour": [
+            36,
+            78,
+            60
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        },
+        {
+          "wall": "south",
+          "text": "102",
+          "yFrac": 0.93,
+          "letterHeightM": 3.6,
+          "textColour": [
+            36,
+            78,
+            60
+          ],
+          "align": "right",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "Kakao 2026-03 shots 14-18 (complex slabs visible, lettering unreadable at distance) + VWorldBlocks orientation",
+      "date": "2026-03",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "Road-facing gable (east, west) brand 2.5m and dong '102' 3.5m painted directly on wall; no motto."
+    },
+    {
+      "id": "vw-216-049314",
+      "complexKey": "hyunjin1",
+      "dongNumber": "103",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": -68.0,
+        "z": -149.8
+      },
+      "rotationY": 6.1,
+      "brandWalls": [
+        {
+          "wall": "east",
+          "text": "현진에버빌",
+          "yFrac": 0.82,
+          "letterHeightM": 2.5,
+          "textColour": [
+            36,
+            78,
+            60
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.28
+        },
+        {
+          "wall": "west",
+          "text": "현진에버빌",
+          "yFrac": 0.82,
+          "letterHeightM": 2.5,
+          "textColour": [
+            36,
+            78,
+            60
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.28
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "east",
+          "text": "103",
+          "yFrac": 0.91,
+          "letterHeightM": 3.5,
+          "textColour": [
+            36,
+            78,
+            60
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "Kakao 2026-03 shots 14-18 (complex slabs visible, lettering unreadable at distance) + VWorldBlocks orientation",
+      "date": "2026-03",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "Road-facing gable (east, west) brand 2.5m and dong '103' 3.5m painted directly on wall; no motto."
+    },
+    {
+      "id": "vw-218-049319",
+      "complexKey": "hyunjin1",
+      "dongNumber": "104",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": 35.9,
+        "z": -149.5
+      },
+      "rotationY": 6.4,
+      "brandWalls": [
+        {
+          "wall": "east",
+          "text": "현진에버빌",
+          "yFrac": 0.82,
+          "letterHeightM": 2.5,
+          "textColour": [
+            36,
+            78,
+            60
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.28
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "east",
+          "text": "104",
+          "yFrac": 0.91,
+          "letterHeightM": 3.5,
+          "textColour": [
+            36,
+            78,
+            60
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "Kakao 2026-03 shots 14-18 (complex slabs visible, lettering unreadable at distance) + VWorldBlocks orientation",
+      "date": "2026-03",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "Road-facing gable (east) brand 2.5m and dong '104' 3.5m painted directly on wall; no motto."
+    },
+    {
+      "id": "vw-217-049316",
+      "complexKey": "hyunjin1",
+      "dongNumber": "105",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": 18.9,
+        "z": -202.5
+      },
+      "rotationY": 6.7,
+      "brandWalls": [
+        {
+          "wall": "east",
+          "text": "현진에버빌",
+          "yFrac": 0.82,
+          "letterHeightM": 2.5,
+          "textColour": [
+            36,
+            78,
+            60
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.28
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "east",
+          "text": "105",
+          "yFrac": 0.91,
+          "letterHeightM": 3.5,
+          "textColour": [
+            36,
+            78,
+            60
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "Kakao 2026-03 shots 14-18 (complex slabs visible, lettering unreadable at distance) + VWorldBlocks orientation",
+      "date": "2026-03",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "Road-facing gable (east) brand 2.5m and dong '105' 3.5m painted directly on wall; no motto."
+    },
+    {
+      "id": "vw-214-049317",
+      "complexKey": "hyunjin1",
+      "dongNumber": "106",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": 62.4,
+        "z": -233.8
+      },
+      "rotationY": -85.5,
+      "brandWalls": [
+        {
+          "wall": "south",
+          "text": "현진에버빌",
+          "yFrac": 0.82,
+          "letterHeightM": 2.5,
+          "textColour": [
+            36,
+            78,
+            60
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.28
+        },
+        {
+          "wall": "north",
+          "text": "현진에버빌",
+          "yFrac": 0.82,
+          "letterHeightM": 2.5,
+          "textColour": [
+            36,
+            78,
+            60
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.28
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "south",
+          "text": "106",
+          "yFrac": 0.91,
+          "letterHeightM": 3.5,
+          "textColour": [
+            36,
+            78,
+            60
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "Kakao 2026-03 shots 14-18 (complex slabs visible, lettering unreadable at distance) + VWorldBlocks orientation",
+      "date": "2026-03",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "Road-facing gable (south, north) brand 2.5m and dong '106' 3.5m painted directly on wall; no motto."
+    },
+    {
+      "id": "vw-228-015875",
+      "complexKey": "hyunjin2",
+      "dongNumber": "201",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": -152.7,
+        "z": -70.1
+      },
+      "rotationY": 6.8,
+      "brandWalls": [
+        {
+          "wall": "east",
+          "text": "현진에버빌",
+          "yFrac": 0.82,
+          "letterHeightM": 2.5,
+          "textColour": [
+            104,
+            66,
+            46
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.28
+        },
+        {
+          "wall": "south",
+          "text": "현진에버빌",
+          "yFrac": 0.93,
+          "letterHeightM": 2.5,
+          "textColour": [
+            104,
+            66,
+            46
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "east",
+          "text": "201",
+          "yFrac": 0.91,
+          "letterHeightM": 3.5,
+          "textColour": [
+            104,
+            66,
+            46
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "VWorldBlocks orientation (unseen in road view)",
+      "date": "2026-12-26",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "Unseen in road view; road-facing gable (east) carries 2.5m brand and 3.5m dong '201' directly on wall; no motto."
+    },
+    {
+      "id": "vw-229-047333",
+      "complexKey": "hyunjin2",
+      "dongNumber": "202",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": -216.3,
+        "z": -62.5
+      },
+      "rotationY": 6.5,
+      "brandWalls": [
+        {
+          "wall": "west",
+          "text": "현진에버빌",
+          "yFrac": 0.82,
+          "letterHeightM": 2.5,
+          "textColour": [
+            104,
+            66,
+            46
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.28
+        },
+        {
+          "wall": "south",
+          "text": "현진에버빌",
+          "yFrac": 0.93,
+          "letterHeightM": 2.5,
+          "textColour": [
+            104,
+            66,
+            46
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "west",
+          "text": "202",
+          "yFrac": 0.91,
+          "letterHeightM": 3.5,
+          "textColour": [
+            104,
+            66,
+            46
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "VWorldBlocks orientation (unseen in road view)",
+      "date": "2026-12-26",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "Unseen in road view; road-facing gable (west) carries 2.5m brand and 3.5m dong '202' directly on wall; no motto."
+    },
+    {
+      "id": "vw-227-047929",
+      "complexKey": "hyunjin2",
+      "dongNumber": "203",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": -209.1,
+        "z": -116.6
+      },
+      "rotationY": 5.7,
+      "brandWalls": [
+        {
+          "wall": "west",
+          "text": "현진에버빌",
+          "yFrac": 0.82,
+          "letterHeightM": 2.5,
+          "textColour": [
+            104,
+            66,
+            46
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.28
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "west",
+          "text": "203",
+          "yFrac": 0.91,
+          "letterHeightM": 3.5,
+          "textColour": [
+            104,
+            66,
+            46
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "VWorldBlocks orientation (unseen in road view)",
+      "date": "2026-12-26",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "Unseen in road view; road-facing gable (west) carries 2.5m brand and 3.5m dong '203' directly on wall; no motto."
+    },
+    {
+      "id": "vw-230-049310",
+      "complexKey": "hyunjin2",
+      "dongNumber": "204",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": -150.2,
+        "z": -142.6
+      },
+      "rotationY": 6.6,
+      "brandWalls": [
+        {
+          "wall": "east",
+          "text": "현진에버빌",
+          "yFrac": 0.82,
+          "letterHeightM": 2.5,
+          "textColour": [
+            104,
+            66,
+            46
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.28
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "east",
+          "text": "204",
+          "yFrac": 0.91,
+          "letterHeightM": 3.5,
+          "textColour": [
+            104,
+            66,
+            46
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "VWorldBlocks orientation (unseen in road view)",
+      "date": "2026-12-26",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "Unseen in road view; road-facing gable (east) carries 2.5m brand and 3.5m dong '204' directly on wall; no motto."
+    },
+    {
+      "id": "vw-332-015851",
+      "complexKey": "hyunjin3",
+      "dongNumber": "301",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": -27.8,
+        "z": 141.3
+      },
+      "rotationY": 7.3,
+      "brandWalls": [
+        {
+          "wall": "east",
+          "text": "현진에버빌",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.73
+        },
+        {
+          "wall": "west",
+          "text": "현진에버빌",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.73
+        },
+        {
+          "wall": "north",
+          "text": "현진에버빌",
+          "yFrac": 0.93,
+          "letterHeightM": 2.8,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "east",
+          "text": "301",
+          "yFrac": 0.91,
+          "letterHeightM": 3.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        },
+        {
+          "wall": "north",
+          "text": "301",
+          "yFrac": 0.93,
+          "letterHeightM": 3.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "align": "right",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "VWorldBlocks orientation + roadview_2026-12-16_pass1.md B34/B36/B40/B45",
+      "date": "2026-12-26",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "North face faces 강남1길; east gable faces main entrance. No motto."
+    },
+    {
+      "id": "vw-334-048492",
+      "complexKey": "hyunjin3",
+      "dongNumber": "302",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": 45.7,
+        "z": 132.4
+      },
+      "rotationY": 7.4,
+      "brandWalls": [
+        {
+          "wall": "west",
+          "text": "현진에버빌",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.73
+        },
+        {
+          "wall": "east",
+          "text": "현진에버빌",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.73
+        },
+        {
+          "wall": "north",
+          "text": "현진에버빌",
+          "yFrac": 0.93,
+          "letterHeightM": 2.8,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "west",
+          "text": "302",
+          "yFrac": 0.18,
+          "letterHeightM": 3.5,
+          "textColour": [
+            244,
+            242,
+            236
+          ],
+          "align": "center",
+          "verified": true,
+          "heightM": 7.96
+        },
+        {
+          "wall": "east",
+          "text": "302",
+          "yFrac": 0.91,
+          "letterHeightM": 3.8,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        },
+        {
+          "wall": "north",
+          "text": "302",
+          "yFrac": 0.93,
+          "letterHeightM": 3.8,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "align": "right",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "Kakao Road View 2026-03 shot 20 & ref/apartment_real.png middle panel (302동)",
+      "date": "2026-03",
+      "licence": "visual observation only (no image baked)",
+      "confidence": "high",
+      "note": "VERIFIED via Kakao 2026-03 shot 20 & ref/apartment_real.png: '302' painted directly on lower-mid west gable facing main gate; north face & east/west gables clearly visible in ref/owner_2150.png. No motto."
+    },
+    {
+      "id": "vw-331-048494",
+      "complexKey": "hyunjin3",
+      "dongNumber": "303",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": -21.8,
+        "z": 194.0
+      },
+      "rotationY": 6.5,
+      "brandWalls": [
+        {
+          "wall": "east",
+          "text": "현진에버빌",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.73
+        },
+        {
+          "wall": "west",
+          "text": "현진에버빌",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.73
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "east",
+          "text": "303",
+          "yFrac": 0.91,
+          "letterHeightM": 3.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "VWorldBlocks orientation + roadview_2026-12-16_pass1.md B34/B36/B40/B45",
+      "date": "2026-12-26",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "West row facing west road and central spine. No motto."
+    },
+    {
+      "id": "vw-336-048493",
+      "complexKey": "hyunjin3",
+      "dongNumber": "304",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": 50.4,
+        "z": 185.4
+      },
+      "rotationY": 7.6,
+      "brandWalls": [
+        {
+          "wall": "west",
+          "text": "현진에버빌",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.73
+        },
+        {
+          "wall": "east",
+          "text": "현진에버빌",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.73
+        },
+        {
+          "wall": "north",
+          "text": "현진에버빌",
+          "yFrac": 0.93,
+          "letterHeightM": 2.8,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "west",
+          "text": "304",
+          "yFrac": 0.91,
+          "letterHeightM": 3.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        },
+        {
+          "wall": "north",
+          "text": "304",
+          "yFrac": 0.93,
+          "letterHeightM": 3.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "align": "right",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "VWorldBlocks orientation + roadview_2026-12-16_pass1.md B34/B36/B40/B45",
+      "date": "2026-12-26",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "East row facing central walkway & green field (visible in ref/owner_2150.png). No motto."
+    },
+    {
+      "id": "vw-330-049306",
+      "complexKey": "hyunjin3",
+      "dongNumber": "305",
+      "storeys": 14,
+      "approxWallHeightM": 41.3,
+      "position_m": {
+        "x": -12.8,
+        "z": 245.0
+      },
+      "rotationY": 6.7,
+      "brandWalls": [
+        {
+          "wall": "east",
+          "text": "현진에버빌",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 34.28
+        },
+        {
+          "wall": "west",
+          "text": "현진에버빌",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 34.28
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "east",
+          "text": "305",
+          "yFrac": 0.91,
+          "letterHeightM": 3.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 37.58
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "VWorldBlocks orientation + roadview_2026-12-16_pass1.md B34/B36/B40/B45",
+      "date": "2026-12-26",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "West row mid-south block. No motto."
+    },
+    {
+      "id": "vw-329-049304",
+      "complexKey": "hyunjin3",
+      "dongNumber": "306",
+      "storeys": 14,
+      "approxWallHeightM": 41.3,
+      "position_m": {
+        "x": 56.7,
+        "z": 237.4
+      },
+      "rotationY": 6.8,
+      "brandWalls": [
+        {
+          "wall": "west",
+          "text": "현진에버빌",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 34.28
+        },
+        {
+          "wall": "east",
+          "text": "현진에버빌",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 34.28
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "west",
+          "text": "306",
+          "yFrac": 0.91,
+          "letterHeightM": 3.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 37.58
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "VWorldBlocks orientation + roadview_2026-12-16_pass1.md B34/B36/B40/B45",
+      "date": "2026-12-26",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "East row facing green walkway (visible in ref/owner_2150.png). No motto."
+    },
+    {
+      "id": "vw-326-049305",
+      "complexKey": "hyunjin3",
+      "dongNumber": "307",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": -11.3,
+        "z": 291.4
+      },
+      "rotationY": 7.5,
+      "brandWalls": [
+        {
+          "wall": "west",
+          "text": "현진에버빌",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.73
+        },
+        {
+          "wall": "south",
+          "text": "현진에버빌",
+          "yFrac": 0.93,
+          "letterHeightM": 2.8,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "west",
+          "text": "307",
+          "yFrac": 0.91,
+          "letterHeightM": 3.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        },
+        {
+          "wall": "south",
+          "text": "307",
+          "yFrac": 0.93,
+          "letterHeightM": 3.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "align": "right",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "VWorldBlocks orientation + roadview_2026-12-16_pass1.md B34/B36/B40/B45",
+      "date": "2026-12-26",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "South-west corner block facing 정하로. No motto."
+    },
+    {
+      "id": "vw-335-050506",
+      "complexKey": "hyunjin3",
+      "dongNumber": "308",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": 57.1,
+        "z": 281.9
+      },
+      "rotationY": 7.4,
+      "brandWalls": [
+        {
+          "wall": "east",
+          "text": "현진에버빌",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.73
+        },
+        {
+          "wall": "south",
+          "text": "현진에버빌",
+          "yFrac": 0.93,
+          "letterHeightM": 2.8,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "east",
+          "text": "308",
+          "yFrac": 0.91,
+          "letterHeightM": 3.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        },
+        {
+          "wall": "south",
+          "text": "308",
+          "yFrac": 0.93,
+          "letterHeightM": 3.6,
+          "textColour": [
+            40,
+            76,
+            64
+          ],
+          "align": "right",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "VWorldBlocks orientation + roadview_2026-12-16_pass1.md B34/B36/B40/B45",
+      "date": "2026-12-26",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "South-east corner block facing 정하로. No motto."
+    },
+    {
+      "id": "vw-081-016345",
+      "complexKey": "hwaseong",
+      "dongNumber": "105",
+      "storeys": 12,
+      "approxWallHeightM": 35.4,
+      "position_m": {
+        "x": 212.4,
+        "z": 109.8
+      },
+      "rotationY": 6.6,
+      "brandWalls": [
+        {
+          "wall": "west",
+          "text": "화성드림파크",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 29.38
+        },
+        {
+          "wall": "east",
+          "text": "화성드림파크",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 29.38
+        },
+        {
+          "wall": "north",
+          "text": "화성드림파크",
+          "yFrac": 0.93,
+          "letterHeightM": 2.9,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "direction": "horizontal",
+          "verified": true,
+          "heightM": 32.92
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "west",
+          "text": "105",
+          "yFrac": 0.91,
+          "letterHeightM": 3.8,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "align": "center",
+          "verified": true,
+          "heightM": 32.21
+        },
+        {
+          "wall": "north",
+          "text": "105",
+          "yFrac": 0.93,
+          "letterHeightM": 3.8,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "align": "left",
+          "verified": true,
+          "heightM": 32.92
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "Kakao Road View 2026-03 roadview_2026-12-16_pass1.md B54 ('105동 드림파크')",
+      "date": "2026-03",
+      "licence": "visual observation only (no image baked)",
+      "confidence": "high",
+      "note": "VERIFIED via Kakao 2026-03 pass1 B54: '드림파크' on upper roof parapet & '105' clearly visible facing 강남1길 / SouthLane and in ref/owner_2150.png. No motto.",
+      "units": 6,
+      "stairCores": 3
+    },
+    {
+      "id": "vw-080-049904",
+      "complexKey": "hwaseong",
+      "dongNumber": "106",
+      "storeys": 13,
+      "approxWallHeightM": 38.35,
+      "position_m": {
+        "x": 218.0,
+        "z": 158.1
+      },
+      "rotationY": 6.7,
+      "brandWalls": [
+        {
+          "wall": "west",
+          "text": "화성드림파크",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 31.83
+        },
+        {
+          "wall": "east",
+          "text": "화성드림파크",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 31.83
+        },
+        {
+          "wall": "north",
+          "text": "화성드림파크",
+          "yFrac": 0.93,
+          "letterHeightM": 2.8,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 35.67
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "west",
+          "text": "106",
+          "yFrac": 0.91,
+          "letterHeightM": 3.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 34.9
+        },
+        {
+          "wall": "north",
+          "text": "106",
+          "yFrac": 0.93,
+          "letterHeightM": 3.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "align": "left",
+          "verified": false,
+          "heightM": 35.67
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "VWorldBlocks orientation + ref/owner_2150.png sightlines",
+      "date": "2026-12-26",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "Naver 2026-04 (9y0LjhqMmT:172, B92Jir0Rub:172): confirmed 2 stair towers (2-106-1, 4-106-3).",
+      "units": 4,
+      "stairCores": 2
+    },
+    {
+      "id": "vw-076-048495",
+      "complexKey": "hwaseong",
+      "dongNumber": "107",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": 220.9,
+        "z": 211.6
+      },
+      "rotationY": 6.3,
+      "brandWalls": [
+        {
+          "wall": "east",
+          "text": "화성드림파크",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.73
+        },
+        {
+          "wall": "west",
+          "text": "화성드림파크",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.73
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "east",
+          "text": "107",
+          "yFrac": 0.91,
+          "letterHeightM": 3.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "VWorldBlocks orientation + ref/owner_2150.png sightlines",
+      "date": "2026-12-26",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "East row facing 강남8길. No motto.",
+      "units": 6,
+      "stairCores": 3
+    },
+    {
+      "id": "vw-077-046918",
+      "complexKey": "hwaseong",
+      "dongNumber": "108",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": 223.2,
+        "z": 266.6
+      },
+      "rotationY": 6.7,
+      "brandWalls": [
+        {
+          "wall": "east",
+          "text": "화성드림파크",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.73
+        },
+        {
+          "wall": "south",
+          "text": "화성드림파크",
+          "yFrac": 0.93,
+          "letterHeightM": 2.8,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "east",
+          "text": "108",
+          "yFrac": 0.91,
+          "letterHeightM": 3.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        },
+        {
+          "wall": "south",
+          "text": "108",
+          "yFrac": 0.93,
+          "letterHeightM": 3.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "align": "left",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "VWorldBlocks orientation + ref/owner_2150.png sightlines",
+      "date": "2026-12-26",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "South-east corner facing 강남8길 & 정하로. No motto.",
+      "units": 6,
+      "stairCores": 3
+    },
+    {
+      "id": "vw-072-046530",
+      "complexKey": "hwaseong",
+      "dongNumber": "103",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": 143.8,
+        "z": 163.9
+      },
+      "rotationY": 7.3,
+      "brandWalls": [
+        {
+          "wall": "west",
+          "text": "화성드림파크",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.73
+        },
+        {
+          "wall": "east",
+          "text": "화성드림파크",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.73
+        },
+        {
+          "wall": "north",
+          "text": "화성드림파크",
+          "yFrac": 0.93,
+          "letterHeightM": 2.8,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "west",
+          "text": "103",
+          "yFrac": 0.91,
+          "letterHeightM": 3.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        },
+        {
+          "wall": "north",
+          "text": "103",
+          "yFrac": 0.93,
+          "letterHeightM": 3.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "align": "left",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "VWorldBlocks orientation + ref/owner_2150.png sightlines",
+      "date": "2026-12-26",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "West row front block facing green field & 강남1길 (prominent north face in ref/owner_2150.png). No motto.",
+      "units": 6,
+      "stairCores": 3
+    },
+    {
+      "id": "vw-075-048496",
+      "complexKey": "hwaseong",
+      "dongNumber": "102",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": 137.9,
+        "z": 220.2
+      },
+      "rotationY": 6.7,
+      "brandWalls": [
+        {
+          "wall": "west",
+          "text": "화성드림파크",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.73
+        },
+        {
+          "wall": "east",
+          "text": "화성드림파크",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.73
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "west",
+          "text": "102",
+          "yFrac": 0.91,
+          "letterHeightM": 3.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "VWorldBlocks orientation + ref/owner_2150.png sightlines",
+      "date": "2026-12-26",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "West row mid block facing park & central spine (visible in ref/owner_2150.png). No motto.",
+      "units": 6,
+      "stairCores": 3
+    },
+    {
+      "id": "vw-079-046919",
+      "complexKey": "hwaseong",
+      "dongNumber": "101",
+      "storeys": 15,
+      "approxWallHeightM": 44.25,
+      "position_m": {
+        "x": 143.8,
+        "z": 275.7
+      },
+      "rotationY": 6.7,
+      "brandWalls": [
+        {
+          "wall": "west",
+          "text": "화성드림파크",
+          "yFrac": 0.83,
+          "letterHeightM": 2.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 36.73
+        },
+        {
+          "wall": "south",
+          "text": "화성드림파크",
+          "yFrac": 0.93,
+          "letterHeightM": 2.8,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "direction": "horizontal",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "dongNumberMarks": [
+        {
+          "wall": "west",
+          "text": "101",
+          "yFrac": 0.91,
+          "letterHeightM": 3.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "align": "center",
+          "verified": false,
+          "heightM": 40.27
+        },
+        {
+          "wall": "south",
+          "text": "101",
+          "yFrac": 0.93,
+          "letterHeightM": 3.6,
+          "textColour": [
+            38,
+            62,
+            108
+          ],
+          "align": "left",
+          "verified": false,
+          "heightM": 41.15
+        }
+      ],
+      "motto": null,
+      "mottoVerified": false,
+      "verified": true,
+      "source": "VWorldBlocks orientation + ref/owner_2150.png sightlines",
+      "date": "2026-12-26",
+      "licence": "VWorld footprint/orientation — unverified signage placement",
+      "confidence": "low",
+      "note": "South-west corner block facing 정하로. No motto.",
+      "units": 6,
+      "stairCores": 3
+    }
+  ]
+}

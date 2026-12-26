@@ -1,0 +1,145 @@
+{
+  "date": "2026-11-27",
+  "cycle": 1,
+  "note": "ci/verify.py 자기검증용 샘플: 전 항목 O, 회귀 0",
+  "waypoints": {
+    "wp-gate-front": {
+      "checklist": {
+        "정문 위치/폭": "O",
+        "교사동 층수": "O",
+        "창문 열 수": "O",
+        "담장 높이": "O"
+      },
+      "landmarks": { "정문": "O", "교사동": "O", "석미한아름": "O", "강남마루": "O" },
+      "regressions": [],
+      "score": "4/4 (100%)"
+    },
+    "wp-street-left": {
+      "checklist": {
+        "정문 기둥/현판": "O",
+        "배움터지킴이실/캐노피": "O",
+        "본관/서관 4층": "O",
+        "배경 아파트": "O"
+      },
+      "landmarks": { "지킴이실": "O", "캐노피": "O", "본관": "O", "아파트": "O" },
+      "regressions": [],
+      "score": "4/4 (100%)"
+    },
+    "wp-street-south": {
+      "checklist": {
+        "상가 층수": "O",
+        "간판 위치": "O",
+        "보도 폭": "O",
+        "황색 중앙선": "O"
+      },
+      "landmarks": { "정상태권도": "O", "간판": "O", "보도": "O" },
+      "regressions": [],
+      "score": "4/4 (100%)"
+    },
+    "wp-aerial": {
+      "checklist": { "대지 비율": "O", "운동장 방향": "O", "건물 배치": "O" },
+      "landmarks": { "운동장": "O", "교사동": "O", "대지": "O" },
+      "regressions": [],
+      "score": "3/3 (100%)"
+    },
+    "wp-shop-corner-interior": {
+      "checklist": {
+        "1층 실내 진입 가능": "O",
+        "계산대/진열 배치": "O",
+        "간판 내부 시야": "O",
+        "층고/천장 마감": "O"
+      },
+      "landmarks": { "강남1길 67": "O", "SK T 매장": "O", "계산대": "O" },
+      "regressions": [],
+      "score": "4/4 (100%)"
+    },
+    "wp-school-staff": {
+      "checklist": {
+        "교사동 4층 높이": "O",
+        "적벽돌/백색 띠": "O",
+        "층별 창 배열": "O",
+        "복도 출입문 위치": "O"
+      },
+      "landmarks": { "교사동": "O", "백색 띠": "O", "적벽돌": "O" },
+      "regressions": [],
+      "score": "4/4 (100%)"
+    },
+    "wp-school-field": {
+      "checklist": {
+        "운동장 크기/방향": "O",
+        "스탠드 위치": "O",
+        "모래/잔디 재질": "O",
+        "체육관 조망": "O"
+      },
+      "landmarks": { "운동장": "O", "스탠드": "O", "체육관": "O" },
+      "regressions": [],
+      "score": "4/4 (100%)"
+    },
+    "wp-apt-lobby": {
+      "checklist": {
+        "로비 출입문 위치": "O",
+        "관리동/경비실 조망": "O",
+        "층수(13층) 확인": "O",
+        "현관 캐노피": "O"
+      },
+      "landmarks": { "석미한아름 101동": "O", "로비": "O", "관리동": "O" },
+      "regressions": [],
+      "score": "4/4 (100%)"
+    },
+    "wp-apt-elevator": {
+      "checklist": {
+        "엘리베이터 샤프트 위치": "O",
+        "층간 복도": "O",
+        "동 배치(102동)": "O",
+        "15층 높이": "O"
+      },
+      "landmarks": { "석미한아름 102동": "O", "엘리베이터": "O", "복도": "O" },
+      "regressions": [],
+      "score": "4/4 (100%)"
+    },
+    "wp-jeongha-outer": {
+      "checklist": {
+        "외곽 지평선(로우폴리) 처리": "O",
+        "강남5길 연결": "O",
+        "아파트 단지 실루엣": "O",
+        "거리감(원경)": "O"
+      },
+      "landmarks": { "강남5길": "O", "아파트 단지": "O", "지평선": "O" },
+      "regressions": [],
+      "score": "4/4 (100%)"
+    },
+    "wp-gil7-corner": {
+      "checklist": {
+        "코너 2면 도로 접함": "O",
+        "건물번호판 '1'": "O",
+        "층수": "O",
+        "석재 외장": "O"
+      },
+      "landmarks": { "강남7길 1": "O", "코너 상가": "O", "건물번호판": "O" },
+      "regressions": [],
+      "score": "4/4 (100%)"
+    },
+    "wp-gil6-crosswalk": {
+      "checklist": {
+        "횡단보도 줄무늬": "O",
+        "어린이보호구역 표지": "O",
+        "차선(흰 점선)": "O",
+        "보도 연결": "O"
+      },
+      "landmarks": { "강남6길": "O", "횡단보도": "O", "어린이보호구역": "O" },
+      "regressions": [],
+      "score": "4/4 (100%)"
+    },
+    "wp-night-lights": {
+      "checklist": {
+        "가로등 NightLight 켜짐": "O",
+        "위층 창문 불(38%)": "O",
+        "간판 발광(Neon)": "O",
+        "번지지 않는 블룸": "O"
+      },
+      "landmarks": { "가로등": "O", "창문 불": "O", "간판 발광": "O" },
+      "regressions": [],
+      "score": "4/4 (100%)"
+    }
+  }
+}

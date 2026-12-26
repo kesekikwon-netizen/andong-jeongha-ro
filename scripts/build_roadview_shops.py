@@ -341,7 +341,7 @@ def load_zone6(by_name: dict[str, list[dict]]) -> dict[str, dict]:
         },
         "강남7길 17": {
             "sign": "리드인 독서논술학원",
-            "subSign": "READIN 독서테라피 · 010-3233-3147",
+            "subSign": "READIN 독서테라피 · 010-****-****",
             "verticalSign": "리드인\n독서논술",
             "floors": 3,
             "style": "gray_stucco",
@@ -349,7 +349,7 @@ def load_zone6(by_name: dict[str, list[dict]]) -> dict[str, dict]:
             "signColor": [242, 242, 245],
             "stoneFascia": True,
             "verified": True,
-            "note": "pano=AaP-NFN_DVoeuFoqwul6cw(8.0deg). 우측 기둥 도로명주소판 '17' 확인. 1층 백색 파시아 'READIN 독서테라피 리드인 독서논술학원 경북2지사 직영원 010.3233.3147' 확인.",
+            "note": "pano=AaP-NFN_DVoeuFoqwul6cw(8.0deg). 우측 기둥 도로명주소판 '17' 확인. 1층 백색 파시아 'READIN 독서테라피 리드인 독서논술학원 경북2지사 직영원 010-****-****' 확인.",
         },
         "강남7길 18": {
             "sign": "해오름 B",

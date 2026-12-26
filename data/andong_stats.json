@@ -1,0 +1,402 @@
+{
+ "bboxWgs84": [
+  128.712,
+  36.54,
+  128.748,
+  36.58
+ ],
+ "bboxLocal": {
+  "x": [
+   -1723,
+   1497
+  ],
+  "z": [
+   -3341,
+   1081
+  ]
+ },
+ "coreLocal": {
+  "x": [
+   -381,
+   513
+  ],
+  "z": [
+   -356,
+   418
+  ]
+ },
+ "buildings": {
+  "levels_vworld": 10671,
+  "kind_shophouse": 10456,
+  "small_skip": 1747,
+  "core_skip": 426,
+  "outside_bbox": 54,
+  "kind_apartment": 225,
+  "levels_estimated": 10,
+  "levels_estimate": 10
+ },
+ "roads": {
+  "len_pedestrian": 1239,
+  "paths": 98,
+  "len_residential": 63922,
+  "roads": 712,
+  "len_tertiary_link": 3316,
+  "len_tertiary": 41180,
+  "rail_abandoned": 34,
+  "len_service": 18835,
+  "len_living_street": 7252,
+  "len_unclassified": 2728,
+  "core_overlap": 39,
+  "len_track": 1791,
+  "len_path": 7945,
+  "len_footway": 1807,
+  "len_trunk": 5603,
+  "len_trunk_link": 1301,
+  "len_cycleway": 18936,
+  "len_primary_link": 130,
+  "len_steps": 221
+ },
+ "areas": {
+  "landuse_natural=wood": 40,
+  "water_polys": 4,
+  "water_m2": 1294740,
+  "landuse_amenity=college": 1,
+  "landuse_leisure=park": 14,
+  "landuse_amenity=hospital": 4,
+  "landuse_amenity=school": 17,
+  "landuse_leisure=pitch": 31,
+  "landuse_amenity=parking": 48,
+  "landuse_leisure=golf_course": 1,
+  "landuse_landuse=railway": 1,
+  "landuse_landuse=residential": 26,
+  "landuse_amenity=marketplace": 2,
+  "landuse_leisure=track": 1,
+  "landuse_natural=grassland": 4,
+  "landuse_landuse=farmland": 47,
+  "landuse_leisure=stadium": 1,
+  "landuse_landuse=religious": 2,
+  "landuse_natural=heath": 2,
+  "landuse_landuse=cemetery": 16,
+  "landuse_natural=scrub": 14,
+  "landuse_landuse=orchard": 1,
+  "landuse_landuse=grass": 1,
+  "waterway_river": 2,
+  "waterway_stream": 3
+ },
+ "landmarks": {
+  "key_found": 8,
+  "key_total": 8,
+  "bridges": 9,
+  "pois": 317,
+  "trees": 1,
+  "tree_rows": 1
+ },
+ "files": {
+  "Buildings/Angi.luau": 490379,
+  "Buildings/Anheung.luau": 223215,
+  "Buildings/Anmak.luau": 113771,
+  "Buildings/Beopheung.luau": 174697,
+  "Buildings/Beopsang.luau": 212584,
+  "Buildings/Bukmun.luau": 66245,
+  "Buildings/Cheolli.luau": 79035,
+  "Buildings/Daeseok.luau": 70870,
+  "Buildings/Dangbuk.luau": 299320,
+  "Buildings/Dongbu.luau": 56007,
+  "Buildings/Dongmun.luau": 65951,
+  "Buildings/Geumgok.luau": 238655,
+  "Buildings/Gwangseok.luau": 126150,
+  "Buildings/Hwaseong.luau": 124435,
+  "Buildings/Jeongha.luau": 218355,
+  "Buildings/Jeongsang.luau": 149018,
+  "Buildings/Mokseong.luau": 45807,
+  "Buildings/Myeongnyun.luau": 98840,
+  "Buildings/Nambu.luau": 50420,
+  "Buildings/Nammun.luau": 108568,
+  "Buildings/Okjeong.luau": 125137,
+  "Buildings/Okya.luau": 339066,
+  "Buildings/Pyeonghwa.luau": 507866,
+  "Buildings/Samsan.luau": 76498,
+  "Buildings/Sanga.luau": 11177,
+  "Buildings/Seobu.luau": 64021,
+  "Buildings/Sinan.luau": 238509,
+  "Buildings/Sinse.luau": 142317,
+  "Buildings/Susang.luau": 102072,
+  "Buildings/Taehwa.luau": 833355,
+  "Buildings/Unan.luau": 115116,
+  "Buildings/Unheung.luau": 183634,
+  "Buildings/Yongsang.luau": 412172,
+  "Buildings/Yulse.luau": 90430,
+  "Roads/Bridges.luau": 6132,
+  "Roads/CoreOverlap.luau": 9945,
+  "Roads/Downtown.luau": 43096,
+  "Roads/Gangnam.luau": 30258,
+  "Roads/Outer.luau": 82243,
+  "Roads/Wondoshim.luau": 32096,
+  "Roads/Paths.luau": 35011,
+  "Roads/Railways.luau": 6466,
+  "Landuse/Downtown.luau": 21672,
+  "Landuse/Gangnam.luau": 62320,
+  "Landuse/Outer.luau": 25965,
+  "Landuse/Wondoshim.luau": 11710,
+  "Water.luau": 5912,
+  "Landmarks.luau": 53879
+ },
+ "buildingChunks": [
+  {
+   "module": "Angi",
+   "dong": "안기동",
+   "district": "Outer",
+   "priority": 3,
+   "count": 819
+  },
+  {
+   "module": "Anheung",
+   "dong": "안흥동",
+   "district": "Downtown",
+   "priority": 2,
+   "count": 392
+  },
+  {
+   "module": "Anmak",
+   "dong": "안막동",
+   "district": "Outer",
+   "priority": 3,
+   "count": 194
+  },
+  {
+   "module": "Beopheung",
+   "dong": "법흥동",
+   "district": "Downtown",
+   "priority": 2,
+   "count": 299
+  },
+  {
+   "module": "Beopsang",
+   "dong": "법상동",
+   "district": "Wondoshim",
+   "priority": 1,
+   "count": 361
+  },
+  {
+   "module": "Bukmun",
+   "dong": "북문동",
+   "district": "Wondoshim",
+   "priority": 2,
+   "count": 116
+  },
+  {
+   "module": "Cheolli",
+   "dong": "천리동",
+   "district": "Downtown",
+   "priority": 2,
+   "count": 139
+  },
+  {
+   "module": "Daeseok",
+   "dong": "대석동",
+   "district": "Wondoshim",
+   "priority": 1,
+   "count": 121
+  },
+  {
+   "module": "Dangbuk",
+   "dong": "당북동",
+   "district": "Outer",
+   "priority": 3,
+   "count": 494
+  },
+  {
+   "module": "Dongbu",
+   "dong": "동부동",
+   "district": "Wondoshim",
+   "priority": 1,
+   "count": 93
+  },
+  {
+   "module": "Dongmun",
+   "dong": "동문동",
+   "district": "Wondoshim",
+   "priority": 2,
+   "count": 115
+  },
+  {
+   "module": "Geumgok",
+   "dong": "금곡동",
+   "district": "Outer",
+   "priority": 3,
+   "count": 400
+  },
+  {
+   "module": "Gwangseok",
+   "dong": "광석동",
+   "district": "Outer",
+   "priority": 3,
+   "count": 219
+  },
+  {
+   "module": "Hwaseong",
+   "dong": "화성동",
+   "district": "Downtown",
+   "priority": 2,
+   "count": 211
+  },
+  {
+   "module": "Jeongha",
+   "dong": "정하동",
+   "district": "Gangnam",
+   "priority": 1,
+   "count": 381
+  },
+  {
+   "module": "Jeongsang",
+   "dong": "정상동",
+   "district": "Gangnam",
+   "priority": 1,
+   "count": 268
+  },
+  {
+   "module": "Mokseong",
+   "dong": "목성동",
+   "district": "Wondoshim",
+   "priority": 1,
+   "count": 78
+  },
+  {
+   "module": "Myeongnyun",
+   "dong": "명륜동",
+   "district": "Downtown",
+   "priority": 2,
+   "count": 168
+  },
+  {
+   "module": "Nambu",
+   "dong": "남부동",
+   "district": "Wondoshim",
+   "priority": 1,
+   "count": 86
+  },
+  {
+   "module": "Nammun",
+   "dong": "남문동",
+   "district": "Wondoshim",
+   "priority": 1,
+   "count": 188
+  },
+  {
+   "module": "Okjeong",
+   "dong": "옥정동",
+   "district": "Downtown",
+   "priority": 2,
+   "count": 217
+  },
+  {
+   "module": "Okya",
+   "dong": "옥야동",
+   "district": "Downtown",
+   "priority": 1,
+   "count": 601
+  },
+  {
+   "module": "Pyeonghwa",
+   "dong": "평화동",
+   "district": "Outer",
+   "priority": 3,
+   "count": 860
+  },
+  {
+   "module": "Samsan",
+   "dong": "삼산동",
+   "district": "Wondoshim",
+   "priority": 1,
+   "count": 133
+  },
+  {
+   "module": "Sanga",
+   "dong": "상아동",
+   "district": "Gangnam",
+   "priority": 3,
+   "count": 19
+  },
+  {
+   "module": "Seobu",
+   "dong": "서부동",
+   "district": "Wondoshim",
+   "priority": 1,
+   "count": 106
+  },
+  {
+   "module": "Sinan",
+   "dong": "신안동",
+   "district": "Downtown",
+   "priority": 2,
+   "count": 416
+  },
+  {
+   "module": "Sinse",
+   "dong": "신세동",
+   "district": "Wondoshim",
+   "priority": 2,
+   "count": 248
+  },
+  {
+   "module": "Susang",
+   "dong": "수상동",
+   "district": "Gangnam",
+   "priority": 2,
+   "count": 183
+  },
+  {
+   "module": "Taehwa",
+   "dong": "태화동",
+   "district": "Outer",
+   "priority": 3,
+   "count": 1438
+  },
+  {
+   "module": "Unan",
+   "dong": "운안동",
+   "district": "Downtown",
+   "priority": 2,
+   "count": 186
+  },
+  {
+   "module": "Unheung",
+   "dong": "운흥동",
+   "district": "Wondoshim",
+   "priority": 1,
+   "count": 312
+  },
+  {
+   "module": "Yongsang",
+   "dong": "용상동",
+   "district": "Outer",
+   "priority": 3,
+   "count": 667
+  },
+  {
+   "module": "Yulse",
+   "dong": "율세동",
+   "district": "Downtown",
+   "priority": 2,
+   "count": 153
+  }
+ ],
+ "roadChunks": {
+  "Outer": 325,
+  "Downtown": 159,
+  "Wondoshim": 127,
+  "Bridges": 20,
+  "Gangnam": 81,
+  "CoreOverlap": 39
+ },
+ "landuseChunks": {
+  "Gangnam": 110,
+  "Outer": 67,
+  "Downtown": 58,
+  "Wondoshim": 39
+ },
+ "waterAreas": 4,
+ "waterLines": 5,
+ "paths": 98,
+ "rails": 34
+}

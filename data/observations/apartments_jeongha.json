@@ -1,0 +1,1677 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "All VWorld kind='apartment' buildings inside barrier (x -256..532, z -258..346, excl x<-105 & z>115)",
+  "totalBuildings": 34,
+  "verifiedCount": 23,
+  "unverifiedCount": 11,
+  "countsByComplex": {
+    "commercial_large": 3,
+    "hwaseong": 7,
+    "hyunjin1": 6,
+    "hyunjin2": 4,
+    "hyunjin3": 8,
+    "officetel": 2,
+    "school_high": 1,
+    "seokmi": 3
+  },
+  "complexProfiles": {
+    "seokmi": {
+      "brandText": "석미한아름",
+      "buildingType": "apartment",
+      "cladding": "dryvit + granite podium (2F)",
+      "bodyRGB": [
+        246,
+        244,
+        238
+      ],
+      "podiumRGB": [
+        196,
+        188,
+        176
+      ],
+      "podiumFloors": 2,
+      "accentRGB": [
+        158,
+        196,
+        178
+      ],
+      "secondaryAccentRGB": [
+        224,
+        174,
+        184
+      ],
+      "roofStyle": "gable_pediment",
+      "roofRGB": [
+        108,
+        118,
+        122
+      ],
+      "verified": true,
+      "source": "Kakao Road View 2026-03 shots 13/14/15/17 + data/roadview_full_audit.json + VWorldBlocks.luau",
+      "date": "2026-03",
+      "licence": "VWorld public open data / visual observation ledger (no images copied)",
+      "confidence": "high"
+    },
+    "hyunjin1": {
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "cladding": "dryvit + beige granite podium (3F)",
+      "bodyRGB": [
+        242,
+        240,
+        234
+      ],
+      "podiumRGB": [
+        204,
+        194,
+        178
+      ],
+      "podiumFloors": 3,
+      "accentRGB": [
+        134,
+        174,
+        152
+      ],
+      "secondaryAccentRGB": [
+        62,
+        110,
+        88
+      ],
+      "roofStyle": "pitched_slate",
+      "roofRGB": [
+        92,
+        112,
+        108
+      ],
+      "verified": true,
+      "source": "Kakao Road View 2026-03 shots 16/17/18 + roadview_2026-12-16_pass1.md B28 + VWorldBlocks.luau",
+      "date": "2026-03",
+      "licence": "VWorld public open data / visual observation ledger (no images copied)",
+      "confidence": "high"
+    },
+    "hyunjin2": {
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "cladding": "dryvit + warm granite podium (2F)",
+      "bodyRGB": [
+        246,
+        240,
+        230
+      ],
+      "podiumRGB": [
+        186,
+        170,
+        152
+      ],
+      "podiumFloors": 2,
+      "accentRGB": [
+        204,
+        156,
+        118
+      ],
+      "secondaryAccentRGB": [
+        132,
+        92,
+        68
+      ],
+      "roofStyle": "pitched_warm",
+      "roofRGB": [
+        98,
+        82,
+        74
+      ],
+      "verified": false,
+      "source": "VWorldBlocks.luau footprint/storeys verified; paint/roof inferred from Everville typology",
+      "date": "2026-12",
+      "licence": "VWorld public open data",
+      "confidence": "medium"
+    },
+    "hyunjin3": {
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "cladding": "dryvit + granite podium (3F)",
+      "bodyRGB": [
+        242,
+        242,
+        238
+      ],
+      "podiumRGB": [
+        180,
+        172,
+        160
+      ],
+      "podiumFloors": 3,
+      "accentRGB": [
+        94,
+        128,
+        114
+      ],
+      "secondaryAccentRGB": [
+        196,
+        178,
+        146
+      ],
+      "roofStyle": "stepped_crown",
+      "roofRGB": [
+        118,
+        124,
+        122
+      ],
+      "verified": true,
+      "source": "roadview_2026-12-16_pass1.md B34/B36/B40/B45 (2023-03 & 2026-03) + VWorldBlocks.luau",
+      "date": "2026-03",
+      "licence": "VWorld public open data / visual observation ledger (no images copied)",
+      "confidence": "high"
+    },
+    "hwaseong": {
+      "brandText": "화성드림파크",
+      "buildingType": "apartment",
+      "cladding": "dryvit + stone podium (3F)",
+      "bodyRGB": [
+        245,
+        240,
+        232
+      ],
+      "podiumRGB": [
+        184,
+        166,
+        150
+      ],
+      "podiumFloors": 3,
+      "accentRGB": [
+        196,
+        122,
+        86
+      ],
+      "secondaryAccentRGB": [
+        58,
+        86,
+        128
+      ],
+      "roofStyle": "pitched_warm",
+      "roofRGB": [
+        122,
+        74,
+        62
+      ],
+      "verified": true,
+      "source": "roadview_2026-12-16_pass1.md B54 (105동 드림파크, 2026-03) + VWorldBlocks.luau",
+      "date": "2026-03",
+      "licence": "VWorld public open data / visual observation ledger (no images copied)",
+      "confidence": "high"
+    },
+    "school_high": {
+      "brandText": "성희여자고등학교",
+      "buildingType": "school",
+      "cladding": "painted render + brick horizontal bands",
+      "bodyRGB": [
+        234,
+        224,
+        208
+      ],
+      "podiumRGB": [
+        174,
+        168,
+        160
+      ],
+      "podiumFloors": 1,
+      "accentRGB": [
+        178,
+        112,
+        86
+      ],
+      "secondaryAccentRGB": [
+        224,
+        218,
+        208
+      ],
+      "roofStyle": "flat_institutional",
+      "roofRGB": [
+        126,
+        128,
+        130
+      ],
+      "verified": false,
+      "source": "VWorldBlocks.luau footprint/5F verified; styled as school academic block (no apartment balconies)",
+      "date": "2026-12",
+      "licence": "VWorld public open data",
+      "confidence": "medium"
+    },
+    "commercial_large": {
+      "brandText": "",
+      "buildingType": "commercial",
+      "cladding": "granite panel + dark mullion glazing",
+      "bodyRGB": [
+        218,
+        216,
+        212
+      ],
+      "podiumRGB": [
+        124,
+        128,
+        134
+      ],
+      "podiumFloors": 1,
+      "accentRGB": [
+        84,
+        90,
+        98
+      ],
+      "secondaryAccentRGB": [
+        176,
+        180,
+        184
+      ],
+      "roofStyle": "flat_institutional",
+      "roofRGB": [
+        124,
+        128,
+        132
+      ],
+      "verified": false,
+      "source": "VWorldBlocks.luau footprint/floors verified; styled as commercial office building",
+      "date": "2026-12",
+      "licence": "VWorld public open data",
+      "confidence": "medium"
+    },
+    "officetel": {
+      "brandText": "힐스타",
+      "buildingType": "officetel",
+      "cladding": "granite/metal panel + dark sash glazing",
+      "bodyRGB": [
+        224,
+        222,
+        218
+      ],
+      "podiumRGB": [
+        112,
+        116,
+        122
+      ],
+      "podiumFloors": 2,
+      "accentRGB": [
+        82,
+        88,
+        96
+      ],
+      "secondaryAccentRGB": [
+        192,
+        184,
+        172
+      ],
+      "roofStyle": "stepped_crown",
+      "roofRGB": [
+        108,
+        112,
+        118
+      ],
+      "verified": false,
+      "source": "VWorldBlocks.luau footprint/floors verified; styled as urban officetel tower",
+      "date": "2026-12",
+      "licence": "VWorld public open data",
+      "confidence": "medium"
+    }
+  },
+  "buildings": [
+    {
+      "id": "vw-072-046530",
+      "vworldName": "화성드림파크",
+      "complexKey": "hwaseong",
+      "brandText": "화성드림파크",
+      "buildingType": "apartment",
+      "dongNumber": "103",
+      "position_m": {
+        "x": 143.8,
+        "z": 163.9
+      },
+      "footprint_m": {
+        "width": 60.4,
+        "depth": 14.0,
+        "rotationY": 7.3
+      },
+      "storeys": 15,
+      "unitsPerFloor": 4,
+      "stairCores": 2,
+      "cladding": "dryvit + stone podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "pitched_warm",
+      "gableThemeIdx": 1,
+      "estimatedParts": 353,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "roadview_2026-12-16_pass1.md B54 (105동 드림파크, 2026-03) + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-075-048496",
+      "vworldName": "화성드림파크",
+      "complexKey": "hwaseong",
+      "brandText": "화성드림파크",
+      "buildingType": "apartment",
+      "dongNumber": "102",
+      "position_m": {
+        "x": 137.9,
+        "z": 220.2
+      },
+      "footprint_m": {
+        "width": 72.6,
+        "depth": 16.4,
+        "rotationY": 6.7
+      },
+      "storeys": 15,
+      "unitsPerFloor": 5,
+      "stairCores": 3,
+      "cladding": "dryvit + stone podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "pitched_warm",
+      "gableThemeIdx": 1,
+      "estimatedParts": 432,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "roadview_2026-12-16_pass1.md B54 (105동 드림파크, 2026-03) + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-076-048495",
+      "vworldName": "화성드림파크",
+      "complexKey": "hwaseong",
+      "brandText": "화성드림파크",
+      "buildingType": "apartment",
+      "dongNumber": "107",
+      "position_m": {
+        "x": 220.9,
+        "z": 211.6
+      },
+      "footprint_m": {
+        "width": 64.4,
+        "depth": 14.0,
+        "rotationY": 6.3
+      },
+      "storeys": 15,
+      "unitsPerFloor": 5,
+      "stairCores": 3,
+      "cladding": "dryvit + stone podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "pitched_warm",
+      "gableThemeIdx": 1,
+      "estimatedParts": 432,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "roadview_2026-12-16_pass1.md B54 (105동 드림파크, 2026-03) + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-077-046918",
+      "vworldName": "화성드림파크",
+      "complexKey": "hwaseong",
+      "brandText": "화성드림파크",
+      "buildingType": "apartment",
+      "dongNumber": "108",
+      "position_m": {
+        "x": 223.2,
+        "z": 266.6
+      },
+      "footprint_m": {
+        "width": 72.9,
+        "depth": 15.9,
+        "rotationY": 6.7
+      },
+      "storeys": 15,
+      "unitsPerFloor": 5,
+      "stairCores": 3,
+      "cladding": "dryvit + stone podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "pitched_warm",
+      "gableThemeIdx": 1,
+      "estimatedParts": 432,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "roadview_2026-12-16_pass1.md B54 (105동 드림파크, 2026-03) + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-079-046919",
+      "vworldName": "화성드림파크",
+      "complexKey": "hwaseong",
+      "brandText": "화성드림파크",
+      "buildingType": "apartment",
+      "dongNumber": "101",
+      "position_m": {
+        "x": 143.8,
+        "z": 275.7
+      },
+      "footprint_m": {
+        "width": 73.5,
+        "depth": 16.3,
+        "rotationY": 6.7
+      },
+      "storeys": 15,
+      "unitsPerFloor": 5,
+      "stairCores": 3,
+      "cladding": "dryvit + stone podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "pitched_warm",
+      "gableThemeIdx": 1,
+      "estimatedParts": 432,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "roadview_2026-12-16_pass1.md B54 (105동 드림파크, 2026-03) + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-080-049904",
+      "vworldName": "화성드림파크",
+      "complexKey": "hwaseong",
+      "brandText": "화성드림파크",
+      "buildingType": "apartment",
+      "dongNumber": "106",
+      "position_m": {
+        "x": 218.0,
+        "z": 158.1
+      },
+      "footprint_m": {
+        "width": 62.0,
+        "depth": 13.9,
+        "rotationY": 6.7
+      },
+      "storeys": 13,
+      "unitsPerFloor": 4,
+      "stairCores": 2,
+      "cladding": "dryvit + stone podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "pitched_warm",
+      "gableThemeIdx": 1,
+      "estimatedParts": 313,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "roadview_2026-12-16_pass1.md B54 (105동 드림파크, 2026-03) + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-081-016345",
+      "vworldName": "화성드림파크",
+      "complexKey": "hwaseong",
+      "brandText": "화성드림파크",
+      "buildingType": "apartment",
+      "dongNumber": "105",
+      "position_m": {
+        "x": 212.4,
+        "z": 109.8
+      },
+      "footprint_m": {
+        "width": 61.8,
+        "depth": 13.9,
+        "rotationY": 6.6
+      },
+      "storeys": 12,
+      "unitsPerFloor": 4,
+      "stairCores": 2,
+      "cladding": "dryvit + stone podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "pitched_warm",
+      "gableThemeIdx": 1,
+      "estimatedParts": 294,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "roadview_2026-12-16_pass1.md B54 (105동 드림파크, 2026-03) + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-178-015327",
+      "vworldName": "강남5길 5",
+      "complexKey": "commercial_large",
+      "brandText": "",
+      "buildingType": "commercial",
+      "dongNumber": null,
+      "position_m": {
+        "x": 420.7,
+        "z": -85.7
+      },
+      "footprint_m": {
+        "width": 39.9,
+        "depth": 29.0,
+        "rotationY": 0.0
+      },
+      "storeys": 3,
+      "unitsPerFloor": 3,
+      "stairCores": 1,
+      "cladding": "granite panel + dark mullion glazing",
+      "podiumFloors": 1,
+      "roofStyle": "flat_institutional",
+      "gableThemeIdx": null,
+      "estimatedParts": 42,
+      "verified": false,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "VWorldBlocks.luau footprint/floors verified; styled as commercial office building",
+          "date": "2026-12",
+          "licence": "VWorld public open data",
+          "confidence": "medium"
+        }
+      }
+    },
+    {
+      "id": "vw-180-011406",
+      "vworldName": "남광빌딩",
+      "complexKey": "commercial_large",
+      "brandText": "",
+      "buildingType": "commercial",
+      "dongNumber": null,
+      "position_m": {
+        "x": 395.4,
+        "z": -135.7
+      },
+      "footprint_m": {
+        "width": 78.1,
+        "depth": 29.2,
+        "rotationY": 6.8
+      },
+      "storeys": 6,
+      "unitsPerFloor": 6,
+      "stairCores": 1,
+      "cladding": "granite panel + dark mullion glazing",
+      "podiumFloors": 1,
+      "roofStyle": "flat_institutional",
+      "gableThemeIdx": null,
+      "estimatedParts": 108,
+      "verified": false,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "VWorldBlocks.luau footprint/floors verified; styled as commercial office building",
+          "date": "2026-12",
+          "licence": "VWorld public open data",
+          "confidence": "medium"
+        }
+      }
+    },
+    {
+      "id": "vw-211-050523",
+      "vworldName": "현진에버빌",
+      "complexKey": "hyunjin1",
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "dongNumber": "102",
+      "position_m": {
+        "x": -63.5,
+        "z": -95.1
+      },
+      "footprint_m": {
+        "width": 68.8,
+        "depth": 13.0,
+        "rotationY": 6.8
+      },
+      "storeys": 15,
+      "unitsPerFloor": 5,
+      "stairCores": 3,
+      "cladding": "dryvit + beige granite podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "pitched_slate",
+      "gableThemeIdx": 1,
+      "estimatedParts": 432,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "Kakao Road View 2026-03 shots 16/17/18 + roadview_2026-12-16_pass1.md B28 + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-214-049317",
+      "vworldName": "현진에버빌",
+      "complexKey": "hyunjin1",
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "dongNumber": "106",
+      "position_m": {
+        "x": 62.4,
+        "z": -233.8
+      },
+      "footprint_m": {
+        "width": 39.7,
+        "depth": 12.5,
+        "rotationY": -85.5
+      },
+      "storeys": 15,
+      "unitsPerFloor": 3,
+      "stairCores": 2,
+      "cladding": "dryvit + beige granite podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "pitched_slate",
+      "gableThemeIdx": 1,
+      "estimatedParts": 293,
+      "verified": false,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "Kakao Road View 2026-03 shots 16/17/18 + roadview_2026-12-16_pass1.md B28 + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "medium"
+        }
+      }
+    },
+    {
+      "id": "vw-215-015876",
+      "vworldName": "현진에버빌",
+      "complexKey": "hyunjin1",
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "dongNumber": "101",
+      "position_m": {
+        "x": 38.9,
+        "z": -94.4
+      },
+      "footprint_m": {
+        "width": 96.1,
+        "depth": 13.6,
+        "rotationY": 6.6
+      },
+      "storeys": 15,
+      "unitsPerFloor": 6,
+      "stairCores": 3,
+      "cladding": "dryvit + beige granite podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "pitched_slate",
+      "gableThemeIdx": 1,
+      "estimatedParts": 492,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "Kakao Road View 2026-03 shots 16/17/18 + roadview_2026-12-16_pass1.md B28 + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-216-049314",
+      "vworldName": "현진에버빌",
+      "complexKey": "hyunjin1",
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "dongNumber": "103",
+      "position_m": {
+        "x": -68.0,
+        "z": -149.8
+      },
+      "footprint_m": {
+        "width": 71.9,
+        "depth": 12.7,
+        "rotationY": 6.1
+      },
+      "storeys": 15,
+      "unitsPerFloor": 5,
+      "stairCores": 3,
+      "cladding": "dryvit + beige granite podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "pitched_slate",
+      "gableThemeIdx": 1,
+      "estimatedParts": 432,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "Kakao Road View 2026-03 shots 16/17/18 + roadview_2026-12-16_pass1.md B28 + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-217-049316",
+      "vworldName": "현진에버빌",
+      "complexKey": "hyunjin1",
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "dongNumber": "105",
+      "position_m": {
+        "x": 18.9,
+        "z": -202.5
+      },
+      "footprint_m": {
+        "width": 81.5,
+        "depth": 13.7,
+        "rotationY": 6.7
+      },
+      "storeys": 15,
+      "unitsPerFloor": 6,
+      "stairCores": 3,
+      "cladding": "dryvit + beige granite podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "pitched_slate",
+      "gableThemeIdx": 1,
+      "estimatedParts": 492,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "Kakao Road View 2026-03 shots 16/17/18 + roadview_2026-12-16_pass1.md B28 + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-218-049319",
+      "vworldName": "현진에버빌",
+      "complexKey": "hyunjin1",
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "dongNumber": "104",
+      "position_m": {
+        "x": 35.9,
+        "z": -149.5
+      },
+      "footprint_m": {
+        "width": 89.4,
+        "depth": 13.2,
+        "rotationY": 6.4
+      },
+      "storeys": 15,
+      "unitsPerFloor": 6,
+      "stairCores": 3,
+      "cladding": "dryvit + beige granite podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "pitched_slate",
+      "gableThemeIdx": 1,
+      "estimatedParts": 492,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "Kakao Road View 2026-03 shots 16/17/18 + roadview_2026-12-16_pass1.md B28 + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-220-047325",
+      "vworldName": "석미한아름아파트 102동",
+      "complexKey": "seokmi",
+      "brandText": "석미한아름",
+      "buildingType": "apartment",
+      "dongNumber": "102",
+      "position_m": {
+        "x": -50.5,
+        "z": 22.9
+      },
+      "footprint_m": {
+        "width": 63.0,
+        "depth": 14.2,
+        "rotationY": 5.8
+      },
+      "storeys": 15,
+      "unitsPerFloor": 4,
+      "stairCores": 2,
+      "cladding": "dryvit + granite podium (2F)",
+      "podiumFloors": 2,
+      "roofStyle": "gable_pediment",
+      "gableThemeIdx": 2,
+      "estimatedParts": 353,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "Kakao Road View 2026-03 shots 13/14/15/17 + data/roadview_full_audit.json + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-222-014318",
+      "vworldName": "석미한아름아파트101동",
+      "complexKey": "seokmi",
+      "brandText": "석미한아름",
+      "buildingType": "apartment",
+      "dongNumber": "101",
+      "position_m": {
+        "x": -44.6,
+        "z": -31.9
+      },
+      "footprint_m": {
+        "width": 39.5,
+        "depth": 15.5,
+        "rotationY": 7.3
+      },
+      "storeys": 13,
+      "unitsPerFloor": 3,
+      "stairCores": 2,
+      "cladding": "dryvit + granite podium (2F)",
+      "podiumFloors": 2,
+      "roofStyle": "gable_pediment",
+      "gableThemeIdx": 1,
+      "estimatedParts": 261,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "Kakao Road View 2026-03 shots 13/14/15/17 + data/roadview_full_audit.json + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-223-047324",
+      "vworldName": "석미한아름아파트 103동",
+      "complexKey": "seokmi",
+      "brandText": "석미한아름",
+      "buildingType": "apartment",
+      "dongNumber": "103",
+      "position_m": {
+        "x": -44.5,
+        "z": 75.2
+      },
+      "footprint_m": {
+        "width": 62.6,
+        "depth": 14.4,
+        "rotationY": 6.1
+      },
+      "storeys": 15,
+      "unitsPerFloor": 4,
+      "stairCores": 2,
+      "cladding": "dryvit + granite podium (2F)",
+      "podiumFloors": 2,
+      "roofStyle": "gable_pediment",
+      "gableThemeIdx": 3,
+      "estimatedParts": 353,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "Kakao Road View 2026-03 shots 13/14/15/17 + data/roadview_full_audit.json + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-227-047929",
+      "vworldName": "현진에버빌2차",
+      "complexKey": "hyunjin2",
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "dongNumber": "203",
+      "position_m": {
+        "x": -209.1,
+        "z": -116.6
+      },
+      "footprint_m": {
+        "width": 61.2,
+        "depth": 15.3,
+        "rotationY": 5.7
+      },
+      "storeys": 15,
+      "unitsPerFloor": 4,
+      "stairCores": 2,
+      "cladding": "dryvit + warm granite podium (2F)",
+      "podiumFloors": 2,
+      "roofStyle": "pitched_warm",
+      "gableThemeIdx": 1,
+      "estimatedParts": 353,
+      "verified": false,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "VWorldBlocks.luau footprint/storeys verified; paint/roof inferred from Everville typology",
+          "date": "2026-12",
+          "licence": "VWorld public open data",
+          "confidence": "medium"
+        }
+      }
+    },
+    {
+      "id": "vw-228-015875",
+      "vworldName": "현진에버빌2차",
+      "complexKey": "hyunjin2",
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "dongNumber": "201",
+      "position_m": {
+        "x": -152.7,
+        "z": -70.1
+      },
+      "footprint_m": {
+        "width": 60.0,
+        "depth": 12.8,
+        "rotationY": 6.8
+      },
+      "storeys": 15,
+      "unitsPerFloor": 4,
+      "stairCores": 2,
+      "cladding": "dryvit + warm granite podium (2F)",
+      "podiumFloors": 2,
+      "roofStyle": "pitched_warm",
+      "gableThemeIdx": 1,
+      "estimatedParts": 353,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "VWorldBlocks.luau footprint/storeys verified; paint/roof inferred from Everville typology",
+          "date": "2026-12",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-229-047333",
+      "vworldName": "현진에버빌2차",
+      "complexKey": "hyunjin2",
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "dongNumber": "202",
+      "position_m": {
+        "x": -216.3,
+        "z": -62.5
+      },
+      "footprint_m": {
+        "width": 60.5,
+        "depth": 13.7,
+        "rotationY": 6.5
+      },
+      "storeys": 15,
+      "unitsPerFloor": 4,
+      "stairCores": 2,
+      "cladding": "dryvit + warm granite podium (2F)",
+      "podiumFloors": 2,
+      "roofStyle": "pitched_warm",
+      "gableThemeIdx": 1,
+      "estimatedParts": 353,
+      "verified": false,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "VWorldBlocks.luau footprint/storeys verified; paint/roof inferred from Everville typology",
+          "date": "2026-12",
+          "licence": "VWorld public open data",
+          "confidence": "medium"
+        }
+      }
+    },
+    {
+      "id": "vw-230-049310",
+      "vworldName": "현진에버빌2차",
+      "complexKey": "hyunjin2",
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "dongNumber": "204",
+      "position_m": {
+        "x": -150.2,
+        "z": -142.6
+      },
+      "footprint_m": {
+        "width": 60.6,
+        "depth": 14.0,
+        "rotationY": 6.6
+      },
+      "storeys": 15,
+      "unitsPerFloor": 4,
+      "stairCores": 2,
+      "cladding": "dryvit + warm granite podium (2F)",
+      "podiumFloors": 2,
+      "roofStyle": "pitched_warm",
+      "gableThemeIdx": 1,
+      "estimatedParts": 353,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "VWorldBlocks.luau footprint/storeys verified; paint/roof inferred from Everville typology",
+          "date": "2026-12",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-267-015328",
+      "vworldName": "성희여자고등학교",
+      "complexKey": "school_high",
+      "brandText": "성희여자고등학교",
+      "buildingType": "school",
+      "dongNumber": null,
+      "position_m": {
+        "x": -189.5,
+        "z": -194.7
+      },
+      "footprint_m": {
+        "width": 101.2,
+        "depth": 24.1,
+        "rotationY": 15.7
+      },
+      "storeys": 5,
+      "unitsPerFloor": 7,
+      "stairCores": 1,
+      "cladding": "painted render + brick horizontal bands",
+      "podiumFloors": 1,
+      "roofStyle": "flat_institutional",
+      "gableThemeIdx": null,
+      "estimatedParts": 102,
+      "verified": false,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "VWorldBlocks.luau footprint/5F verified; styled as school academic block (no apartment balconies)",
+          "date": "2026-12",
+          "licence": "VWorld public open data",
+          "confidence": "medium"
+        }
+      }
+    },
+    {
+      "id": "vw-288-000001",
+      "vworldName": "힐스타",
+      "complexKey": "officetel",
+      "brandText": "힐스타",
+      "buildingType": "officetel",
+      "dongNumber": null,
+      "position_m": {
+        "x": 414.3,
+        "z": -5.4
+      },
+      "footprint_m": {
+        "width": 20.3,
+        "depth": 12.9,
+        "rotationY": 71.5
+      },
+      "storeys": 10,
+      "unitsPerFloor": 2,
+      "stairCores": 1,
+      "cladding": "granite/metal panel + dark sash glazing",
+      "podiumFloors": 2,
+      "roofStyle": "stepped_crown",
+      "gableThemeIdx": null,
+      "estimatedParts": 92,
+      "verified": false,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "VWorldBlocks.luau footprint/floors verified; styled as urban officetel tower",
+          "date": "2026-12",
+          "licence": "VWorld public open data",
+          "confidence": "medium"
+        }
+      }
+    },
+    {
+      "id": "vw-310-004164",
+      "vworldName": "강남3길 39",
+      "complexKey": "commercial_large",
+      "brandText": "",
+      "buildingType": "commercial",
+      "dongNumber": null,
+      "position_m": {
+        "x": 301.8,
+        "z": -221.8
+      },
+      "footprint_m": {
+        "width": 41.8,
+        "depth": 33.4,
+        "rotationY": 6.5
+      },
+      "storeys": 2,
+      "unitsPerFloor": 3,
+      "stairCores": 1,
+      "cladding": "granite panel + dark mullion glazing",
+      "podiumFloors": 1,
+      "roofStyle": "flat_institutional",
+      "gableThemeIdx": null,
+      "estimatedParts": 32,
+      "verified": false,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "VWorldBlocks.luau footprint/floors verified; styled as commercial office building",
+          "date": "2026-12",
+          "licence": "VWorld public open data",
+          "confidence": "medium"
+        }
+      }
+    },
+    {
+      "id": "vw-326-049305",
+      "vworldName": "현진에버빌3차",
+      "complexKey": "hyunjin3",
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "dongNumber": "307",
+      "position_m": {
+        "x": -11.3,
+        "z": 291.4
+      },
+      "footprint_m": {
+        "width": 64.9,
+        "depth": 19.6,
+        "rotationY": 7.5
+      },
+      "storeys": 15,
+      "unitsPerFloor": 5,
+      "stairCores": 3,
+      "cladding": "dryvit + granite podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "stepped_crown",
+      "gableThemeIdx": 1,
+      "estimatedParts": 432,
+      "verified": false,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "roadview_2026-12-16_pass1.md B34/B36/B40/B45 (2023-03 & 2026-03) + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "medium"
+        }
+      }
+    },
+    {
+      "id": "vw-329-049304",
+      "vworldName": "현진에버빌3차",
+      "complexKey": "hyunjin3",
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "dongNumber": "306",
+      "position_m": {
+        "x": 56.7,
+        "z": 237.4
+      },
+      "footprint_m": {
+        "width": 43.3,
+        "depth": 16.5,
+        "rotationY": 6.8
+      },
+      "storeys": 14,
+      "unitsPerFloor": 3,
+      "stairCores": 2,
+      "cladding": "dryvit + granite podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "stepped_crown",
+      "gableThemeIdx": 1,
+      "estimatedParts": 278,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "roadview_2026-12-16_pass1.md B34/B36/B40/B45 (2023-03 & 2026-03) + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-330-049306",
+      "vworldName": "현진에버빌3차",
+      "complexKey": "hyunjin3",
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "dongNumber": "305",
+      "position_m": {
+        "x": -12.8,
+        "z": 245.0
+      },
+      "footprint_m": {
+        "width": 71.3,
+        "depth": 19.4,
+        "rotationY": 6.7
+      },
+      "storeys": 14,
+      "unitsPerFloor": 5,
+      "stairCores": 3,
+      "cladding": "dryvit + granite podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "stepped_crown",
+      "gableThemeIdx": 1,
+      "estimatedParts": 409,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "roadview_2026-12-16_pass1.md B34/B36/B40/B45 (2023-03 & 2026-03) + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-331-048494",
+      "vworldName": "현진에버빌3차",
+      "complexKey": "hyunjin3",
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "dongNumber": "303",
+      "position_m": {
+        "x": -21.8,
+        "z": 194.0
+      },
+      "footprint_m": {
+        "width": 63.8,
+        "depth": 13.5,
+        "rotationY": 6.5
+      },
+      "storeys": 15,
+      "unitsPerFloor": 5,
+      "stairCores": 3,
+      "cladding": "dryvit + granite podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "stepped_crown",
+      "gableThemeIdx": 1,
+      "estimatedParts": 432,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "roadview_2026-12-16_pass1.md B34/B36/B40/B45 (2023-03 & 2026-03) + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-332-015851",
+      "vworldName": "현진에버빌3차",
+      "complexKey": "hyunjin3",
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "dongNumber": "301",
+      "position_m": {
+        "x": -27.8,
+        "z": 141.3
+      },
+      "footprint_m": {
+        "width": 64.0,
+        "depth": 14.0,
+        "rotationY": 7.3
+      },
+      "storeys": 15,
+      "unitsPerFloor": 5,
+      "stairCores": 3,
+      "cladding": "dryvit + granite podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "stepped_crown",
+      "gableThemeIdx": 1,
+      "estimatedParts": 432,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "roadview_2026-12-16_pass1.md B34/B36/B40/B45 (2023-03 & 2026-03) + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-334-048492",
+      "vworldName": "현진에버빌3차",
+      "complexKey": "hyunjin3",
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "dongNumber": "302",
+      "position_m": {
+        "x": 45.7,
+        "z": 132.4
+      },
+      "footprint_m": {
+        "width": 47.8,
+        "depth": 13.0,
+        "rotationY": 7.4
+      },
+      "storeys": 15,
+      "unitsPerFloor": 3,
+      "stairCores": 2,
+      "cladding": "dryvit + granite podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "stepped_crown",
+      "gableThemeIdx": 1,
+      "estimatedParts": 293,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "roadview_2026-12-16_pass1.md B34/B36/B40/B45 (2023-03 & 2026-03) + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-335-050506",
+      "vworldName": "현진에버빌3차",
+      "complexKey": "hyunjin3",
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "dongNumber": "308",
+      "position_m": {
+        "x": 57.1,
+        "z": 281.9
+      },
+      "footprint_m": {
+        "width": 56.3,
+        "depth": 20.2,
+        "rotationY": 7.4
+      },
+      "storeys": 15,
+      "unitsPerFloor": 4,
+      "stairCores": 2,
+      "cladding": "dryvit + granite podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "stepped_crown",
+      "gableThemeIdx": 1,
+      "estimatedParts": 353,
+      "verified": false,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "roadview_2026-12-16_pass1.md B34/B36/B40/B45 (2023-03 & 2026-03) + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "medium"
+        }
+      }
+    },
+    {
+      "id": "vw-336-048493",
+      "vworldName": "현진에버빌3차",
+      "complexKey": "hyunjin3",
+      "brandText": "현진에버빌",
+      "buildingType": "apartment",
+      "dongNumber": "304",
+      "position_m": {
+        "x": 50.4,
+        "z": 185.4
+      },
+      "footprint_m": {
+        "width": 47.4,
+        "depth": 14.6,
+        "rotationY": 7.6
+      },
+      "storeys": 15,
+      "unitsPerFloor": 3,
+      "stairCores": 2,
+      "cladding": "dryvit + granite podium (3F)",
+      "podiumFloors": 3,
+      "roofStyle": "stepped_crown",
+      "gableThemeIdx": 1,
+      "estimatedParts": 293,
+      "verified": true,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "roadview_2026-12-16_pass1.md B34/B36/B40/B45 (2023-03 & 2026-03) + VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data / visual observation ledger (no images copied)",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "id": "vw-394-000001",
+      "vworldName": "강남2길 60-16",
+      "complexKey": "officetel",
+      "brandText": "힐스타",
+      "buildingType": "officetel",
+      "dongNumber": null,
+      "position_m": {
+        "x": 380.1,
+        "z": -178.6
+      },
+      "footprint_m": {
+        "width": 25.8,
+        "depth": 17.4,
+        "rotationY": -83.3
+      },
+      "storeys": 8,
+      "unitsPerFloor": 2,
+      "stairCores": 1,
+      "cladding": "granite/metal panel + dark sash glazing",
+      "podiumFloors": 2,
+      "roofStyle": "stepped_crown",
+      "gableThemeIdx": null,
+      "estimatedParts": 76,
+      "verified": false,
+      "provenance": {
+        "footprintAndStoreys": {
+          "source": "VWorldBlocks.luau",
+          "date": "2026-03",
+          "licence": "VWorld public open data",
+          "confidence": "high"
+        },
+        "facadeAndComplex": {
+          "source": "VWorldBlocks.luau footprint/floors verified; styled as urban officetel tower",
+          "date": "2026-12",
+          "licence": "VWorld public open data",
+          "confidence": "medium"
+        }
+      }
+    }
+  ]
+}

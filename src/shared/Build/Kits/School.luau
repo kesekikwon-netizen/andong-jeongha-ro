@@ -1,34 +1,48 @@
 --!strict
+--!native
 -- 학교 키트: ㄱ자 교사동(본관 북동+서관) / 병설유치원·체육관 / 운동장·스탠드 / 담장 / 서측 정문.
 -- 좌표계: 원점 = 정문 인근(36.549777, 128.731262), +X = 동, +Z = 남, -Z = 북. 단위 m.
 -- 실측 근거: VWorld 강남1길 78 폴리곤 6개 + gate_zoom19.png + 로드뷰(DinCYGB6-nThfrMXe6v1VQ).
 
 local Geometry = require(script.Parent.Parent.Geometry)
+local MeshTemplates = require(script.Parent.Parent.MeshTemplates)
+local KitCommon = require(script.Parent.KitCommon)
+local WindowKit = require(script.Parent.WindowKit)
 
 local School = {}
 
 local COLORS = {
 	concrete = Color3.fromRGB(214, 210, 199),
 	concreteDark = Color3.fromRGB(168, 165, 158),
-	window = Color3.fromRGB(108, 146, 168),
+	window = Color3.fromRGB(116, 140, 160),
+	classroomBack = Color3.fromRGB(130, 128, 120),
 	roof = Color3.fromRGB(106, 110, 116),
 	fenceBase = Color3.fromRGB(156, 154, 148),
-	fence = Color3.fromRGB(242, 242, 238),
+	fence = Color3.fromRGB(238, 240, 238),
 	fenceCap = Color3.fromRGB(58, 122, 74),
 	sand = Color3.fromRGB(204, 184, 148),
 	grass = Color3.fromRGB(88, 142, 78),
 	line = Color3.fromRGB(244, 244, 240),
 	gate = Color3.fromRGB(198, 202, 208),
-	gateStone = Color3.fromRGB(148, 146, 140),
+	-- 자바라 게이트 리브: 실제는 밝은 은회색이지만 Metal 반사로 흰색으로 뜨므로 한 톤 낮춘다
+	gateMetal = Color3.fromRGB(172, 176, 181),
+	-- 2026-12-26 verdict_facade_2 실측(카카오 16_school_gate_shop, 18_school_east_gate_daycare):
+	-- 정문 기둥은 적갈색 벽돌 조적(RGB 152,82,62) + 상단 밝은 회색 화강석 캡석(RGB 196,194,188)
+	gateBrick = Color3.fromRGB(152, 82, 62),
+	gateJoint = Color3.fromRGB(122, 68, 52),
+	gateCapStone = Color3.fromRGB(196, 194, 188),
 	signBg = Color3.fromRGB(24, 24, 26),
-	brick = Color3.fromRGB(154, 88, 72),
-	trimWhite = Color3.fromRGB(238, 236, 230),
+	-- 2026-12-26: 주간 로드뷰(14/15/16/17/18) 실측 깊은 테라코타 적벽돌 + 선명한 백색 띠
+	brick = Color3.fromRGB(178, 90, 64),
+	trimWhite = Color3.fromRGB(242, 240, 234),
 	canopyRoof = Color3.fromRGB(228, 124, 46),
 	canopyFrame = Color3.fromRGB(118, 56, 42),
 	shelterRoof = Color3.fromRGB(48, 88, 138),
 	guardBox = Color3.fromRGB(240, 214, 118),
 	guardGreen = Color3.fromRGB(38, 82, 54),
-	shadeGreen = Color3.fromRGB(64, 136, 86),
+	shadeTeal = Color3.fromRGB(98, 162, 152),
+	shadeYellow = Color3.fromRGB(214, 188, 102),
+	shadeMast = Color3.fromRGB(210, 214, 218),
 	tentBlue = Color3.fromRGB(44, 114, 198),
 	goalBlue = Color3.fromRGB(36, 88, 176),
 	kinderYellow = Color3.fromRGB(238, 192, 58),
@@ -51,13 +65,16 @@ type Building = {
 	name: string,
 	vertical: boolean?,
 	brickTrim: boolean?,
+	skipRoof: boolean?,
+	yOffset: number?,
 }
 
 local function buildBody(parent: Instance, b: Building, color: Color3, windowColor: Color3)
 	local height = b.floors * b.floorHeight
 	local isVert = b.vertical == true
+	local yOff = b.yOffset or 0
 
-	Geometry.box({
+	local bodyPart = Geometry.box({
 		name = b.name,
 		size = Vector3.new(b.width, height, b.depth),
 		position = Vector3.new(b.offsetX, height / 2, b.offsetZ),
@@ -65,23 +82,220 @@ local function buildBody(parent: Instance, b: Building, color: Color3, windowCol
 		parent = parent,
 		material = if b.brickTrim then Enum.Material.Brick else Enum.Material.Concrete,
 	})
+	bodyPart:SetAttribute("Cladding", if b.brickTrim then "brick_red" else "painted_concrete")
 
-	-- 층간 백색 수평 띠 (로드뷰 관측: 적벽돌 교사동의 백색 슬래브/창대 띠)
+	-- 층간 백색 수평 띠 (로드뷰 14/15/16/18 실측: 적벽돌 교사동·기둥 위를 연속 가로지르는 선명한 백색 창대·슬래브 띠)
 	if b.brickTrim then
 		for f = 1, b.floors do
-			local bandY = (f - 1) * b.floorHeight + 0.85
-			Geometry.box({
+			local bandY = (f - 1) * b.floorHeight + 0.85 + yOff
+			local band = Geometry.box({
 				name = string.format("%s_band_%d", b.name, f),
-				size = Vector3.new(b.width + 0.14, 0.32, b.depth + 0.14),
+				size = Vector3.new(b.width + 0.34, 0.34, b.depth + 0.34),
 				position = Vector3.new(b.offsetX, bandY, b.offsetZ),
 				color = COLORS.trimWhite,
 				parent = parent,
 				material = Enum.Material.Concrete,
 			})
+			band:SetAttribute("Cladding", "painted_concrete")
 		end
 	end
 
-	if isVert then
+	-- 교사동 적벽돌 본관/서관: 한국 초등학교 정통 수평 리본 교실창 + 전층 벽돌/백색 수직 기둥
+	-- (기존 280창 × 16파트 = 4,480파트 → ~240파트로 대폭 절감, 짙은 네이비 유리 제거)
+	-- FacadeWinSchoolRibbon 단일 MeshPart 템플릿이 업로드되어 있으면 WindowKit 단일 메시로 자동 전환한다.
+	if b.brickTrim and b.floors >= 2 then
+		local hasMeshRibbon = MeshTemplates.has("FacadeWinSchoolRibbon")
+		if hasMeshRibbon then
+			local winStyle = {
+				wallColor = color,
+				wallMaterial = Enum.Material.Brick,
+				frameColor = COLORS.trimWhite,
+				glassColor = COLORS.window,
+				sillColor = COLORS.trimWhite,
+				weathering = 0.12,
+			}
+			local winSpec = {
+				width = 2.5,
+				height = 1.85,
+				type = "school",
+				mount = "surface" :: "surface",
+				cols = 3,
+				rows = 1,
+				recess = 0.14,
+				grille = false,
+			}
+			local sillH = 1.06
+			if isVert then
+				local usable = math.max(2.0, b.depth - (b.columns + 1) * 1.1)
+				for _, facing in { "west", "east" } do
+					local fx = if facing == "east"
+						then b.offsetX + b.width / 2
+						else b.offsetX - b.width / 2
+					local face = KitCommon.wallFrame(Vector3.new(fx, 0, b.offsetZ), facing, 0)
+					WindowKit.grid(parent, face, {
+						width = usable,
+						floors = b.floors,
+						floorHeight = b.floorHeight,
+						startFloor = 1,
+						columns = b.columns,
+						sillHeight = sillH,
+						window = winSpec,
+					}, winStyle, b.name .. "_" .. facing, "near", nil)
+				end
+			else
+				local usable = math.max(2.0, b.width - (b.columns + 1) * 1.1)
+				for _, facing in { "south", "north" } do
+					local fz = if facing == "south"
+						then b.offsetZ + b.depth / 2
+						else b.offsetZ - b.depth / 2
+					local face = KitCommon.wallFrame(Vector3.new(b.offsetX, 0, fz), facing, 0)
+					WindowKit.grid(parent, face, {
+						width = usable,
+						floors = b.floors,
+						floorHeight = b.floorHeight,
+						startFloor = 1,
+						columns = b.columns,
+						sillHeight = sillH,
+						window = winSpec,
+					}, winStyle, b.name .. "_" .. facing, "near", nil)
+				end
+			end
+		else
+			local winH = 1.82
+			local sillH = 1.04
+			local spanLen = if isVert
+				then math.max(2.0, b.depth - (b.columns + 1) * 1.1)
+				else math.max(2.0, b.width - (b.columns + 1) * 1.1)
+			local faces = if isVert then { "west", "east" } else { "south", "north" }
+			local pitch = spanLen / math.max(1, b.columns)
+			for _, facing in faces do
+				local sign = if facing == "south" or facing == "east" then 1 else -1
+				for f = 1, b.floors do
+					local wy = (f - 1) * b.floorHeight + sillH + winH / 2
+					local backTone = if f % 2 == 1
+						then COLORS.classroomBack
+						else Color3.fromRGB(94, 100, 106)
+					local frameSize = if isVert
+						then Vector3.new(0.08, winH + 0.14, spanLen + 0.14)
+						else Vector3.new(spanLen + 0.14, winH + 0.14, 0.08)
+					local backSize = if isVert
+						then Vector3.new(0.02, winH - 0.06, spanLen)
+						else Vector3.new(spanLen, winH - 0.06, 0.02)
+					local glassSize = if isVert
+						then Vector3.new(0.025, winH - 0.06, spanLen)
+						else Vector3.new(spanLen, winH - 0.06, 0.025)
+					local transomSize = if isVert
+						then Vector3.new(0.024, 0.065, spanLen)
+						else Vector3.new(spanLen, 0.065, 0.024)
+					local basePos = if isVert
+						then Vector3.new(b.offsetX + sign * (b.width / 2), wy, b.offsetZ)
+						else Vector3.new(b.offsetX, wy, b.offsetZ + sign * (b.depth / 2))
+					local norm = if isVert then Vector3.new(sign, 0, 0) else Vector3.new(0, 0, sign)
+					Geometry.box({
+						name = string.format("%s_WinFrame_%s_F%d", b.name, facing, f),
+						size = frameSize,
+						position = basePos + norm * 0.04,
+						color = COLORS.trimWhite,
+						parent = parent,
+						material = Enum.Material.SmoothPlastic,
+						castShadow = false,
+						canCollide = false,
+					})
+					Geometry.box({
+						name = string.format("%s_InteriorBacking_%s_F%d", b.name, facing, f),
+						size = backSize,
+						position = basePos + norm * 0.085,
+						color = backTone,
+						parent = parent,
+						material = Enum.Material.SmoothPlastic,
+						castShadow = false,
+						canCollide = false,
+					})
+					local gl = Geometry.box({
+						name = string.format("%s_WinGlass_%s_F%d", b.name, facing, f),
+						size = glassSize,
+						position = basePos + norm * 0.11,
+						color = COLORS.window,
+						parent = parent,
+						material = Enum.Material.Glass,
+						transparency = 0.34,
+						castShadow = false,
+						canCollide = false,
+					})
+					gl.Reflectance = 0.40
+					gl:SetAttribute("FacadeExact", true)
+					Geometry.box({
+						name = string.format("%s_WinTransom_%s_F%d", b.name, facing, f),
+						size = transomSize,
+						position = basePos + norm * 0.122 + Vector3.new(0, winH * 0.22, 0),
+						color = COLORS.trimWhite,
+						parent = parent,
+						material = Enum.Material.SmoothPlastic,
+						castShadow = false,
+						canCollide = false,
+					})
+				end
+				-- 전층 수직 적벽돌 기둥(전면 +0.150m: 트랜섬 +0.134m 보다 바깥, 백색 수평 띠 +0.170m 보다 안쪽)
+				local pierW = math.clamp(pitch * 0.24, 0.55, 1.15)
+				for c = 0, b.columns do
+					local offsetAlong = -spanLen / 2 + pitch * c
+					local pPos = if isVert
+						then Vector3.new(
+							b.offsetX + sign * (b.width / 2 + 0.075),
+							height / 2,
+							b.offsetZ + offsetAlong
+						)
+						else Vector3.new(
+							b.offsetX + offsetAlong,
+							height / 2,
+							b.offsetZ + sign * (b.depth / 2 + 0.075)
+						)
+					local pSize = if isVert
+						then Vector3.new(0.15, height - 0.1, pierW)
+						else Vector3.new(pierW, height - 0.1, 0.15)
+					local pier = Geometry.box({
+						name = string.format("%s_WinPier_%s_%d", b.name, facing, c),
+						size = pSize,
+						position = pPos,
+						color = color,
+						parent = parent,
+						material = Enum.Material.Brick,
+						castShadow = false,
+						canCollide = false,
+					})
+					pier:SetAttribute("Cladding", "brick_red")
+					-- 각 교실 베이 중앙 백색 수직 멀리언 (+0.122m 중심, 두께 0.024m → 트랜섬과 정렬해 2×2 창격자 형성)
+					if c < b.columns then
+						local midAlong = -spanLen / 2 + pitch * (c + 0.5)
+						local mPos = if isVert
+							then Vector3.new(
+								b.offsetX + sign * (b.width / 2 + 0.122),
+								height / 2,
+								b.offsetZ + midAlong
+							)
+							else Vector3.new(
+								b.offsetX + midAlong,
+								height / 2,
+								b.offsetZ + sign * (b.depth / 2 + 0.122)
+							)
+						local mSize = if isVert
+							then Vector3.new(0.024, height - 0.2, 0.08)
+							else Vector3.new(0.08, height - 0.2, 0.024)
+						Geometry.box({
+							name = string.format("%s_WinMullion_%s_%d", b.name, facing, c),
+							size = mSize,
+							position = mPos,
+							color = COLORS.trimWhite,
+							parent = parent,
+							material = Enum.Material.SmoothPlastic,
+							castShadow = false,
+							canCollide = false,
+						})
+					end
+				end
+			end
+		end
+	elseif isVert then
 		for _, facing in { "west", "east" } do
 			local fx = if facing == "east" then b.offsetX + b.width / 2 else b.offsetX - b.width / 2
 			Geometry.windowGrid(parent, {
@@ -123,46 +337,74 @@ local function buildBody(parent: Instance, b: Building, color: Color3, windowCol
 		end
 	end
 
-	-- 옥상 파라펫
-	local top = height
-	local parapet = 0.9
-	for _, edge in
-		{
-			{ size = Vector3.new(b.width, parapet, 0.3), off = Vector3.new(0, 0, b.depth / 2) },
-			{ size = Vector3.new(b.width, parapet, 0.3), off = Vector3.new(0, 0, -b.depth / 2) },
-			{ size = Vector3.new(0.3, parapet, b.depth), off = Vector3.new(b.width / 2, 0, 0) },
-			{ size = Vector3.new(0.3, parapet, b.depth), off = Vector3.new(-b.width / 2, 0, 0) },
-		}
-	do
+	-- 옥상 파라펫 + 상단 백색 두겁석(coping) (SouthAnnex 는 상부 체육관 증축이 덮으므로 skipRoof=true)
+	if not b.skipRoof then
+		local top = height
+		local parapet = 0.9
+		local pt = 0.3
+		for _, edge in
+			{
+				{
+					size = Vector3.new(b.width, parapet, pt),
+					off = Vector3.new(0, 0, b.depth / 2 - pt / 2),
+				},
+				{
+					size = Vector3.new(b.width, parapet, pt),
+					off = Vector3.new(0, 0, -b.depth / 2 + pt / 2),
+				},
+				{
+					size = Vector3.new(pt, parapet, math.max(0.5, b.depth - 2 * pt)),
+					off = Vector3.new(b.width / 2 - pt / 2, 0, 0),
+				},
+				{
+					size = Vector3.new(pt, parapet, math.max(0.5, b.depth - 2 * pt)),
+					off = Vector3.new(-b.width / 2 + pt / 2, 0, 0),
+				},
+			}
+		do
+			local pp = Geometry.box({
+				name = b.name .. "_parapet",
+				size = edge.size,
+				position = Vector3.new(b.offsetX, top + parapet / 2, b.offsetZ) + edge.off,
+				color = if b.brickTrim then color else COLORS.concreteDark,
+				parent = parent,
+				material = if b.brickTrim then Enum.Material.Brick else Enum.Material.Concrete,
+			})
+			pp:SetAttribute("Cladding", if b.brickTrim then "brick_red" else "painted_concrete")
+			if b.brickTrim then
+				local cap = Geometry.box({
+					name = b.name .. "_parapet_cap",
+					size = Vector3.new(edge.size.X + 0.08, 0.14, edge.size.Z + 0.08),
+					position = Vector3.new(b.offsetX, top + parapet + 0.07, b.offsetZ) + edge.off,
+					color = COLORS.trimWhite,
+					parent = parent,
+					material = Enum.Material.Concrete,
+				})
+				cap:SetAttribute("Cladding", "painted_concrete")
+			end
+		end
+
+		-- 옥상 바닥 마감
 		Geometry.box({
-			name = b.name .. "_parapet",
-			size = edge.size,
-			position = Vector3.new(b.offsetX, top + parapet / 2, b.offsetZ) + edge.off,
-			color = if b.brickTrim then COLORS.trimWhite else COLORS.concreteDark,
+			name = b.name .. "_roofcap",
+			size = Vector3.new(b.width - 0.04, 0.18, b.depth - 0.04),
+			position = Vector3.new(b.offsetX, top + 0.09 + yOff, b.offsetZ),
+			color = COLORS.roof,
 			parent = parent,
 			material = Enum.Material.Concrete,
 		})
-	end
 
-	-- 옥상 바닥 마감
-	Geometry.box({
-		name = b.name .. "_roofcap",
-		size = Vector3.new(b.width + 0.3, 0.18, b.depth + 0.3),
-		position = Vector3.new(b.offsetX, top + 0.09, b.offsetZ),
-		color = COLORS.roof,
-		parent = parent,
-		material = Enum.Material.Concrete,
-	})
-
-	if b.floors >= 2 then
-		Geometry.box({
-			name = b.name .. "_stairhouse",
-			size = Vector3.new(5.5, 2.6, 4.5),
-			position = Vector3.new(b.offsetX, top + 1.3, b.offsetZ),
-			color = COLORS.concreteDark,
-			parent = parent,
-			material = Enum.Material.Concrete,
-		})
+		if b.floors >= 2 then
+			local sh = Geometry.box({
+				name = b.name .. "_stairhouse",
+				size = Vector3.new(5.5, 2.6, 4.5),
+				position = Vector3.new(b.offsetX, top + 1.3, b.offsetZ),
+				color = COLORS.trimWhite,
+				parent = parent,
+				material = Enum.Material.Concrete,
+			})
+			sh:SetAttribute("Cladding", "painted_concrete")
+		end
 	end
 end
 
@@ -175,7 +417,7 @@ local function buildFence(
 	ox: number,
 	oz: number
 )
-	local baseH = 0.75
+	local baseH = 0.55
 	local fenceH = 1.15
 	local totalH = baseH + fenceH
 	local t = 0.25
@@ -205,34 +447,106 @@ local function buildFence(
 		{ size = Vector3.new(t, 1, site.depth), pos = Vector3.new(westX, 0, oz) },
 	}
 
-	for _, seg in segments do
-		-- 하부 석축/콘크리트 옹벽
+	for _, seg in ipairs(segments) do
+		local alongZ = seg.size.Z > seg.size.X
+		local length = if alongZ then seg.size.Z else seg.size.X
+
+		-- 하부 화강석/콘크리트 낮은 옹벽(0.55m) + 코핑 캡
 		Geometry.box({
 			name = "FenceBase",
 			size = Vector3.new(seg.size.X + 0.08, baseH, seg.size.Z + 0.08),
 			position = Vector3.new(seg.pos.X, baseH / 2, seg.pos.Z),
 			color = COLORS.fenceBase,
 			parent = parent,
-			material = Enum.Material.Concrete,
+			material = Enum.Material.Granite,
 		})
-		-- 상부 백색 펜스
+		Geometry.box({
+			name = "FenceBaseCap",
+			size = Vector3.new(seg.size.X + 0.14, 0.07, seg.size.Z + 0.14),
+			position = Vector3.new(seg.pos.X, baseH + 0.02, seg.pos.Z),
+			color = COLORS.concreteDark,
+			parent = parent,
+			material = Enum.Material.Concrete,
+			castShadow = false,
+			canCollide = false,
+		})
+
+		-- 전 구간 실제 로드뷰 기준 개방형 흰색 수직 스틸 피켓 펜스.
+		-- 기존 벽은 투명 충돌 프록시로 유지하고 보이는 레일/기둥/살대를 세운다.
 		Geometry.box({
 			name = "Fence",
 			size = Vector3.new(seg.size.X, fenceH, seg.size.Z),
 			position = Vector3.new(seg.pos.X, baseH + fenceH / 2, seg.pos.Z),
 			color = COLORS.fence,
+			transparency = 1,
 			parent = parent,
 			material = Enum.Material.SmoothPlastic,
+			castShadow = false,
 		})
-		-- 상단 녹색 캡
+		-- 가로 레일 2단
+		for _, railY in { baseH + 0.16, totalH - 0.18 } do
+			Geometry.box({
+				name = "FenceRail",
+				size = if alongZ
+					then Vector3.new(0.06, 0.06, length)
+					else Vector3.new(length, 0.06, 0.06),
+				position = Vector3.new(seg.pos.X, railY, seg.pos.Z),
+				color = COLORS.fence,
+				parent = parent,
+				material = Enum.Material.Metal,
+				castShadow = false,
+				canCollide = false,
+			})
+		end
+		-- 상단 얇은 녹색/흰색 포인트 캡
 		Geometry.box({
 			name = "FenceCap",
-			size = Vector3.new(seg.size.X + 0.06, 0.16, seg.size.Z + 0.06),
-			position = Vector3.new(seg.pos.X, totalH + 0.08, seg.pos.Z),
+			size = if alongZ
+				then Vector3.new(0.08, 0.06, length)
+				else Vector3.new(length, 0.06, 0.08),
+			position = Vector3.new(seg.pos.X, totalH + 0.03, seg.pos.Z),
 			color = COLORS.fenceCap,
 			parent = parent,
-			material = Enum.Material.SmoothPlastic,
+			material = Enum.Material.Metal,
+			castShadow = false,
+			canCollide = false,
 		})
+		-- 수직 주 기둥 (2.6m 간격)
+		local postCount = math.max(2, math.floor(length / 2.6) + 1)
+		for qi = 0, postCount - 1 do
+			local offset = -length / 2 + (length * qi) / (postCount - 1)
+			local px = if alongZ then seg.pos.X else seg.pos.X + offset
+			local pz = if alongZ then seg.pos.Z + offset else seg.pos.Z
+			Geometry.box({
+				name = "FencePost",
+				size = Vector3.new(0.09, fenceH + 0.04, 0.09),
+				position = Vector3.new(px, baseH + fenceH / 2 + 0.02, pz),
+				color = COLORS.fence,
+				parent = parent,
+				material = Enum.Material.Metal,
+				castShadow = false,
+				canCollide = false,
+			})
+		end
+		-- 수직 흰색 스틸 피켓 살대 (동측 정문 도로변 0.42m, 기타 3면 0.56m 로 파트 절감)
+		local isEastFront = alongZ and math.abs(seg.pos.X - eastX) < 0.5
+		local pitch = if isEastFront then 0.42 else 0.56
+		local count = math.max(1, math.floor(length / pitch))
+		for pi = 0, count - 1 do
+			local offset = -length / 2 + (pi + 0.5) * (length / count)
+			local px = if alongZ then seg.pos.X else seg.pos.X + offset
+			local pz = if alongZ then seg.pos.Z + offset else seg.pos.Z
+			Geometry.box({
+				name = "FencePicket",
+				size = Vector3.new(0.055, fenceH - 0.06, 0.055),
+				position = Vector3.new(px, baseH + (fenceH - 0.06) / 2, pz),
+				color = COLORS.fence,
+				parent = parent,
+				material = Enum.Material.Metal,
+				castShadow = false,
+				canCollide = false,
+			})
+		end
 	end
 end
 
@@ -253,31 +567,48 @@ local function buildEastGate(
 
 	for _, sz in { -1, 1 } do
 		local pz = gateZ + sz * (gateWidth / 2 + postZSize / 2)
-		Geometry.box({
+		local post = Geometry.box({
 			name = "GatePost",
 			size = Vector3.new(postXSize, postH, postZSize),
 			position = Vector3.new(gateX, postH / 2, pz),
-			color = COLORS.gateStone,
+			color = COLORS.gateBrick,
 			parent = parent,
-			material = Enum.Material.Slate,
+			material = Enum.Material.Brick,
 		})
-		-- 기둥 상단 몰딩 및 캡석
-		Geometry.box({
+		post:SetAttribute("Cladding", "brick_red")
+		-- 적갈색 벽돌 수평 줄눈 (4단) — 동측(+X) 노출면에 얇게 새긴다
+		for course = 1, 4 do
+			local jointY = (postH / 5) * course
+			Geometry.box({
+				name = "GatePostJoint",
+				size = Vector3.new(0.03, 0.04, postZSize - 0.06),
+				position = Vector3.new(gateX + postXSize / 2 + 0.005, jointY, pz),
+				color = COLORS.gateJoint,
+				parent = parent,
+				material = Enum.Material.Concrete,
+				castShadow = false,
+				canCollide = false,
+			})
+		end
+		-- 기둥 상단 밝은 회색 화강석 몰딩 및 캡석
+		local cornice = Geometry.box({
 			name = "GatePostCornice",
 			size = Vector3.new(postXSize + 0.12, 0.14, postZSize + 0.12),
 			position = Vector3.new(gateX, postH - 0.05, pz),
-			color = COLORS.concreteDark,
+			color = COLORS.gateCapStone,
 			parent = parent,
-			material = Enum.Material.Slate,
+			material = Enum.Material.Concrete,
 		})
-		Geometry.box({
+		cornice:SetAttribute("Cladding", "painted_concrete")
+		local cap = Geometry.box({
 			name = "GatePostCap",
 			size = Vector3.new(postXSize + 0.24, 0.22, postZSize + 0.24),
 			position = Vector3.new(gateX, postH + 0.11, pz),
-			color = COLORS.concreteDark,
+			color = COLORS.gateCapStone,
 			parent = parent,
-			material = Enum.Material.Slate,
+			material = Enum.Material.Concrete,
 		})
+		cap:SetAttribute("Cladding", "painted_concrete")
 	end
 
 	-- 우측(북측, sz=-1) 기둥 동측(+X) 정면: 검은 대리석 교명판 "안동강남초등학교\n병설유치원"
@@ -353,65 +684,7 @@ local function buildEastGate(
 		parent = parent,
 	})
 
-	-- 남측 교문 기둥 상단: 3.0m 높이 은색 금속 트러스 포스트 2기 및 경사 태양광 패널
-	local capTopY = postH + 0.22
-	local trussH = 3.0
-	local solarConfigs = {
-		{ idx = 1, dz = 0.62, height = 2.65 },
-		{ idx = 2, dz = -0.15, height = trussH },
-	}
-	for _, sc in solarConfigs do
-		local tz = leftPostZ + sc.dz
-		local th = sc.height
-		Geometry.box({
-			name = string.format("SolarTruss_%d", sc.idx),
-			size = Vector3.new(0.24, th, 0.32),
-			position = Vector3.new(gateX, capTopY + th / 2, tz),
-			color = COLORS.silverMetal,
-			parent = parent,
-			material = Enum.Material.Metal,
-			transparency = 0.25,
-		})
-		for _, rdz in { -0.12, 0.12 } do
-			Geometry.box({
-				name = string.format("SolarTrussRail_%d", sc.idx),
-				size = Vector3.new(0.07, th, 0.07),
-				position = Vector3.new(gateX, capTopY + th / 2, tz + rdz),
-				color = COLORS.silverMetal,
-				parent = parent,
-				material = Enum.Material.Metal,
-			})
-		end
-		for rung = 1, 5 do
-			local ry = capTopY + (rung - 0.5) * (th / 5)
-			Geometry.box({
-				name = string.format("SolarTrussRung_%d_%d", sc.idx, rung),
-				size = Vector3.new(0.12, 0.05, 0.30),
-				position = Vector3.new(gateX, ry, tz),
-				color = COLORS.silverMetal,
-				parent = parent,
-				material = Enum.Material.Metal,
-			})
-		end
-		local panel = Geometry.box({
-			name = string.format("SolarPanel_%d", sc.idx),
-			size = Vector3.new(0.95, 0.08, 1.05),
-			position = Vector3.new(gateX, capTopY + th + 0.12, tz),
-			color = COLORS.solarDark,
-			parent = parent,
-			material = Enum.Material.Glass,
-		})
-		panel.CFrame = panel.CFrame * CFrame.Angles(math.rad(26), 0, math.rad(-18))
-	end
-	-- 좌측 태양광 트러스 하단 흑색 전광/센서 박스
-	Geometry.box({
-		name = "SolarDisplayBox",
-		size = Vector3.new(0.22, 0.85, 0.46),
-		position = Vector3.new(gateX + 0.18, capTopY + 0.65, leftPostZ + 0.92),
-		color = COLORS.signBg,
-		parent = parent,
-		material = Enum.Material.Metal,
-	})
+	-- 남측 교문 기둥 상단: verdict_facade_4 로 허공 부유 태양광 트러스·패널·흑색 박스 전면 제거
 
 	-- 남측 교문 기둥 바로 남쪽(leftPostZ + 2.4): 갈색 프레임 유리 게시판 (NoticeBoardFrame, NoticeBoardGlass, NoticeBoardRoof)
 	local nbX = gateX + 0.15
@@ -456,7 +729,7 @@ local function buildEastGate(
 		name = "GateBar",
 		size = Vector3.new(0.16, 1.32, gateWidth - 0.3),
 		position = Vector3.new(gateX, 0.72, gateZ),
-		color = COLORS.silverMetal,
+		color = COLORS.gateMetal,
 		parent = parent,
 		material = Enum.Material.Metal,
 		transparency = 0.45,
@@ -468,7 +741,7 @@ local function buildEastGate(
 			name = "GateRib",
 			size = Vector3.new(0.20, 1.48, 0.07),
 			position = Vector3.new(gateX, 0.78, rz),
-			color = COLORS.silverMetal,
+			color = COLORS.gateMetal,
 			parent = parent,
 			material = Enum.Material.Metal,
 		})
@@ -476,7 +749,7 @@ local function buildEastGate(
 			name = "GateArchCap",
 			size = Vector3.new(0.22, 0.20, 0.26),
 			position = Vector3.new(gateX, 1.56, rz),
-			color = COLORS.silverMetal,
+			color = COLORS.gateMetal,
 			parent = parent,
 			material = Enum.Material.Metal,
 			shape = Enum.PartType.Cylinder,
@@ -533,8 +806,8 @@ local function buildEastGate(
 		size = Vector3.new(2.55, 0.62, 0.14),
 		position = Vector3.new(guardX + 1.24, 2.34, guardZ),
 		text = "안동강남초등학교\n배움터 지킴이실",
-		textColor = Color3.fromRGB(246, 232, 128),
-		backgroundColor = COLORS.guardGreen,
+		textColor = Color3.fromRGB(28, 44, 32),
+		backgroundColor = Color3.fromRGB(232, 192, 58),
 		rotationY = 90,
 	})
 
@@ -678,18 +951,21 @@ local function buildNorthWingDetails(parent: Instance, main: Building)
 		brickTrim = true,
 	}, COLORS.brick, COLORS.window)
 
-	local eastW = 14.0
-	local eastD = main.depth + 2.4
+	-- 본관 동측 끝면(X = main.offsetX + main.width/2) 북측 계단실만 1.2m 돌출.
+	-- 남측은 본관(main)과 면을 맞춰 Landmarks/SchoolCampus 의 올리브그린+갈색기둥 동측 날개와 겹치지 않게 한다.
+	local eastW = 13.8
+	local eastD = main.depth + 1.2
 	buildBody(parent, {
 		name = "NorthWing_EastEndWing",
 		offsetX = main.offsetX + main.width / 2 - 7.0,
-		offsetZ = main.offsetZ,
+		offsetZ = main.offsetZ - 0.6,
 		width = eastW,
 		depth = eastD,
 		floors = main.floors,
 		floorHeight = main.floorHeight,
 		columns = 3,
 		brickTrim = true,
+		yOffset = -0.02,
 	}, COLORS.brick, COLORS.window)
 
 	local porchW = 9.2
@@ -757,16 +1033,18 @@ local function buildSouthAnnexDetails(parent: Instance, annex: Building)
 		material = Enum.Material.SmoothPlastic,
 	})
 	for i = -2, 2 do
-		Geometry.box({
+		local gymWin = Geometry.box({
 			name = string.format("SouthAnnexGymWindow_%d", i + 3),
 			size = Vector3.new(0.26, 2.6, 1.45),
 			position = Vector3.new(eastFaceX + 0.14, baseH + 0.8, annex.offsetZ - 1.5 + i * 2.0),
 			color = COLORS.window,
 			parent = parent,
 			material = Enum.Material.Glass,
-			transparency = 0.2,
+			transparency = 0.34,
 			canCollide = false,
 		})
+		gymWin.Reflectance = 0.50
+		gymWin:SetAttribute("FacadeExact", true)
 	end
 
 	-- 동측(+X) 상단 "강남마루" 현판 (rotationY = 90)
@@ -1035,41 +1313,84 @@ local function buildPlayground(
 		})
 	end
 
-	-- 남측 장대형 녹·백 교차 차양막 (SouthLongShadeCanopy, 19칸)
+	-- 남측 장대형 청록·겨자 곡면 차양막 + 은색 마스트·사선 버팀대 (네이버 거리뷰 yDqQ_Cx5cX·zn1ZhoKTfU 실측)
 	local southCanopyW = fw - 6.0
-	local southCanopyD = 4.2
+	local southCanopyD = 4.6
 	local southCanopyX = fx + 4.0
 	local southCanopyZ = fz + fd / 2 + 3.2
+	local springY = 3.05
 	Geometry.box({
 		name = "SouthLongShadeCanopy",
-		size = Vector3.new(southCanopyW, 0.2, southCanopyD),
-		position = Vector3.new(southCanopyX, 3.2, southCanopyZ),
-		color = COLORS.trimWhite,
+		size = Vector3.new(southCanopyW, 0.14, 0.24),
+		position = Vector3.new(southCanopyX, springY + 0.52, southCanopyZ),
+		color = COLORS.shadeMast,
 		parent = parent,
-		material = Enum.Material.Fabric,
+		material = Enum.Material.Metal,
+		canCollide = false,
 	})
-	local bays = 19
+	local bays = 14
 	local bayW = southCanopyW / bays
 	local startX = southCanopyX - southCanopyW / 2
 	for b = 1, bays do
 		local bx = startX + (b - 0.5) * bayW
+		local bayCol = if b % 3 == 0 then COLORS.shadeYellow else COLORS.shadeTeal
+		-- 3단 곡면 아치 막(북·중앙·남)
 		Geometry.box({
 			name = "SouthLongShadeCanopyBay",
-			size = Vector3.new(bayW - 0.08, 0.12, southCanopyD),
-			position = Vector3.new(bx, 3.32, southCanopyZ),
-			color = if b % 2 == 1 then COLORS.shadeGreen else COLORS.trimWhite,
+			size = Vector3.new(bayW - 0.1, 0.10, southCanopyD * 0.38),
+			position = Vector3.new(bx, springY + 0.56, southCanopyZ),
+			color = bayCol,
 			parent = parent,
 			material = Enum.Material.Fabric,
+			canCollide = false,
 		})
+		for _, sz in { -1, 1 } do
+			local slope = Geometry.box({
+				name = "SouthLongShadeCanopyBay",
+				size = Vector3.new(bayW - 0.1, 0.09, southCanopyD * 0.36),
+				position = Vector3.new(bx, springY + 0.30, southCanopyZ + sz * southCanopyD * 0.32),
+				color = bayCol,
+				parent = parent,
+				material = Enum.Material.Fabric,
+				canCollide = false,
+			})
+			slope.CFrame *= CFrame.Angles(math.rad(-sz * 22), 0, 0)
+		end
 		if b % 2 == 1 then
 			Geometry.box({
 				name = "SouthLongShadeCanopyPost",
-				size = Vector3.new(0.18, 3.2, 0.18),
-				position = Vector3.new(bx, 1.6, southCanopyZ + southCanopyD / 2 - 0.3),
-				color = COLORS.gate,
+				size = Vector3.new(0.16, springY, 0.16),
+				position = Vector3.new(bx, springY / 2, southCanopyZ + southCanopyD / 2 - 0.28),
+				color = COLORS.shadeMast,
 				parent = parent,
 				material = Enum.Material.Metal,
 			})
+		end
+	end
+	-- 지붕 위로 솟은 은색 강관 마스트 5기 + 양측 사선 인장 버팀대
+	for m = 0, 4 do
+		local mx = startX + 4.5 + m * ((southCanopyW - 9.0) / 4)
+		local mast = Geometry.box({
+			name = "SouthShadeMast",
+			size = Vector3.new(6.1, 0.24, 0.24),
+			position = Vector3.new(mx, 3.05, southCanopyZ),
+			color = COLORS.shadeMast,
+			parent = parent,
+			material = Enum.Material.Metal,
+			shape = Enum.PartType.Cylinder,
+		})
+		mast.CFrame = CFrame.new(mast.Position) * CFrame.Angles(0, 0, math.pi / 2)
+		for _, sx in { -1, 1 } do
+			local strut = Geometry.box({
+				name = "SouthShadeStrut",
+				size = Vector3.new(0.09, 3.3, 0.09),
+				position = Vector3.new(mx + sx * 1.15, springY + 1.48, southCanopyZ + 0.75),
+				color = COLORS.shadeMast,
+				parent = parent,
+				material = Enum.Material.Metal,
+				canCollide = false,
+			})
+			strut.CFrame *= CFrame.Angles(math.rad(-18), 0, math.rad(sx * 36))
 		end
 	end
 end
@@ -1135,6 +1456,7 @@ function School.build(record: any): Model
 			floorHeight = params.annex.floorHeight,
 			columns = params.annex.columns,
 			vertical = params.annex.vertical == true,
+			skipRoof = true,
 		}
 		buildBody(model, annexBuilding, COLORS.annexLight, COLORS.window)
 		buildSouthAnnexDetails(model, annexBuilding)
@@ -1173,9 +1495,54 @@ function School.build(record: any): Model
 	buildFence(model, params.site, gateZ, gateW + 5.6, siteCX, siteCZ)
 	buildEastGate(model, gateX, gateZ, gateW, mainBuilding)
 
+	-- 담장 안쪽 학교 소나무/활엽수 조경 (19_east_side_shops.jpg 실측)
+	if MeshTemplates.has("Tree_Pine") and MeshTemplates.has("Tree_Deciduous") then
+		local halfW = params.site.width / 2
+		local halfD = params.site.depth / 2
+		local southInsideZ = siteCZ + halfD - 2.4
+		local eastInsideX = siteCX + halfW - 2.4
+		local idx = 0
+		local tx = siteCX - halfW + 8
+		while tx <= siteCX + halfW - 8 do
+			idx += 1
+			local tmpl = if idx % 2 == 1 then "Tree_Pine" else "Tree_Deciduous"
+			MeshTemplates.place(tmpl, model, {
+				positionM = Vector3.new(tx, 0.0, southInsideZ),
+				targetHeightM = if tmpl == "Tree_Pine" then 6.8 else 7.2,
+				yawRad = idx * 1.1,
+				role = "SchoolYardTree",
+				partName = "SchoolYardTree",
+				canCollide = false,
+				castShadow = true,
+			})
+			tx += 12.5
+		end
+		local mainSouthZ = mainBuilding.offsetZ + mainBuilding.depth / 2
+		local tz = siteCZ - halfD + 12
+		while tz <= siteCZ + halfD - 10 do
+			-- 본관 벽면(관통 방지) 및 정문 개구부(동선 확보) 제외
+			if tz > mainSouthZ + 5.5 and math.abs(tz - gateZ) > gateW * 0.5 + 7.5 then
+				idx += 1
+				local tmpl = if idx % 2 == 0 then "Tree_Pine" else "Tree_Deciduous"
+				MeshTemplates.place(tmpl, model, {
+					positionM = Vector3.new(eastInsideX, 0.0, tz),
+					targetHeightM = if tmpl == "Tree_Pine" then 6.4 else 7.0,
+					yawRad = idx * 1.4,
+					role = "SchoolYardTree",
+					partName = "SchoolYardTree",
+					canCollide = false,
+					castShadow = true,
+				})
+			end
+			tz += 12.5
+		end
+	end
+
 	model:SetAttribute("blockId", record.id)
 	model:SetAttribute("verified", record.verified == true)
 	model:SetAttribute("source", record.source or "unknown")
+	-- 학교 외장은 적벽돌 파사드(ExteriorPbr 후처리가 읽는 스타일 힌트).
+	model:SetAttribute("style", "red_brick")
 
 	return model
 end

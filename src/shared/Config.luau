@@ -4,10 +4,11 @@
 local Config = {
 	Debug = true,
 
-	-- 플레이어 기본 능력치
-	StartingCoins = 0,
-	WalkSpeed = 16,
-	JumpPower = 50,
+	-- 플레이어 기본 능력치 (PlayerSchema.DEFAULT_COINS / Locomotion/Tuning 기준)
+	StartingCoins = 15000,
+	WalkSpeed = 4.82,
+	RunSpeed = 12.86,
+	JumpPower = 25.1,
 
 	-- 세션 규칙
 	MaxPlayersPerServer = 12,
@@ -16,6 +17,8 @@ local Config = {
 	-- 리모트 이름 (서버가 생성, 클라이언트가 대기)
 	RemoteFolderName = "Remotes",
 	GameEventName = "GameEvent",
+	CommerceRemoteName = "Commerce",
+	InteractionRemoteName = "Interaction",
 
 	-- ── 실측 스케일 ─────────────────────────────────────────
 	-- 로블록스 1 stud ≈ 0.28 m
@@ -32,6 +35,11 @@ local Config = {
 	BuildOnStart = true,
 	-- 생성된 지구를 담을 Workspace 하위 폴더 이름
 	DistrictFolderName = "District",
+
+	-- 낮·밤 순환: 실제 24분 = 하루(게임 1시간 = 실제 1분). 서버 시각으로 정해 모든 서버·플레이어가 같은 시각.
+	-- 테스트용으로 workspace 속성 ClockOverride(숫자, 시)를 넣으면 그 시각에 멈춘다.
+	DayLengthMinutes = 24,
+	DayStartHour = 9,
 }
 
 return table.freeze(Config)

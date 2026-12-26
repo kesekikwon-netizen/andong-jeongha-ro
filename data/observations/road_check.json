@@ -1,0 +1,7145 @@
+{
+  "meta": {
+    "date": "2026-12-26",
+    "barrier_bounds_m": {
+      "x_min": -256.0,
+      "x_step": -105.0,
+      "x_max": 532.0,
+      "z_min": -258.0,
+      "z_step": 115.0,
+      "z_max": 346.0
+    },
+    "targets": {
+      "centre_m": 0.5,
+      "width_m": 0.3,
+      "road_on_buildings": 0
+    },
+    "source_priority": "LP_PA_CBND_BUBUN (cadastral road parcel) primary; LT_C_UPISUQ151 (planned road) fallback",
+    "sources": [
+      {
+        "file": "data/observations/vworld_cadastral_core.json (LP_PA_CBND_BUBUN)",
+        "licence": "VWorld public API"
+      },
+      {
+        "file": "data/observations/vworld_cadastral_core.json (LT_C_UPISUQ151)",
+        "licence": "VWorld public API"
+      },
+      {
+        "file": "data/observations/roadview_2026-12-25_gangnamdong_nodes.json",
+        "licence": "Kakao RoadView public metadata"
+      },
+      {
+        "file": "data/observations/roadview_2026-12-16_pass1.md",
+        "licence": "Manual observation notes"
+      }
+    ]
+  },
+  "summary": {
+    "total_segments_in_barrier": 119,
+    "public_roads": 65,
+    "complex_internal_to_remove": 53,
+    "unverified_stubs_to_remove": 1,
+    "filtered_complex_and_stubs_total": 54,
+    "gate_connection_points_for_nature": 16,
+    "public_exceeding_target_centre_0.5m_or_width_0.3m": 0,
+    "public_exceeding_target_including_documented_exceptions": 4,
+    "road_on_buildings_hits": 0,
+    "unsettled_items": 16
+  },
+  "road_on_buildings": [],
+  "worst_public_roads": [],
+  "gate_connections_for_nature": [
+    {
+      "complex_road_id": "RoadNetwork:057",
+      "complex_name": "(unnamed complex way)",
+      "public_road_ids": [
+        "RoadNetwork:016"
+      ],
+      "gate_xz_m": [
+        -106.51,
+        52.82
+      ],
+      "owner_lane": "nature (Data/Sites)"
+    },
+    {
+      "complex_road_id": "RoadNetwork:058",
+      "complex_name": "(unnamed complex way)",
+      "public_road_ids": [
+        "Streets:SchoolWest"
+      ],
+      "gate_xz_m": [
+        -1.48,
+        89.02
+      ],
+      "owner_lane": "nature (Data/Sites)"
+    },
+    {
+      "complex_road_id": "RoadNetwork:068",
+      "complex_name": "(unnamed complex way)",
+      "public_road_ids": [
+        "Streets:SchoolNorth"
+      ],
+      "gate_xz_m": [
+        -76.71,
+        -54.32
+      ],
+      "owner_lane": "nature (Data/Sites)"
+    },
+    {
+      "complex_road_id": "RoadNetwork:072",
+      "complex_name": "(unnamed complex way)",
+      "public_road_ids": [
+        "Streets:SouthLane"
+      ],
+      "gate_xz_m": [
+        6.89,
+        109.05
+      ],
+      "owner_lane": "nature (Data/Sites)"
+    },
+    {
+      "complex_road_id": "RoadNetwork:073",
+      "complex_name": "(unnamed complex way)",
+      "public_road_ids": [
+        "StreetsJeongha:ConnectorWest"
+      ],
+      "gate_xz_m": [
+        264.5,
+        327.8
+      ],
+      "owner_lane": "nature (Data/Sites)"
+    },
+    {
+      "complex_road_id": "RoadNetwork:077",
+      "complex_name": "(unnamed complex way)",
+      "public_road_ids": [
+        "Streets:SouthLane"
+      ],
+      "gate_xz_m": [
+        170.22,
+        90.44
+      ],
+      "owner_lane": "nature (Data/Sites)"
+    },
+    {
+      "complex_road_id": "RoadNetwork:094",
+      "complex_name": "(unnamed complex way)",
+      "public_road_ids": [
+        "Streets:SouthLane"
+      ],
+      "gate_xz_m": [
+        176.36,
+        89.74
+      ],
+      "owner_lane": "nature (Data/Sites)"
+    },
+    {
+      "complex_road_id": "RoadNetwork:101",
+      "complex_name": "현진에버빌1차 남측통로",
+      "public_road_ids": [
+        "RoadNetwork:050"
+      ],
+      "gate_xz_m": [
+        -108.93,
+        -112.2
+      ],
+      "owner_lane": "nature (Data/Sites)"
+    },
+    {
+      "complex_road_id": "RoadNetwork:101",
+      "complex_name": "현진에버빌1차 남측통로",
+      "public_road_ids": [
+        "RoadNetwork:009",
+        "RoadNetwork:045"
+      ],
+      "gate_xz_m": [
+        100.59,
+        -133.1
+      ],
+      "owner_lane": "nature (Data/Sites)"
+    },
+    {
+      "complex_road_id": "RoadNetwork:103",
+      "complex_name": "현진에버빌1차 동북통로",
+      "public_road_ids": [
+        "RoadNetwork:009"
+      ],
+      "gate_xz_m": [
+        93.78,
+        -184.34
+      ],
+      "owner_lane": "nature (Data/Sites)"
+    },
+    {
+      "complex_road_id": "RoadNetwork:105",
+      "complex_name": "석미한아름 내부도로",
+      "public_road_ids": [
+        "Streets:SchoolWest"
+      ],
+      "gate_xz_m": [
+        -6.1,
+        47.6
+      ],
+      "owner_lane": "nature (Data/Sites)"
+    },
+    {
+      "complex_road_id": "RoadNetwork:105",
+      "complex_name": "석미한아름 내부도로",
+      "public_road_ids": [
+        "RoadNetwork:016"
+      ],
+      "gate_xz_m": [
+        -105.85,
+        57.9
+      ],
+      "owner_lane": "nature (Data/Sites)"
+    },
+    {
+      "complex_road_id": "RoadNetwork:106",
+      "complex_name": "석미한아름 중앙통로",
+      "public_road_ids": [
+        "Streets:SchoolWest"
+      ],
+      "gate_xz_m": [
+        -12.93,
+        -13.53
+      ],
+      "owner_lane": "nature (Data/Sites)"
+    },
+    {
+      "complex_road_id": "RoadNetwork:106",
+      "complex_name": "석미한아름 중앙통로",
+      "public_road_ids": [
+        "Streets:SchoolNorth"
+      ],
+      "gate_xz_m": [
+        -74.08,
+        -54.62
+      ],
+      "owner_lane": "nature (Data/Sites)"
+    },
+    {
+      "complex_road_id": "RoadNetwork:108",
+      "complex_name": "현진에버빌2차 북측통로",
+      "public_road_ids": [
+        "RoadNetwork:050"
+      ],
+      "gate_xz_m": [
+        -114.7,
+        -162.38
+      ],
+      "owner_lane": "nature (Data/Sites)"
+    },
+    {
+      "complex_road_id": "RoadNetwork:109",
+      "complex_name": "현진에버빌2차 서측연결",
+      "public_road_ids": [
+        "RoadNetwork:008"
+      ],
+      "gate_xz_m": [
+        -251.22,
+        -33.9
+      ],
+      "owner_lane": "nature (Data/Sites)"
+    }
+  ],
+  "unsettled": [
+    {
+      "id": "Streets:SchoolNorth",
+      "name": "SchoolNorth",
+      "reason": "school-main north perimeter fence sits at +10.60m south of centreline (cadastral parcel south edge +11.45m); per verdict_street_2 sidewalk narrowed 3.5m->3.1m (ROW 21.20m) for 0.00m fence clearance (carriageway 15.0m has +3.10m clearance, centre diff 0.14m)",
+      "signed_centre_offset_m": -0.14,
+      "fence_clearance_car_m": 3.1,
+      "fence_clearance_row_m": 0.0
+    },
+    {
+      "id": "StreetsJeongha:JeonghaConnectorS1",
+      "name": "JeonghaConnectorS1",
+      "reason": "no overlapping cadastral road parcel or planned road in vworld_cadastral_core.json"
+    },
+    {
+      "id": "StreetsJeongha:ConnectorWest",
+      "name": "ConnectorWest",
+      "reason": "no overlapping cadastral road parcel or planned road in vworld_cadastral_core.json"
+    },
+    {
+      "id": "StreetsJeongha:SouthwestLink",
+      "name": "SouthwestLink",
+      "reason": "no LP_PA_CBND_BUBUN '도' parcel in barrier; verified against LT_C_UPISUQ151 (Nonem)"
+    },
+    {
+      "id": "RoadNetwork:001",
+      "name": "강남9길",
+      "reason": "대로2류 landscaped boulevard parcel is 35.97m wide (20.0m 6-lane carriageway + 2x5.0m sidewalks = 30.0m built paved ROW + 5.97m central median/green verge buffer); do not widen asphalt or sidewalks across green verge",
+      "built_row_m": 30.0,
+      "verge_buffer_m": 5.97
+    },
+    {
+      "id": "RoadNetwork:003",
+      "name": "충효로",
+      "reason": "대로2류 boulevard parcel flares 30.05m->36.00m (median 33.09m) for bus-bay/turn-lane verge on east side while built paved ROW matches 충효로 south (002) at 20.0m carriageway + 2x5.0m sidewalks = 30.0m; centreline aligned within 0.5m",
+      "built_row_m": 30.0,
+      "verge_flare_range_m": [
+        30.05,
+        36.0
+      ]
+    },
+    {
+      "id": "RoadNetwork:013",
+      "name": "강남14길",
+      "reason": "13.0m skewed T-junction flare connecting 강남14길 (중로2류 775-1도) to 강남13길 (소로2류 775-2도); parcel width flares from 13.4m to 37.2m across the 13m transition"
+    },
+    {
+      "id": "RoadNetwork:018",
+      "name": "충효로",
+      "reason": "no LP_PA_CBND_BUBUN '도' parcel in barrier; verified against LT_C_UPISUQ151 (14.88m)"
+    },
+    {
+      "id": "RoadNetwork:026",
+      "name": "강남11길",
+      "reason": "29.9m connector from 강남11길 (소로2류) into 정하로 (대로2류) junction flare; no overlapping LP_PA_CBND_BUBUN '도' parcel in vworld_cadastral_core.json and LT_C_UPISUQ151 flares 8.5m->34.6m"
+    },
+    {
+      "id": "RoadNetwork:032",
+      "name": "강남4길",
+      "reason": "lanes/paint not covered by roadview nodes (nearest node 23.99m)"
+    },
+    {
+      "id": "RoadNetwork:042",
+      "name": "충효로",
+      "reason": "lanes/paint not covered by roadview nodes (nearest node 20.13m)"
+    },
+    {
+      "id": "RoadNetwork:043",
+      "name": "",
+      "reason": "lanes/paint not covered by roadview nodes (nearest node 22.39m)"
+    },
+    {
+      "id": "RoadNetwork:048",
+      "name": "강남8길",
+      "reason": "lanes/paint not covered by roadview nodes (nearest node 15.47m)"
+    },
+    {
+      "id": "RoadNetwork:050",
+      "name": "보행자도로",
+      "reason": "lanes/paint not covered by roadview nodes (nearest node 70.32m)"
+    },
+    {
+      "id": "RoadNetwork:052",
+      "name": "강남1길",
+      "reason": "lanes/paint not covered by roadview nodes (nearest node 72.83m)"
+    },
+    {
+      "id": "RoadNetwork:055",
+      "name": "보행자도로",
+      "reason": "lanes/paint not covered by roadview nodes (nearest node 23.71m)"
+    }
+  ],
+  "segments": [
+    {
+      "id": "Streets:SchoolEast",
+      "source": "Streets",
+      "name": "SchoolEast",
+      "verified_geometry": true,
+      "length_m": 178.0,
+      "carriageway_width_m": 9.0,
+      "sidewalk_each_m": 2.9,
+      "model_row_width_m": 14.8,
+      "lanes_est": 2,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": true,
+        "roadview_nearest_m": 3.14,
+        "roadview_verified": true
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.09,
+        "centre_signed_m": 0.09,
+        "centre_max_m": 0.19,
+        "row_width_m": 14.97,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.06,
+        "centre_signed_m": 0.06,
+        "centre_max_m": 0.16,
+        "row_width_m": 14.97,
+        "plan_classes": [
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.17,
+      "diff_to_planned_row_width_m": -0.17,
+      "endpoints": {
+        "start_xz_m": [
+          106.52,
+          -75.63
+        ],
+        "end_xz_m": [
+          126.68,
+          101.23
+        ],
+        "start_connects_public": [
+          "Streets:SchoolNorth",
+          "RoadNetwork:009"
+        ],
+        "end_connects_public": [
+          "Streets:SouthLane"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "Streets:SchoolNorth",
+      "source": "Streets",
+      "name": "SchoolNorth",
+      "verified_geometry": true,
+      "length_m": 351.2,
+      "carriageway_width_m": 15.0,
+      "sidewalk_each_m": 3.1,
+      "model_row_width_m": 21.2,
+      "lanes_est": 4,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": true,
+        "roadview_nearest_m": 3.65,
+        "roadview_verified": true
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.14,
+        "centre_signed_m": -0.08,
+        "centre_max_m": 1.09,
+        "row_width_m": 22.89,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.13,
+        "centre_signed_m": -0.02,
+        "centre_max_m": 1.03,
+        "row_width_m": 22.89,
+        "plan_classes": [
+          "중로1류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -1.69,
+      "diff_to_planned_row_width_m": -1.69,
+      "endpoints": {
+        "start_xz_m": [
+          -119.67,
+          -49.42
+        ],
+        "end_xz_m": [
+          229.27,
+          -89.18
+        ],
+        "start_connects_public": [
+          "RoadNetwork:008",
+          "RoadNetwork:016"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:007",
+          "RoadNetwork:027",
+          "RoadNetwork:028"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "Streets:SchoolSouth",
+      "source": "Streets",
+      "name": "SchoolSouth",
+      "verified_geometry": true,
+      "length_m": 129.3,
+      "carriageway_width_m": 6.0,
+      "sidewalk_each_m": 0.9,
+      "model_row_width_m": 7.8,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 3.84,
+        "roadview_verified": true
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.14,
+        "centre_signed_m": -0.14,
+        "centre_max_m": 0.19,
+        "row_width_m": 7.97,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.08,
+        "centre_signed_m": -0.08,
+        "centre_max_m": 0.13,
+        "row_width_m": 7.97,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.17,
+      "diff_to_planned_row_width_m": -0.17,
+      "endpoints": {
+        "start_xz_m": [
+          -6.43,
+          66.12
+        ],
+        "end_xz_m": [
+          122.03,
+          51.48
+        ],
+        "start_connects_public": [
+          "Streets:SchoolWest"
+        ],
+        "end_connects_public": [
+          "Streets:SchoolEast",
+          "Streets:Gangnam7Gil"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "Streets:SchoolWest",
+      "source": "Streets",
+      "name": "SchoolWest",
+      "verified_geometry": true,
+      "length_m": 172.5,
+      "carriageway_width_m": 5.2,
+      "sidewalk_each_m": 1.4,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": true,
+        "roadview_nearest_m": 0.98,
+        "roadview_verified": true
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.21,
+        "centre_signed_m": 0.13,
+        "centre_max_m": 1.67,
+        "row_width_m": 8.03,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.18,
+        "centre_signed_m": 0.1,
+        "centre_max_m": 1.67,
+        "row_width_m": 8.03,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.03,
+      "diff_to_planned_row_width_m": -0.03,
+      "endpoints": {
+        "start_xz_m": [
+          -18.23,
+          -61.02
+        ],
+        "end_xz_m": [
+          0.91,
+          110.42
+        ],
+        "start_connects_public": [
+          "Streets:SchoolNorth"
+        ],
+        "end_connects_public": [
+          "Streets:SouthLane",
+          "RoadNetwork:020"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "Streets:Gangnam6Gil",
+      "source": "Streets",
+      "name": "Gangnam6Gil",
+      "verified_geometry": true,
+      "length_m": 62.0,
+      "carriageway_width_m": 6.0,
+      "sidewalk_each_m": 0.9,
+      "model_row_width_m": 7.8,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "white-dash",
+        "school_zone": false,
+        "roadview_nearest_m": 2.52,
+        "roadview_verified": true
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 5,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.05,
+        "centre_signed_m": -0.05,
+        "centre_max_m": 0.05,
+        "row_width_m": 8.02,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 5,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.01,
+        "centre_signed_m": 0.01,
+        "centre_max_m": 0.01,
+        "row_width_m": 8.02,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.22,
+      "diff_to_planned_row_width_m": -0.22,
+      "endpoints": {
+        "start_xz_m": [
+          113.2,
+          -25.39
+        ],
+        "end_xz_m": [
+          174.8,
+          -32.41
+        ],
+        "start_connects_public": [
+          "Streets:SchoolEast"
+        ],
+        "end_connects_public": [
+          "Streets:Gangnam6GilEast"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "Streets:Gangnam6GilEast",
+      "source": "Streets",
+      "name": "Gangnam6GilEast",
+      "verified_geometry": true,
+      "length_m": 55.0,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.2,
+      "model_row_width_m": 7.9,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "white-dash",
+        "school_zone": false,
+        "roadview_nearest_m": 1.21,
+        "roadview_verified": true
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 4,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.06,
+        "centre_signed_m": -0.05,
+        "centre_max_m": 1.58,
+        "row_width_m": 8.02,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 4,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.0,
+        "centre_signed_m": 0.0,
+        "centre_max_m": 1.63,
+        "row_width_m": 8.02,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.12,
+      "diff_to_planned_row_width_m": -0.12,
+      "endpoints": {
+        "start_xz_m": [
+          174.98,
+          -32.49
+        ],
+        "end_xz_m": [
+          229.62,
+          -38.71
+        ],
+        "start_connects_public": [
+          "Streets:Gangnam6Gil"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:028",
+          "RoadNetwork:046"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "Streets:Gangnam7Gil",
+      "source": "Streets",
+      "name": "Gangnam7Gil",
+      "verified_geometry": true,
+      "length_m": 117.0,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.2,
+      "model_row_width_m": 7.9,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "white-dash",
+        "school_zone": false,
+        "roadview_nearest_m": 0.71,
+        "roadview_verified": true
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 12,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.1,
+        "centre_signed_m": -0.1,
+        "centre_max_m": 1.71,
+        "row_width_m": 8.01,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 12,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.05,
+        "centre_signed_m": -0.05,
+        "centre_max_m": 1.64,
+        "row_width_m": 8.01,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.11,
+      "diff_to_planned_row_width_m": -0.11,
+      "endpoints": {
+        "start_xz_m": [
+          122.08,
+          51.32
+        ],
+        "end_xz_m": [
+          238.32,
+          38.08
+        ],
+        "start_connects_public": [
+          "Streets:SchoolEast",
+          "Streets:SchoolSouth"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:028",
+          "RoadNetwork:039"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "Streets:SouthLane",
+      "source": "Streets",
+      "name": "SouthLane",
+      "verified_geometry": true,
+      "length_m": 244.0,
+      "carriageway_width_m": 9.0,
+      "sidewalk_each_m": 2.95,
+      "model_row_width_m": 14.9,
+      "lanes_est": 2,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 2.53,
+        "roadview_verified": true
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.04,
+        "centre_signed_m": 0.02,
+        "centre_max_m": 1.17,
+        "row_width_m": 14.93,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.08,
+        "centre_signed_m": 0.08,
+        "centre_max_m": 1.22,
+        "row_width_m": 14.93,
+        "plan_classes": [
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.03,
+      "diff_to_planned_row_width_m": -0.03,
+      "endpoints": {
+        "start_xz_m": [
+          -1.52,
+          110.01
+        ],
+        "end_xz_m": [
+          240.92,
+          82.39
+        ],
+        "start_connects_public": [
+          "Streets:SchoolWest",
+          "RoadNetwork:020"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:021"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "StreetsJeongha:JeonghaConnectorS1",
+      "source": "StreetsJeongha",
+      "name": "JeonghaConnectorS1",
+      "verified_geometry": false,
+      "length_m": 44.0,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.0,
+      "model_row_width_m": 7.5,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "white-dash",
+        "school_zone": false,
+        "roadview_nearest_m": 7.45,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 3,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 3,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          254.11,
+          305.14
+        ],
+        "end_xz_m": [
+          259.09,
+          348.86
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": true
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "StreetsJeongha:ConnectorWest",
+      "source": "StreetsJeongha",
+      "name": "ConnectorWest",
+      "verified_geometry": false,
+      "length_m": 8.0,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.0,
+      "model_row_width_m": 7.5,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "white-dash",
+        "school_zone": false,
+        "roadview_nearest_m": 6.28,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 2,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 2,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          256.63,
+          327.85
+        ],
+        "end_xz_m": [
+          264.57,
+          326.95
+        ],
+        "start_connects_public": [
+          "StreetsJeongha:JeonghaConnectorS1"
+        ],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "StreetsJeongha:SouthwestLink",
+      "source": "StreetsJeongha",
+      "name": "SouthwestLink",
+      "verified_geometry": false,
+      "length_m": 20.8,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 1.0,
+      "model_row_width_m": 7.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 11.61,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 2,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 2,
+        "inside_ratio": 1.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": [
+          "대로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -57.88,
+          330.07
+        ],
+        "end_xz_m": [
+          -55.52,
+          350.73
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": true
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:001",
+      "source": "RoadNetwork",
+      "name": "강남9길",
+      "verified_geometry": true,
+      "length_m": 207.1,
+      "carriageway_width_m": 20.0,
+      "sidewalk_each_m": 5.0,
+      "model_row_width_m": 30.0,
+      "lanes_est": 4,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 1.87,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 16,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.22,
+        "centre_signed_m": -0.22,
+        "centre_max_m": 6.51,
+        "row_width_m": 35.98,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 16,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.17,
+        "centre_signed_m": -0.17,
+        "centre_max_m": 0.72,
+        "row_width_m": 35.98,
+        "plan_classes": [
+          "대로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -5.98,
+      "diff_to_planned_row_width_m": -5.98,
+      "endpoints": {
+        "start_xz_m": [
+          336.43,
+          287.9
+        ],
+        "end_xz_m": [
+          408.15,
+          93.65
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [
+          "RoadNetwork:002",
+          "RoadNetwork:021",
+          "RoadNetwork:022"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:002",
+      "source": "RoadNetwork",
+      "name": "충효로",
+      "verified_geometry": true,
+      "length_m": 217.49,
+      "carriageway_width_m": 20.0,
+      "sidewalk_each_m": 5.0,
+      "model_row_width_m": 30.0,
+      "lanes_est": 4,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 3.2,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 30,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.44,
+        "centre_signed_m": -0.34,
+        "centre_max_m": 1.35,
+        "row_width_m": 30.14,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 30,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.45,
+        "centre_signed_m": -0.3,
+        "centre_max_m": 1.31,
+        "row_width_m": 30.14,
+        "plan_classes": [
+          "대로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.14,
+      "diff_to_planned_row_width_m": -0.14,
+      "endpoints": {
+        "start_xz_m": [
+          408.15,
+          93.65
+        ],
+        "end_xz_m": [
+          454.17,
+          -115.3
+        ],
+        "start_connects_public": [
+          "RoadNetwork:001",
+          "RoadNetwork:021",
+          "RoadNetwork:022"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:003",
+          "RoadNetwork:005",
+          "RoadNetwork:006"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:003",
+      "source": "RoadNetwork",
+      "name": "충효로",
+      "verified_geometry": true,
+      "length_m": 148.83,
+      "carriageway_width_m": 20.0,
+      "sidewalk_each_m": 5.0,
+      "model_row_width_m": 30.0,
+      "lanes_est": 4,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 4.27,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 18,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.15,
+        "centre_signed_m": -0.14,
+        "centre_max_m": 1.67,
+        "row_width_m": 33.26,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 18,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.12,
+        "centre_signed_m": -0.12,
+        "centre_max_m": 1.64,
+        "row_width_m": 33.24,
+        "plan_classes": [
+          "대로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -3.26,
+      "diff_to_planned_row_width_m": -3.24,
+      "endpoints": {
+        "start_xz_m": [
+          454.17,
+          -115.3
+        ],
+        "end_xz_m": [
+          438.68,
+          -263.28
+        ],
+        "start_connects_public": [
+          "RoadNetwork:002",
+          "RoadNetwork:005",
+          "RoadNetwork:006"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:024"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": true
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:005",
+      "source": "RoadNetwork",
+      "name": "강남14길",
+      "verified_geometry": true,
+      "length_m": 56.14,
+      "carriageway_width_m": 15.0,
+      "sidewalk_each_m": 3.95,
+      "model_row_width_m": 22.9,
+      "lanes_est": 4,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 3.6,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 5,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.03,
+        "centre_signed_m": -0.03,
+        "centre_max_m": 0.52,
+        "row_width_m": 22.93,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 5,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.09,
+        "centre_signed_m": -0.08,
+        "centre_max_m": 0.46,
+        "row_width_m": 22.93,
+        "plan_classes": [
+          "대로2류",
+          "중로1류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.03,
+      "diff_to_planned_row_width_m": -0.03,
+      "endpoints": {
+        "start_xz_m": [
+          509.95,
+          -121.68
+        ],
+        "end_xz_m": [
+          454.17,
+          -115.3
+        ],
+        "start_connects_public": [
+          "RoadNetwork:012",
+          "RoadNetwork:015"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:002",
+          "RoadNetwork:003",
+          "RoadNetwork:006"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:006",
+      "source": "RoadNetwork",
+      "name": "강남5길",
+      "verified_geometry": true,
+      "length_m": 107.11,
+      "carriageway_width_m": 15.0,
+      "sidewalk_each_m": 3.95,
+      "model_row_width_m": 22.9,
+      "lanes_est": 4,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 3.6,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 11,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.02,
+        "centre_signed_m": 0.02,
+        "centre_max_m": 0.14,
+        "row_width_m": 22.92,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 11,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.04,
+        "centre_signed_m": -0.04,
+        "centre_max_m": 0.09,
+        "row_width_m": 22.92,
+        "plan_classes": [
+          "중로1류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.02,
+      "diff_to_planned_row_width_m": -0.02,
+      "endpoints": {
+        "start_xz_m": [
+          454.17,
+          -115.3
+        ],
+        "end_xz_m": [
+          347.77,
+          -103.0
+        ],
+        "start_connects_public": [
+          "RoadNetwork:002",
+          "RoadNetwork:003",
+          "RoadNetwork:005"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:007",
+          "RoadNetwork:010",
+          "RoadNetwork:011"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:007",
+      "source": "RoadNetwork",
+      "name": "강남5길",
+      "verified_geometry": true,
+      "length_m": 119.3,
+      "carriageway_width_m": 15.0,
+      "sidewalk_each_m": 3.95,
+      "model_row_width_m": 22.9,
+      "lanes_est": 4,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 4.85,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 12,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.11,
+        "centre_signed_m": 0.11,
+        "centre_max_m": 0.2,
+        "row_width_m": 22.9,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 12,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.06,
+        "centre_signed_m": 0.06,
+        "centre_max_m": 0.15,
+        "row_width_m": 22.9,
+        "plan_classes": [
+          "중로1류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.0,
+      "diff_to_planned_row_width_m": 0.0,
+      "endpoints": {
+        "start_xz_m": [
+          347.77,
+          -103.0
+        ],
+        "end_xz_m": [
+          229.27,
+          -89.18
+        ],
+        "start_connects_public": [
+          "RoadNetwork:006",
+          "RoadNetwork:010",
+          "RoadNetwork:011"
+        ],
+        "end_connects_public": [
+          "Streets:SchoolNorth",
+          "RoadNetwork:027",
+          "RoadNetwork:028"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:008",
+      "source": "RoadNetwork",
+      "name": "강남5길",
+      "verified_geometry": true,
+      "length_m": 133.0,
+      "carriageway_width_m": 15.0,
+      "sidewalk_each_m": 3.95,
+      "model_row_width_m": 22.9,
+      "lanes_est": 4,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 6.85,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.1,
+        "centre_signed_m": -0.1,
+        "centre_max_m": 2.65,
+        "row_width_m": 22.88,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.13,
+        "centre_signed_m": -0.13,
+        "centre_max_m": 0.17,
+        "row_width_m": 22.94,
+        "plan_classes": [
+          "중로1류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.02,
+      "diff_to_planned_row_width_m": -0.04,
+      "endpoints": {
+        "start_xz_m": [
+          -119.67,
+          -49.42
+        ],
+        "end_xz_m": [
+          -251.75,
+          -33.84
+        ],
+        "start_connects_public": [
+          "Streets:SchoolNorth",
+          "RoadNetwork:016"
+        ],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:009",
+      "source": "RoadNetwork",
+      "name": "강남1길",
+      "verified_geometry": true,
+      "length_m": 196.32,
+      "carriageway_width_m": 14.0,
+      "sidewalk_each_m": 3.0,
+      "model_row_width_m": 20.0,
+      "lanes_est": 4,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 1.79,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 24,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.14,
+        "centre_signed_m": -0.11,
+        "centre_max_m": 2.7,
+        "row_width_m": 20.0,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 24,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.11,
+        "centre_signed_m": -0.08,
+        "centre_max_m": 3.62,
+        "row_width_m": 20.0,
+        "plan_classes": [
+          "중로1류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.0,
+      "diff_to_planned_row_width_m": 0.0,
+      "endpoints": {
+        "start_xz_m": [
+          106.62,
+          -75.63
+        ],
+        "end_xz_m": [
+          83.9,
+          -270.0
+        ],
+        "start_connects_public": [
+          "Streets:SchoolEast",
+          "Streets:SchoolNorth"
+        ],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": true
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:010",
+      "source": "RoadNetwork",
+      "name": "강남5길",
+      "verified_geometry": true,
+      "length_m": 149.07,
+      "carriageway_width_m": 14.0,
+      "sidewalk_each_m": 3.0,
+      "model_row_width_m": 20.0,
+      "lanes_est": 4,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 1.92,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 17,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.3,
+        "centre_signed_m": -0.18,
+        "centre_max_m": 1.26,
+        "row_width_m": 19.98,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 17,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.27,
+        "centre_signed_m": -0.2,
+        "centre_max_m": 1.32,
+        "row_width_m": 19.98,
+        "plan_classes": [
+          "중로1류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.02,
+      "diff_to_planned_row_width_m": 0.02,
+      "endpoints": {
+        "start_xz_m": [
+          330.66,
+          -251.05
+        ],
+        "end_xz_m": [
+          347.77,
+          -103.0
+        ],
+        "start_connects_public": [
+          "RoadNetwork:024"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:006",
+          "RoadNetwork:007",
+          "RoadNetwork:011"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:011",
+      "source": "RoadNetwork",
+      "name": "강남1길",
+      "verified_geometry": true,
+      "length_m": 183.18,
+      "carriageway_width_m": 14.0,
+      "sidewalk_each_m": 3.0,
+      "model_row_width_m": 20.0,
+      "lanes_est": 4,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 1.38,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 21,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.34,
+        "centre_signed_m": 0.06,
+        "centre_max_m": 1.7,
+        "row_width_m": 20.0,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 21,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.33,
+        "centre_signed_m": 0.02,
+        "centre_max_m": 1.72,
+        "row_width_m": 20.0,
+        "plan_classes": [
+          "중로1류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.0,
+      "diff_to_planned_row_width_m": 0.0,
+      "endpoints": {
+        "start_xz_m": [
+          347.77,
+          -103.0
+        ],
+        "end_xz_m": [
+          302.94,
+          71.83
+        ],
+        "start_connects_public": [
+          "RoadNetwork:006",
+          "RoadNetwork:007",
+          "RoadNetwork:010"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:021"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:012",
+      "source": "RoadNetwork",
+      "name": "강남14길",
+      "verified_geometry": true,
+      "length_m": 65.17,
+      "carriageway_width_m": 11.5,
+      "sidewalk_each_m": 3.0,
+      "model_row_width_m": 17.5,
+      "lanes_est": 2,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 0.72,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 6,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.34,
+        "centre_signed_m": 0.3,
+        "centre_max_m": 1.12,
+        "row_width_m": 17.56,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 6,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.37,
+        "centre_signed_m": 0.33,
+        "centre_max_m": 0.5,
+        "row_width_m": 17.67,
+        "plan_classes": [
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.06,
+      "diff_to_planned_row_width_m": -0.17,
+      "endpoints": {
+        "start_xz_m": [
+          513.34,
+          -56.6
+        ],
+        "end_xz_m": [
+          509.95,
+          -121.68
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [
+          "RoadNetwork:005",
+          "RoadNetwork:015"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:013",
+      "source": "RoadNetwork",
+      "name": "강남14길",
+      "verified_geometry": true,
+      "length_m": 12.95,
+      "carriageway_width_m": 9.5,
+      "sidewalk_each_m": 2.75,
+      "model_row_width_m": 15.0,
+      "lanes_est": 2,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 5.41,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 2,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.73,
+        "centre_signed_m": -0.73,
+        "centre_max_m": 0.73,
+        "row_width_m": 15.13,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 2,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.71,
+        "centre_signed_m": -0.71,
+        "centre_max_m": 0.71,
+        "row_width_m": 15.21,
+        "plan_classes": [
+          "소로2류",
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.13,
+      "diff_to_planned_row_width_m": -0.21,
+      "endpoints": {
+        "start_xz_m": [
+          514.84,
+          -34.26
+        ],
+        "end_xz_m": [
+          525.38,
+          -26.73
+        ],
+        "start_connects_public": [
+          "RoadNetwork:017"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:036"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:014",
+      "source": "RoadNetwork",
+      "name": "강남2길",
+      "verified_geometry": true,
+      "length_m": 97.52,
+      "carriageway_width_m": 9.5,
+      "sidewalk_each_m": 2.75,
+      "model_row_width_m": 15.0,
+      "lanes_est": 2,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 1.9,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 10,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.01,
+        "centre_signed_m": -0.01,
+        "centre_max_m": 0.01,
+        "row_width_m": 14.95,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 10,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.03,
+        "centre_signed_m": -0.03,
+        "centre_max_m": 0.04,
+        "row_width_m": 14.95,
+        "plan_classes": [
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.05,
+      "diff_to_planned_row_width_m": 0.05,
+      "endpoints": {
+        "start_xz_m": [
+          388.57,
+          -256.36
+        ],
+        "end_xz_m": [
+          399.79,
+          -159.49
+        ],
+        "start_connects_public": [
+          "RoadNetwork:024"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:025",
+          "RoadNetwork:043"
+        ],
+        "start_at_barrier": true,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:015",
+      "source": "RoadNetwork",
+      "name": "강남14길",
+      "verified_geometry": true,
+      "length_m": 148.61,
+      "carriageway_width_m": 9.5,
+      "sidewalk_each_m": 2.75,
+      "model_row_width_m": 15.0,
+      "lanes_est": 2,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 1.58,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.22,
+        "centre_signed_m": -0.06,
+        "centre_max_m": 0.87,
+        "row_width_m": 14.99,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.22,
+        "centre_signed_m": -0.03,
+        "centre_max_m": 0.52,
+        "row_width_m": 14.99,
+        "plan_classes": [
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.01,
+      "diff_to_planned_row_width_m": 0.01,
+      "endpoints": {
+        "start_xz_m": [
+          509.95,
+          -121.68
+        ],
+        "end_xz_m": [
+          492.85,
+          -269.3
+        ],
+        "start_connects_public": [
+          "RoadNetwork:005",
+          "RoadNetwork:012"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:024"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": true
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:016",
+      "source": "RoadNetwork",
+      "name": "강남1길",
+      "verified_geometry": true,
+      "length_m": 176.55,
+      "carriageway_width_m": 9.5,
+      "sidewalk_each_m": 2.75,
+      "model_row_width_m": 15.0,
+      "lanes_est": 2,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 1.23,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 22,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.44,
+        "centre_signed_m": -0.29,
+        "centre_max_m": 1.16,
+        "row_width_m": 15.04,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 22,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.43,
+        "centre_signed_m": -0.3,
+        "centre_max_m": 1.13,
+        "row_width_m": 15.04,
+        "plan_classes": [
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.04,
+      "diff_to_planned_row_width_m": -0.04,
+      "endpoints": {
+        "start_xz_m": [
+          -69.12,
+          111.4
+        ],
+        "end_xz_m": [
+          -119.69,
+          -49.16
+        ],
+        "start_connects_public": [
+          "RoadNetwork:020",
+          "RoadNetwork:052"
+        ],
+        "end_connects_public": [
+          "Streets:SchoolNorth",
+          "RoadNetwork:008"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:017",
+      "source": "RoadNetwork",
+      "name": "강남14길",
+      "verified_geometry": true,
+      "length_m": 159.11,
+      "carriageway_width_m": 9.5,
+      "sidewalk_each_m": 2.75,
+      "model_row_width_m": 15.0,
+      "lanes_est": 2,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 4.68,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 18,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.19,
+        "centre_signed_m": 0.19,
+        "centre_max_m": 1.08,
+        "row_width_m": 14.98,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 18,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.24,
+        "centre_signed_m": 0.24,
+        "centre_max_m": 1.15,
+        "row_width_m": 14.98,
+        "plan_classes": [
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.02,
+      "diff_to_planned_row_width_m": 0.02,
+      "endpoints": {
+        "start_xz_m": [
+          456.0,
+          111.22
+        ],
+        "end_xz_m": [
+          508.33,
+          -38.91
+        ],
+        "start_connects_public": [
+          "RoadNetwork:022",
+          "RoadNetwork:040"
+        ],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:018",
+      "source": "RoadNetwork",
+      "name": "충효로",
+      "verified_geometry": true,
+      "length_m": 39.99,
+      "carriageway_width_m": 9.5,
+      "sidewalk_each_m": 2.7,
+      "model_row_width_m": 14.9,
+      "lanes_est": 2,
+      "primary_reference": "planned_LT_C_UPISUQ151",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 1.74,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 2,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 2,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.28,
+        "centre_signed_m": 0.28,
+        "centre_max_m": 0.28,
+        "row_width_m": 14.88,
+        "plan_classes": [
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": 0.02,
+      "endpoints": {
+        "start_xz_m": [
+          544.0,
+          172.54
+        ],
+        "end_xz_m": [
+          523.57,
+          138.33
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [
+          "RoadNetwork:022",
+          "RoadNetwork:037"
+        ],
+        "start_at_barrier": true,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:019",
+      "source": "RoadNetwork",
+      "name": "강남1길",
+      "verified_geometry": true,
+      "length_m": 139.04,
+      "carriageway_width_m": 9.5,
+      "sidewalk_each_m": 2.75,
+      "model_row_width_m": 15.0,
+      "lanes_est": 2,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 2.05,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 16,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.24,
+        "centre_signed_m": 0.2,
+        "centre_max_m": 1.35,
+        "row_width_m": 14.99,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 16,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.29,
+        "centre_signed_m": 0.25,
+        "centre_max_m": 1.33,
+        "row_width_m": 14.99,
+        "plan_classes": [
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.01,
+      "diff_to_planned_row_width_m": 0.01,
+      "endpoints": {
+        "start_xz_m": [
+          361.94,
+          74.38
+        ],
+        "end_xz_m": [
+          405.94,
+          -57.31
+        ],
+        "start_connects_public": [
+          "RoadNetwork:021",
+          "RoadNetwork:038"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:023",
+          "RoadNetwork:042"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:020",
+      "source": "RoadNetwork",
+      "name": "강남1길",
+      "verified_geometry": true,
+      "length_m": 64.57,
+      "carriageway_width_m": 9.5,
+      "sidewalk_each_m": 2.8,
+      "model_row_width_m": 15.1,
+      "lanes_est": 2,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 0.59,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 7,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.29,
+        "centre_signed_m": 0.01,
+        "centre_max_m": 0.69,
+        "row_width_m": 15.02,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 7,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.35,
+        "centre_signed_m": 0.07,
+        "centre_max_m": 0.65,
+        "row_width_m": 15.02,
+        "plan_classes": [
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.08,
+      "diff_to_planned_row_width_m": 0.08,
+      "endpoints": {
+        "start_xz_m": [
+          -65.76,
+          113.47
+        ],
+        "end_xz_m": [
+          -1.52,
+          110.01
+        ],
+        "start_connects_public": [
+          "RoadNetwork:016",
+          "RoadNetwork:052"
+        ],
+        "end_connects_public": [
+          "Streets:SchoolWest",
+          "Streets:SouthLane"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:021",
+      "source": "RoadNetwork",
+      "name": "강남1길",
+      "verified_geometry": true,
+      "length_m": 172.59,
+      "carriageway_width_m": 9.5,
+      "sidewalk_each_m": 2.8,
+      "model_row_width_m": 15.1,
+      "lanes_est": 2,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 2.43,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 24,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.14,
+        "centre_signed_m": -0.07,
+        "centre_max_m": 2.28,
+        "row_width_m": 15.0,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 24,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.14,
+        "centre_signed_m": -0.02,
+        "centre_max_m": 2.21,
+        "row_width_m": 15.0,
+        "plan_classes": [
+          "대로2류",
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.1,
+      "diff_to_planned_row_width_m": 0.1,
+      "endpoints": {
+        "start_xz_m": [
+          240.92,
+          82.39
+        ],
+        "end_xz_m": [
+          408.15,
+          93.65
+        ],
+        "start_connects_public": [
+          "Streets:SouthLane"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:001",
+          "RoadNetwork:002",
+          "RoadNetwork:022"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:022",
+      "source": "RoadNetwork",
+      "name": "충효로",
+      "verified_geometry": true,
+      "length_m": 123.77,
+      "carriageway_width_m": 9.5,
+      "sidewalk_each_m": 2.8,
+      "model_row_width_m": 15.1,
+      "lanes_est": 2,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 1.41,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 13,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.43,
+        "centre_signed_m": -0.19,
+        "centre_max_m": 1.77,
+        "row_width_m": 14.98,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 13,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.4,
+        "centre_signed_m": -0.15,
+        "centre_max_m": 1.76,
+        "row_width_m": 14.98,
+        "plan_classes": [
+          "대로2류",
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.12,
+      "diff_to_planned_row_width_m": 0.12,
+      "endpoints": {
+        "start_xz_m": [
+          408.15,
+          93.65
+        ],
+        "end_xz_m": [
+          523.56,
+          138.32
+        ],
+        "start_connects_public": [
+          "RoadNetwork:001",
+          "RoadNetwork:002",
+          "RoadNetwork:021"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:018",
+          "RoadNetwork:037"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:023",
+      "source": "RoadNetwork",
+      "name": "강남1길",
+      "verified_geometry": true,
+      "length_m": 58.66,
+      "carriageway_width_m": 9.5,
+      "sidewalk_each_m": 2.8,
+      "model_row_width_m": 15.1,
+      "lanes_est": 2,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 3.51,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 5,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.45,
+        "centre_signed_m": 0.05,
+        "centre_max_m": 1.1,
+        "row_width_m": 15.0,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 5,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.4,
+        "centre_signed_m": -0.0,
+        "centre_max_m": 1.14,
+        "row_width_m": 15.0,
+        "plan_classes": [
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.1,
+      "diff_to_planned_row_width_m": 0.1,
+      "endpoints": {
+        "start_xz_m": [
+          405.94,
+          -57.31
+        ],
+        "end_xz_m": [
+          347.37,
+          -53.99
+        ],
+        "start_connects_public": [
+          "RoadNetwork:019",
+          "RoadNetwork:042"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:011"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:024",
+      "source": "RoadNetwork",
+      "name": "강남2길",
+      "verified_geometry": true,
+      "length_m": 404.0,
+      "carriageway_width_m": 9.5,
+      "sidewalk_each_m": 2.8,
+      "model_row_width_m": 15.1,
+      "lanes_est": 2,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 0.73,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 19,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.18,
+        "centre_signed_m": 0.14,
+        "centre_max_m": 0.79,
+        "row_width_m": 14.96,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 19,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.12,
+        "centre_signed_m": 0.09,
+        "centre_max_m": 0.75,
+        "row_width_m": 14.96,
+        "plan_classes": [
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.14,
+      "diff_to_planned_row_width_m": 0.14,
+      "endpoints": {
+        "start_xz_m": [
+          492.85,
+          -269.3
+        ],
+        "end_xz_m": [
+          91.74,
+          -223.17
+        ],
+        "start_connects_public": [
+          "RoadNetwork:015"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:009"
+        ],
+        "start_at_barrier": true,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:025",
+      "source": "RoadNetwork",
+      "name": "강남5길",
+      "verified_geometry": true,
+      "length_m": 57.34,
+      "carriageway_width_m": 9.5,
+      "sidewalk_each_m": 2.75,
+      "model_row_width_m": 15.0,
+      "lanes_est": 2,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "yellow-solid",
+        "school_zone": false,
+        "roadview_nearest_m": 4.53,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 5,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.14,
+        "centre_signed_m": 0.14,
+        "centre_max_m": 0.54,
+        "row_width_m": 14.94,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 5,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.16,
+        "centre_signed_m": 0.08,
+        "centre_max_m": 0.48,
+        "row_width_m": 14.94,
+        "plan_classes": [
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.06,
+      "diff_to_planned_row_width_m": 0.06,
+      "endpoints": {
+        "start_xz_m": [
+          399.79,
+          -159.49
+        ],
+        "end_xz_m": [
+          342.96,
+          -151.88
+        ],
+        "start_connects_public": [
+          "RoadNetwork:014",
+          "RoadNetwork:043"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:010",
+          "RoadNetwork:045"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:026",
+      "source": "RoadNetwork",
+      "name": "강남11길",
+      "verified_geometry": true,
+      "length_m": 29.88,
+      "carriageway_width_m": 6.0,
+      "sidewalk_each_m": 1.2,
+      "model_row_width_m": 8.4,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 2.25,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 1,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 1,
+        "inside_ratio": 1.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": [
+          "대로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          461.42,
+          245.82
+        ],
+        "end_xz_m": [
+          475.08,
+          272.39
+        ],
+        "start_connects_public": [
+          "RoadNetwork:053"
+        ],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:027",
+      "source": "RoadNetwork",
+      "name": "강남3길",
+      "verified_geometry": true,
+      "length_m": 148.56,
+      "carriageway_width_m": 7.0,
+      "sidewalk_each_m": 1.5,
+      "model_row_width_m": 10.0,
+      "lanes_est": 2,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 2.45,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.03,
+        "centre_signed_m": -0.03,
+        "centre_max_m": 0.05,
+        "row_width_m": 10.03,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.05,
+        "centre_signed_m": -0.05,
+        "centre_max_m": 0.08,
+        "row_width_m": 10.03,
+        "plan_classes": [
+          "소로1류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.03,
+      "diff_to_planned_row_width_m": -0.03,
+      "endpoints": {
+        "start_xz_m": [
+          212.29,
+          -237.24
+        ],
+        "end_xz_m": [
+          229.31,
+          -89.66
+        ],
+        "start_connects_public": [
+          "RoadNetwork:024",
+          "RoadNetwork:031"
+        ],
+        "end_connects_public": [
+          "Streets:SchoolNorth",
+          "RoadNetwork:007",
+          "RoadNetwork:028"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:028",
+      "source": "RoadNetwork",
+      "name": "강남7길",
+      "verified_geometry": true,
+      "length_m": 172.51,
+      "carriageway_width_m": 7.0,
+      "sidewalk_each_m": 1.5,
+      "model_row_width_m": 10.0,
+      "lanes_est": 2,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 1.48,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.06,
+        "centre_signed_m": -0.06,
+        "centre_max_m": 0.07,
+        "row_width_m": 10.01,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.09,
+        "centre_signed_m": -0.09,
+        "centre_max_m": 0.1,
+        "row_width_m": 10.01,
+        "plan_classes": [
+          "소로1류",
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.01,
+      "diff_to_planned_row_width_m": -0.01,
+      "endpoints": {
+        "start_xz_m": [
+          229.31,
+          -89.66
+        ],
+        "end_xz_m": [
+          249.09,
+          81.71
+        ],
+        "start_connects_public": [
+          "Streets:SchoolNorth",
+          "RoadNetwork:007",
+          "RoadNetwork:027"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:021",
+          "RoadNetwork:029"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:029",
+      "source": "RoadNetwork",
+      "name": "강남8길",
+      "verified_geometry": true,
+      "length_m": 170.85,
+      "carriageway_width_m": 7.0,
+      "sidewalk_each_m": 1.5,
+      "model_row_width_m": 10.0,
+      "lanes_est": 2,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 1.21,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 23,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.21,
+        "centre_signed_m": 0.17,
+        "centre_max_m": 7.05,
+        "row_width_m": 10.03,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 23,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.17,
+        "centre_signed_m": 0.16,
+        "centre_max_m": 2.84,
+        "row_width_m": 10.03,
+        "plan_classes": [
+          "소로1류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.03,
+      "diff_to_planned_row_width_m": -0.03,
+      "endpoints": {
+        "start_xz_m": [
+          249.09,
+          81.71
+        ],
+        "end_xz_m": [
+          274.75,
+          247.88
+        ],
+        "start_connects_public": [
+          "RoadNetwork:021",
+          "RoadNetwork:028"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:038"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:030",
+      "source": "RoadNetwork",
+      "name": "강남8길",
+      "verified_geometry": true,
+      "length_m": 83.76,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 2.9,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 8,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.16,
+        "centre_signed_m": -0.16,
+        "centre_max_m": 0.19,
+        "row_width_m": 8.02,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 8,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.14,
+        "centre_signed_m": -0.14,
+        "centre_max_m": 0.16,
+        "row_width_m": 8.02,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.02,
+      "diff_to_planned_row_width_m": -0.02,
+      "endpoints": {
+        "start_xz_m": [
+          301.51,
+          203.38
+        ],
+        "end_xz_m": [
+          292.0,
+          120.16
+        ],
+        "start_connects_public": [
+          "RoadNetwork:048"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:044"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:031",
+      "source": "RoadNetwork",
+      "name": "강남2길",
+      "verified_geometry": true,
+      "length_m": 32.83,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 4.17,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 2,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.36,
+        "centre_signed_m": 0.36,
+        "centre_max_m": 0.38,
+        "row_width_m": 8.0,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 2,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.34,
+        "centre_signed_m": 0.34,
+        "centre_max_m": 0.35,
+        "row_width_m": 8.0,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.0,
+      "diff_to_planned_row_width_m": 0.0,
+      "endpoints": {
+        "start_xz_m": [
+          209.8,
+          -270.0
+        ],
+        "end_xz_m": [
+          213.76,
+          -237.41
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [
+          "RoadNetwork:024",
+          "RoadNetwork:027"
+        ],
+        "start_at_barrier": true,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:032",
+      "source": "RoadNetwork",
+      "name": "강남4길",
+      "verified_geometry": true,
+      "length_m": 47.46,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 23.99,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 3,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.06,
+        "centre_signed_m": -0.04,
+        "centre_max_m": 0.13,
+        "row_width_m": 7.99,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 3,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.06,
+        "centre_signed_m": -0.06,
+        "centre_max_m": 0.15,
+        "row_width_m": 7.99,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.01,
+      "diff_to_planned_row_width_m": 0.01,
+      "endpoints": {
+        "start_xz_m": [
+          158.09,
+          -182.53
+        ],
+        "end_xz_m": [
+          163.98,
+          -135.44
+        ],
+        "start_connects_public": [
+          "RoadNetwork:041"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:045"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:033",
+      "source": "RoadNetwork",
+      "name": "강남7길",
+      "verified_geometry": true,
+      "length_m": 74.78,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 1.87,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 7,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.06,
+        "centre_signed_m": 0.06,
+        "centre_max_m": 0.13,
+        "row_width_m": 8.03,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 7,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.04,
+        "centre_signed_m": 0.04,
+        "centre_max_m": 0.11,
+        "row_width_m": 8.03,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.03,
+      "diff_to_planned_row_width_m": -0.03,
+      "endpoints": {
+        "start_xz_m": [
+          195.07,
+          -33.45
+        ],
+        "end_xz_m": [
+          203.91,
+          40.81
+        ],
+        "start_connects_public": [
+          "Streets:Gangnam6GilEast"
+        ],
+        "end_connects_public": [
+          "Streets:Gangnam7Gil"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:034",
+      "source": "RoadNetwork",
+      "name": "강남4길",
+      "verified_geometry": true,
+      "length_m": 100.59,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 4.6,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 10,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.09,
+        "centre_signed_m": -0.0,
+        "centre_max_m": 0.15,
+        "row_width_m": 8.01,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 10,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.09,
+        "centre_signed_m": -0.03,
+        "centre_max_m": 0.16,
+        "row_width_m": 8.01,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.01,
+      "diff_to_planned_row_width_m": -0.01,
+      "endpoints": {
+        "start_xz_m": [
+          274.6,
+          -196.18
+        ],
+        "end_xz_m": [
+          286.63,
+          -96.31
+        ],
+        "start_connects_public": [
+          "RoadNetwork:041"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:007"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:035",
+      "source": "RoadNetwork",
+      "name": "강남7길",
+      "verified_geometry": true,
+      "length_m": 74.13,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 2.13,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 7,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.17,
+        "centre_signed_m": -0.17,
+        "centre_max_m": 0.18,
+        "row_width_m": 8.01,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 7,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.14,
+        "centre_signed_m": -0.14,
+        "centre_max_m": 0.15,
+        "row_width_m": 8.01,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.01,
+      "diff_to_planned_row_width_m": -0.01,
+      "endpoints": {
+        "start_xz_m": [
+          164.15,
+          44.79
+        ],
+        "end_xz_m": [
+          155.6,
+          -28.85
+        ],
+        "start_connects_public": [
+          "Streets:Gangnam7Gil"
+        ],
+        "end_connects_public": [
+          "Streets:Gangnam6Gil"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:036",
+      "source": "RoadNetwork",
+      "name": "강남13길",
+      "verified_geometry": true,
+      "length_m": 82.64,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 2.86,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 2,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.13,
+        "centre_signed_m": -0.13,
+        "centre_max_m": 0.14,
+        "row_width_m": 8.02,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 2,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.15,
+        "centre_signed_m": -0.15,
+        "centre_max_m": 0.16,
+        "row_width_m": 8.02,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.02,
+      "diff_to_planned_row_width_m": -0.02,
+      "endpoints": {
+        "start_xz_m": [
+          525.38,
+          -26.73
+        ],
+        "end_xz_m": [
+          544.0,
+          53.78
+        ],
+        "start_connects_public": [
+          "RoadNetwork:013"
+        ],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": true
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:037",
+      "source": "RoadNetwork",
+      "name": "충효로",
+      "verified_geometry": true,
+      "length_m": 75.45,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 1.5,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 1.73,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 6,
+        "inside_ratio": 0.833,
+        "centre_diff_m": 0.25,
+        "centre_signed_m": -0.25,
+        "centre_max_m": 0.46,
+        "row_width_m": 8.01,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 6,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.2,
+        "centre_signed_m": -0.2,
+        "centre_max_m": 1.56,
+        "row_width_m": 8.02,
+        "plan_classes": [
+          "소로2류",
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.01,
+      "diff_to_planned_row_width_m": -0.02,
+      "endpoints": {
+        "start_xz_m": [
+          497.97,
+          170.74
+        ],
+        "end_xz_m": [
+          544.22,
+          111.15
+        ],
+        "start_connects_public": [
+          "RoadNetwork:051",
+          "RoadNetwork:053",
+          "RoadNetwork:054"
+        ],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": true
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:038",
+      "source": "RoadNetwork",
+      "name": "강남8길",
+      "verified_geometry": true,
+      "length_m": 207.94,
+      "carriageway_width_m": 4.6,
+      "sidewalk_each_m": 1.7,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 0.49,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 29,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.37,
+        "centre_signed_m": 0.32,
+        "centre_max_m": 1.62,
+        "row_width_m": 8.08,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 29,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.32,
+        "centre_signed_m": 0.27,
+        "centre_max_m": 1.54,
+        "row_width_m": 8.08,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.08,
+      "diff_to_planned_row_width_m": -0.08,
+      "endpoints": {
+        "start_xz_m": [
+          365.88,
+          76.17
+        ],
+        "end_xz_m": [
+          274.75,
+          247.88
+        ],
+        "start_connects_public": [
+          "RoadNetwork:019",
+          "RoadNetwork:021"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:029"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:039",
+      "source": "RoadNetwork",
+      "name": "강남7길",
+      "verified_geometry": true,
+      "length_m": 111.13,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 0.47,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 15,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.13,
+        "centre_signed_m": 0.09,
+        "centre_max_m": 0.74,
+        "row_width_m": 8.03,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 15,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.16,
+        "centre_signed_m": 0.14,
+        "centre_max_m": 0.8,
+        "row_width_m": 8.03,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.03,
+      "diff_to_planned_row_width_m": -0.03,
+      "endpoints": {
+        "start_xz_m": [
+          238.32,
+          38.08
+        ],
+        "end_xz_m": [
+          293.9,
+          -44.82
+        ],
+        "start_connects_public": [
+          "Streets:Gangnam7Gil",
+          "RoadNetwork:028"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:046"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:040",
+      "source": "RoadNetwork",
+      "name": "강남10길",
+      "verified_geometry": true,
+      "length_m": 150.59,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 1.39,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 16,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.18,
+        "centre_signed_m": 0.18,
+        "centre_max_m": 0.38,
+        "row_width_m": 8.02,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 16,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.22,
+        "centre_signed_m": 0.22,
+        "centre_max_m": 0.43,
+        "row_width_m": 8.02,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.02,
+      "diff_to_planned_row_width_m": -0.02,
+      "endpoints": {
+        "start_xz_m": [
+          402.54,
+          251.69
+        ],
+        "end_xz_m": [
+          453.09,
+          110.15
+        ],
+        "start_connects_public": [
+          "RoadNetwork:053"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:017",
+          "RoadNetwork:022"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:041",
+      "source": "RoadNetwork",
+      "name": "강남3길",
+      "verified_geometry": true,
+      "length_m": 243.38,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 2.93,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.12,
+        "centre_signed_m": 0.09,
+        "centre_max_m": 0.27,
+        "row_width_m": 8.01,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.15,
+        "centre_signed_m": 0.15,
+        "centre_max_m": 0.32,
+        "row_width_m": 8.01,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.01,
+      "diff_to_planned_row_width_m": -0.01,
+      "endpoints": {
+        "start_xz_m": [
+          94.83,
+          -175.12
+        ],
+        "end_xz_m": [
+          336.56,
+          -203.44
+        ],
+        "start_connects_public": [
+          "RoadNetwork:009"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:010"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:042",
+      "source": "RoadNetwork",
+      "name": "충효로",
+      "verified_geometry": true,
+      "length_m": 47.58,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 20.13,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 3,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.2,
+        "centre_signed_m": -0.2,
+        "centre_max_m": 0.22,
+        "row_width_m": 8.0,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 3,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.14,
+        "centre_signed_m": -0.14,
+        "centre_max_m": 0.16,
+        "row_width_m": 8.0,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.0,
+      "diff_to_planned_row_width_m": 0.0,
+      "endpoints": {
+        "start_xz_m": [
+          407.28,
+          -62.45
+        ],
+        "end_xz_m": [
+          454.54,
+          -67.98
+        ],
+        "start_connects_public": [
+          "RoadNetwork:019",
+          "RoadNetwork:023"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:002"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:043",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": true,
+      "length_m": 49.92,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 22.39,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 4,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.29,
+        "centre_signed_m": -0.29,
+        "centre_max_m": 0.31,
+        "row_width_m": 7.99,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 4,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.24,
+        "centre_signed_m": -0.24,
+        "centre_max_m": 0.25,
+        "row_width_m": 7.99,
+        "plan_classes": [
+          "대로2류",
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.01,
+      "diff_to_planned_row_width_m": 0.01,
+      "endpoints": {
+        "start_xz_m": [
+          399.49,
+          -155.23
+        ],
+        "end_xz_m": [
+          449.07,
+          -161.01
+        ],
+        "start_connects_public": [
+          "RoadNetwork:014",
+          "RoadNetwork:025"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:003"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:044",
+      "source": "RoadNetwork",
+      "name": "강남8길",
+      "verified_geometry": true,
+      "length_m": 96.69,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 4.13,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 10,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.11,
+        "centre_signed_m": 0.1,
+        "centre_max_m": 0.37,
+        "row_width_m": 8.05,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 10,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.05,
+        "centre_signed_m": 0.05,
+        "centre_max_m": 0.42,
+        "row_width_m": 8.05,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.05,
+      "diff_to_planned_row_width_m": -0.05,
+      "endpoints": {
+        "start_xz_m": [
+          351.38,
+          113.36
+        ],
+        "end_xz_m": [
+          255.32,
+          124.36
+        ],
+        "start_connects_public": [
+          "RoadNetwork:038"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:029"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:045",
+      "source": "RoadNetwork",
+      "name": "강남4길",
+      "verified_geometry": true,
+      "length_m": 241.9,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 1.82,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.12,
+        "centre_signed_m": 0.12,
+        "centre_max_m": 0.17,
+        "row_width_m": 7.98,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.07,
+        "centre_signed_m": 0.07,
+        "centre_max_m": 0.12,
+        "row_width_m": 7.98,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.02,
+      "diff_to_planned_row_width_m": 0.02,
+      "endpoints": {
+        "start_xz_m": [
+          342.46,
+          -155.88
+        ],
+        "end_xz_m": [
+          102.13,
+          -128.36
+        ],
+        "start_connects_public": [
+          "RoadNetwork:010",
+          "RoadNetwork:025"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:009"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:046",
+      "source": "RoadNetwork",
+      "name": "강남6길",
+      "verified_geometry": true,
+      "length_m": 116.64,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 3.09,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 16,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.13,
+        "centre_signed_m": 0.06,
+        "centre_max_m": 1.85,
+        "row_width_m": 8.0,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 16,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.08,
+        "centre_signed_m": 0.01,
+        "centre_max_m": 1.92,
+        "row_width_m": 8.0,
+        "plan_classes": [
+          "소로2류",
+          "중로1류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.0,
+      "diff_to_planned_row_width_m": 0.0,
+      "endpoints": {
+        "start_xz_m": [
+          345.34,
+          -48.23
+        ],
+        "end_xz_m": [
+          229.62,
+          -38.71
+        ],
+        "start_connects_public": [
+          "RoadNetwork:011",
+          "RoadNetwork:023"
+        ],
+        "end_connects_public": [
+          "Streets:Gangnam6GilEast",
+          "RoadNetwork:028"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:047",
+      "source": "RoadNetwork",
+      "name": "강남14길",
+      "verified_geometry": true,
+      "length_m": 106.53,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 3.67,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 12,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.18,
+        "centre_signed_m": 0.17,
+        "centre_max_m": 0.34,
+        "row_width_m": 7.99,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 12,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.14,
+        "centre_signed_m": 0.13,
+        "centre_max_m": 0.4,
+        "row_width_m": 7.99,
+        "plan_classes": [
+          "소로2류",
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.01,
+      "diff_to_planned_row_width_m": 0.01,
+      "endpoints": {
+        "start_xz_m": [
+          541.73,
+          43.98
+        ],
+        "end_xz_m": [
+          441.17,
+          9.77
+        ],
+        "start_connects_public": [
+          "RoadNetwork:036"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:002"
+        ],
+        "start_at_barrier": true,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:048",
+      "source": "RoadNetwork",
+      "name": "강남8길",
+      "verified_geometry": true,
+      "length_m": 62.62,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 15.47,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 5,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.18,
+        "centre_signed_m": -0.02,
+        "centre_max_m": 0.23,
+        "row_width_m": 7.99,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 5,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.19,
+        "centre_signed_m": 0.01,
+        "centre_max_m": 0.22,
+        "row_width_m": 7.99,
+        "plan_classes": [
+          "대로2류",
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.01,
+      "diff_to_planned_row_width_m": 0.01,
+      "endpoints": {
+        "start_xz_m": [
+          301.51,
+          203.38
+        ],
+        "end_xz_m": [
+          360.75,
+          223.68
+        ],
+        "start_connects_public": [
+          "RoadNetwork:030"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:001"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:049",
+      "source": "RoadNetwork",
+      "name": "강남13길",
+      "verified_geometry": true,
+      "length_m": 76.65,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 4.84,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 7,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.12,
+        "centre_signed_m": 0.09,
+        "centre_max_m": 0.3,
+        "row_width_m": 8.02,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 7,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.12,
+        "centre_signed_m": 0.05,
+        "centre_max_m": 0.26,
+        "row_width_m": 8.02,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.02,
+      "diff_to_planned_row_width_m": -0.02,
+      "endpoints": {
+        "start_xz_m": [
+          544.0,
+          95.26
+        ],
+        "end_xz_m": [
+          472.45,
+          67.76
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [
+          "RoadNetwork:017"
+        ],
+        "start_at_barrier": true,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:050",
+      "source": "RoadNetwork",
+      "name": "보행자도로",
+      "verified_geometry": true,
+      "length_m": 133.38,
+      "carriageway_width_m": 4.0,
+      "sidewalk_each_m": 1.0,
+      "model_row_width_m": 6.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 70.32,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.14,
+        "centre_signed_m": -0.14,
+        "centre_max_m": 0.16,
+        "row_width_m": 5.98,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.11,
+        "centre_signed_m": -0.11,
+        "centre_max_m": 0.13,
+        "row_width_m": 5.98,
+        "plan_classes": [
+          "소로3류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.02,
+      "diff_to_planned_row_width_m": 0.02,
+      "endpoints": {
+        "start_xz_m": [
+          -101.92,
+          -51.22
+        ],
+        "end_xz_m": [
+          -117.15,
+          -183.73
+        ],
+        "start_connects_public": [
+          "Streets:SchoolNorth"
+        ],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:051",
+      "source": "RoadNetwork",
+      "name": "강남10길",
+      "verified_geometry": true,
+      "length_m": 138.9,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 1.17,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 20,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.3,
+        "centre_signed_m": 0.22,
+        "centre_max_m": 7.28,
+        "row_width_m": 8.02,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 20,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.36,
+        "centre_signed_m": 0.28,
+        "centre_max_m": 7.41,
+        "row_width_m": 8.02,
+        "plan_classes": [
+          "대로2류",
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.02,
+      "diff_to_planned_row_width_m": -0.02,
+      "endpoints": {
+        "start_xz_m": [
+          372.81,
+          191.85
+        ],
+        "end_xz_m": [
+          499.96,
+          174.94
+        ],
+        "start_connects_public": [
+          "RoadNetwork:001"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:037",
+          "RoadNetwork:053",
+          "RoadNetwork:054"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:052",
+      "source": "RoadNetwork",
+      "name": "강남1길",
+      "verified_geometry": true,
+      "length_m": 218.64,
+      "carriageway_width_m": 4.4,
+      "sidewalk_each_m": 0.8,
+      "model_row_width_m": 6.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 72.83,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.08,
+        "centre_signed_m": -0.08,
+        "centre_max_m": 0.11,
+        "row_width_m": 5.98,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 14,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.05,
+        "centre_signed_m": -0.05,
+        "centre_max_m": 0.09,
+        "row_width_m": 5.98,
+        "plan_classes": [
+          "소로3류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.02,
+      "diff_to_planned_row_width_m": 0.02,
+      "endpoints": {
+        "start_xz_m": [
+          -43.78,
+          330.45
+        ],
+        "end_xz_m": [
+          -68.91,
+          113.26
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [
+          "RoadNetwork:016",
+          "RoadNetwork:020"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:053",
+      "source": "RoadNetwork",
+      "name": "강남11길",
+      "verified_geometry": true,
+      "length_m": 193.43,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 0.75,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 24,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.3,
+        "centre_signed_m": -0.25,
+        "centre_max_m": 0.48,
+        "row_width_m": 8.0,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 24,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.26,
+        "centre_signed_m": -0.18,
+        "centre_max_m": 0.48,
+        "row_width_m": 8.0,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": 0.0,
+      "diff_to_planned_row_width_m": 0.0,
+      "endpoints": {
+        "start_xz_m": [
+          402.54,
+          251.69
+        ],
+        "end_xz_m": [
+          499.96,
+          174.94
+        ],
+        "start_connects_public": [
+          "RoadNetwork:040"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:037",
+          "RoadNetwork:051",
+          "RoadNetwork:054"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:054",
+      "source": "RoadNetwork",
+      "name": "강남11길",
+      "verified_geometry": true,
+      "length_m": 63.28,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 1.25,
+      "model_row_width_m": 8.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 2.48,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 8,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.18,
+        "centre_signed_m": 0.04,
+        "centre_max_m": 1.82,
+        "row_width_m": 8.02,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 8,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.22,
+        "centre_signed_m": 0.0,
+        "centre_max_m": 1.9,
+        "row_width_m": 8.02,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.02,
+      "diff_to_planned_row_width_m": -0.02,
+      "endpoints": {
+        "start_xz_m": [
+          497.17,
+          171.58
+        ],
+        "end_xz_m": [
+          439.38,
+          146.38
+        ],
+        "start_connects_public": [
+          "RoadNetwork:037",
+          "RoadNetwork:051",
+          "RoadNetwork:053"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:040"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:055",
+      "source": "RoadNetwork",
+      "name": "보행자도로",
+      "verified_geometry": true,
+      "length_m": 234.42,
+      "carriageway_width_m": 4.0,
+      "sidewalk_each_m": 1.0,
+      "model_row_width_m": 6.0,
+      "lanes_est": 1,
+      "primary_reference": "cadastral_LP_PA_CBND_BUBUN",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 23.71,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 28,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.12,
+        "centre_signed_m": -0.07,
+        "centre_max_m": 0.55,
+        "row_width_m": 6.01,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 28,
+        "inside_ratio": 1.0,
+        "centre_diff_m": 0.1,
+        "centre_signed_m": -0.05,
+        "centre_max_m": 0.52,
+        "row_width_m": 6.01,
+        "plan_classes": [
+          "소로3류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": -0.01,
+      "diff_to_planned_row_width_m": -0.01,
+      "endpoints": {
+        "start_xz_m": [
+          97.33,
+          314.66
+        ],
+        "end_xz_m": [
+          113.04,
+          96.64
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [
+          "Streets:SouthLane"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "public_road"
+    },
+    {
+      "id": "RoadNetwork:056",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 123.39,
+      "carriageway_width_m": 4.5,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 4.5,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 44.43,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 23,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 23,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -16.5,
+          -99.4
+        ],
+        "end_xz_m": [
+          -45.0,
+          -136.0
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:057",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 132.18,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 1.52,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 17,
+        "inside_ratio": 0.118,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 17,
+        "inside_ratio": 0.118,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": [
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -153.8,
+          150.8
+        ],
+        "end_xz_m": [
+          -106.51,
+          52.82
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [
+          "RoadNetwork:016"
+        ],
+        "start_at_barrier": true,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:058",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 112.79,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 6.32,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 17,
+        "inside_ratio": 0.059,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 17,
+        "inside_ratio": 0.059,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": [
+          "소로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -1.48,
+          89.02
+        ],
+        "end_xz_m": [
+          -79.0,
+          57.2
+        ],
+        "start_connects_public": [
+          "Streets:SchoolWest"
+        ],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:059",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 104.98,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 47.39,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 17,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 17,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          15.3,
+          171.4
+        ],
+        "end_xz_m": [
+          13.1,
+          154.5
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:060",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 96.59,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 51.33,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 16,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 16,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -117.2,
+          -93.7
+        ],
+        "end_xz_m": [
+          -173.4,
+          -104.5
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:061",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 89.64,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 38.91,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 15,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 15,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          173.6,
+          132.5
+        ],
+        "end_xz_m": [
+          178.0,
+          150.5
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:062",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 64.18,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 58.42,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 11,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 11,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          127.0,
+          248.5
+        ],
+        "end_xz_m": [
+          189.8,
+          240.5
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:063",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 59.42,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 96.67,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 9,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 9,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          170.0,
+          190.5
+        ],
+        "end_xz_m": [
+          114.5,
+          205.0
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:064",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 57.21,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 48.98,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 8,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 8,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -174.1,
+          -90.1
+        ],
+        "end_xz_m": [
+          -117.2,
+          -93.7
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:065",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 56.85,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 66.55,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 8,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 8,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          170.0,
+          190.5
+        ],
+        "end_xz_m": [
+          189.8,
+          240.5
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:066",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 53.71,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 56.19,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 9,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 9,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          28.1,
+          215.8
+        ],
+        "end_xz_m": [
+          34.0,
+          264.8
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:067",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 52.55,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 19.34,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 8,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 8,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -93.1,
+          12.5
+        ],
+        "end_xz_m": [
+          -79.0,
+          57.2
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:068",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 53.41,
+      "carriageway_width_m": 6.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 6.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 3.38,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 8,
+        "inside_ratio": 0.25,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 8,
+        "inside_ratio": 0.25,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": [
+          "중로1류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -76.71,
+          -54.32
+        ],
+        "end_xz_m": [
+          -71.5,
+          -1.9
+        ],
+        "start_connects_public": [
+          "Streets:SchoolNorth"
+        ],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:069",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 43.78,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 77.27,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 6,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 6,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          15.3,
+          171.4
+        ],
+        "end_xz_m": [
+          23.6,
+          212.6
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:070",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 42.89,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 101.55,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 7,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 7,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          23.6,
+          212.6
+        ],
+        "end_xz_m": [
+          -17.0,
+          223.0
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:071",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 32.08,
+      "carriageway_width_m": 6.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 6.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 19.79,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 5,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 5,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -117.2,
+          -93.7
+        ],
+        "end_xz_m": [
+          -114.78,
+          -61.78
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:072",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 46.0,
+      "carriageway_width_m": 6.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 6.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 4.9,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 8,
+        "inside_ratio": 0.25,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 8,
+        "inside_ratio": 0.25,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": [
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          6.89,
+          109.05
+        ],
+        "end_xz_m": [
+          13.1,
+          154.5
+        ],
+        "start_connects_public": [
+          "Streets:SouthLane"
+        ],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:073",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 38.77,
+      "carriageway_width_m": 6.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 6.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 4.14,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 7,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 7,
+        "inside_ratio": 0.429,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": [
+          "대로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          276.88,
+          294.56
+        ],
+        "end_xz_m": [
+          264.5,
+          327.8
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [
+          "StreetsJeongha:ConnectorWest"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:074",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 40.23,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 48.76,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 8,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 8,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          34.0,
+          264.8
+        ],
+        "end_xz_m": [
+          -4.0,
+          274.2
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:075",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 40.16,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 71.64,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 6,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 6,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          178.0,
+          150.5
+        ],
+        "end_xz_m": [
+          189.2,
+          186.8
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:076",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 39.05,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 59.88,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 6,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 6,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -23.5,
+          173.0
+        ],
+        "end_xz_m": [
+          15.3,
+          171.4
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:077",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 43.79,
+      "carriageway_width_m": 6.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 6.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 4.12,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 8,
+        "inside_ratio": 0.25,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 8,
+        "inside_ratio": 0.25,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": [
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          170.22,
+          90.44
+        ],
+        "end_xz_m": [
+          173.6,
+          132.5
+        ],
+        "start_connects_public": [
+          "Streets:SouthLane"
+        ],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:078",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 38.38,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 30.68,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 6,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 6,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -79.0,
+          57.2
+        ],
+        "end_xz_m": [
+          -42.5,
+          49.8
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:079",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 35.33,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 67.69,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 2,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 2,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -208.5,
+          -100.5
+        ],
+        "end_xz_m": [
+          -173.4,
+          -104.5
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:080",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 23.77,
+      "carriageway_width_m": 6.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 6.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 29.84,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 3,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 3,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -16.5,
+          -99.4
+        ],
+        "end_xz_m": [
+          -14.48,
+          -75.72
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:081",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 29.96,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 20.33,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 5,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 5,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -95.0,
+          -19.2
+        ],
+        "end_xz_m": [
+          -88.2,
+          5.1
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:082",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 29.73,
+      "carriageway_width_m": 4.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 4.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 38.79,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 5,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 5,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -62.2,
+          -7.0
+        ],
+        "end_xz_m": [
+          -46.5,
+          6.0
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:083",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 27.95,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 51.89,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 5,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 5,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -201.5,
+          -86.0
+        ],
+        "end_xz_m": [
+          -174.1,
+          -90.1
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:084",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 25.95,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 59.16,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 4,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 4,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          189.2,
+          186.8
+        ],
+        "end_xz_m": [
+          215.0,
+          184.0
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:085",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 22.25,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 60.1,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 3,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 3,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          189.8,
+          240.5
+        ],
+        "end_xz_m": [
+          212.0,
+          239.0
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:086",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 19.55,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 81.89,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 3,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 3,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          170.0,
+          190.5
+        ],
+        "end_xz_m": [
+          189.2,
+          186.8
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:087",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 19.16,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 27.84,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 4,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 4,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -88.2,
+          5.1
+        ],
+        "end_xz_m": [
+          -71.5,
+          -1.9
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:088",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 17.96,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 44.35,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 3,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 3,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          0.0,
+          -106.5
+        ],
+        "end_xz_m": [
+          -16.5,
+          -99.4
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:089",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 17.45,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 105.33,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 3,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 3,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          28.1,
+          215.8
+        ],
+        "end_xz_m": [
+          44.0,
+          212.0
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:090",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 17.21,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 52.6,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 3,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 3,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          13.1,
+          154.5
+        ],
+        "end_xz_m": [
+          15.3,
+          171.4
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:091",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 16.5,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 113.79,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 3,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 3,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -98.5,
+          -163.5
+        ],
+        "end_xz_m": [
+          -82.0,
+          -163.5
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:092",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 15.51,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 47.33,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 3,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 3,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          170.4,
+          139.2
+        ],
+        "end_xz_m": [
+          178.0,
+          150.5
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:093",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 14.42,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 59.29,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 2,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 2,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -173.4,
+          -104.5
+        ],
+        "end_xz_m": [
+          -174.1,
+          -90.1
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:094",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 40.54,
+      "carriageway_width_m": 4.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 4.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 3.29,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 5,
+        "inside_ratio": 0.4,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 5,
+        "inside_ratio": 0.4,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": [
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          176.36,
+          89.74
+        ],
+        "end_xz_m": [
+          181.9,
+          129.9
+        ],
+        "start_connects_public": [
+          "Streets:SouthLane"
+        ],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:095",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 95.33,
+      "carriageway_width_m": 4.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 4.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 44.38,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 13,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 13,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          188.0,
+          241.5
+        ],
+        "end_xz_m": [
+          123.2,
+          250.4
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:096",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 93.24,
+      "carriageway_width_m": 4.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 4.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 28.78,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 11,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 11,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          215.3,
+          235.1
+        ],
+        "end_xz_m": [
+          189.4,
+          256.9
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:097",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 62.49,
+      "carriageway_width_m": 4.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 4.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 99.22,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 8,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 8,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          126.1,
+          199.3
+        ],
+        "end_xz_m": [
+          179.5,
+          203.2
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:098",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 91.16,
+      "carriageway_width_m": 4.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 4.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 26.08,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 11,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 11,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          179.5,
+          203.2
+        ],
+        "end_xz_m": [
+          219.3,
+          180.0
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:099",
+      "source": "RoadNetwork",
+      "name": "",
+      "verified_geometry": false,
+      "length_m": 16.8,
+      "carriageway_width_m": 6.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 6.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 7.01,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 1,
+        "inside_ratio": 1.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 1,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -252.27,
+          -19.31
+        ],
+        "end_xz_m": [
+          -268.0,
+          -13.42
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": true,
+        "end_at_barrier": true
+      },
+      "classification": "unverified_stub_remove"
+    },
+    {
+      "id": "RoadNetwork:100",
+      "source": "RoadNetwork",
+      "name": "현진에버빌1차 중앙진입",
+      "verified_geometry": false,
+      "length_m": 153.91,
+      "carriageway_width_m": 4.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 4.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 20.22,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 20,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 20,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -18.5,
+          -75.14
+        ],
+        "end_xz_m": [
+          -30.0,
+          -228.0
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:101",
+      "source": "RoadNetwork",
+      "name": "현진에버빌1차 남측통로",
+      "verified_geometry": false,
+      "length_m": 211.18,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.5,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 4.46,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 28,
+        "inside_ratio": 0.107,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 28,
+        "inside_ratio": 0.107,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": [
+          "소로3류",
+          "중로1류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -108.93,
+          -112.2
+        ],
+        "end_xz_m": [
+          100.59,
+          -133.1
+        ],
+        "start_connects_public": [
+          "RoadNetwork:050"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:009",
+          "RoadNetwork:045"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:102",
+      "source": "RoadNetwork",
+      "name": "현진에버빌1차 서북통로",
+      "verified_geometry": false,
+      "length_m": 47.18,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.5,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 125.34,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 6,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 6,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -105.0,
+          -175.0
+        ],
+        "end_xz_m": [
+          -58.0,
+          -179.0
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:103",
+      "source": "RoadNetwork",
+      "name": "현진에버빌1차 동북통로",
+      "verified_geometry": false,
+      "length_m": 117.75,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.5,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 5.73,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 14,
+        "inside_ratio": 0.143,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 14,
+        "inside_ratio": 0.143,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": [
+          "중로1류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -22.0,
+          -185.0
+        ],
+        "end_xz_m": [
+          93.78,
+          -184.34
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [
+          "RoadNetwork:009"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:104",
+      "source": "RoadNetwork",
+      "name": "현진에버빌1차 최북통로",
+      "verified_geometry": false,
+      "length_m": 72.56,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.5,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 80.62,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 7,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 7,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -30.0,
+          -228.0
+        ],
+        "end_xz_m": [
+          42.0,
+          -237.0
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:105",
+      "source": "RoadNetwork",
+      "name": "석미한아름 내부도로",
+      "verified_geometry": false,
+      "length_m": 100.28,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.5,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 4.97,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 14,
+        "inside_ratio": 0.143,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 14,
+        "inside_ratio": 0.143,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": [
+          "소로2류",
+          "중로2류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -6.1,
+          47.6
+        ],
+        "end_xz_m": [
+          -105.85,
+          57.9
+        ],
+        "start_connects_public": [
+          "Streets:SchoolWest"
+        ],
+        "end_connects_public": [
+          "RoadNetwork:016"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:106",
+      "source": "RoadNetwork",
+      "name": "석미한아름 중앙통로",
+      "verified_geometry": false,
+      "length_m": 102.36,
+      "carriageway_width_m": 5.0,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.0,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 2.58,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 15,
+        "inside_ratio": 0.2,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 15,
+        "inside_ratio": 0.2,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": [
+          "소로2류",
+          "중로1류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -12.93,
+          -13.53
+        ],
+        "end_xz_m": [
+          -74.08,
+          -54.62
+        ],
+        "start_connects_public": [
+          "Streets:SchoolWest"
+        ],
+        "end_connects_public": [
+          "Streets:SchoolNorth"
+        ],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:107",
+      "source": "RoadNetwork",
+      "name": "현진에버빌2차 내부도로",
+      "verified_geometry": false,
+      "length_m": 139.52,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.5,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 44.89,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 15,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 15,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -115.0,
+          -90.0
+        ],
+        "end_xz_m": [
+          -254.0,
+          -78.0
+        ],
+        "start_connects_public": [],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": true
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:108",
+      "source": "RoadNetwork",
+      "name": "현진에버빌2차 북측통로",
+      "verified_geometry": false,
+      "length_m": 83.83,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.5,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 115.48,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 10,
+        "inside_ratio": 0.1,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 10,
+        "inside_ratio": 0.1,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": [
+          "소로3류"
+        ]
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -114.7,
+          -162.38
+        ],
+        "end_xz_m": [
+          -198.0,
+          -153.0
+        ],
+        "start_connects_public": [
+          "RoadNetwork:050"
+        ],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": false
+      },
+      "classification": "complex_internal_remove"
+    },
+    {
+      "id": "RoadNetwork:109",
+      "source": "RoadNetwork",
+      "name": "현진에버빌2차 서측연결",
+      "verified_geometry": false,
+      "length_m": 44.2,
+      "carriageway_width_m": 5.5,
+      "sidewalk_each_m": 0.0,
+      "model_row_width_m": 5.5,
+      "lanes_est": 1,
+      "primary_reference": "none",
+      "paint": {
+        "center_line": "none",
+        "school_zone": false,
+        "roadview_nearest_m": 23.26,
+        "roadview_verified": false
+      },
+      "cadastral_parcel_LP_PA_CBND_BUBUN": {
+        "samples": 5,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "planned_road_LT_C_UPISUQ151": {
+        "samples": 5,
+        "inside_ratio": 0.0,
+        "centre_diff_m": null,
+        "centre_signed_m": null,
+        "centre_max_m": null,
+        "row_width_m": null,
+        "plan_classes": []
+      },
+      "diff_to_cadastral_row_width_m": null,
+      "diff_to_planned_row_width_m": null,
+      "endpoints": {
+        "start_xz_m": [
+          -251.22,
+          -33.9
+        ],
+        "end_xz_m": [
+          -254.0,
+          -78.0
+        ],
+        "start_connects_public": [
+          "RoadNetwork:008"
+        ],
+        "end_connects_public": [],
+        "start_at_barrier": false,
+        "end_at_barrier": true
+      },
+      "classification": "complex_internal_remove"
+    }
+  ]
+}

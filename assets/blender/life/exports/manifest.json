@@ -1,0 +1,173 @@
+[
+  {
+    "kind": "compact",
+    "label": "Small Hatchback (Morning/Spark class)",
+    "dimensions_m": [
+      3.6,
+      1.6,
+      1.5
+    ],
+    "lod0_file": "assets\\blender\\life\\exports\\car_compact_lod0.glb",
+    "lod0_instances": 6,
+    "lod0_polys": 2273,
+    "lod0_bytes": 181644,
+    "lod0_sha256": "1df8b38888ec41e4a97f59b0d81f3c52401261e4dd40297923aebda7e8677005",
+    "lod1_file": "assets\\blender\\life\\exports\\car_compact_lod1.glb",
+    "lod1_instances": 1,
+    "lod1_polys": 1037,
+    "lod1_bytes": 73152,
+    "lod1_sha256": "891b05529addc0e0705b311991046a4f0934593fadfe4066f519aef62926e0de"
+  },
+  {
+    "kind": "sedan",
+    "label": "Mid-size Saloon (Avante/Sonata class)",
+    "dimensions_m": [
+      4.72,
+      1.82,
+      1.44
+    ],
+    "lod0_file": "assets\\blender\\life\\exports\\car_sedan_lod0.glb",
+    "lod0_instances": 6,
+    "lod0_polys": 2249,
+    "lod0_bytes": 180380,
+    "lod0_sha256": "7a106f34b761ff7995a73c1f2387f9fd59a64c1766f4c8c898c23c489f649d5e",
+    "lod1_file": "assets\\blender\\life\\exports\\car_sedan_lod1.glb",
+    "lod1_instances": 1,
+    "lod1_polys": 1013,
+    "lod1_bytes": 72056,
+    "lod1_sha256": "08b34ca033e7061b991983614484a27c1b692746b8edc770b6cd223836fdd46b"
+  },
+  {
+    "kind": "suv",
+    "label": "Mid-size SUV (Tucson/Sorento class)",
+    "dimensions_m": [
+      4.62,
+      1.88,
+      1.68
+    ],
+    "lod0_file": "assets\\blender\\life\\exports\\car_suv_lod0.glb",
+    "lod0_instances": 6,
+    "lod0_polys": 2387,
+    "lod0_bytes": 192892,
+    "lod0_sha256": "d8122baf30934cb833d6536fb64f47a24ca5f8ef0d92d43fc44ad057af98df3b",
+    "lod1_file": "assets\\blender\\life\\exports\\car_suv_lod1.glb",
+    "lod1_instances": 1,
+    "lod1_polys": 1037,
+    "lod1_bytes": 74116,
+    "lod1_sha256": "a9d5a37cda3ab2df7971cd78c846b9b7c9cd91234f7bd53fd497cfcc8b367fcb"
+  },
+  {
+    "kind": "van",
+    "label": "Korean MPV/Minivan (Starex/Carnival class)",
+    "dimensions_m": [
+      5.1,
+      1.92,
+      1.92
+    ],
+    "lod0_file": "assets\\blender\\life\\exports\\car_van_lod0.glb",
+    "lod0_instances": 6,
+    "lod0_polys": 2279,
+    "lod0_bytes": 182888,
+    "lod0_sha256": "907980ba3ca0971d090469a92d05f42a2bacee1951f051d4cd596ba43130d596",
+    "lod1_file": "assets\\blender\\life\\exports\\car_van_lod1.glb",
+    "lod1_instances": 1,
+    "lod1_polys": 1025,
+    "lod1_bytes": 72608,
+    "lod1_sha256": "c6f6f6f5be7a5049490b5b791b6b5cd5438b7bfb731549bf0b172552f70b0446"
+  },
+  {
+    "kind": "porter",
+    "label": "1-ton Flatbed Truck (Porter/Bongo class)",
+    "dimensions_m": [
+      4.85,
+      1.74,
+      1.96
+    ],
+    "lod0_file": "assets\\blender\\life\\exports\\car_porter_lod0.glb",
+    "lod0_instances": 6,
+    "lod0_polys": 1768,
+    "lod0_bytes": 136068,
+    "lod0_sha256": "2cf9fbda8db8bb71e3f81318a81acaa600917531ebd6ce64cc91a5095eef1ae1",
+    "lod1_file": "assets\\blender\\life\\exports\\car_porter_lod1.glb",
+    "lod1_instances": 1,
+    "lod1_polys": 922,
+    "lod1_bytes": 70440,
+    "lod1_sha256": "ef318fb525c69558410d7e389f19df14dca7c8d376f2160f38372312efb3a8f9"
+  },
+  {
+    "kind": "compact_box",
+    "label": "Tall Boxy Kei Car (Ray class)",
+    "dimensions_m": [
+      3.6,
+      1.6,
+      1.7
+    ],
+    "lod0_file": "assets\\blender\\life\\exports\\car_compact_box_lod0.glb",
+    "lod0_instances": 6,
+    "lod0_polys": 2279,
+    "lod0_bytes": 183060,
+    "lod0_sha256": "8e31cfa40c1fe504177dcb988b84de469c6913631c689091636e6ba3ba286f03",
+    "lod1_file": "assets\\blender\\life\\exports\\car_compact_box_lod1.glb",
+    "lod1_instances": 1,
+    "lod1_polys": 1025,
+    "lod1_bytes": 72584,
+    "lod1_sha256": "fb717c2963b10b8c2da089420351c7fbe75d8b6b7e9b7cf7e544a2044a83775c"
+  },
+  {
+    "kind": "crossover",
+    "label": "Compact Crossover / EV Hatch (Kona/Ioniq class)",
+    "dimensions_m": [
+      4.35,
+      1.82,
+      1.56
+    ],
+    "lod0_file": "assets\\blender\\life\\exports\\car_crossover_lod0.glb",
+    "lod0_instances": 6,
+    "lod0_polys": 2375,
+    "lod0_bytes": 192312,
+    "lod0_sha256": "9918fbb62ef625210e1664d09b3b09abbbb3ade90bac5334fb73a6004a86ff84",
+    "lod1_file": "assets\\blender\\life\\exports\\car_crossover_lod1.glb",
+    "lod1_instances": 1,
+    "lod1_polys": 1025,
+    "lod1_bytes": 73464,
+    "lod1_sha256": "ed1721d59e274629ac2317a217e616ba63455866b647093f2b0cc17b419ff382"
+  },
+  {
+    "kind": "shuttle",
+    "label": "Yellow Children's Academy Van (unbranded)",
+    "dimensions_m": [
+      5.2,
+      1.94,
+      2.04
+    ],
+    "lod0_file": "assets\\blender\\life\\exports\\car_shuttle_lod0.glb",
+    "lod0_instances": 6,
+    "lod0_polys": 2279,
+    "lod0_bytes": 182956,
+    "lod0_sha256": "ab16d41de25dadfeafbd902a425f94f808f5fb89be63706ff6082caa3e79e79b",
+    "lod1_file": "assets\\blender\\life\\exports\\car_shuttle_lod1.glb",
+    "lod1_instances": 1,
+    "lod1_polys": 1025,
+    "lod1_bytes": 72668,
+    "lod1_sha256": "d564cb31223bd608ac0de13b7e0cd9b7dc73812a1bcd568b4867555b1dceee49"
+  },
+  {
+    "kind": "cargo_box",
+    "label": "1-ton Enclosed Box Delivery Truck (Tapcha)",
+    "dimensions_m": [
+      4.9,
+      1.78,
+      2.3
+    ],
+    "lod0_file": "assets\\blender\\life\\exports\\car_cargo_box_lod0.glb",
+    "lod0_instances": 6,
+    "lod0_polys": 1666,
+    "lod0_bytes": 126508,
+    "lod0_sha256": "419aa6f6dbeb7df9c0b2de75dfaeaa7272bed03d7ee4b858302cc185434a9d7f",
+    "lod1_file": "assets\\blender\\life\\exports\\car_cargo_box_lod1.glb",
+    "lod1_instances": 1,
+    "lod1_polys": 814,
+    "lod1_bytes": 61984,
+    "lod1_sha256": "344ab306868b76331c2e8302617f5d714770149b763ad147cd8bd1a2e8d1ca5f"
+  }
+]

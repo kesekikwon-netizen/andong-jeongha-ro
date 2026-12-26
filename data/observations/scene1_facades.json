@@ -1,0 +1,5665 @@
+{
+  "schemaVersion": "1.0",
+  "scene": "Scene 1: Gangnam 1-gil in front of Andong Gangnam Elementary School, Jeongha-dong",
+  "boxMeters": {
+    "xMin": 60,
+    "xMax": 175,
+    "zMin": -110,
+    "zMax": 110
+  },
+  "gateOriginMeters": {
+    "x": 104.8,
+    "z": 4.7
+  },
+  "generatedDate": "2026-12-26",
+  "count": 41,
+  "verifiedCount": 41,
+  "heroBuildings": [
+    "안동강남초등학교",
+    "강남1길 77",
+    "강남1길 81",
+    "강남1길 75",
+    "강남1길 83"
+  ],
+  "claddingLegend": [
+    "brick_red",
+    "brick_beige",
+    "tile_small",
+    "tile_large",
+    "dryvit",
+    "granite_panel",
+    "slate_stone",
+    "metal_panel",
+    "painted_concrete",
+    "wood_slat"
+  ],
+  "buildings": [
+    {
+      "id": "school-main",
+      "name": "안동강남초등학교",
+      "address": "강남1길 78",
+      "kind": "school",
+      "hero": true,
+      "distanceToGateM": 0.0,
+      "x": 53.5,
+      "z": -32.7,
+      "footprintBoxTouch": {
+        "xMin": -4.0,
+        "xMax": 109.9,
+        "zMin": -63.5,
+        "zMax": 54.6
+      },
+      "width": 101.4,
+      "depth": 12.2,
+      "rotationY": 6.5,
+      "storeys": 4,
+      "floorHeight": 3.8,
+      "cladding": "brick_red",
+      "groundCladding": "brick_red",
+      "colour": [
+        186,
+        98,
+        70
+      ],
+      "groundColour": [
+        186,
+        98,
+        70
+      ],
+      "trimColour": [
+        242,
+        240,
+        234
+      ],
+      "frameColour": [
+        238,
+        240,
+        238
+      ],
+      "parapetColour": [
+        186,
+        98,
+        70
+      ],
+      "copingColour": [
+        240,
+        238,
+        232
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "school_grid",
+        "columns": 20,
+        "windowWidth": 2.6,
+        "windowHeight": 1.85,
+        "frameColour": [
+          238,
+          240,
+          238
+        ],
+        "glassTint": [
+          48,
+          66,
+          78
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.16,
+        "featureWindows": "round_yellow_stair_and_oval_east_2F"
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "center_and_ends",
+        "glazed": true,
+        "glassTint": [
+          54,
+          72,
+          86
+        ]
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.9,
+        "copingColour": [
+          240,
+          238,
+          232
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          132,
+          134,
+          138
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "entranceRecess": 0.45,
+        "entranceStairs": true,
+        "acUnits": 2,
+        "gasMeter": false,
+        "pipes": true,
+        "whiteBands": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + school_precise_layout.json",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingColour": {
+          "source": "Kakao Road View 2026-03 shots 14/15/16/17/18 + Naver panos DinCYGB6-nThfrMXe6v1VQ, DlPs12G8z5Yxtle6UuL7Ug",
+          "date": "2026-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowLayout": {
+          "source": "Kakao Road View 2026-03 shots 14/16/17/18 (3x2 white aluminum frames + yellow portholes)",
+          "date": "2026-03",
+          "licence": "visual observation only",
+          "confidence": "high"
+        }
+      },
+      "notes": "4F terracotta red brick with crisp white concrete horizontal floor/sill bands, white-framed 3x2 multi-pane windows with interior white blinds, yellow-framed round/oval feature windows at stair bays, white picket fence on low stone base."
+    },
+    {
+      "id": "vw-062-016867",
+      "name": "강남1길 77",
+      "address": "강남1길 77",
+      "kind": "shophouse",
+      "hero": true,
+      "distanceToGateM": 27.1,
+      "x": 130.9,
+      "z": -2.5,
+      "width": 13.5,
+      "depth": 14.5,
+      "rotationY": 96.7,
+      "facing": "north",
+      "storeys": 1,
+      "floorHeight": 3.4,
+      "legacyStyle": "white_stucco",
+      "cladding": "dryvit",
+      "groundCladding": "dryvit",
+      "colour": [
+        244,
+        240,
+        232
+      ],
+      "groundColour": [
+        244,
+        240,
+        232
+      ],
+      "trimColour": [
+        232,
+        226,
+        216
+      ],
+      "frameColour": [
+        42,
+        92,
+        72
+      ],
+      "parapetColour": [
+        234,
+        231,
+        224
+      ],
+      "copingColour": [
+        150,
+        152,
+        154
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "storefront_band",
+        "columns": 4,
+        "windowWidth": 2.2,
+        "windowHeight": 1.9,
+        "frameColour": [
+          42,
+          92,
+          72
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.1
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": false,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "gable_red",
+        "parapetHeight": 0.0,
+        "copingColour": [
+          150,
+          152,
+          154
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": "shingle",
+        "roofColour": [
+          152,
+          68,
+          52
+        ],
+        "pitchDeg": 24
+      },
+      "age": "mid",
+      "weathering": 0.12,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": true,
+        "stoneFascia": false,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.38,
+        "entranceStairs": true,
+        "acUnits": 2,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos DinCYGB6-nThfrMXe6v1VQ,DlPs12G8z5Yxtle6UuL7Ug + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "high"
+        }
+      },
+      "notes": "Verified via panos DinCYGB6-nThfrMXe6v1VQ & DlPs12G8z5Yxtle6UuL7Ug (blue address plate 77 on right pillar). 1F white stucco house-style academy with pitched red-brown shingle roof (gable_red), front steps/wooden rail on left, and green awning '푸르넷 & 잉글리시버디' / 'bd Lucy's Englishbuddy'."
+    },
+    {
+      "id": "vw-063-000001",
+      "name": "강남1길 81",
+      "address": "강남1길 81",
+      "kind": "shophouse",
+      "hero": true,
+      "distanceToGateM": 28.8,
+      "x": 132.9,
+      "z": 11.2,
+      "width": 10.4,
+      "depth": 10.9,
+      "rotationY": 96.9,
+      "facing": "north",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "dark_slate",
+      "cladding": "slate_stone",
+      "groundCladding": "granite_panel",
+      "colour": [
+        104,
+        108,
+        114
+      ],
+      "groundColour": [
+        80,
+        84,
+        90
+      ],
+      "trimColour": [
+        158,
+        162,
+        168
+      ],
+      "frameColour": [
+        50,
+        54,
+        60
+      ],
+      "parapetColour": [
+        92,
+        96,
+        102
+      ],
+      "copingColour": [
+        146,
+        150,
+        156
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 1.95,
+        "windowHeight": 1.65,
+        "frameColour": [
+          50,
+          54,
+          60
+        ],
+        "glassTint": [
+          46,
+          62,
+          74
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "right",
+        "glazed": true,
+        "glassTint": [
+          54,
+          78,
+          96
+        ]
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          146,
+          150,
+          156
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "new",
+      "weathering": 0.08,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.42,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos DlPs12G8z5Yxtle6UuL7Ug,sDS3Ow-5GpP-TmD8DvsqKw + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "high"
+        }
+      },
+      "notes": "Verified via panos DlPs12G8z5Yxtle6UuL7Ug & sDS3Ow-5GpP-TmD8DvsqKw (blue address plate 81 on left pillar). 3F dark charcoal/slate tile building with flat roof. 1F has yellow signboard 'Mellow Black COFFEE'; 2F has '눈높이 예스클래스' channel letters and 5 red/white DAEKYO window signs."
+    },
+    {
+      "id": "vw-061-000001",
+      "name": "강남1길 75",
+      "address": "강남1길 75",
+      "kind": "shophouse",
+      "hero": true,
+      "distanceToGateM": 32.2,
+      "x": 128.3,
+      "z": -17.3,
+      "width": 9.3,
+      "depth": 14.1,
+      "rotationY": 96.5,
+      "facing": "north",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "beige_stone",
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        234,
+        224,
+        206
+      ],
+      "groundColour": [
+        212,
+        202,
+        186
+      ],
+      "trimColour": [
+        174,
+        166,
+        152
+      ],
+      "frameColour": [
+        64,
+        66,
+        72
+      ],
+      "parapetColour": [
+        224,
+        214,
+        196
+      ],
+      "copingColour": [
+        98,
+        100,
+        104
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 3,
+        "windowWidth": 2.2,
+        "windowHeight": 1.75,
+        "frameColour": [
+          64,
+          66,
+          72
+        ],
+        "glassTint": [
+          48,
+          66,
+          78
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "right",
+        "glazed": true,
+        "glassTint": [
+          52,
+          76,
+          94
+        ]
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          98,
+          100,
+          104
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "new",
+      "weathering": 0.1,
+      "details": {
+        "piloti": true,
+        "pilotiSide": "right",
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.4,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos 6je_Y4hRJMGPjlwLWy5AuQ,wumDEtUx12CIbo32Xn7H3A + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "high"
+        }
+      },
+      "notes": "Verified via panos 6je_Y4hRJMGPjlwLWy5AuQ & wumDEtUx12CIbo32Xn7H3A. 3F beige stone building with flat roof and right-side piloti driveway passage. 1F has large white 'DAICLO 함께 사면 더 좋은 우리 가게 다이클로 안동강남점' sign; 2F has dark fascia '지앤미 에스테틱'."
+    },
+    {
+      "id": "vw-064-014810",
+      "name": "강남1길 83",
+      "address": "강남1길 83",
+      "kind": "shophouse",
+      "hero": true,
+      "distanceToGateM": 35.3,
+      "x": 133.5,
+      "z": 25.2,
+      "width": 10.6,
+      "depth": 15.5,
+      "rotationY": 96.2,
+      "facing": "north",
+      "storeys": 1,
+      "floorHeight": 3.4,
+      "legacyStyle": "white_stucco",
+      "cladding": "dryvit",
+      "groundCladding": "dryvit",
+      "colour": [
+        242,
+        240,
+        235
+      ],
+      "groundColour": [
+        242,
+        240,
+        235
+      ],
+      "trimColour": [
+        212,
+        208,
+        200
+      ],
+      "frameColour": [
+        224,
+        188,
+        48
+      ],
+      "parapetColour": [
+        236,
+        234,
+        228
+      ],
+      "copingColour": [
+        128,
+        132,
+        136
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "storefront_band",
+        "columns": 3,
+        "windowWidth": 2.1,
+        "windowHeight": 1.7,
+        "frameColour": [
+          224,
+          188,
+          48
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.1
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": false,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          128,
+          132,
+          136
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "new",
+      "weathering": 0.08,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "center",
+        "entranceRecess": 0.35,
+        "entranceStairs": true,
+        "acUnits": 1,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos sDS3Ow-5GpP-TmD8DvsqKw,8GdGWgbvT79AbXTuYFrr7Q + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "high"
+        }
+      },
+      "notes": "Verified via panos sDS3Ow-5GpP-TmD8DvsqKw & 8GdGWgbvT79AbXTuYFrr7Q (blue address plate 83 on bottom right). 1F white commercial building with flat roof, yellow window frames on right with yellow-and-grey striped awning ('안동점' oval sign), and '강남피아노클래스' in the center bay."
+    },
+    {
+      "id": "vw-345-000001",
+      "name": "강남7길 7-7",
+      "address": "강남7길 7-7",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 43.6,
+      "x": 148.1,
+      "z": 9.4,
+      "width": 10.7,
+      "depth": 13.7,
+      "rotationY": 96.7,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "terracotta_tile",
+      "cladding": "tile_large",
+      "groundCladding": "slate_stone",
+      "colour": [
+        196,
+        138,
+        108
+      ],
+      "groundColour": [
+        68,
+        72,
+        76
+      ],
+      "trimColour": [
+        220,
+        212,
+        198
+      ],
+      "frameColour": [
+        74,
+        78,
+        84
+      ],
+      "parapetColour": [
+        188,
+        130,
+        100
+      ],
+      "copingColour": [
+        122,
+        124,
+        126
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 3,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          74,
+          78,
+          84
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": true,
+        "floors": [
+          2
+        ],
+        "railing": "metal",
+        "side": "front"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "right",
+        "glazed": false
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          122,
+          124,
+          126
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.18,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + zone observation + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "VWorld f=1이나 실제로는 3층 상가주택('무지개빌'). 현관 상단 명판에 '무지개빌 안동시 강남7길 7-7' 명시. 동측(+X) 1층 우측에 노란색 라운드 간판 'momo BEAUTY', 좌측에 'BELLAMI NAIL'."
+    },
+    {
+      "id": "vw-232-014781",
+      "name": "강남7길 1",
+      "address": "강남7길 1",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 45.0,
+      "x": 134.8,
+      "z": 38.3,
+      "width": 15.1,
+      "depth": 10.4,
+      "rotationY": 5.5,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "gray_stucco",
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        218,
+        214,
+        206
+      ],
+      "groundColour": [
+        196,
+        192,
+        186
+      ],
+      "trimColour": [
+        86,
+        88,
+        94
+      ],
+      "frameColour": [
+        54,
+        58,
+        64
+      ],
+      "parapetColour": [
+        198,
+        200,
+        202
+      ],
+      "copingColour": [
+        116,
+        118,
+        122
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.3,
+        "windowHeight": 1.65,
+        "frameColour": [
+          54,
+          58,
+          64
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          116,
+          118,
+          122
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + zone observation + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "high"
+        }
+      },
+      "notes": "VWorld f=1이나 실제로는 3층 석재 상가건물. 건물 남동측 기둥에 도로명주소 명판 '강남7길 1' 확인. 강남1길×강남7길 북동 코너 건물로 남측(+Z)과 서측(-X) 양면이 도로에 접함. (모니카 영어교습소는 동쪽 옆 건물인 강남7길 5임)"
+    },
+    {
+      "id": "vw-159-000001",
+      "name": "강남6길 6",
+      "address": "강남6길 6",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 45.7,
+      "x": 143.3,
+      "z": -20.0,
+      "width": 13.1,
+      "depth": 9.1,
+      "rotationY": 6.4,
+      "facing": "north",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "dark_slate",
+      "cladding": "slate_stone",
+      "groundCladding": "granite_panel",
+      "colour": [
+        104,
+        108,
+        114
+      ],
+      "groundColour": [
+        204,
+        206,
+        208
+      ],
+      "trimColour": [
+        146,
+        150,
+        156
+      ],
+      "frameColour": [
+        56,
+        60,
+        66
+      ],
+      "parapetColour": [
+        96,
+        100,
+        106
+      ],
+      "copingColour": [
+        82,
+        86,
+        92
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.1,
+        "windowHeight": 1.65,
+        "frameColour": [
+          56,
+          60,
+          66
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          82,
+          86,
+          92
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "new",
+      "weathering": 0.1,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos uYR8pHk9XY0XxILqXQyU7A,pG_qawmwjfvNSnwbXrtjHg + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "pano=uYR8pHk9XY0XxILqXQyU7A (148.6deg, 11.0m), pG_qawmwjfvNSnwbXrtjHg (201.7deg, 11.3m). 1층 기둥 도로명주소 건물번호판 '6 강남6길' 및 2층 현수막 '위치 강남6길 6, 정하동' 직접 확인. 1층 우측 출입구 상단 백색 간판 'SL수학학원 Smart Learning TEL.853-1224 2F', 1층 중앙 남색 간판 'Sindoh 신도OS판매(주) 하나정보시스템 TEL)054-****-****', 1층 좌측(동측) 창문 시트 및 돌출간판 '클라비스 과학전문', 2층 서측 외벽 흑색 채널간판 '"
+    },
+    {
+      "id": "vw-362-015859",
+      "name": "강남7길 7-5",
+      "address": "강남7길 7-5",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 48.5,
+      "x": 149.7,
+      "z": 23.0,
+      "width": 11.3,
+      "depth": 14.1,
+      "rotationY": 96.8,
+      "facing": "south",
+      "storeys": 2,
+      "floorHeight": 3.4,
+      "legacyStyle": "beige_tile",
+      "cladding": "tile_large",
+      "groundCladding": "granite_panel",
+      "colour": [
+        216,
+        210,
+        198
+      ],
+      "groundColour": [
+        156,
+        152,
+        144
+      ],
+      "trimColour": [
+        196,
+        184,
+        166
+      ],
+      "frameColour": [
+        74,
+        76,
+        80
+      ],
+      "parapetColour": [
+        208,
+        192,
+        168
+      ],
+      "copingColour": [
+        132,
+        128,
+        122
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 3,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          74,
+          76,
+          80
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "right",
+        "glazed": false
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          132,
+          128,
+          122
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.2,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 2,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + zone observation + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "강남7길 내부 남북 골목 서측의 2층 건물. 동측(+X) 골목면에 '비너스헤어샵'(적색/백색 간판 + 회전 싸인볼) 및 건물번호판 '7-5' 확인. 북측(-Z) 면에는 검정 어닝과 '수오서당' 한문교습소 입점."
+    },
+    {
+      "id": "vw-060-016869",
+      "name": "강남1길 69",
+      "address": "강남1길 69",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 49.4,
+      "x": 124.6,
+      "z": -40.57,
+      "width": 12.9,
+      "depth": 12.6,
+      "rotationY": -83.1,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "beige_stone",
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        232,
+        220,
+        198
+      ],
+      "groundColour": [
+        198,
+        190,
+        176
+      ],
+      "trimColour": [
+        178,
+        168,
+        154
+      ],
+      "frameColour": [
+        62,
+        66,
+        74
+      ],
+      "parapetColour": [
+        216,
+        206,
+        188
+      ],
+      "copingColour": [
+        126,
+        126,
+        124
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.0,
+        "windowHeight": 1.8,
+        "frameColour": [
+          62,
+          66,
+          74
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          126,
+          126,
+          124
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.12,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos DyGVLZoE4i_hn4h38-an4w,zGy9evfvuWonMrAt8jNX_A + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "high"
+        }
+      },
+      "notes": "Verified via panos DyGVLZoE4i_hn4h38-an4w & zGy9evfvuWonMrAt8jNX_A (blue address plate 69 at main clinic entrance). 3F beige stone building with recessed vertical window bays and flat roof. 1F houses '강남미래의원' (소아과·이비인후과·내과·피부과) with dark navy fascia and '정하 우리약국' on the south corner wing."
+    },
+    {
+      "id": "vw-233-014808",
+      "name": "강남7길 5",
+      "address": "강남7길 5",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 55.7,
+      "x": 150.4,
+      "z": 36.7,
+      "width": 13.8,
+      "depth": 11.3,
+      "rotationY": 7.4,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "dark_slate",
+      "cladding": "slate_stone",
+      "groundCladding": "wood_slat",
+      "colour": [
+        102,
+        106,
+        112
+      ],
+      "groundColour": [
+        108,
+        76,
+        52
+      ],
+      "trimColour": [
+        146,
+        150,
+        156
+      ],
+      "frameColour": [
+        56,
+        60,
+        66
+      ],
+      "parapetColour": [
+        96,
+        100,
+        106
+      ],
+      "copingColour": [
+        82,
+        86,
+        92
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.1,
+        "windowHeight": 1.65,
+        "frameColour": [
+          56,
+          60,
+          66
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "right",
+        "glazed": true,
+        "glassTint": [
+          58,
+          86,
+          110
+        ]
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          82,
+          86,
+          92
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "new",
+      "weathering": 0.1,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": true,
+        "stoneFascia": false,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + zone observation + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "강남7길 북측에 면한 3층 건물. 1층 전면 목재 외장 및 데크, 우측(동측)에 계단실 수직 통창 배치. 상부 파라펫이 경사형으로 디자인된 평지붕."
+    },
+    {
+      "id": "vw-158-000001",
+      "name": "강남6길 5",
+      "address": "강남6길 5",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 56.3,
+      "x": 137.5,
+      "z": -41.1,
+      "width": 11.5,
+      "depth": 9.8,
+      "rotationY": 6.1,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "dark_slate",
+      "cladding": "slate_stone",
+      "groundCladding": "granite_panel",
+      "colour": [
+        108,
+        112,
+        118
+      ],
+      "groundColour": [
+        84,
+        88,
+        94
+      ],
+      "trimColour": [
+        146,
+        150,
+        156
+      ],
+      "frameColour": [
+        56,
+        60,
+        66
+      ],
+      "parapetColour": [
+        96,
+        100,
+        106
+      ],
+      "copingColour": [
+        82,
+        86,
+        92
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 3,
+        "windowWidth": 2.1,
+        "windowHeight": 1.65,
+        "frameColour": [
+          56,
+          60,
+          66
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          82,
+          86,
+          92
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "new",
+      "weathering": 0.1,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos uYR8pHk9XY0XxILqXQyU7A,zPViYf8O2MwZNvWI_shuHQ,pG_qawmwjfvNSnwbXrtjHg",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "zone observation + building-type inference (rear/unseen bays marked medium/unknown)",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "pano=uYR8pHk9XY0XxILqXQyU7A (5.1deg, 11.7m), zPViYf8O2MwZNvWI_shuHQ (41.0deg, 16.9m), pG_qawmwjfvNSnwbXrtjHg (319.9deg, 13.8m). 1층 좌측 흑석 기둥에 도로명주소 건물번호판 '5 강남6길' 직접 확인. 1층 흑색 화강석 파시아 및 우측 백색 간판 '일반음식점 느티목식당 010-****-****', 하단 노란 현수막 '오리백숙 75,000 / 김치찌개 12,000 / 두부찌개 12,000 / 정식(백반) 10,000', 좌측 2층 코너 세로 돌출간판 '느티목식당' 확인."
+    },
+    {
+      "id": "vw-312-000001",
+      "name": "강남1길 88-3",
+      "address": "강남1길 88-3",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 58.3,
+      "x": 108.6,
+      "z": 62.9,
+      "width": 11.3,
+      "depth": 12.0,
+      "rotationY": 96.3,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "beige_stone",
+      "cladding": "granite_panel",
+      "groundCladding": "slate_stone",
+      "colour": [
+        224,
+        212,
+        194
+      ],
+      "groundColour": [
+        76,
+        78,
+        82
+      ],
+      "trimColour": [
+        172,
+        174,
+        176
+      ],
+      "frameColour": [
+        196,
+        200,
+        204
+      ],
+      "parapetColour": [
+        216,
+        206,
+        188
+      ],
+      "copingColour": [
+        126,
+        126,
+        124
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 3,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          196,
+          200,
+          204
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          126,
+          126,
+          124
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.16,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos gFc8Lgw7EMden9fCdcD84Q,-Aj2qjXVwGptZlOhStAaLA + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "high"
+        }
+      },
+      "notes": "pano=gFc8Lgw7EMden9fCdcD84Q (155~205deg), -Aj2qjXVwGptZlOhStAaLA (166.5deg, 10.4m). 도로명주소명판 '강남1길 88-3' 직접 확인. 동측 1층 청색 어닝 '명성미술'(852-2271) 및 돌출 세로간판 '명성미술교습소(유아동미술전문 852-2271)', 서측 주출입구 석재 프레임 상단 '오페라빌' 명패 확인. ('에젤'은 88-3이 아니라 인접 88-5 좌측 코너 입구임)"
+    },
+    {
+      "id": "vw-313-000001",
+      "name": "강남1길 88-5",
+      "address": "강남1길 88-5",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 61.3,
+      "x": 95.9,
+      "z": 65.4,
+      "width": 10.7,
+      "depth": 12.1,
+      "rotationY": 6.7,
+      "facing": "north",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "red_brick",
+      "cladding": "brick_beige",
+      "groundCladding": "granite_panel",
+      "colour": [
+        204,
+        176,
+        154
+      ],
+      "groundColour": [
+        142,
+        144,
+        146
+      ],
+      "trimColour": [
+        232,
+        184,
+        72
+      ],
+      "frameColour": [
+        48,
+        52,
+        58
+      ],
+      "parapetColour": [
+        226,
+        174,
+        68
+      ],
+      "copingColour": [
+        168,
+        164,
+        156
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 3,
+        "windowWidth": 2.1,
+        "windowHeight": 1.6,
+        "frameColour": [
+          48,
+          52,
+          58
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          168,
+          164,
+          156
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.18,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos XoYkicII4wcNB8DTvJdFlQ,aenQa7KYTEHx92uuJuKlng + 2026-03 Kakao Road View shot",
+          "date": "2026-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2026-03",
+          "licence": "visual observation only",
+          "confidence": "high"
+        }
+      },
+      "notes": "pano=XoYkicII4wcNB8DTvJdFlQ (185.1deg, 11.6m), aenQa7KYTEHx92uuJuKlng (141.0deg, 13.5m). 좌측 코너 기둥 도로명주소명판 '강남1길 88-5' 및 상단 '에젤' 간판 확인. 1층 중앙 흑회색 간판 'T.853-0159 Vivace 비바체 음악학원', 2층 창 상단 '美' 현판, 우측 코너 황색 세로간판 '비바체 음악학원 T.853-0159' 확인. 1층 진회색 석재 마감 및 2~3층 적벽돌 외장. | 2026-03 카카오 로드뷰(B02·B05) 교차확인: 노란 세로간판 '…체 음악학원' 일치, 1층 "
+    },
+    {
+      "id": "vw-059-000001",
+      "name": "강남1길 67",
+      "address": "강남1길 67",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 62.9,
+      "x": 122.9,
+      "z": -55.5,
+      "width": 9.3,
+      "depth": 11.5,
+      "rotationY": 97.0,
+      "facing": "north",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "beige_stone",
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        228,
+        216,
+        194
+      ],
+      "groundColour": [
+        212,
+        202,
+        184
+      ],
+      "trimColour": [
+        182,
+        172,
+        158
+      ],
+      "frameColour": [
+        68,
+        72,
+        78
+      ],
+      "parapetColour": [
+        216,
+        206,
+        188
+      ],
+      "copingColour": [
+        126,
+        126,
+        124
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 3,
+        "windowWidth": 2.1,
+        "windowHeight": 1.65,
+        "frameColour": [
+          68,
+          72,
+          78
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          126,
+          126,
+          124
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos 2RtXEmBuaSyINTORGnbytA + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "high"
+        }
+      },
+      "notes": "Verified via pano 2RtXEmBuaSyINTORGnbytA (blue address plate 67 on SW pillar). 3F beige stone-cladded commercial building with flat roof. 1F has white SK Telecom 'T' fascia sign wrapping the corner; 2F windows have '초중고 수학전문 권민성수학' decals."
+    },
+    {
+      "id": "vw-160-000001",
+      "name": "강남6길 7",
+      "address": "강남6길 7",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 66.8,
+      "x": 150.9,
+      "z": -43.7,
+      "width": 12.6,
+      "depth": 11.5,
+      "rotationY": 6.5,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "white_stucco",
+      "cladding": "granite_panel",
+      "groundCladding": "dryvit",
+      "colour": [
+        220,
+        216,
+        208
+      ],
+      "groundColour": [
+        244,
+        242,
+        238
+      ],
+      "trimColour": [
+        214,
+        210,
+        202
+      ],
+      "frameColour": [
+        228,
+        228,
+        224
+      ],
+      "parapetColour": [
+        234,
+        231,
+        224
+      ],
+      "copingColour": [
+        150,
+        152,
+        154
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.1,
+        "windowHeight": 1.65,
+        "frameColour": [
+          228,
+          228,
+          224
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "right",
+        "glazed": true,
+        "glassTint": [
+          64,
+          108,
+          146
+        ]
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          150,
+          152,
+          154
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.16,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos pG_qawmwjfvNSnwbXrtjHg,6Q-qpaonQ6bXhEXaNcmE7g + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "pano=pG_qawmwjfvNSnwbXrtjHg (17.0deg, 13.8m), 6Q-qpaonQ6bXhEXaNcmE7g (334.5deg, 13.4m). 1층 좌측 백색 기둥에 마름모형 도로명주소 건물번호판 '7' 직접 확인. 1층 전면은 화이트 스터코 파사드로 리모델링되어 좌측에 '미장원.7 Hair Salon 841.2828'(가위 로고 및 삼색 사인볼), 우측에 의류매장 '헤이미쉬.H' 입점. 2~3층 우측은 청색 반사유리 커튼월, 좌측은 베이지그레이 화강석 마감."
+    },
+    {
+      "id": "vw-314-015315",
+      "name": "강남1길 88-7",
+      "address": "강남1길 88-7",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 66.9,
+      "x": 83.0,
+      "z": 68.0,
+      "width": 11.6,
+      "depth": 13.9,
+      "rotationY": 7.7,
+      "facing": "north",
+      "storeys": 2,
+      "floorHeight": 3.4,
+      "legacyStyle": "beige_tile",
+      "cladding": "brick_beige",
+      "groundCladding": "brick_beige",
+      "colour": [
+        224,
+        208,
+        186
+      ],
+      "groundColour": [
+        216,
+        200,
+        178
+      ],
+      "trimColour": [
+        120,
+        96,
+        78
+      ],
+      "frameColour": [
+        72,
+        78,
+        86
+      ],
+      "parapetColour": [
+        208,
+        192,
+        168
+      ],
+      "copingColour": [
+        132,
+        128,
+        122
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 4,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          72,
+          78,
+          86
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "left",
+        "glazed": true,
+        "glassTint": [
+          66,
+          114,
+          152
+        ]
+      },
+      "roof": {
+        "type": "gable_green",
+        "parapetHeight": 0.0,
+        "copingColour": [
+          132,
+          128,
+          122
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": "metal",
+        "roofColour": [
+          64,
+          126,
+          86
+        ],
+        "pitchDeg": 22
+      },
+      "age": "mid",
+      "weathering": 0.16,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false,
+        "spire": true,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 2,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos zn1ZhoKTfUaHnY5L9uXFlA,52XdOqFa9bE3uwUpZdqLKA + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "high"
+        }
+      },
+      "notes": "pano=zn1ZhoKTfUaHnY5L9uXFlA (154.6deg, 13.7m), 52XdOqFa9bE3uwUpZdqLKA (125.1deg, 19.4m). 전면 외벽 도로명주소명판 '강남1길 88-7' 직접 확인. 비바체 음악학원은 88-5이며, 88-7은 베이지 타일/벽돌 외벽에 청색 코너 커튼월과 노란 첨탑, 세로 입체문자 '안동강남교회' 및 서측 2층 박공지붕 별관으로 구성된 교회 건물임."
+    },
+    {
+      "id": "vw-364-000001",
+      "name": "강남7길 7-8",
+      "address": "강남7길 7-8",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 67.3,
+      "x": 172.1,
+      "z": 6.4,
+      "width": 10.8,
+      "depth": 12.6,
+      "rotationY": 96.4,
+      "facing": "north",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "beige_stone",
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        224,
+        212,
+        194
+      ],
+      "groundColour": [
+        102,
+        86,
+        76
+      ],
+      "trimColour": [
+        188,
+        180,
+        166
+      ],
+      "frameColour": [
+        74,
+        76,
+        82
+      ],
+      "parapetColour": [
+        216,
+        206,
+        188
+      ],
+      "copingColour": [
+        126,
+        126,
+        124
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 3,
+        "windowWidth": 2.1,
+        "windowHeight": 1.65,
+        "frameColour": [
+          74,
+          76,
+          82
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "left",
+        "glazed": true,
+        "glassTint": [
+          54,
+          96,
+          138
+        ]
+      },
+      "roof": {
+        "type": "gable_red",
+        "parapetHeight": 0.0,
+        "copingColour": [
+          126,
+          126,
+          124
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": "shingle",
+        "roofColour": [
+          148,
+          66,
+          52
+        ],
+        "pitchDeg": 22
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "details": {
+        "piloti": true,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": true,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + zone observation + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "강남7길 내부 골목 동측의 3층 필로티 빌라. 서측(-X) 필로티 상단 인방석에 은색 입체문자 '아이파크', 우측 기둥에 건물번호판 '7-8', 좌측에 계단실 청색 수직 통창."
+    },
+    {
+      "id": "vw-162-098602",
+      "name": "강남6길 10",
+      "address": "강남6길 10",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 68.3,
+      "x": 168.2,
+      "z": -20.8,
+      "width": 14.8,
+      "depth": 12.4,
+      "rotationY": 7.1,
+      "facing": "north",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "white_stucco",
+      "cladding": "dryvit",
+      "groundCladding": "dryvit",
+      "colour": [
+        242,
+        240,
+        236
+      ],
+      "groundColour": [
+        236,
+        234,
+        230
+      ],
+      "trimColour": [
+        214,
+        210,
+        202
+      ],
+      "frameColour": [
+        226,
+        226,
+        224
+      ],
+      "parapetColour": [
+        234,
+        231,
+        224
+      ],
+      "copingColour": [
+        150,
+        152,
+        154
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 4,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          226,
+          226,
+          224
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          150,
+          152,
+          154
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.16,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos 6Q-qpaonQ6bXhEXaNcmE7g,_a4KugCZC_w-n_CsbJdBBA,AsV_3FuJ4w35WpCKjcBR_Q + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "pano=6Q-qpaonQ6bXhEXaNcmE7g (133.9deg, 15.6m), _a4KugCZC_w-n_CsbJdBBA (24.6deg, 22.3m), AsV_3FuJ4w35WpCKjcBR_Q (212.4deg, 15.1m). 북측 출입구 우측 기둥에 도로명주소 건물번호판 '10 강남6길' 직접 확인. VWorldBlocks에는 f=1로 되어 있으나 실제로는 3층 백색 비닐사이딩(white_stucco 계열) 코너 상가건물임. 1~2층 코너에 대형 백색 간판 'YS윤선생 IGSE academy 강남학원 857-0594' 및 '2026 윤선생 새학기 페스타' 현수"
+    },
+    {
+      "id": "vw-363-015320",
+      "name": "강남7길 7-6",
+      "address": "강남7길 7-6",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 70.2,
+      "x": 173.4,
+      "z": 19.8,
+      "width": 8.3,
+      "depth": 14.3,
+      "rotationY": 97.0,
+      "facing": "north",
+      "storeys": 2,
+      "floorHeight": 3.4,
+      "legacyStyle": "white_stucco",
+      "cladding": "dryvit",
+      "groundCladding": "dryvit",
+      "colour": [
+        238,
+        232,
+        218
+      ],
+      "groundColour": [
+        232,
+        229,
+        222
+      ],
+      "trimColour": [
+        214,
+        210,
+        202
+      ],
+      "frameColour": [
+        228,
+        228,
+        224
+      ],
+      "parapetColour": [
+        234,
+        231,
+        224
+      ],
+      "copingColour": [
+        150,
+        152,
+        154
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 3,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          228,
+          228,
+          224
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "gable_blue",
+        "parapetHeight": 0.0,
+        "copingColour": [
+          150,
+          152,
+          154
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": "metal",
+        "roofColour": [
+          56,
+          102,
+          158
+        ],
+        "pitchDeg": 22
+      },
+      "age": "mid",
+      "weathering": 0.16,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 2,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + zone observation + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "강남7길 내부 골목 동측의 2층 주택 겸 상가. 서측(-X) 정면 출입문에 건물번호판 '7-6' 확인. 1층 창문 상단에 진녹색 어닝 2개 설치, 남서 코너에 적색 세로 돌출간판 '강남세탁소'."
+    },
+    {
+      "id": "vw-209-015325",
+      "name": "강남5길 61",
+      "address": "강남5길 61",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 70.7,
+      "x": 136.4,
+      "z": -58.5,
+      "width": 14.8,
+      "depth": 11.0,
+      "rotationY": -82.7,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "gray_stucco",
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        212,
+        212,
+        208
+      ],
+      "groundColour": [
+        172,
+        174,
+        176
+      ],
+      "trimColour": [
+        168,
+        170,
+        174
+      ],
+      "frameColour": [
+        78,
+        82,
+        88
+      ],
+      "parapetColour": [
+        198,
+        200,
+        202
+      ],
+      "copingColour": [
+        116,
+        118,
+        122
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 4,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          78,
+          82,
+          88
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          116,
+          118,
+          122
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.18,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos afYrq3H7Wt5xqfLWijuf_A",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "zone observation + building-type inference (rear/unseen bays marked medium/unknown)",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "pano=RYMucZX(100-126deg), afYrq3H7Wt5xqfLWijuf_A. 회색 석재 3층 상가주택, 1층 강남왕족발·빅스타피자, 2층 WAVE home study·아담가정과, 세로간판 미래공부교실 확인."
+    },
+    {
+      "id": "vw-234-011863",
+      "name": "강남7길 6",
+      "address": "강남7길 6",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 71.1,
+      "x": 150.0,
+      "z": 59.6,
+      "width": 13.6,
+      "depth": 10.6,
+      "rotationY": -83.5,
+      "facing": "south",
+      "storeys": 1,
+      "floorHeight": 3.4,
+      "legacyStyle": "white_stucco",
+      "cladding": "painted_concrete",
+      "groundCladding": "painted_concrete",
+      "colour": [
+        224,
+        224,
+        218
+      ],
+      "groundColour": [
+        216,
+        216,
+        210
+      ],
+      "trimColour": [
+        182,
+        184,
+        182
+      ],
+      "frameColour": [
+        226,
+        226,
+        222
+      ],
+      "parapetColour": [
+        234,
+        231,
+        224
+      ],
+      "copingColour": [
+        150,
+        152,
+        154
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 3,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          226,
+          226,
+          222
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.1
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": false,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "gable_blue",
+        "parapetHeight": 0.0,
+        "copingColour": [
+          150,
+          152,
+          154
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": "metal",
+        "roofColour": [
+          78,
+          134,
+          178
+        ],
+        "pitchDeg": 20
+      },
+      "age": "worn",
+      "weathering": 0.34,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 1,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + zone observation + 2026-03 Kakao Road View shot",
+          "date": "2026-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2026-03",
+          "licence": "visual observation only",
+          "confidence": "high"
+        }
+      },
+      "notes": "강남7길 남측 코너의 1층 박공지붕 건물. 서측(-X) 박공면 출입구 옆에 건물번호판 '강남7길 6' 확인. 북측(-Z) 처마 및 서측(-X) 박공면에 '샘틀방앗간' 간판 설치. | 2026-03 카카오 로드뷰(B09) 교차확인: 하늘색 골강판 박공지붕, 낡은 흰/회색 미장벽, 긴 처마 간판 '방앗간' 일치. 옆 공터(녹색 메시 펜스+노란 안내판)."
+    },
+    {
+      "id": "vw-236-000001",
+      "name": "강남7길 11",
+      "address": "강남7길 11",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 74.8,
+      "x": 173.1,
+      "z": 35.1,
+      "width": 11.7,
+      "depth": 11.6,
+      "rotationY": -82.7,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "gray_stucco",
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        214,
+        216,
+        216
+      ],
+      "groundColour": [
+        172,
+        174,
+        176
+      ],
+      "trimColour": [
+        168,
+        170,
+        174
+      ],
+      "frameColour": [
+        78,
+        82,
+        88
+      ],
+      "parapetColour": [
+        198,
+        200,
+        202
+      ],
+      "copingColour": [
+        116,
+        118,
+        122
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 4,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          78,
+          82,
+          88
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "left",
+        "glazed": true,
+        "glassTint": [
+          56,
+          82,
+          104
+        ]
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          116,
+          118,
+          122
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.18,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + zone observation + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "강남7길과 내부 골목이 만나는 북동 코너의 3층 석재 상가건물. 서측 출입구 옆 건물번호판 '11' 확인. 1층 남측·남서 코너에 검정 간판 'LUMINØIR by YEON (미용실 루미누아)', 2층에 '코치영어'."
+    },
+    {
+      "id": "vw-318-000001",
+      "name": "강남1길 98-6",
+      "address": "강남1길 98-6",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 76.8,
+      "x": 97.5,
+      "z": 81.2,
+      "width": 11.4,
+      "depth": 10.6,
+      "rotationY": 6.9,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "charcoal_panel",
+      "cladding": "metal_panel",
+      "groundCladding": "wood_slat",
+      "colour": [
+        112,
+        116,
+        122
+      ],
+      "groundColour": [
+        126,
+        88,
+        58
+      ],
+      "trimColour": [
+        136,
+        140,
+        146
+      ],
+      "frameColour": [
+        54,
+        58,
+        64
+      ],
+      "parapetColour": [
+        84,
+        90,
+        98
+      ],
+      "copingColour": [
+        72,
+        76,
+        82
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 3,
+        "windowWidth": 2.1,
+        "windowHeight": 1.65,
+        "frameColour": [
+          54,
+          58,
+          64
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          72,
+          76,
+          82
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "new",
+      "weathering": 0.08,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": true,
+        "stoneFascia": false,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + zone observation + 2026-03 Kakao Road View shot",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2024-03",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "3층 모던 상가주택(회색 메탈 패널 및 좌측 우드 포인트 외장, 1층 전면 데크). 실제 간판은 1층 Tupperware(타파웨어), 2층 와이즈학원(855-0406). 기존 힌트의 BHC치킨(정하점)/해질녘/이지미용실은 동쪽 인접 코너 건물인 강남1길 96(X=110.2, Z=82.6, 건물기둥 도로명판 96 확인)에 위치함."
+    },
+    {
+      "id": "vw-066-011862",
+      "name": "강남1길 96",
+      "address": "강남1길 96",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 78.1,
+      "x": 110.8,
+      "z": 82.6,
+      "width": 12.3,
+      "depth": 12.8,
+      "rotationY": 7.5,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "gray_stucco",
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        212,
+        212,
+        208
+      ],
+      "groundColour": [
+        172,
+        174,
+        176
+      ],
+      "trimColour": [
+        168,
+        170,
+        174
+      ],
+      "frameColour": [
+        78,
+        82,
+        88
+      ],
+      "parapetColour": [
+        198,
+        200,
+        202
+      ],
+      "copingColour": [
+        116,
+        118,
+        122
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 4,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          78,
+          82,
+          88
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          116,
+          118,
+          122
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.18,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos XlbOlouBqH0pfSMcaxCt6w,8_KJij7FoS6VvEVm-OBGMg",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "zone observation + building-type inference (rear/unseen bays marked medium/unknown)",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "Verified via panos XlbOlouBqH0pfSMcaxCt6w & 8_KJij7FoS6VvEVm-OBGMg (blue address plate 96 on SE corner pillar). 3F light-gray stone/stucco corner building with flat roof. 1F right has 'bhc CHICKEN 정하점' with brown awning; 1F left has '해질녘 (해질녘엔 한잔어때?)'; 2F has orange/charcoal '이지 미용실' sign."
+    },
+    {
+      "id": "vw-207-023023",
+      "name": "강남5길 59",
+      "address": "강남5길 59",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 78.4,
+      "x": 149.3,
+      "z": -59.8,
+      "width": 10.3,
+      "depth": 10.0,
+      "rotationY": 5.2,
+      "facing": "north",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "charcoal_panel",
+      "cladding": "metal_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        96,
+        102,
+        110
+      ],
+      "groundColour": [
+        174,
+        174,
+        172
+      ],
+      "trimColour": [
+        136,
+        140,
+        146
+      ],
+      "frameColour": [
+        54,
+        58,
+        64
+      ],
+      "parapetColour": [
+        84,
+        90,
+        98
+      ],
+      "copingColour": [
+        72,
+        76,
+        82
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 3,
+        "windowWidth": 2.1,
+        "windowHeight": 1.65,
+        "frameColour": [
+          54,
+          58,
+          64
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          72,
+          76,
+          82
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "new",
+      "weathering": 0.08,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos zPViYf8O2MwZNvWI_shuHQ,_u0lX8s6a07lB-O4yW7p2A",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "zone observation + building-type inference (rear/unseen bays marked medium/unknown)",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "pano=zPViYf8O2MwZNvWI_shuHQ, _u0lX8s6a07lB-O4yW7p2A. VWorld f=1이나 실제 3층 차콜/석재 사옥형 건물, 1층 백색 파시아 '(주)에스에너지 태양광·신재생에너지전문기업' 확인."
+    },
+    {
+      "id": "vw-161-015865",
+      "name": "강남6길 9",
+      "address": "강남6길 9",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 78.5,
+      "x": 165.5,
+      "z": -45.0,
+      "width": 13.5,
+      "depth": 14.2,
+      "rotationY": 7.0,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "beige_stone",
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        230,
+        220,
+        202
+      ],
+      "groundColour": [
+        196,
+        188,
+        174
+      ],
+      "trimColour": [
+        188,
+        180,
+        166
+      ],
+      "frameColour": [
+        74,
+        76,
+        82
+      ],
+      "parapetColour": [
+        216,
+        206,
+        188
+      ],
+      "copingColour": [
+        126,
+        126,
+        124
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.1,
+        "windowHeight": 1.65,
+        "frameColour": [
+          74,
+          76,
+          82
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "left",
+        "glazed": true,
+        "glassTint": [
+          58,
+          106,
+          98
+        ]
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          126,
+          126,
+          124
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos 6Q-qpaonQ6bXhEXaNcmE7g,pG_qawmwjfvNSnwbXrtjHg + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "pano=6Q-qpaonQ6bXhEXaNcmE7g (33.9deg, 16.2m), pG_qawmwjfvNSnwbXrtjHg (52.5deg, 23.7m). 1층 좌측 출입구 우측 석재 기둥에 도로명주소 건물번호판 '9 강남6길' 직접 확인. 1층 전면 백색 가로간판 '키위학원 고등전문관·초중등관 054-****-****', 좌측 출입문 '키위 서울대 박쌤수학 054)858-3348', 우측 코너 세로 돌출간판 '키위 초중고 영어 수학 전문' 확인. 좌측 코너 곡면 녹색 유리 커튼월 계단실 및 2~3층 베이지 석재(beige_stone) 외장."
+    },
+    {
+      "id": "vw-235-015318",
+      "name": "강남7길 8",
+      "address": "강남7길 8",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 80.0,
+      "x": 164.8,
+      "z": 57.6,
+      "width": 12.0,
+      "depth": 13.6,
+      "rotationY": 5.9,
+      "facing": "north",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "charcoal_panel",
+      "cladding": "metal_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        94,
+        98,
+        106
+      ],
+      "groundColour": [
+        214,
+        212,
+        206
+      ],
+      "trimColour": [
+        136,
+        140,
+        146
+      ],
+      "frameColour": [
+        54,
+        58,
+        64
+      ],
+      "parapetColour": [
+        84,
+        90,
+        98
+      ],
+      "copingColour": [
+        72,
+        76,
+        82
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.1,
+        "windowHeight": 1.65,
+        "frameColour": [
+          54,
+          58,
+          64
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "right",
+        "glazed": true,
+        "glassTint": [
+          58,
+          78,
+          96
+        ]
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          72,
+          76,
+          82
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "new",
+      "weathering": 0.08,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + zone observation + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "강남7길 남측에 면한 3층 모던 상가주택. 북측(-Z) 정면 우측 기둥에 건물번호판 '8' 확인. 1층 좌측 '김은영 영어', 우측 '신경북디자인(주)'."
+    },
+    {
+      "id": "vw-319-013797",
+      "name": "강남1길 98-10",
+      "address": "강남1길 98-10",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 80.2,
+      "x": 84.6,
+      "z": 82.3,
+      "width": 11.4,
+      "depth": 11.3,
+      "rotationY": 6.4,
+      "facing": "south",
+      "storeys": 2,
+      "floorHeight": 3.4,
+      "legacyStyle": "white_stucco",
+      "cladding": "dryvit",
+      "groundCladding": "dryvit",
+      "colour": [
+        242,
+        238,
+        230
+      ],
+      "groundColour": [
+        232,
+        229,
+        222
+      ],
+      "trimColour": [
+        214,
+        210,
+        202
+      ],
+      "frameColour": [
+        228,
+        228,
+        224
+      ],
+      "parapetColour": [
+        234,
+        231,
+        224
+      ],
+      "copingColour": [
+        150,
+        152,
+        154
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 3,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          228,
+          228,
+          224
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": true,
+        "floors": [
+          2
+        ],
+        "railing": "metal",
+        "side": "front"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          150,
+          152,
+          154
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.16,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 2,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + zone observation + 2026-03 Kakao Road View shot",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2024-03",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "2층 밝은 스터코 상가건물(옥상 난간, 1층 주황색 어닝 2개). 1층 좌측 타코비 타코야끼, 1층 우측 아이스크림 할인매장, 2층 잉글리시아이 영어학원."
+    },
+    {
+      "id": "vw-065-000001",
+      "name": "강남1길 95",
+      "address": "강남1길 95",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 82.6,
+      "x": 139.0,
+      "z": 79.9,
+      "width": 13.9,
+      "depth": 12.5,
+      "rotationY": 6.7,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "beige_stone",
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        228,
+        218,
+        198
+      ],
+      "groundColour": [
+        196,
+        188,
+        174
+      ],
+      "trimColour": [
+        188,
+        180,
+        166
+      ],
+      "frameColour": [
+        74,
+        76,
+        82
+      ],
+      "parapetColour": [
+        216,
+        206,
+        188
+      ],
+      "copingColour": [
+        126,
+        126,
+        124
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 4,
+        "windowWidth": 2.1,
+        "windowHeight": 1.65,
+        "frameColour": [
+          74,
+          76,
+          82
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": true,
+        "floors": [
+          3
+        ],
+        "railing": "metal",
+        "side": "front"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          126,
+          126,
+          124
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.15,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos XlbOlouBqH0pfSMcaxCt6w,4noeitrhWmtMGwLDtc4ICg + 2026-03 Kakao Road View shot",
+          "date": "2026-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2026-03",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "Verified via panos XlbOlouBqH0pfSMcaxCt6w & 4noeitrhWmtMGwLDtc4ICg. 3F beige stone corner building with flat roof and top terrace railing. 1F corner has '7-ELEVEN' convenience store with green awning; 1F/2F has 'A+ 에이원영어' signboard and yellow 2F window signage. | 2026-03 카카오 로드뷰(Session 3 B52, ~36.5488,128.7328) 교차확인: "
+    },
+    {
+      "id": "vw-067-015855",
+      "name": "강남1길 101",
+      "address": "강남1길 101",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 86.9,
+      "x": 153.6,
+      "z": 76.6,
+      "width": 11.3,
+      "depth": 15.4,
+      "rotationY": 7.4,
+      "facing": "south",
+      "storeys": 4,
+      "floorHeight": 3.4,
+      "legacyStyle": "gray_stucco",
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        216,
+        218,
+        216
+      ],
+      "groundColour": [
+        182,
+        184,
+        186
+      ],
+      "trimColour": [
+        168,
+        170,
+        174
+      ],
+      "frameColour": [
+        78,
+        82,
+        88
+      ],
+      "parapetColour": [
+        198,
+        200,
+        202
+      ],
+      "copingColour": [
+        116,
+        118,
+        122
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 3,
+        "windowWidth": 2.1,
+        "windowHeight": 1.65,
+        "frameColour": [
+          78,
+          82,
+          88
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          116,
+          118,
+          122
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.18,
+      "details": {
+        "piloti": true,
+        "pilotiSide": "left",
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos 4f73uObjbSZLKrK5d6wlVg + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "Verified via pano 4f73uObjbSZLKrK5d6wlVg. 4F light-gray stone/stucco building with flat roof and left-side piloti driveway passage. 1F has yellow '현명한 국어', white '드림 부동산' (with reddish-pink awning), and white 'OSO Aesthetic & Headspa'; 2F has '생각하는 국어전문 / 토론하는아이들'."
+    },
+    {
+      "id": "vw-205-000001",
+      "name": "강남5길 55",
+      "address": "강남5길 55",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 88.4,
+      "x": 164.6,
+      "z": -60.4,
+      "width": 14.1,
+      "depth": 9.5,
+      "rotationY": 6.7,
+      "facing": "north",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "white_stucco",
+      "cladding": "dryvit",
+      "groundCladding": "dryvit",
+      "colour": [
+        240,
+        237,
+        230
+      ],
+      "groundColour": [
+        232,
+        229,
+        222
+      ],
+      "trimColour": [
+        214,
+        210,
+        202
+      ],
+      "frameColour": [
+        228,
+        228,
+        224
+      ],
+      "parapetColour": [
+        234,
+        231,
+        224
+      ],
+      "copingColour": [
+        150,
+        152,
+        154
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 4,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          228,
+          228,
+          224
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          150,
+          152,
+          154
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.16,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos _u0lX8s6a07lB-O4yW7p2A",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "zone observation + building-type inference (rear/unseen bays marked medium/unknown)",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "pano=_u0lX8s6a07lB-O4yW7p2A. VWorld f=1이나 실제 3층 백색 석재/스터코 상가건물, 1층 롯데리아(안동강남점), 상부 ZUMBA 줌바피트니스 확인."
+    },
+    {
+      "id": "vw-320-011861",
+      "name": "강남1길 98-12",
+      "address": "강남1길 98-12",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 91.8,
+      "x": 72.4,
+      "z": 90.6,
+      "width": 9.3,
+      "depth": 4.9,
+      "rotationY": 9.4,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "dark_slate",
+      "cladding": "slate_stone",
+      "groundCladding": "granite_panel",
+      "colour": [
+        108,
+        112,
+        118
+      ],
+      "groundColour": [
+        84,
+        88,
+        94
+      ],
+      "trimColour": [
+        146,
+        150,
+        156
+      ],
+      "frameColour": [
+        56,
+        60,
+        66
+      ],
+      "parapetColour": [
+        96,
+        100,
+        106
+      ],
+      "copingColour": [
+        82,
+        86,
+        92
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 3,
+        "windowWidth": 2.1,
+        "windowHeight": 1.65,
+        "frameColour": [
+          56,
+          60,
+          66
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          82,
+          86,
+          92
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "new",
+      "weathering": 0.1,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + zone observation",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "zone observation + building-type inference (rear/unseen bays marked medium/unknown)",
+          "date": "2024-03",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "3층 진회색 석재 타일 마감 상가건물. 상부 파시아 및 2층 창문에 피아노 칸타빌레(T.856-1247), 1층 중앙 네오(NEO), 1층 우측 제일복권판매점."
+    },
+    {
+      "id": "vw-321-011860",
+      "name": "강남1길 98-14",
+      "address": "강남1길 98-14",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 92.3,
+      "x": 61.5,
+      "z": 86.2,
+      "width": 10.4,
+      "depth": 11.4,
+      "rotationY": 5.7,
+      "facing": "south",
+      "storeys": 1,
+      "floorHeight": 3.4,
+      "legacyStyle": "red_brick",
+      "cladding": "brick_red",
+      "groundCladding": "brick_red",
+      "colour": [
+        174,
+        96,
+        76
+      ],
+      "groundColour": [
+        174,
+        96,
+        76
+      ],
+      "trimColour": [
+        224,
+        218,
+        208
+      ],
+      "frameColour": [
+        54,
+        56,
+        60
+      ],
+      "parapetColour": [
+        188,
+        114,
+        88
+      ],
+      "copingColour": [
+        168,
+        164,
+        156
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 3,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          54,
+          56,
+          60
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.1
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": false,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          168,
+          164,
+          156
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "worn",
+      "weathering": 0.24,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 1,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + zone observation + 2026-03 Kakao Road View shot",
+          "date": "2024-03",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2024-03",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "1층 단층 적벽돌 상가건물. 자주색/흰색 스트라이프 어닝 및 상부 다크바 위 흰색 입체문자 '보오그 미용실 T.854-5145'."
+    },
+    {
+      "id": "vw-069-022066",
+      "name": "강남1길 105",
+      "address": "강남1길 105",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 92.4,
+      "x": 166.2,
+      "z": 73.7,
+      "width": 9.4,
+      "depth": 10.0,
+      "rotationY": 6.2,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "beige_stone",
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        230,
+        220,
+        200
+      ],
+      "groundColour": [
+        196,
+        188,
+        174
+      ],
+      "trimColour": [
+        188,
+        180,
+        166
+      ],
+      "frameColour": [
+        74,
+        76,
+        82
+      ],
+      "parapetColour": [
+        216,
+        206,
+        188
+      ],
+      "copingColour": [
+        126,
+        126,
+        124
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 3,
+        "windowWidth": 2.1,
+        "windowHeight": 1.65,
+        "frameColour": [
+          74,
+          76,
+          82
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": true,
+        "floors": [
+          3
+        ],
+        "railing": "metal",
+        "side": "front"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          126,
+          126,
+          124
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos rSYwnBn6oBEenLETqx_E3g + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "Verified via pano rSYwnBn6oBEenLETqx_E3g (blue address plate 105 on left wood-slat entrance wall). 3F beige stone building with flat roof and 3F balcony railing. 1F has '미장원 뜰' with peach-terracotta awning and '백설공주 Nail & Beauty' on right wing; 2F has '초·중·고 수학전문 청담자하연학원'."
+    },
+    {
+      "id": "vw-058-016870",
+      "name": "강남1길 57",
+      "address": "강남1길 57",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 103.6,
+      "x": 120.0,
+      "z": -97.8,
+      "width": 13.6,
+      "depth": 11.2,
+      "rotationY": -85.8,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "gray_stucco",
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        216,
+        216,
+        214
+      ],
+      "groundColour": [
+        178,
+        180,
+        182
+      ],
+      "trimColour": [
+        168,
+        170,
+        174
+      ],
+      "frameColour": [
+        78,
+        82,
+        88
+      ],
+      "parapetColour": [
+        198,
+        200,
+        202
+      ],
+      "copingColour": [
+        116,
+        118,
+        122
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 4,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          78,
+          82,
+          88
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": true,
+        "floors": [
+          3
+        ],
+        "railing": "metal",
+        "side": "front"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          116,
+          118,
+          122
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.18,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos tlwaV44JVMkiPqcfpkSOcQ,2z304DNrKnojgUljfIXxXQ + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "Verified via panos tlwaV44JVMkiPqcfpkSOcQ & 2z304DNrKnojgUljfIXxXQ. 3F light-gray stone/stucco building with flat roof and 3F metal balcony rail. 1F corner pub '비어오크 858-5005' (BEER OAK) with red channel letters on gray stone fascia and dark-framed glass storefront."
+    },
+    {
+      "id": "vw-210-013299",
+      "name": "강남5길 62",
+      "address": "강남5길 62",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 107.9,
+      "x": 132.0,
+      "z": -99.7,
+      "width": 10.2,
+      "depth": 14.7,
+      "rotationY": 5.7,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "beige_stone",
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        228,
+        218,
+        200
+      ],
+      "groundColour": [
+        196,
+        188,
+        174
+      ],
+      "trimColour": [
+        188,
+        180,
+        166
+      ],
+      "frameColour": [
+        74,
+        76,
+        82
+      ],
+      "parapetColour": [
+        216,
+        206,
+        188
+      ],
+      "copingColour": [
+        126,
+        126,
+        124
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 3,
+        "windowWidth": 2.1,
+        "windowHeight": 1.65,
+        "frameColour": [
+          74,
+          76,
+          82
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          126,
+          126,
+          124
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.14,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos grkR3cBqcdrrq_RCopeUzg,afYrq3H7Wt5xqfLWijuf_A",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "zone observation + building-type inference (rear/unseen bays marked medium/unknown)",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "pano=grkR3cBqcdrrq_RCopeUzg, afYrq3H7Wt5xqfLWijuf_A. 베이지 석재 3층 상가주택, 1층 적색 어닝 및 '맛닭꼬' 간판 확인."
+    },
+    {
+      "id": "vw-068-014807",
+      "name": "화성드림파크",
+      "address": "화성드림파크",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 111.9,
+      "x": 147.57,
+      "z": 108.13,
+      "width": 9.0,
+      "depth": 42.5,
+      "rotationY": 96.3,
+      "facing": "south",
+      "storeys": 2,
+      "floorHeight": 3.4,
+      "legacyStyle": "beige_tile",
+      "cladding": "brick_beige",
+      "groundCladding": "brick_beige",
+      "colour": [
+        216,
+        200,
+        176
+      ],
+      "groundColour": [
+        208,
+        192,
+        168
+      ],
+      "trimColour": [
+        196,
+        184,
+        166
+      ],
+      "frameColour": [
+        74,
+        76,
+        80
+      ],
+      "parapetColour": [
+        208,
+        192,
+        168
+      ],
+      "copingColour": [
+        132,
+        128,
+        122
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 3,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          74,
+          76,
+          80
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "gable_red",
+        "parapetHeight": 0.0,
+        "copingColour": [
+          132,
+          128,
+          122
+        ],
+        "stairhouse": false,
+        "pitchedMaterial": "tile",
+        "roofColour": [
+          154,
+          72,
+          56
+        ],
+        "pitchDeg": 22
+      },
+      "age": "mid",
+      "weathering": 0.2,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 2,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + zone observation + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "화성드림파크 2층 상가동(연베이지 벽돌+박공지붕). 서측 끝단 2층 '피아노 교습소(010-****-****)', 1층 '릴리', 북면 1층 '화성세탁소', 2층 '유니시티', 동측 돌출간판 '댓잎갈비' 확인."
+    },
+    {
+      "id": "vw-208-011866",
+      "name": "강남5길 60",
+      "address": "강남5길 60",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 113.7,
+      "x": 145.0,
+      "z": -101.7,
+      "width": 9.6,
+      "depth": 11.3,
+      "rotationY": 6.9,
+      "facing": "south",
+      "storeys": 2,
+      "floorHeight": 3.4,
+      "legacyStyle": "charcoal_panel",
+      "cladding": "brick_red",
+      "groundCladding": "wood_slat",
+      "colour": [
+        108,
+        106,
+        108
+      ],
+      "groundColour": [
+        132,
+        92,
+        62
+      ],
+      "trimColour": [
+        136,
+        140,
+        146
+      ],
+      "frameColour": [
+        54,
+        58,
+        64
+      ],
+      "parapetColour": [
+        84,
+        90,
+        98
+      ],
+      "copingColour": [
+        72,
+        76,
+        82
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 3,
+        "windowWidth": 2.1,
+        "windowHeight": 1.65,
+        "frameColour": [
+          54,
+          58,
+          64
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          72,
+          76,
+          82
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "new",
+      "weathering": 0.08,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": false,
+        "noSign": true,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 2,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos zPViYf8O2MwZNvWI_shuHQ + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "pano=zPViYf8O2MwZNvWI_shuHQ. 2층 차콜 벽돌 및 우드 사이딩 모던 단독주택(상가 간판 없음)."
+    },
+    {
+      "id": "vw-206-014817",
+      "name": "강남5길 58",
+      "address": "강남5길 58",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 118.8,
+      "x": 156.4,
+      "z": -102.3,
+      "width": 10.4,
+      "depth": 11.7,
+      "rotationY": 5.8,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "beige_tile",
+      "cladding": "tile_small",
+      "groundCladding": "granite_panel",
+      "colour": [
+        222,
+        196,
+        174
+      ],
+      "groundColour": [
+        188,
+        184,
+        178
+      ],
+      "trimColour": [
+        196,
+        184,
+        166
+      ],
+      "frameColour": [
+        74,
+        76,
+        80
+      ],
+      "parapetColour": [
+        208,
+        192,
+        168
+      ],
+      "copingColour": [
+        132,
+        128,
+        122
+      ],
+      "panelJoints": false,
+      "windowLayout": {
+        "style": "ribbon",
+        "columns": 3,
+        "windowWidth": 2.1,
+        "windowHeight": 1.65,
+        "frameColour": [
+          74,
+          76,
+          80
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": true,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          132,
+          128,
+          122
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.2,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos _u0lX8s6a07lB-O4yW7p2A,kH1A0n4w5U3_k_H82W9xAA + 2026-03 Kakao Road View shot",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "2026-03 Kakao Road View / Naver Road View observation",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "pano=_u0lX8s6a07lB-O4yW7p2A, kH1A0n4w5U3_k_H82W9xAA. 3층 베이지 타일 클리닉 빌딩, 강남한의원·좋은치과·방가전 입점 확인."
+    },
+    {
+      "id": "vw-204-016871",
+      "name": "강남5길 54",
+      "address": "강남5길 54",
+      "kind": "shophouse",
+      "hero": false,
+      "distanceToGateM": 125.0,
+      "x": 168.3,
+      "z": -103.0,
+      "width": 10.5,
+      "depth": 16.2,
+      "rotationY": 5.8,
+      "facing": "south",
+      "storeys": 3,
+      "floorHeight": 3.4,
+      "legacyStyle": "gray_stucco",
+      "cladding": "granite_panel",
+      "groundCladding": "granite_panel",
+      "colour": [
+        212,
+        212,
+        208
+      ],
+      "groundColour": [
+        172,
+        174,
+        176
+      ],
+      "trimColour": [
+        168,
+        170,
+        174
+      ],
+      "frameColour": [
+        78,
+        82,
+        88
+      ],
+      "parapetColour": [
+        198,
+        200,
+        202
+      ],
+      "copingColour": [
+        116,
+        118,
+        122
+      ],
+      "panelJoints": true,
+      "windowLayout": {
+        "style": "punched",
+        "columns": 3,
+        "windowWidth": 1.75,
+        "windowHeight": 1.55,
+        "frameColour": [
+          78,
+          82,
+          88
+        ],
+        "glassTint": [
+          48,
+          64,
+          76
+        ],
+        "hasTransom": false,
+        "hasGrille": false,
+        "recess": 0.12
+      },
+      "balcony": {
+        "present": false,
+        "floors": [],
+        "railing": "none",
+        "side": "none"
+      },
+      "stairwell": {
+        "present": true,
+        "position": "unknown",
+        "glazed": false,
+        "glassTint": null
+      },
+      "roof": {
+        "type": "flat",
+        "parapetHeight": 0.85,
+        "copingColour": [
+          116,
+          118,
+          122
+        ],
+        "stairhouse": true,
+        "pitchedMaterial": null,
+        "roofColour": [
+          126,
+          130,
+          128
+        ],
+        "pitchDeg": null
+      },
+      "age": "mid",
+      "weathering": 0.18,
+      "details": {
+        "piloti": false,
+        "pilotiSide": null,
+        "deck": false,
+        "stoneFascia": true,
+        "noSign": false,
+        "spire": false,
+        "entranceSide": "left",
+        "entranceRecess": 0.36,
+        "entranceStairs": true,
+        "acUnits": 3,
+        "gasMeter": true,
+        "pipes": true
+      },
+      "verified": true,
+      "fieldEvidence": {
+        "positionSize": {
+          "source": "VWorld LT_C_SPBD + BuildingPlacement.luau",
+          "date": "2026-10-24",
+          "licence": "VWorld Open API (public)",
+          "confidence": "high"
+        },
+        "claddingStoreys": {
+          "source": "RoadviewShops + panos kH1A0n4w5U3_k_H82W9xAA",
+          "date": "2025/2026",
+          "licence": "visual observation only (no image baked)",
+          "confidence": "high"
+        },
+        "windowBalconyStairwell": {
+          "source": "zone observation + building-type inference (rear/unseen bays marked medium/unknown)",
+          "date": "2025/2026",
+          "licence": "visual observation only",
+          "confidence": "medium"
+        }
+      },
+      "notes": "pano=kH1A0n4w5U3_k_H82W9xAA. 3층 회색 석재 상가건물, 1층 방가전 및 메디컬 간판 확인."
+    }
+  ]
+}

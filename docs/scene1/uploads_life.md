@@ -1,0 +1,24 @@
+# Scene 1 Mesh Exports & Uploads Log (Lane: `life`)
+
+Source generator: `assets/blender/life/build_vehicles.py` (Blender 5.2.6 LTS, scripted, meter units, pivot at ground center `(0, 0, 0)`, forward `-Y` in Blender / `-Z` in glTF Y-up).
+Scale & 3/4 inspection renders (Pass 2 accepted in `verdict_life_5` at commit `39e0da1`):
+- Core 5 beside 1.70 m reference person: `assets/blender/life/renders/lineup_core_with_170cm.png`
+- Extra 4 beside 1.70 m reference person: `assets/blender/life/renders/lineup_extra_with_170cm.png`
+- Close-up 3/4 front & rear composites per kind: `assets/blender/life/renders/vehicle_<kind>_views.png` (all 9 kinds)
+
+All 9 vehicles are ordinary Korean street shapes with **zero brand logos** and **blank 520x110 mm Korean license plates**.
+Each LOD0 exports 6 mesh instances (`Body`, `Glass`, `Lamps`, `Wheel_FL`, `Wheel_FR`, `Wheels_Rear`) with neutral white paintable body so a single `MeshPart` serves all paint colors via `Color` tinting, and a dedicated `Lamps` mesh that can illuminate at night. Each LOD1 exports 1 combined low-poly silhouette mesh.
+
+Upload status: Blocked on owner local folder permission (`get_permissions` returns `upload_directories: []`, per `upload_note`). Once the owner opens `upload_directories` or lane `integ` imports templates into `ReplicatedStorage.MeshTemplates`, record each Roblox Asset ID below.
+
+| Kind | Template Name (LOD0 / LOD1) | Dimensions (L×W×H m) | LOD0 File | LOD0 Inst / Polys | LOD0 SHA-256 | LOD1 File | LOD1 Inst / Polys | LOD1 SHA-256 | Roblox Asset ID |
+|---|---|---|---|---|---|---|---|---|---|
+| `compact` | `Car_Compact` / `Car_Compact_LOD1` | 3.60 × 1.60 × 1.50 | `assets/blender/life/exports/car_compact_lod0.glb` | 6 / 2273 | `1df8b38888ec41e4a97f59b0d81f3c52401261e4dd40297923aebda7e8677005` | `assets/blender/life/exports/car_compact_lod1.glb` | 1 / 1037 | `891b05529addc0e0705b311991046a4f0934593fadfe4066f519aef62926e0de` | `pending_upload_permission` |
+| `sedan` | `Car_Sedan` / `Car_Sedan_LOD1` | 4.72 × 1.82 × 1.44 | `assets/blender/life/exports/car_sedan_lod0.glb` | 6 / 2249 | `7a106f34b761ff7995a73c1f2387f9fd59a64c1766f4c8c898c23c489f649d5e` | `assets/blender/life/exports/car_sedan_lod1.glb` | 1 / 1013 | `08b34ca033e7061b991983614484a27c1b692746b8edc770b6cd223836fdd46b` | `pending_upload_permission` |
+| `suv` | `Car_SUV` / `Car_SUV_LOD1` | 4.62 × 1.88 × 1.68 | `assets/blender/life/exports/car_suv_lod0.glb` | 6 / 2387 | `d8122baf30934cb833d6536fb64f47a24ca5f8ef0d92d43fc44ad057af98df3b` | `assets/blender/life/exports/car_suv_lod1.glb` | 1 / 1037 | `a9d5a37cda3ab2df7971cd78c846b9b7c9cd91234f7bd53fd497cfcc8b367fcb` | `pending_upload_permission` |
+| `van` | `Car_Van` / `Car_Van_LOD1` | 5.10 × 1.92 × 1.92 | `assets/blender/life/exports/car_van_lod0.glb` | 6 / 2279 | `907980ba3ca0971d090469a92d05f42a2bacee1951f051d4cd596ba43130d596` | `assets/blender/life/exports/car_van_lod1.glb` | 1 / 1025 | `c6f6f6f5be7a5049490b5b791b6b5cd5438b7bfb731549bf0b172552f70b0446` | `pending_upload_permission` |
+| `porter` | `Car_Porter` / `Car_Porter_LOD1` | 4.85 × 1.74 × 1.96 | `assets/blender/life/exports/car_porter_lod0.glb` | 6 / 1768 | `2cf9fbda8db8bb71e3f81318a81acaa600917531ebd6ce64cc91a5095eef1ae1` | `assets/blender/life/exports/car_porter_lod1.glb` | 1 / 922 | `ef318fb525c69558410d7e389f19df14dca7c8d376f2160f38372312efb3a8f9` | `pending_upload_permission` |
+| `compact_box` | `Car_CompactBox` / `Car_CompactBox_LOD1` | 3.60 × 1.60 × 1.70 | `assets/blender/life/exports/car_compact_box_lod0.glb` | 6 / 2279 | `8e31cfa40c1fe504177dcb988b84de469c6913631c689091636e6ba3ba286f03` | `assets/blender/life/exports/car_compact_box_lod1.glb` | 1 / 1025 | `fb717c2963b10b8c2da089420351c7fbe75d8b6b7e9b7cf7e544a2044a83775c` | `pending_upload_permission` |
+| `crossover` | `Car_Crossover` / `Car_Crossover_LOD1` | 4.35 × 1.82 × 1.56 | `assets/blender/life/exports/car_crossover_lod0.glb` | 6 / 2375 | `9918fbb62ef625210e1664d09b3b09abbbb3ade90bac5334fb73a6004a86ff84` | `assets/blender/life/exports/car_crossover_lod1.glb` | 1 / 1025 | `ed1721d59e274629ac2317a217e616ba63455866b647093f2b0cc17b419ff382` | `pending_upload_permission` |
+| `shuttle` | `Car_Shuttle` / `Car_Shuttle_LOD1` | 5.20 × 1.94 × 2.04 | `assets/blender/life/exports/car_shuttle_lod0.glb` | 6 / 2279 | `ab16d41de25dadfeafbd902a425f94f808f5fb89be63706ff6082caa3e79e79b` | `assets/blender/life/exports/car_shuttle_lod1.glb` | 1 / 1025 | `d564cb31223bd608ac0de13b7e0cd9b7dc73812a1bcd568b4867555b1dceee49` | `pending_upload_permission` |
+| `cargo_box` | `Car_CargoBox` / `Car_CargoBox_LOD1` | 4.90 × 1.78 × 2.30 | `assets/blender/life/exports/car_cargo_box_lod0.glb` | 6 / 1666 | `419aa6f6dbeb7df9c0b2de75dfaeaa7272bed03d7ee4b858302cc185434a9d7f` | `assets/blender/life/exports/car_cargo_box_lod1.glb` | 1 / 814 | `344ab306868b76331c2e8302617f5d714770149b763ad147cd8bd1a2e8d1ca5f` | `pending_upload_permission` |

@@ -1,0 +1,177 @@
+{
+ "generated_at": "2026-12-25 (Asia/Seoul)",
+ "scope": {
+  "administrative_dong": "경상북도 안동시 강남동",
+  "legal_dongs": [
+   "정하동",
+   "정상동",
+   "수하동",
+   "수상동"
+  ],
+  "boundary_source": "vuski/admdongkor ver20261001 HangJeongDong GeoJSON (SGIS-based community mirror), adm_cd2 4717069000",
+  "boundary_url": "https://github.com/vuski/admdongkor",
+  "boundary_vertices": 243,
+  "boundary_bbox_wgs84": [
+   128.65793782895258,
+   36.52525056207625,
+   128.7684542742138,
+   36.5616524641146
+  ],
+  "boundary_area_km2_planar_approx": 18.8955,
+  "wikipedia_area_km2": 20.03,
+  "boundary_accuracy_note": "crowd-maintained public-boundary mirror; ~6% lower than the 2022 Wikipedia area; counts may differ by a few percent under a more official boundary"
+ },
+ "acquisition": {
+  "source": "Kakao Map roadview (map.kakao.com), live API observed 2026-12-25",
+  "node_enumeration": {
+   "grid_spacing_m": 100.0,
+   "grid_points": 2158,
+   "grid_skirt_m": 100.0,
+   "range_search_radius_parameter": 100,
+   "range_search_effective_radius_m": 96.5,
+   "capped_queries": 10,
+   "cap_refine_points": 562,
+   "cap_refine_new_nodes": 0,
+   "non_truncated_query_centers": 2710,
+   "max_distance_to_safe_query_center_m": 70.8038,
+   "completeness_argument": "100m square lattice guarantees every point inside the polygon lies <=70.71m from a lattice point; every query below the 100-result cap returns all nodes within ~96.5m (verified). Capped regions were re-scanned at 50m spacing with adaptive radii (100>55>30>15m). Every one of the 10051 nodes lies <=70.8m from a non-truncated query center."
+  },
+  "inside_nodes": 10051,
+  "nodes_per_km2": 531.9,
+  "address_vs_polygon": {
+   "inside_with_target_legal_dong": 9942,
+   "inside_with_other_legal_dong": 109,
+   "note": "Kakao's addr is a legal-dong string; borderline disagreements are almost all <=30m inside the boundary."
+  }
+ },
+ "coverage": {
+  "by_legal_dong_kakao_addr": {
+   "경북 안동시 정하동": 3130,
+   "경북 안동시 수상동": 2969,
+   "경북 안동시 정상동": 2262,
+   "경북 안동시 수하동": 1581,
+   "경북 안동시 남후면": 90,
+   "경북 안동시 옥동": 10,
+   "경북 안동시 남선면": 4,
+   "경북 안동시 운흥동": 3,
+   "경북 안동시 송현동": 2
+  },
+  "by_year": {
+   "2026": 9565,
+   "2020": 247,
+   "2023": 220,
+   "2018": 9,
+   "2019": 10
+  },
+  "by_month": {
+   "2026-03": 9554,
+   "2020-09": 223,
+   "2023-04": 220,
+   "2020-10": 24,
+   "2026-02": 11,
+   "2019-09": 10,
+   "2018-10": 9
+  },
+  "latest_shot_date": "2026-03-20 10:12:44",
+  "oldest_shot_date": "2018-10-10 00:00:00",
+  "older_than_2026": 486,
+  "by_shot_tool": {
+   "202": 9785,
+   "102": 266
+  },
+  "by_st_type": {
+   "이면도로": 4251,
+   "주요도로3": 1896,
+   "주요도로2": 1613,
+   "국도": 1441,
+   "단지내도로(지상)": 372,
+   "주요도로1": 273,
+   "(null)": 205
+  },
+  "nearest_neighbor_m": {
+   "min": 0.8,
+   "p10": 9.13,
+   "p25": 9.67,
+   "median": 9.88,
+   "p75": 10.0,
+   "p90": 10.07,
+   "max": 12.86,
+   "within_10m_pct": 76.37,
+   "within_11m_pct": 99.91
+  },
+  "area_within_node_distance": {
+   "15": 13.99,
+   "25": 21.61,
+   "50": 36.68,
+   "100": 58.18
+  },
+  "area_raster_cell_m": 10.0
+ },
+ "image_product": {
+  "top_level_hd1": {
+   "tiles": 128,
+   "tile_px": [
+    512,
+    512
+   ],
+   "stitched_px": [
+    8192,
+    4096
+   ],
+   "bytes_sample_pano_1207454948": 3512119,
+   "format": "JPEG tiles, separate HTTP fetch"
+  },
+  "lower_level": {
+   "tiles": 32,
+   "stitched_px": [
+    4096,
+    2048
+   ],
+   "bytes_sample_pano_1207454948": 1218937
+  },
+  "angular_scale_deg_per_px": 0.0439453125,
+  "nominal_gsd_mm_at_distance": {
+   "10m": 7.67,
+   "20m": 15.34,
+   "30m": 23.0,
+   "50m": 38.3
+  },
+  "note": "nominal equatorial scale from 8192 px/360deg; stitching, lens softness, JPEG and compression reduce effective detail",
+  "estimated_full_district_hd1_gb": 35.3,
+  "estimated_hd1_tile_requests": 1286528,
+  "estimated_full_district_level1_gb": 12.3,
+  "estimated_level1_tile_requests": 321632,
+  "sample_view_notes": "Raw tile rows 0..7 are south->north; a correct upright equirect is obtained by reversing the 8 row blocks (no per-tile flip). A standard equirect reprojection then works; bearing convention still needs calibration against the viewer UI."
+ },
+ "metadata_fields_from_range_search": [
+  "id",
+  "wgsx",
+  "wgsy",
+  "wtmx",
+  "wtmy",
+  "wcongx",
+  "wcongy",
+  "addr",
+  "shot_date",
+  "shot_tool",
+  "angle",
+  "img_path",
+  "st_type",
+  "st_name",
+  "area_type"
+ ],
+ "node_detail_adds": [
+  "spot (neighbor ids, pan, coordinates)",
+  "past (older captures: id, angle, img_path, coordinates, shot_date, shot_tool)",
+  "st_name/st_type/area_type"
+ ],
+ "limitations": [
+  "No documented intrinsics, camera height, pitch/roll, or pose uncertainty in the API responses.",
+  "WTM coordinates only: quantised in ~0.4m steps; no accuracy guarantee (Kakao legal notice says info is for reference).",
+  "Road-facing surfaces only; roofs, rear sides, courtyards and interiors not captured.",
+  "Stitching from a moving vehicle; dynamic objects/parked cars/trees occlude lower floors and can create seam artifacts.",
+  "Some nodes carry old capture dates (486 = 4.8% not 2026); lighting/season mismatch possible.",
+  "Kakao terms prohibit reproducing/distributing or commercially using service-derived information without prior consent; the legal notice forbids sale/distribution/export without permission.",
+  "The public endpoints used here are viewer endpoints, not a licensed data API; this was a research probe, not a green light for bulk capture."
+ ]
+}

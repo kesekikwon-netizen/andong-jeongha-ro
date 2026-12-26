@@ -1,0 +1,205 @@
+[
+  {
+    "file": "ac_outdoor_unit.glb",
+    "template": "FacadeAcOutdoorUnit",
+    "tris": 736,
+    "tri_cap": 800,
+    "dims_xyz_blender_m": [
+      0.85,
+      0.34,
+      0.62
+    ],
+    "dims_whd_m": [
+      0.85,
+      0.62,
+      0.34
+    ],
+    "bmin": [
+      -0.425,
+      -0.17,
+      0.0
+    ],
+    "bmax": [
+      0.425,
+      0.17,
+      0.62
+    ],
+    "bytes": 51236,
+    "sha256": "f7f771783cefb1ef69dbfe841da778a7b2089cbe37e17d811d4f1351f6101bd7",
+    "preview": "C:\\Users\\\uad8c\uc744\\Documents\\ro\\.worktrees\\facade\\assets\\blender\\facade\\previews\\ac_outdoor_unit.png"
+  },
+  {
+    "file": "rooftop_water_tank.glb",
+    "template": "FacadeRooftopWaterTank",
+    "tris": 868,
+    "tri_cap": 900,
+    "dims_xyz_blender_m": [
+      1.45,
+      1.45,
+      1.75
+    ],
+    "dims_whd_m": [
+      1.45,
+      1.75,
+      1.45
+    ],
+    "bmin": [
+      -0.725,
+      -0.725,
+      0.0
+    ],
+    "bmax": [
+      0.725,
+      0.725,
+      1.75
+    ],
+    "bytes": 54196,
+    "sha256": "ce5ae06dbac4fe7e9305253d207b41f2d8c931ed28eae227fcac9dd7d9b64a82",
+    "preview": "C:\\Users\\\uad8c\uc744\\Documents\\ro\\.worktrees\\facade\\assets\\blender\\facade\\previews\\rooftop_water_tank.png"
+  },
+  {
+    "file": "gas_meter_box.glb",
+    "template": "FacadeGasMeterBox",
+    "tris": 372,
+    "tri_cap": 450,
+    "dims_xyz_blender_m": [
+      0.42,
+      0.24,
+      0.56
+    ],
+    "dims_whd_m": [
+      0.42,
+      0.56,
+      0.24
+    ],
+    "bmin": [
+      -0.21,
+      -0.12,
+      0.0
+    ],
+    "bmax": [
+      0.21,
+      0.12,
+      0.56
+    ],
+    "bytes": 28052,
+    "sha256": "07409a71dd7c45bc1a3b38a2ee6c6cfa20488f46d4a3eea983ca16d4f7cae341",
+    "preview": "C:\\Users\\\uad8c\uc744\\Documents\\ro\\.worktrees\\facade\\assets\\blender\\facade\\previews\\gas_meter_box.png"
+  },
+  {
+    "file": "apt_entrance_canopy.glb",
+    "template": "FacadeAptEntranceCanopy",
+    "tris": 492,
+    "tri_cap": 500,
+    "dims_xyz_blender_m": [
+      3.6,
+      1.8,
+      1.32
+    ],
+    "dims_whd_m": [
+      3.6,
+      1.32,
+      1.8
+    ],
+    "bmin": [
+      -1.8,
+      -0.9,
+      0.0
+    ],
+    "bmax": [
+      1.8,
+      0.9,
+      1.32
+    ],
+    "bytes": 37816,
+    "sha256": "6152e6fa3f8d0b43163f0d7b57c08356e9bf58aade847f122eaa9447b176d4ab",
+    "preview": "C:\\Users\\\uad8c\uc744\\Documents\\ro\\.worktrees\\facade\\assets\\blender\\facade\\previews\\apt_entrance_canopy.png"
+  },
+  {
+    "file": "window_double_sash.glb",
+    "template": "FacadeWinDouble",
+    "tris": 168,
+    "tri_cap": 250,
+    "dims_xyz_blender_m": [
+      1.5,
+      0.14,
+      1.35
+    ],
+    "dims_whd_m": [
+      1.5,
+      1.35,
+      0.14
+    ],
+    "bmin": [
+      -0.75,
+      -0.07,
+      0.0
+    ],
+    "bmax": [
+      0.75,
+      0.07,
+      1.35
+    ],
+    "bytes": 16404,
+    "sha256": "30f28063f43f08f37bc16e3ed40b88bd8596a58b4236e0660db745b6dd667b97",
+    "preview": "C:\\Users\\\uad8c\uc744\\Documents\\ro\\.worktrees\\facade\\assets\\blender\\facade\\previews\\window_double_sash.png"
+  },
+  {
+    "file": "window_sliding_3bay.glb",
+    "template": "FacadeWinSliding3",
+    "tris": 228,
+    "tri_cap": 250,
+    "dims_xyz_blender_m": [
+      2.4,
+      0.16,
+      1.5
+    ],
+    "dims_whd_m": [
+      2.4,
+      1.5,
+      0.16
+    ],
+    "bmin": [
+      -1.2,
+      -0.08,
+      0.0
+    ],
+    "bmax": [
+      1.2,
+      0.08,
+      1.5
+    ],
+    "bytes": 20844,
+    "sha256": "b1f8aea22088af4ad4a50c54d3b588cce2ffbcf3bfa4cfe6f865bd1e4e37e086",
+    "preview": "C:\\Users\\\uad8c\uc744\\Documents\\ro\\.worktrees\\facade\\assets\\blender\\facade\\previews\\window_sliding_3bay.png"
+  },
+  {
+    "file": "window_school_ribbon.glb",
+    "template": "FacadeWinSchoolRibbon",
+    "tris": 168,
+    "tri_cap": 250,
+    "dims_xyz_blender_m": [
+      2.5,
+      0.16,
+      1.85
+    ],
+    "dims_whd_m": [
+      2.5,
+      1.85,
+      0.16
+    ],
+    "bmin": [
+      -1.25,
+      -0.08,
+      0.0
+    ],
+    "bmax": [
+      1.25,
+      0.08,
+      1.85
+    ],
+    "bytes": 16352,
+    "sha256": "4ab89166c9f83bd2814873c9060801bcbd72f0f8ae1f2cfdc883a69eb2944590",
+    "preview": "C:\\Users\\\uad8c\uc744\\Documents\\ro\\.worktrees\\facade\\assets\\blender\\facade\\previews\\window_school_ribbon.png"
+  }
+]

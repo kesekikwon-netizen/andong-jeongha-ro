@@ -1,0 +1,254 @@
+{
+ "updated": "2026-12-25 round 5 (Asia/Seoul)",
+ "objective": "Continue roadview-driven street-fidelity work in the open Roblox Studio until Jeongha-dong is complete.",
+ "scope_definition": {
+  "district_core_current_studio": {
+   "bbox_local_m": {
+    "x": [
+     -381,
+     513
+    ],
+    "z": [
+     -356,
+     418
+    ]
+   },
+   "roadview_nodes": 991,
+   "kakao_addr_jeongha": 961,
+   "kakao_addr_jeongsang": 30,
+   "note": "Current District footprint / original VWorld core. This is the active tier until every core road and building is checked."
+  },
+  "full_legal_jeongha_dong": {
+   "kakao_addr_jeongha_nodes": 3130,
+   "outside_current_core": 2169,
+   "extra_Andong_buildings_chunk": 381,
+   "note": "Tier B: not yet built; uses Andong/Jeongha chunk (381 buildings) and Andong roads. Continue after Tier A or expand if instructed."
+  }
+ },
+ "completion_criteria": [
+  "Every roadview node in scope is accounted for by a modeled road (centerline within one lane) or an explicit justified exclusion.",
+  "Every current Street (8) and RoadNetwork road is checked against its 2026-03 roadview sequence for centerline, width/lane layout, surface paint and roadside guardrail.",
+  "Every built building model in the active core has at least a roadview facade check; mismatches are either fixed via verified overrides or logged with a reason.",
+  "Geometry audit hard gates stay zero and no prior waypoint capture visibly regresses.",
+  "Every completed batch has before/after captures at the pano pose and a recorded final state.",
+  "Tier B (full legal Jeongha-dong, 2169 additional nodes / 381 additional buildings) is treated as a separate expansion track and is not silently counted as done."
+ ],
+ "metrics_after_2026_12_25_work": {
+  "baseParts": 125424,
+  "descendants": 153154,
+  "built": 439,
+  "stage": "full",
+  "hard_audit_gate": {
+   "walkCrossingRoad": 0,
+   "poleInRoad": 0,
+   "propsOnRoad": 0,
+   "lineThroughJunction": 0,
+   "seamGaps": 0
+  },
+  "soft_audit": {
+   "sidewalkOnRoad": 268,
+   "walksTrimmed": 38,
+   "walkTrimM": 56.6,
+   "linesTrimmed": 72,
+   "lineTrimM": 333.0,
+   "poles": 887
+  },
+  "core_nodes_within_15m_of_RoadNetwork": 487,
+  "core_nodes_within_25m_of_RoadNetwork": 539,
+  "core_nodes_within_25m_of_union_8Streets_RoadNetwork": 620,
+  "core_nodes_unmatched_gt_25m": 371,
+  "roadnetwork_segments": 115,
+  "roadnetwork_total_length_m": 6000,
+  "note": "The union coverage is a rough lower bound; nearest-centerline membership does not prove facade completeness.",
+  "roadnet_parts": 1352,
+  "core_nodes_within_25m_after_overlay": 844,
+  "core_unmatched_gt_25m_after_overlay": 147,
+  "core_nodes_within_15m_after_overlay": 789,
+  "core_nodes_within_50m_after_overlay": 920
+ },
+ "streets": [
+  {
+   "name": "SchoolWest",
+   "status": "pass1_done",
+   "date": "2026-12-25",
+   "evidence": "docs/roadview-schoolwest-studio-pass-2026-12-25.md",
+   "changes": [
+    "centerline x -11.3→-7.38, rotation 6.5→6.37 (pano fit RMS 0.21m)",
+    "removed white-dash center line",
+    "yellow edge lines",
+    "red school-zone pavement span [-32,78] + grey-green centre strip",
+    "silver guardrails: 96 posts, 3 top + 3 mid rails",
+    "west fence: 355 white pickets, 2 rails, transparent collision proxy"
+   ],
+   "remaining": [
+    "road text / speed bumps / diamond markings",
+    "trees and utilities beyond changed fence",
+    "west facade window detail"
+   ]
+  },
+  {
+   "name": "SchoolNorth",
+   "status": "in_progress",
+   "date": "2026-12-25",
+   "evidence": "data/captures/2026-12-25_schoolnorth/",
+   "changes": [
+    "width 9.0→15.0 m (roadview: camera path 3.77m from model center, two lanes each way, 30/30 markings visible)",
+    "added laneDashes=true (white dashes at ±width/4)",
+    "moved 3 roadside trees tree-road-n01..n03 to new south sidewalk (offsetZ +3.0m)"
+   ],
+   "remaining": [
+    "School zone red pavement lanes",
+    "30 / 어린이보호구역 road text",
+    "center flexible bollards",
+    "bus lane and crosswalk details",
+    "verify building/sidewalk collisions on south edge; audit sidewalkOnRoad 209"
+   ],
+   "scan": {
+    "nodes": 31,
+    "median_lat_before_m": -3.77,
+    "interpreted_as": "right-side lane centre, not centreline error"
+   }
+  },
+  {
+   "name": "SchoolEast",
+   "status": "baseline_v2_captured",
+   "scan": {
+    "nodes": 34,
+    "median_lat_m": -1.35,
+    "note": "lane offset candidate; not changed"
+   },
+   "capture_v2": "data/captures/2026-12-25_street_review/SchoolEast_1207454881_fwd_explicit_fov90.jpg"
+  },
+  {
+   "name": "SchoolSouth",
+   "status": "baseline_v2_captured",
+   "scan": {
+    "nodes": 20,
+    "median_lat_m": -0.8
+   },
+   "capture_v2": "data/captures/2026-12-25_street_review/SchoolSouth_1207649582_fwd_explicit_fov90.jpg"
+  },
+  {
+   "name": "Gangnam6Gil",
+   "status": "baseline_v2_captured",
+   "scan": {
+    "nodes": 12,
+    "median_lat_m": -0.45
+   },
+   "capture_v2": "data/captures/2026-12-25_street_review/Gangnam6Gil_1207453677_fwd_explicit_fov90.jpg"
+  },
+  {
+   "name": "Gangnam6GilEast",
+   "status": "baseline_v2_captured",
+   "scan": {
+    "nodes": 8,
+    "median_lat_m": 0.39
+   },
+   "capture_v2": "data/captures/2026-12-25_street_review/Gangnam6GilEast_1207453659_fwd_explicit_fov90.jpg"
+  },
+  {
+   "name": "Gangnam7Gil",
+   "status": "baseline_v2_captured",
+   "scan": {
+    "nodes": 17,
+    "median_lat_m": 0.16
+   },
+   "capture_v2": "data/captures/2026-12-25_street_review/Gangnam7Gil_1207649514_fwd_explicit_fov90.jpg"
+  },
+  {
+   "name": "SouthLane",
+   "status": "baseline_v2_captured",
+   "scan": {
+    "nodes": 28,
+    "median_lat_m": 0.13
+   },
+   "capture_v2": "data/captures/2026-12-25_street_review/SouthLane_1207455080_fwd_explicit_fov90.jpg"
+  }
+ ],
+ "roadnetwork_scan": {
+  "total_records": 115,
+  "core_nearest_le_15m": 487,
+  "core_nearest_le_25m": 539,
+  "core_unmatched_gt_25m": 452,
+  "core_nodes_le_25m_with_Andong_road_chunks_added": 845,
+  "unmatched_gt_25m_covered_le_25m_by_Andong_roads": 264,
+  "still_uncovered_gt_25m_after_Andong_roads": 107,
+  "Andong_road_chunks": {
+   "Gangnam_records": 81,
+   "CoreOverlap_records": 39,
+   "Jeongha_dong_road_length_m": 16772
+  },
+  "note": "Before adding the 8 Street models. Worst median offsets: 강남11길 idx89 ~11.8m, 강남9길 idx0 ~9.5m, 강남5길 idx8 ~4.8m, 강남7길 idx22 ~4.2m. These may be lane offsets, wrong OSM lines, or missing roads; needs directional check before edits.",
+  "summary_file": "data/tmp/kakao_rea/roadnetwork_scan_summary.json"
+ },
+ "tier_B_backlog": [
+  "Expand District beyond core to Andong/Jeongha chunk (381 buildings) and Andong/Gangnam roads.",
+  "Build only after Tier A street/building completion gates; preserve performance budget and LOD plan."
+ ],
+ "next_queue": [
+  "Annotate the six valid baseline captures vs sixstreets_review.jpg for detailed mismatches (lane widths, markings, facade and signage).",
+  "Finish SchoolNorth surface details (red school zone paint/30 text/center bollards); verify with explicit screen_capture.",
+  "Remaining 147 core nodes >25m after 9-road overlay: candidates have high overlap (강남5길19, 강남9길10, 강남3길7 etc.) — consider clipping only missing spans rather than adding whole records.",
+  "Facade/signage overrides and then Tier B expansion (2169 nodes / 381 buildings)."
+ ],
+ "street_review_2026_12_25": {
+  "note": "Baseline forward-view captures for 6 remaining Street models. Captured via CurrentCamera CFrame + FieldOfView=90 + 3s settle. (screen_capture temporary camera args produced black frames for far streamed areas.)",
+  "output_dir": "data/captures/2026-12-25_street_review/",
+  "real_views": "data/tmp/kakao_rea/sixstreets_review.jpg",
+  "studio_before_contact": "data/captures/2026-12-25_street_review/sixstreets_studio_before.jpg",
+  "nodes": {
+   "SchoolEast": 1207454881,
+   "SchoolSouth": 1207649582,
+   "Gangnam6Gil": 1207453677,
+   "Gangnam6GilEast": 1207453659,
+   "Gangnam7Gil": 1207649514,
+   "SouthLane": 1207455080
+  },
+  "finding": "All six are NOT visually validated. At the roadview pose the Studio views show large facade/mass differences (e.g. SchoolSouth/Gangnam6Gil camera faces a near wall; SouthLane has blank giant blocks where roadview shows 2-4F shop rows). Need per-street alignment/facade scan before marking done.",
+  "status": "baseline_v2_captured_pending_detailed_annotation",
+  "invalidated_capture_method": "The 6 *_fwd_current.jpg files captured by setting workspace.CurrentCamera.CFrame in execute_luau were NOT valid same-pose views: Studio resets orientation to its internal view on the next call (confirmed: set look=0.3486,0,-0.9373; next call read look=-0.6467,0.0860,0.7579). The resulting 'near-wall / giant facade' notes from round 1 were camera artifacts.",
+  "valid_captures": "data/captures/2026-12-25_street_review/sixstreets_studio_explicit.jpg and *_fwd_explicit_fov90.jpg; captured with screen_capture camera_position/look_at_position arguments after window.show() restored the minimized Studio window.",
+  "finding_valid": "With the correct explicit pose, all six Streets show the matching road corridor and broadly plausible building placement (no near-wall block). They are baseline-captured and need detailed annotation, not presumed failed."
+ },
+ "overlay_2026_12_25": {
+  "file": "src/shared/Data/Andong/JeonghaRoadOverlay.luau",
+  "wired_in": "src/shared/Data/RoadNetwork.luau (appends 2 records before return)",
+  "records": [
+   {
+    "name": "충효로",
+    "osmId": 480706359,
+    "dong_in_Andong_data": "정상동",
+    "class": "tertiary",
+    "width": 8,
+    "length_m": 1455,
+    "unmatched_nodes_covered_le25": 76,
+    "overlap_fraction_existing": 0.12
+   },
+   {
+    "name": "강남14길",
+    "osmId": 31952325,
+    "dong_in_Andong_data": "정상동",
+    "class": "residential",
+    "width": 6,
+    "length_m": 491,
+    "unmatched_nodes_covered_le25": 52,
+    "overlap_fraction_existing": 0.07
+   }
+  ],
+  "result": "RoadNetwork 115→117 records, roadNetParts 1029→1173, baseParts 117977→120479, stage=full, hard gates all 0. audit_sidewalkOnRoad 209→234 is an informational metric (not a hard gate); needs visual check at new roads.",
+  "coverage": "union within25m 620→748 of 991; unmatched 371→243",
+  "round4_added_indexes": [
+   13,
+   81,
+   53,
+   57,
+   19,
+   6,
+   108
+  ],
+  "total_records": 9,
+  "result_round4": "RoadNetwork 117→124 records (9 overlay). baseParts 120479→125424, roadNetParts 1173→1352, stage=full, hard gates still 0. audit_sidewalkOnRoad(info) 234→268; poles 743→887; audit_propsClearedFromRoad 182→205. Estimated union coverage <=25m 844/991, unmatched 147.",
+  "visual_check": "Warm-up issue explained: minimized Studio window produced black screen captures; restored via CUA window.show(), then screen_capture worked. Captured node 1207454278 on newly added 충효로 (data/captures/2026-12-25_street_review/shot_chunghyo_1207454278_fwd_current.jpg); road + junction + crosswalks exist."
+ },
+ "lesson_camera_capture": "In Studio Edit, use screen_capture with explicit camera_position/look_at_position args and the window visible. workspace.CurrentCamera CFrame sets orientation only briefly; next call reverts look. Also CUA window.show() repairs black captures caused by minimized Studio."
+}

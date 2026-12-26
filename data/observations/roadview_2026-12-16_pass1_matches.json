@@ -1,0 +1,353 @@
+{
+ "source": "data/observations/roadview_2026-12-16_pass1.md (B01-B56)",
+ "policy": "address-plate-verified (Naver) values win on conflict; unmatched buildings keep verified=false; illegible signs stay blank",
+ "counts": {
+  "applied": 4,
+  "unmatched": 37,
+  "merged": 1,
+  "candidate": 7,
+  "pending": 5,
+  "already": 1,
+  "consistent": 1
+ },
+ "entries": [
+  {
+   "b": "B01",
+   "roadviewDate": "2026-03",
+   "status": "applied→강남1길 88-13",
+   "note": "sign 하이수학 match; note+roadviewDate added; floors kept 3 (plate-verified)"
+  },
+  {
+   "b": "B02",
+   "roadviewDate": "2026-03",
+   "status": "applied→강남1길 88-5",
+   "note": "yellow vertical 음악학원 sign match"
+  },
+  {
+   "b": "B03",
+   "roadviewDate": "2026-03",
+   "status": "unmatched",
+   "note": "no address/coords"
+  },
+  {
+   "b": "B04",
+   "roadviewDate": "2026-03",
+   "status": "unmatched",
+   "note": "distant apartments"
+  },
+  {
+   "b": "B05",
+   "roadviewDate": "2026-03",
+   "status": "merged→강남1길 88-5",
+   "note": "grey stone 1F + red brick upper"
+  },
+  {
+   "b": "B06",
+   "roadviewDate": "2026-03",
+   "status": "unmatched",
+   "note": "sign illegible (미래…어학원?) → stays blank"
+  },
+  {
+   "b": "B07",
+   "roadviewDate": "2026-03",
+   "status": "unmatched",
+   "note": ""
+  },
+  {
+   "b": "B08",
+   "roadviewDate": "2026-03",
+   "status": "candidate 강남1길 88-3 (not applied)",
+   "note": "awning text conflict 공인중개사 vs 명성미술"
+  },
+  {
+   "b": "B09",
+   "roadviewDate": "2026-03",
+   "status": "applied→강남7길 6",
+   "note": "blue gable mill 방앗간"
+  },
+  {
+   "b": "B10",
+   "roadviewDate": "2026-03",
+   "status": "unmatched",
+   "note": "sign illegible"
+  },
+  {
+   "b": "B11",
+   "roadviewDate": "2026-03",
+   "status": "candidate 강남7길 12 (not applied)",
+   "note": "5F+ beige vs plate-verified 2F gray"
+  },
+  {
+   "b": "B12",
+   "roadviewDate": "2026-03",
+   "status": "unmatched",
+   "note": "CJ대한통운/미용실 legible but no address; L3 street name unknown"
+  },
+  {
+   "b": "B13",
+   "roadviewDate": "2026-03",
+   "status": "unmatched",
+   "note": ""
+  },
+  {
+   "b": "B14",
+   "roadviewDate": "2026-03",
+   "status": "unmatched",
+   "note": "sign 토사헤어박스 legible; no address"
+  },
+  {
+   "b": "B15",
+   "roadviewDate": "2026-03",
+   "status": "unmatched",
+   "note": "rear view"
+  },
+  {
+   "b": "B16",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": "south-of-school apartments/institutional; no address"
+  },
+  {
+   "b": "B17",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": "south-of-school apartments/institutional; no address"
+  },
+  {
+   "b": "B18",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": "south-of-school apartments/institutional; no address"
+  },
+  {
+   "b": "B19",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": "south-of-school apartments/institutional; no address"
+  },
+  {
+   "b": "B20",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": "south-of-school apartments/institutional; no address"
+  },
+  {
+   "b": "B21",
+   "roadviewDate": "2023-03",
+   "status": "pending School kit",
+   "note": "main building: yellow-framed round (porthole) windows on stair bays not modelled yet"
+  },
+  {
+   "b": "B22",
+   "roadviewDate": "2023-03",
+   "status": "pending School kit",
+   "note": "south gate annex/guard post; green sign illegible"
+  },
+  {
+   "b": "B23",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": "gate stationery shop; sign uncertain (맑은 문구?) → blank"
+  },
+  {
+   "b": "B24",
+   "roadviewDate": "2023-03",
+   "status": "pending School kit",
+   "note": "E wing 4F stepped, round yellow windows"
+  },
+  {
+   "b": "B25",
+   "roadviewDate": "2023-03",
+   "status": "already modelled",
+   "note": "병설유치원 sign already in School.luau"
+  },
+  {
+   "b": "B26",
+   "roadviewDate": "2023-03",
+   "status": "pending School kit",
+   "note": "oval stadium-shape windows 2F"
+  },
+  {
+   "b": "B27",
+   "roadviewDate": "2023-03",
+   "status": "pending School kit",
+   "note": "NE newer panel-clad block"
+  },
+  {
+   "b": "B28",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": "강남로 N apartments"
+  },
+  {
+   "b": "B29",
+   "roadviewDate": "2023-03",
+   "status": "consistent",
+   "note": "school N face matches current model"
+  },
+  {
+   "b": "B30",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": ""
+  },
+  {
+   "b": "B31",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": "…유치원 sign partly obscured → blank"
+  },
+  {
+   "b": "B32",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": "sign 에덴 legible; no address"
+  },
+  {
+   "b": "B33",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": ""
+  },
+  {
+   "b": "B34",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": "강남5길 apartments/wall"
+  },
+  {
+   "b": "B35",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": "강남5길 apartments/wall"
+  },
+  {
+   "b": "B36",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": "강남5길 apartments/wall"
+  },
+  {
+   "b": "B37",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": "pharmacy sign illegible → blank"
+  },
+  {
+   "b": "B38",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": ""
+  },
+  {
+   "b": "B39",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": ""
+  },
+  {
+   "b": "B40",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": ""
+  },
+  {
+   "b": "B41",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": "signs partly legible (수학…, 강남정형?) → not applied"
+  },
+  {
+   "b": "B42",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": "apartment gate"
+  },
+  {
+   "b": "B43",
+   "roadviewDate": "2023-03",
+   "status": "candidate 강남1길 88-17 (not applied)",
+   "note": "정태권도 vs 정상태권도; Kakao 3-4F dark stone vs plate-verified 2F"
+  },
+  {
+   "b": "B44",
+   "roadviewDate": "2023-03",
+   "status": "unmatched",
+   "note": ""
+  },
+  {
+   "b": "B45",
+   "roadviewDate": "2026-03",
+   "status": "unmatched",
+   "note": "apartments N of road at W end (~x-86,z108): 석미한아름/현진에버빌 complex; no change"
+  },
+  {
+   "b": "B46",
+   "roadviewDate": "2026-03",
+   "status": "unmatched",
+   "note": "apartment podium S side; sign illegible → blank"
+  },
+  {
+   "b": "B47",
+   "roadviewDate": "2026-03",
+   "status": "unmatched",
+   "note": "'코사이드' read with low confidence → blank"
+  },
+  {
+   "b": "B48",
+   "roadviewDate": "2026-03",
+   "status": "candidate 강남1길 98-24 (not applied)",
+   "note": "pink awnings N side; 98-24 has pink awning (216,88,136) beige stone — consistent"
+  },
+  {
+   "b": "B49",
+   "roadviewDate": "2026-03",
+   "status": "candidate 강남1길 98-1x row (not applied)",
+   "note": "signs illegible"
+  },
+  {
+   "b": "B50",
+   "roadviewDate": "2026-03",
+   "status": "unmatched",
+   "note": "S side dark stone shopfronts; signs illegible"
+  },
+  {
+   "b": "B51",
+   "roadviewDate": "2026-03",
+   "status": "unmatched",
+   "note": ""
+  },
+  {
+   "b": "B52",
+   "roadviewDate": "2026-03",
+   "status": "applied→강남1길 95",
+   "note": "7-Eleven-style store matches verified 7-ELEVEN corner (x139,z80); note+roadviewDate"
+  },
+  {
+   "b": "B53",
+   "roadviewDate": "2026-03",
+   "status": "unmatched",
+   "note": "olive-grey panel 4F N side; signs illegible"
+  },
+  {
+   "b": "B54",
+   "roadviewDate": "2026-03",
+   "status": "candidate 화성드림파크 (not applied)",
+   "note": "roof name '…드림파크' partially legible; VWorld 화성드림파크 at x146,z107 — name kept as VWorld"
+  },
+  {
+   "b": "B55",
+   "roadviewDate": "2026-03",
+   "status": "unmatched",
+   "note": "clinic/piano signs have '?' / illegible parts → blank"
+  },
+  {
+   "b": "B56",
+   "roadviewDate": "2026-03",
+   "status": "candidate 강남1길 101 (N, not applied)",
+   "note": "red awning N side; 101 has red awning (175,55,75) but 4F gray vs note 3F beige"
+  }
+ ],
+ "road_name_conflict": "Session 3 '강남5길' (~36.5488, z≈+108m 로컬) 은 우리 VWorld 데이터에서 강남1길 9x·98-x 주소가 늘어선 학교 남측 동서 도로다. VWorld 의 '강남5길 NN' 주소들은 학교 북측 z≈-60~-120m 에 있다. B52=강남1길 95(7-ELEVEN) 일치로 좌표는 맞음 → 노면 도로명 판독 또는 도로명 체계 재확인 필요.",
+ "street_features_pending": "Streetscape(워커 소유)에 반영 필요: 황색 중앙선·'강남5길' 노면 글자·적색 연석 도색(주정차 금지)·회색/적색 보도·공원 쪽 판다 컷아웃 난간(W end 남측)·분홍/녹색 어닝. 통합자는 워커 파일을 고치지 않으므로 docs/integration.md 에 요청."
+}
