@@ -12,7 +12,8 @@ Strings.hudClock = "현재 시각"
 Strings.hudLoading = "불러오는 중..."
 Strings.hudZoneName = "안동 정하동"
 Strings.hudPing = "응답속도"
-Strings.hudHint = "가게 계산대에서 F를 누르면 아르바이트를 할 수 있어요"
+Strings.hudHint =
+	"운동장의 「오늘의 미션」 판에서 F를 누르면 할 일을 알려 드려요"
 
 -- 프롬프트(ProximityPrompt 커스텀 UI)
 Strings.promptOpen = "열기"

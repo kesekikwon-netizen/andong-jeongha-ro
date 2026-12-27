@@ -772,6 +772,13 @@ local function windowSticker(
 	return p
 end
 
+-- 벽면 밀착 파란 건물번호판(wWall=0 벽에서 뜨지 않도록 wWall+0.03 배치)
+local function flushPlate(f: Dress.Face, u: number, wWall: number, text: string)
+	Dress.sign(f, u, 1.9, wWall + 0.03, 0.3, 0.3, rgb(28, 58, 104), {
+		{ text = text, color = WHITE },
+	}, { lit = false })
+end
+
 -- 액자형 메뉴판·가격표·안내판(유리 바깥 안전 배치, 기본 lit=false, 2파트)
 local function menuBoard(
 	f: Dress.Face,
@@ -2045,7 +2052,7 @@ local function rooftopGear(
 end
 
 -- 점포 앞 실물 소품(사진에 실제 보이는 것만 배치! 출입문 통로 보호를 위해 기본 CanCollide=false)
--- 화분 잎은 반드시 LeafyGrass 로 두어 MeshTemplates.placeShrub 실제 식생 메시를 생성(구체 금지).
+-- 화분 잎은 Grass + "Shrub" 이름으로 두어 MeshTemplates.placeShrub 실제 식생 메시를 생성(구체 금지).
 local function streetProps(
 	f: Dress.Face,
 	spec: {
@@ -2138,7 +2145,7 @@ local function streetProps(
 				0.44 * sz,
 				leafH,
 				0.44 * sz,
-				{ color = pt.leafCol or rgb(68, 108, 56), material = Enum.Material.LeafyGrass },
+				{ color = pt.leafCol or rgb(68, 108, 56), material = Enum.Material.Grass },
 				false
 			)
 		end
@@ -2512,10 +2519,14 @@ ChunghyoRo["충효로 4468"] = function(model: Model)
 	)
 
 	-- 전 면 기단·1/2층 돌출 코니스 띠(granite_panel 은 600mm 줄눈 자동 렌더링 → 수동 wallJoints 생략)
+	local darkInlayLook: Dress.Look = { color = rgb(54, 46, 44), family = "slate_stone" }
 	for _, sf in { F, L, R, B } do
 		Dress.box(sf, "Plinth", 0, 0.18, 0.04, sf.width, 0.36, 0.08, plinthLook)
 		Dress.box(sf, "BeltCornice", 0, 3.74, 0.1, sf.width + 0.12, 0.38, 0.2, beltLook)
 	end
+	-- 2nd-angle JtGD_JsFX- 실측: 1층 화강석 기단 상단 짙은 갈색 수평 상감 띠(F/L)
+	Dress.box(F, "StoneInlayF", 0, 3.36, 0.045, b.W + 0.04, 0.16, 0.06, darkInlayLook)
+	Dress.box(L, "StoneInlayL", 0, 3.36, 0.045, b.D + 0.04, 0.16, 0.06, darkInlayLook)
 
 	-- 전면(F) 양측 진정한 반원 아치형 회청 유리 베이(원통 반원 아치 + 돌출 쐐기돌 키스톤 + 얇은 검정 2×7 격자!)
 	local archSpecs = {
@@ -2630,10 +2641,10 @@ ChunghyoRo["충효로 4468"] = function(model: Model)
 		rows = 3,
 		w = -0.86,
 	})
-	Dress.plate(F, -h + 0.8, "4468")
+	flushPlate(F, -h + 0.8, 0, "4468")
 	wallUtils(F, { wOff = -0.82, cctv = { u = -2.1, v = 2.95, yaw = 14 } })
 
-	-- 전면 화단 + 둥글게 전정된 짙은 상록 관목(LeafyGrass, 뾰족 원뿔·허구 노란 볼라드 제거!)
+	-- 전면 화단 + 둥글게 전정된 짙은 상록 관목(Grass + Shrub 명칭으로 실제 메시 생성, 뾰족 원뿔·허구 노란 볼라드 제거!)
 	for _, bed in { { -6.25, 6.5 }, { 6.25, 6.5 } } do
 		Dress.box(F, "PlanterBed", bed[1], 0.22, 0.62, bed[2], 0.44, 0.82, plinthLook, false)
 	end
@@ -2656,7 +2667,7 @@ ChunghyoRo["충효로 4468"] = function(model: Model)
 			sh.w,
 			sh.h,
 			1.05,
-			{ color = sh.col, material = Enum.Material.LeafyGrass },
+			{ color = sh.col, material = Enum.Material.Grass },
 			false
 		)
 	end
@@ -2833,7 +2844,7 @@ ChunghyoRo["충효로 4465"] = function(model: Model)
 	local whiteRear: Dress.Look = { color = rgb(232, 230, 224), family = "painted_concrete" }
 
 	-- 연회색 석재 프레임 전고 8.4m(검정 CrownMass·검정 중앙 기둥 제거! granite_panel 자동 줄눈)
-	Dress.mass(F2, "Body", -h, h, 0, TOP, 0, b.D + frontExt, ivory)
+	Dress.mass(F2, "MainBody", -h, h, 0, TOP, 0, b.D + frontExt, ivory)
 	-- 확장된 4면 슬림 파라펫 + 얇은 짙은 코핑(0.22m)
 	local extD = b.D + frontExt
 	Dress.box(F2, "ParapetF", 0, TOP + 0.11, -0.12, b.W, 0.22, 0.24, ivory, true)
@@ -3181,8 +3192,21 @@ ChunghyoRo["충효로 4465"] = function(model: Model)
 	})
 	glazing(B, 1.4, h - 0.4, 0.25, 2.45, 4, INK, rgb(44, 48, 54), true)
 	ribbedAwning(B, 4.05, 2.95, 5.4, 1.5, 0.44, rgb(224, 212, 182), rgb(138, 134, 128))
-	signBox(B, 0.35, 3.08, 0.23, 1.16, 1.08, rgb(32, 34, 38), rgb(32, 34, 38), {
-		{ text = '<font color="#F2B824">emart\n24</font>', color = WHITE, sy = 0.82, thick = 0.03 },
+	-- W8TzyOFNfC 실측: 2F 발코니 난간·곡면 차양 + 노랑 바탕 검정 글씨 'emart 24' 돌출 박스 + A프레임 '사용가능'
+	weldRail(B, 0.5, 4.52, 1.85, 0.85, rgb(42, 44, 48), 0.14, "RearTerraceRail")
+	Dress.box(
+		B,
+		"RearBalconyHood",
+		0.5,
+		6.02,
+		0.38,
+		1.95,
+		0.1,
+		0.62,
+		{ color = rgb(52, 48, 46), material = METAL }
+	)
+	signBox(B, 0.35, 3.08, 0.23, 1.16, 1.08, rgb(32, 34, 38), rgb(242, 194, 36), {
+		{ text = "emart\n24", color = rgb(24, 26, 30), sy = 0.82, thick = 0.036 },
 	}, { depth = 0.26, canvasH = 180 })
 	local roundDisk = Dress.box(B, "VinceroRound", 1.95, 5.05, 0.15, 0.08, 1.56, 1.56, {
 		color = rgb(242, 240, 236),
@@ -3210,14 +3234,22 @@ ChunghyoRo["충효로 4465"] = function(model: Model)
 	downpipe(B, -h + 0.2, 6.8, rgb(146, 150, 156), { wOff = 0.11 })
 	downpipe(B, h - 0.2, 6.8, rgb(146, 150, 156), { wOff = 0.11 })
 	wallUtils(B, { wOff = 0.11, meterBox = { u = -3.8, v = 1.6 } })
-	-- 노란 세로 A프레임 입간판: 거리뷰 원거리 판독 불가 → 빈 노란 판(문서화)
+	-- W8TzyOFNfC 실측: 백색/적색 띠 '안동사랑 상품권 사용가능' 입간판(빈 노란 판 제거!)
 	streetProps(B, {
 		cafeSets = {
 			{ u = 3.8, w = 1.35, tableCol = WHITE, chairCol = rgb(232, 232, 228) },
 			{ u = 5.4, w = 1.35, tableCol = WHITE, chairCol = rgb(232, 232, 228) },
 		},
 		aFrames = {
-			{ u = 2.6, w = 1.7, boardCol = rgb(238, 198, 44), labels = {} },
+			{
+				u = 2.6,
+				w = 1.7,
+				boardCol = rgb(244, 240, 224),
+				frameCol = rgb(196, 44, 48),
+				labels = {
+					{ text = "사용\n가능", color = rgb(28, 30, 34), sy = 0.78, thick = 0.025 },
+				},
+			},
 		},
 		pots = {
 			{
@@ -3268,7 +3300,7 @@ ChunghyoRo["충효로 4462"] = function(model: Model)
 	local stone: Dress.Look = { color = rgb(158, 152, 148), family = "granite_panel" }
 	local spandrelLook: Dress.Look = { color = rgb(42, 58, 76), material = METAL }
 	local whiteBand: Dress.Look = { color = rgb(230, 232, 234), family = "dryvit" }
-	local solarLook: Dress.Look = { color = rgb(32, 42, 56), material = METAL, reflect = 0.16 }
+	local solarLook: Dress.Look = { color = rgb(32, 42, 56), material = METAL, reflect = 0.04 }
 	local steelLook: Dress.Look = { color = rgb(62, 68, 76), material = METAL }
 
 	-- L자 매스: 전면 본체(d=0..16.8) + 동북측 돌출 윙(F u=-h..-1.5, d=16.8..b.D) → 동남측 실제 주차 중정 형성!
@@ -3299,7 +3331,7 @@ ChunghyoRo["충효로 4462"] = function(model: Model)
 			frame = rgb(42, 52, 64),
 			glass = mirrorBlue,
 			cols = 6,
-			rows = 1,
+			rows = 2,
 			w = 0.06,
 		})
 	end
@@ -3312,7 +3344,11 @@ ChunghyoRo["충효로 4462"] = function(model: Model)
 		family = "painted_concrete",
 	})
 	Dress.box(F, "FrostFilm", 6.1, 1.2, 0.195, 8.6, 1.25, 0.02, { color = rgb(236, 240, 244) })
-	Dress.box(F, "BlueAccentLine", 6.1, 1.25, 0.21, 8.6, 0.09, 0.015, { color = rgb(36, 92, 178) })
+	Dress.box(F, "BlueAccentLine", 6.1, 1.32, 0.21, 8.6, 0.24, 0.015, { color = rgb(36, 92, 178) })
+	-- 2nd-angle 9nmOLCK9n- 실측: 우측 1층 흰/파랑 시트지 띠 위 백색 'COWAY' 표기
+	windowSticker(F, 6.1, 1.32, 0.228, 8.2, 0.24, nil, {
+		{ text = "coway         coway         coway", color = WHITE, sy = 0.72, thick = 0.02 },
+	}, { lit = false, solidGlass = true, canvasH = 104 })
 	doorDetail(F, -5.2, {
 		width = 1.9,
 		height = 2.45,
@@ -3335,10 +3371,10 @@ ChunghyoRo["충효로 4462"] = function(model: Model)
 		112
 	)
 	-- PAIRS2_4462 실측: 선명한 빨간 테두리 + 굵은 밝은 노랑 '임대' 포스터(전화번호 제외!)
-	menuBoard(F, -8.75, 1.58, 0.21, 2.65, 1.52, rgb(196, 36, 40), rgb(28, 30, 34), {
-		{ text = '<font color="#F6D832">임대</font>', color = WHITE, sy = 0.8, thick = 0.04 },
+	menuBoard(F, -8.75, 1.58, 0.21, 2.65, 1.52, rgb(206, 32, 36), rgb(24, 26, 30), {
+		{ text = '<font color="#F6D832">임대</font>', color = WHITE, sy = 0.84, thick = 0.044 },
 	}, { lit = false, canvasH = 112 })
-	Dress.plate(F, -h + 0.8, "4462")
+	flushPlate(F, -h + 0.8, 0, "4462")
 
 	-- 옥상 남향 경사 태양광 어레이 2조(Z축 -25° 회전: 북고·남저 톱니 삼각 실루엣!) + 좌측 피뢰침 마스트
 	for _, su in { -6.0, 5.2 } do
@@ -3387,19 +3423,6 @@ ChunghyoRo["충효로 4462"] = function(model: Model)
 			w = 0.04,
 		})
 	end
-	-- 동북 모서리 원거리 사선 간판: 판독 불가 → 빈 청색 간판(벽면 밀착 w=0.08)
-	signBox(
-		L,
-		-11.5,
-		3.2,
-		0.08,
-		0.56,
-		1.85,
-		rgb(42, 86, 152),
-		rgb(42, 86, 152),
-		{},
-		{ lit = false }
-	)
 	downpipe(L, -12.3, TOP, rgb(126, 132, 138))
 
 	-- 남측면(R): 화강석 + 계단실 창
@@ -3543,7 +3566,7 @@ ChunghyoRo["충효로 4462"] = function(model: Model)
 	local rockLook: Dress.Look = { color = rgb(46, 48, 52), family = "slate_stone" }
 	Dress.box(F, "RockEarthBed", -9.0, 0.18, 0.56, 5.2, 0.36, 0.88, {
 		color = rgb(62, 58, 48),
-		material = Enum.Material.LeafyGrass,
+		material = Enum.Material.Ground,
 	}, false)
 	local rockPieces: { BasePart } = {}
 	for rIdx = 0, 7 do
@@ -3910,10 +3933,10 @@ ChunghyoRo["충효로 4459"] = function(model: Model)
 				text = "SPOON THE TABLE",
 				color = rgb(28, 48, 74),
 				y = 0.16,
-				sy = 0.2,
+				sy = 0.26,
 				thick = 0.015,
 			},
-			{ text = sm.txt, color = sm.col, y = 0.62, sy = 0.56, thick = 0.02 },
+			{ text = sm.txt, color = sm.col, y = 0.62, sy = 0.62, thick = 0.02 },
 		}, { lit = false, canvasH = 128 })
 	end
 	streetProps(F, {
@@ -3931,19 +3954,30 @@ ChunghyoRo["충효로 4459"] = function(model: Model)
 	downpipe(F, split - 0.1, 6.8, rgb(134, 138, 142), { wOff = 0.0, vBot = 3.55 })
 	downpipe(F, h - 0.15, 3.45, rgb(134, 138, 142), { wOff = 0.14 })
 
-	-- 동면(B, 충효로 대로 24m 전폭!): 기단은 계단실(-9.6) 회피(-6.5..h), 궁전·권셰프 간판 u=-6.5 빈틈없이 맞물림!
-	Dress.box(B, "EastStonePlinth", 2.75, 0.28, 0.18, 18.5, 0.56, 0.24, {
-		color = rgb(112, 108, 102),
+	-- 동면(B, 충효로 대로 24m 전폭! P6JbzmUZrW 실측: 호박돌 옹벽 + 좌측만 낮은 데크 난간 + 1F 청색 2x2 격자창 + 2F 가로 랩사이딩·백색 창틀 + 황금 '꿈의궁전 가요방')
+	Dress.box(B, "EastStonePlinth", 2.75, 0.34, 0.18, 18.5, 0.68, 0.26, {
+		color = rgb(118, 112, 104),
 		family = "slate_stone",
 	})
-	weldRail(B, 2.65, 0.56, 17.7, 0.65, rgb(56, 86, 52), 0.26, "PlanterRail")
+	weldRail(B, -3.6, 0.68, 5.6, 0.62, rgb(56, 86, 52), 0.26, "PlanterRail")
 	Dress.box(B, "EastStairWall", -9.25, 1.75, 0.08, 5.5, 3.5, 0.14, {
 		color = rgb(56, 46, 54),
 		family = "slate_stone",
 	})
 	Dress.box(B, "East1FMain", 2.75, 1.75, 0.08, 18.5, 3.5, 0.14, mauveEast)
 	Dress.box(B, "East2FClad", 0, 5.15, 0.06, b.W, 3.3, 0.12, east2F)
-	wallJoints(B, -h + 0.1, h - 0.1, 3.55, 6.75, 0, 0.36, rgb(156, 152, 144), 0.125)
+	wallJoints(
+		B,
+		-h + 0.1,
+		h - 0.1,
+		3.55,
+		6.75,
+		0.22,
+		0,
+		rgb(156, 152, 144),
+		0.125,
+		{ noVert = true }
+	)
 
 	doorDetail(B, -9.6, {
 		width = 1.4,
@@ -3987,9 +4021,10 @@ ChunghyoRo["충효로 4459"] = function(model: Model)
 			frame = rgb(42, 92, 168),
 			glass = rgb(46, 62, 74),
 			cols = 2,
+			rows = 2,
 			w = 0.14,
 		})
-		windowSticker(B, eu, 1.25, 0.27, 2.3, 0.34, WHITE, {
+		windowSticker(B, eu, 1.18, 0.27, 2.3, 0.34, WHITE, {
 			{ text = "우렁각시 장어총각", color = rgb(78, 52, 96), sy = 0.74 },
 		}, { lit = false, solidGlass = true })
 	end
@@ -4002,7 +4037,7 @@ ChunghyoRo["충효로 4459"] = function(model: Model)
 		}
 	do
 		Dress.window(B, wSpec.u, 4.75, wSpec.su, 1.4, {
-			frame = rgb(56, 86, 68),
+			frame = rgb(236, 238, 240),
 			glass = rgb(62, 78, 84),
 			cols = wSpec.c,
 			w = 0.12,
@@ -4013,7 +4048,7 @@ ChunghyoRo["충효로 4459"] = function(model: Model)
 	}, { lit = false, solidGlass = true })
 	Dress.sign(B, 2.2, 6.08, 0.15, 10.6, 0.96, nil, {
 		{
-			text = '<font color="#283448">꿈의궁전</font> <font color="#E6B830">가요방</font>',
+			text = '<font color="#E6B830">꿈의궁전 가요방</font>',
 			color = WHITE,
 			sy = 0.8,
 			thick = 0.04,
@@ -4051,18 +4086,14 @@ local function build4454_Front(model: Model)
 	local F, L, R = b.front, b.left, b.right
 	local h, TOP = b.W / 2, 4.6
 	local silverClad: Dress.Look = { color = rgb(142, 146, 150), family = "metal_panel" }
-	local satinFascia: Dress.Look = { color = rgb(154, 158, 162), material = METAL }
-	local skyStripe: Dress.Look = { color = rgb(44, 118, 178), material = METAL }
 	local darkBayCol: Dress.Look = { color = rgb(48, 52, 58), material = METAL }
 	local bayBackLook: Dress.Look = { color = rgb(28, 32, 36), family = "painted_concrete" }
 
-	Dress.mass(F, "Body", -h, h, 0, TOP, 0, b.D, silverClad)
+	Dress.mass(F, "ServiceHallBody", -h, h, 0, TOP, 0, b.D, silverClad)
 	Dress.parapet(b, TOP, 0.42, silverClad, rgb(78, 82, 88))
 
-	-- 서면(F, 충효로 6.3m): 북서 코너 유리 사무실 + 우측 세로골 은회색 벽·콘크리트 화단 + HYUNDAI / bluehands 정하점
+	-- 서면(F, 충효로 6.3m, oYPthpxX52 실측): 북서 코너 유리 사무실 + 우측 풍화 회색 벽·콘크리트 화단 + 좌측 슬레이트블루 HYUNDAI
 	wallJoints(F, -0.35, h - 0.1, 0.95, 3.12, 0, 0.45, rgb(142, 146, 152), 0.014)
-	Dress.box(F, "FasciaBandF", 0, 3.65, 0.06, b.W + 0.08, 1.0, 0.12, satinFascia)
-	Dress.box(F, "SkyAccentF", 0, 3.14, 0.12, b.W + 0.1, 0.09, 0.05, skyStripe)
 	glazing(F, -h + 0.3, -0.55, 0.15, 2.65, 3, rgb(36, 40, 46), rgb(44, 54, 62), true)
 	doorDetail(F, -1.7, {
 		width = 1.08,
@@ -4074,18 +4105,10 @@ local function build4454_Front(model: Model)
 		stepH = 0.08,
 	})
 	-- H 로고·전화번호 제외
-	signBox(F, -1.35, 3.66, 0.16, 3.05, 0.66, rgb(24, 50, 98), rgb(28, 56, 108), {
+	signBox(F, -1.35, 3.55, 0.1, 3.15, 0.72, rgb(52, 74, 108), rgb(64, 90, 126), {
 		{ text = "HYUNDAI", color = WHITE, sy = 0.72, thick = 0.03 },
 	}, { depth = 0.12 })
-	signBox(F, 1.65, 3.66, 0.14, 2.55, 0.56, rgb(186, 192, 198), rgb(206, 210, 214), {
-		{
-			text = '<font color="#224C8A">bluehands</font>\n<font color="#48505C">정하점</font>',
-			color = INK,
-			sy = 0.76,
-			thick = 0.02,
-		},
-	}, { depth = 0.08 })
-	Dress.plate(F, -h + 0.22, "4454")
+	flushPlate(F, -h + 0.22, 0, "4454")
 	Dress.box(F, "FrontPlanter", 1.32, 0.38, 0.34, 3.35, 0.76, 0.56, {
 		color = rgb(146, 148, 150),
 		family = "painted_concrete",
@@ -4093,46 +4116,41 @@ local function build4454_Front(model: Model)
 	wallUtils(F, { wOff = 0.04, meterBox = { u = 1.4, v = 1.65, su = 0.42, sv = 0.55 } })
 	downpipe(F, h - 0.16, TOP, rgb(138, 142, 148))
 
-	-- 북면(L, 강남5길 15.4m 메인 정비 전면!): 오픈 정비베이 4칸 + 셔터박스 + 번호 1~4 + 대형 HYUNDAI / bluehands 정하점
+	-- 북면(L, 강남5길 15.4m, xwyhg0mijO 실측): 상부 전폭 세로골 은회색 금속벽 + 대형 HYUNDAI / bluehands 정하점 + 청색 캐노피 + 3연 광폭 오픈 정비베이!
 	local hl = L.width * 0.5
-	Dress.box(L, "FasciaBandL", 0, 3.72, 0.06, L.width + 0.08, 1.1, 0.12, satinFascia)
-	Dress.box(L, "SkyAccentL", 0, 3.16, 0.12, L.width + 0.1, 0.09, 0.05, skyStripe)
-	Dress.box(L, "BayEavesCanopy", 0, 3.04, 0.32, L.width - 0.2, 0.12, 0.62, {
-		color = rgb(38, 72, 116),
+	wallJoints(L, -hl + 0.1, hl - 0.1, 3.12, TOP - 0.08, 0, 0.22, rgb(104, 108, 114), 0.016)
+	Dress.box(L, "BayEavesCanopy", 0, 3.04, 0.34, L.width - 0.1, 0.12, 0.68, {
+		color = rgb(38, 76, 122),
 		material = METAL,
 	})
-	local bayCenters = { -5.05, -1.65, 1.75, 5.15 }
+	local bayCenters = { -4.6, 0.0, 4.6 }
 	local colPieces: { BasePart } = {}
 	local lightPieces: { BasePart } = {}
-	for _, cu in { -6.75, -3.35, 0.05, 3.45, 6.85 } do
+	for _, cu in { -6.9, -2.3, 2.3, 6.9 } do
 		table.insert(
 			colPieces,
-			Dress.box(L, "BayCol", cu, 1.48, 0.08, 0.26, 2.96, 0.22, darkBayCol)
+			Dress.box(L, "BayCol", cu, 1.48, 0.08, 0.28, 2.96, 0.22, darkBayCol)
 		)
 	end
 	safeWeld(L, colPieces, "ServiceBayColumns", darkBayCol, false, true)
-	for bIdx, bu in bayCenters do
-		Dress.box(L, "BayInterior", bu, 1.42, 0.03, 3.08, 2.82, 0.08, bayBackLook)
-		shutterBox(L, bu, 2.78, 0.06, 3.02, rgb(156, 160, 166), { trackDrop = 2.55, height = 0.3 })
+	for _, bu in bayCenters do
+		Dress.box(L, "BayInterior", bu, 1.44, 0.03, 4.28, 2.86, 0.08, bayBackLook)
 		table.insert(
 			lightPieces,
-			Dress.box(L, "BayLight", bu, 2.56, 0.14, 2.2, 0.06, 0.08, {
+			Dress.box(L, "BayLight", bu, 2.66, 0.14, 2.8, 0.06, 0.08, {
 				color = rgb(236, 244, 255),
 				material = Enum.Material.Neon,
 			})
 		)
-		windowSticker(L, bu, 3.04, 0.65, 0.44, 0.24, rgb(28, 50, 92), {
-			{ text = tostring(bIdx), color = WHITE, sy = 0.8 },
-		}, { lit = false, canvasH = 104 })
 	end
 	safeWeld(L, lightPieces, "BayShopLights", {
 		color = rgb(236, 244, 255),
 		material = Enum.Material.Neon,
 	}, false, false)
-	signBox(L, -1.6, 3.74, 0.18, 5.2, 0.84, rgb(22, 48, 96), rgb(24, 54, 106), {
+	signBox(L, -3.55, 3.82, 0.16, 4.85, 0.86, rgb(22, 48, 96), rgb(24, 54, 106), {
 		{ text = "HYUNDAI", color = WHITE, sy = 0.76, thick = 0.03 },
 	}, { depth = 0.14 })
-	signBox(L, 4.2, 3.74, 0.16, 4.6, 0.76, rgb(186, 192, 198), rgb(208, 212, 216), {
+	signBox(L, 2.45, 3.82, 0.14, 6.95, 0.78, rgb(186, 192, 198), rgb(208, 212, 216), {
 		{
 			text = '<font color="#1E4B8E">bluehands</font>\n<font color="#444C58">정하점</font>',
 			color = INK,
@@ -4140,7 +4158,16 @@ local function build4454_Front(model: Model)
 			thick = 0.02,
 		},
 	}, { depth = 0.1 })
-	wallUtils(L, { wOff = 0.08, cctv = { u = hl - 0.4, v = 3.12, yaw = -22 } })
+	wallUtils(L, {
+		wOff = 0.08,
+		cctv = { u = hl - 0.4, v = 3.12, yaw = -22 },
+		lamps = {
+			{ u = -4.2, v = 3.24 },
+			{ u = -0.6, v = 3.24 },
+			{ u = 2.8, v = 3.24 },
+			{ u = 5.4, v = 3.24 },
+		},
+	})
 	downpipe(L, -hl + 0.18, TOP, rgb(138, 142, 148))
 	wallJoints(
 		R,
@@ -4178,31 +4205,19 @@ local function build4454_Rear(model: Model)
 		material = METAL,
 	})
 
-	-- 동면(F, 강남14길 7.9m): 세로골 은회색 패널 + 2층 어두운 틀 창 2개 + 북동 코너 유리 현관 + 타이어 적재
+	-- 동면(F, 강남14길 7.9m, Mzvn1DQ1l- 실측): 전고 세로골 은회색 패널 + 상부 백색틀 2분할 창 1개 + 북동 코너 유리 현관(빈 간판 제거!)
 	Dress.box(F, "RearPlinth", 0, 0.22, 0.04, b.W, 0.44, 0.08, {
 		color = rgb(112, 114, 118),
 		family = "painted_concrete",
 	})
-	wallJoints(F, -h + 0.1, h - 0.1, 0.5, TOP + 0.7, 0, 0.28, rgb(154, 158, 164), 0.014)
-	Dress.window(F, -1.7, 5.65, 1.35, 1.1, {
-		frame = rgb(42, 44, 48),
-		glass = rgb(48, 58, 66),
+	wallJoints(F, -h + 0.1, h - 0.1, 0.5, TOP + 0.7, 0, 0.24, rgb(146, 150, 156), 0.014)
+	Dress.window(F, -0.35, 6.25, 1.45, 1.05, {
+		frame = rgb(232, 234, 236),
+		glass = rgb(52, 74, 88),
 		cols = 2,
-		w = 0.04,
-	})
-	Dress.window(F, 2.3, 5.65, 1.25, 1.0, {
-		frame = rgb(42, 44, 48),
-		glass = rgb(48, 58, 66),
-		cols = 2,
-		rows = 2,
 		w = 0.04,
 	})
 	glazing(F, 1.9, h - 0.25, 0.12, 2.55, 2, rgb(36, 40, 46), rgb(88, 158, 162), true)
-	-- 북동 코너 소형 붉은 안전 명판: 원거리 판독 불가 → 빈 빨간 명판(벽면 밀착 w=0.03)
-	signBox(F, h - 0.4, 2.75, 0.03, 0.35, 0.35, rgb(164, 34, 38), rgb(186, 38, 42), {}, {
-		lit = false,
-		depth = 0.06,
-	})
 	downpipe(F, -h + 0.2, TOP, rgb(138, 142, 148))
 	downpipe(F, h - 0.2, TOP + 0.85, rgb(138, 142, 148))
 	wallUtils(F, { wOff = 0.04, meterBox = { u = -2.2, v = 1.6 } })
@@ -4240,19 +4255,6 @@ local function build4454_Rear(model: Model)
 		stepH = 0.1,
 	})
 	Dress.box(R, "LoungeCanopy", -1.1, 2.75, 0.6, 5.4, 0.24, 1.18, navyCanopy)
-	-- 북동 모서리 원거리 안전/주차 안내판: 판독 불가 → 빈 명판(u=-3.45, w=0.03 밀착)
-	signBox(
-		R,
-		-3.45,
-		2.75,
-		0.03,
-		0.38,
-		0.32,
-		rgb(186, 42, 46),
-		WHITE,
-		{},
-		{ lit = false, depth = 0.06 }
-	)
 	wallUtils(R, {
 		wOff = 0.06,
 		cctv = { u = 1.4, v = 2.65, yaw = -18 },
@@ -4350,7 +4352,7 @@ local function build4452_Front(model: Model)
 	local yellowSign = rgb(226, 182, 54)
 	local whiteTrim: Dress.Look = { color = rgb(240, 240, 238), material = METAL }
 
-	Dress.mass(F, "Body", -h, h, 0, TOP, 0, b.D, pinkStucco)
+	Dress.mass(F, "MainShopBody", -h, h, 0, TOP, 0, b.D, pinkStucco)
 	Dress.parapet(b, TOP, 0.35, pinkStucco, rgb(226, 224, 222))
 	Dress.box(F, "BasePlinth", 0, 0.15, 0.04, b.W, 0.3, 0.08, {
 		color = rgb(142, 144, 148),
@@ -4498,7 +4500,7 @@ local function build4452_Front(model: Model)
 			},
 		}, { depth = 0.1, canvasH = 340 })
 	end
-	Dress.plate(F, 5.65, "4452")
+	flushPlate(F, 5.65, 0, "4452")
 
 	-- 전면 2층: 창 3개(선명한 백색 창틀 + 내부 백색 셔터/살창!) + 옥상 두 기둥 위 갈금색 '7080 그날' 간판 + 우측 '동경전기조명' 돌출간판!
 	local win2Trims: { BasePart } = {}
@@ -4521,14 +4523,8 @@ local function build4452_Front(model: Model)
 		sillStain(F, wu, 4.28, 1.9, rgb(154, 98, 98), 0.014)
 	end
 	safeWeld(F, win2Trims, "Win2FTrims", whiteTrim, false, false)
-	-- PAIRS2_4452 실측: 지붕 파라펫(TOP=8.45) 위로 세운 철제 기둥 2개 + 갈금색 레트로 '7080 그날' 간판!
-	local roofPostLook: Dress.Look = { color = rgb(54, 56, 60), material = METAL }
-	local post7080: { BasePart } = {
-		Dress.box(F, "P7080L", -4.2, 9.28, -0.06, 0.14, 1.66, 0.14, roofPostLook),
-		Dress.box(F, "P7080R", 3.8, 9.28, -0.06, 0.14, 1.66, 0.14, roofPostLook),
-	}
-	safeWeld(F, post7080, "Sign7080Posts", roofPostLook, false, true)
-	signBox(F, -0.2, 9.45, 0.08, 10.6, 1.36, rgb(98, 62, 34), rgb(164, 114, 54), {
+	-- oYPthpxX52 / PAIRS2_4452 실측: 분홍 파라펫 벽면(v=7.42)에 직접 밀착한 갈금색 레트로 '7080 그날' 간판(떠 있는 옥상 기둥 제거!)
+	signBox(F, -0.2, 7.42, 0.08, 10.6, 1.36, rgb(98, 62, 34), rgb(164, 114, 54), {
 		{
 			text = "내 생에 가장\n아름다운 추억",
 			color = rgb(246, 224, 152),
@@ -4562,10 +4558,10 @@ local function build4452_Front(model: Model)
 	wallUtils(F, {
 		wOff = 0.16,
 		lamps = {
-			{ u = -4.2, v = 10.14 },
-			{ u = -1.4, v = 10.14 },
-			{ u = 1.4, v = 10.14 },
-			{ u = 4.2, v = 10.14 },
+			{ u = -4.2, v = 8.18 },
+			{ u = -1.4, v = 8.18 },
+			{ u = 1.4, v = 8.18 },
+			{ u = 4.2, v = 8.18 },
 		},
 	})
 
@@ -4658,10 +4654,10 @@ local function build4452_Rear(model: Model)
 	roofSlab.CFrame = F.cf
 		* CFrame.new(Vector3.new(0, TOP + 0.12, -b.D * 0.5) * SPM)
 		* CFrame.Angles(0.05, 0, 0)
-	-- 동면 중앙 좌측 창(머스타드 노란 커튼) + 목재 마당 울타리 + 정원 관목 + 백색 PVC 우수관
+	-- 동면 중앙 좌측 창(pwBKHBMzFR 실측: 흰 2분할 창 + 어두운 유리) + 목재 마당 울타리 + 정원 관목 + 백색 PVC 우수관
 	Dress.window(F, -0.35, 1.55, 1.55, 1.05, {
 		frame = rgb(236, 236, 234),
-		glass = rgb(176, 152, 58),
+		glass = rgb(62, 68, 62),
 		cols = 2,
 		w = 0.04,
 	})
@@ -5521,7 +5517,7 @@ ChunghyoRo["충효로 4445"] = function(model: Model)
 	for _, lv in { 7.3, 10.8 } do
 		Dress.box(F, "TowerLanding", 8.2, lv, 0.12, 3.8, 0.52, 0.12, stone)
 	end
-	Dress.plate(F, 5.8, "4445")
+	flushPlate(F, 5.8, 0, "4445")
 
 	-- 동면(F) 좌/중앙 1층 '명륜진사갈비': 형광 노란 네온 제거 -> 은은한 목재 실내 + 검정 세로 살창 + 전면 목재 데크·낮은 난간 + 갈색 테두리 금색 간판
 	local mainL, mainR = -9.8, 5.4
@@ -5725,7 +5721,7 @@ ChunghyoRo["충효로 4445"] = function(model: Model)
 	)
 	sillStain(B, -2.5, 6.2, 6.2, rgb(122, 122, 118), 0.098)
 	sillStain(B, 4.8, 6.2, 5.4, rgb(122, 122, 118), 0.098)
-	windowSticker(B, -1.2, 7.4, 0.23, 6.2, 1.2, rgb(242, 244, 246), {
+	windowSticker(B, -2.6, 7.4, 0.23, 5.8, 1.25, rgb(242, 244, 246), {
 		{
 			text = '<font color="#2868A8">해피 훈 교육</font>',
 			color = INK,
@@ -5733,7 +5729,7 @@ ChunghyoRo["충효로 4445"] = function(model: Model)
 			thick = 0.03,
 		},
 	}, { lit = false, solidGlass = true })
-	windowSticker(B, 5.2, 7.4, 0.23, 5.4, 1.2, rgb(242, 244, 246), {
+	windowSticker(B, 3.1, 7.4, 0.23, 4.8, 1.25, rgb(242, 244, 246), {
 		{
 			text = '<font color="#C83438">확인</font> <font color="#2654A4">영어</font>',
 			color = INK,
@@ -5741,11 +5737,16 @@ ChunghyoRo["충효로 4445"] = function(model: Model)
 			thick = 0.03,
 		},
 	}, { lit = false, solidGlass = true })
-	-- 후면 대형 콘크리트 캐노피 + 남색 '명륜진사갈비' 간판 + 로비·서비스 문
+	-- 2nd-angle bfB34i131M 실측: 우측 버건디 적색 '단과 전문' 창문 간판 + 좌측 캐노피 위 실외기 난간!
+	windowSticker(B, 7.35, 7.4, 0.23, 2.85, 1.25, rgb(146, 36, 44), {
+		{ text = "단과\n전문", color = WHITE, sy = 0.78, thick = 0.03 },
+	}, { lit = false, solidGlass = true, canvasH = 120 })
+	-- 후면 대형 콘크리트 캐노피 + 상단 실외기 안전 난간 + 남색 '명륜진사갈비' 간판 + 로비·서비스 문
 	Dress.box(B, "RearCanopy", -1.2, 3.2, 0.72, 5.6, 0.36, 1.38, {
 		color = rgb(104, 106, 110),
 		family = "painted_concrete",
 	})
+	weldRail(B, -1.2, 3.38, 5.4, 0.88, rgb(76, 80, 86), 1.34, "CanopyServiceRail")
 	signBox(B, -0.8, 3.55, 1.38, 4.2, 0.72, rgb(22, 42, 78), rgb(28, 52, 92), {
 		{ text = "명륜진사갈비", color = WHITE, sy = 0.72, thick = 0.03 },
 	}, { depth = 0.12 })
@@ -5783,10 +5784,12 @@ ChunghyoRo["충효로 4445"] = function(model: Model)
 		table.insert(ductPieces, Dress.box(B, "DkBrkL", 2.4, dv, 0.24, 0.48, 0.07, 0.4, ductLook))
 	end
 	safeWeld(B, ductPieces, "KitchenExhaustDuct", ductLook, false, true)
-	-- 후면 실외기 6대(덕트 +2.40 우측 밖 u=3.6/5.8/8.0, 지상 v=0.35 지면 밀착 + 벽부착 w=0.09 밀착) + 가스·우수관 + 파란 크레이트
+	-- 후면 실외기 6대(bfB34i131M 실측: 지상 3대 + 좌측 캐노피 데크 위 3대!) + 가스·우수관 + 파란 크레이트
 	for _, au in { 3.6, 5.8, 8.0 } do
 		acUnit(B, au, 0.35, 0.11, { ground = true, scale = 0.92 })
-		acUnit(B, au, 4.65, 0.09, { ground = false, scale = 0.88 })
+	end
+	for _, cu in { -3.1, -1.7, -0.3 } do
+		acUnit(B, cu, 3.74, 0.55, { ground = true, scale = 0.86 })
 	end
 	gasMeterPipe(B, -8.4, 12.0, rgb(222, 186, 46), { wOff = 0.11, meterCount = 3 })
 	downpipe(B, -h + 0.25, TOP, rgb(142, 146, 152), { wOff = 0.11 })
@@ -6173,13 +6176,6 @@ local function lpgTankPair(f: Dress.Face, u: number, wOff: number)
 	safeWeld(f, tankPieces, "LPGTanks", tankLook, false, true)
 	safeWeld(f, valvePieces, "LPGValves", redLook, false, false)
 	safeWeld(f, pipePieces, "LPGManifold", pipeLook, false, false)
-end
-
--- 벽면 밀착 파란 건물번호판(wWall=0 벽에서 뜨지 않도록 wWall+0.03 배치)
-local function flushPlate(f: Dress.Face, u: number, wWall: number, text: string)
-	Dress.sign(f, u, 1.9, wWall + 0.03, 0.3, 0.3, rgb(28, 58, 104), {
-		{ text = text, color = WHITE },
-	}, { lit = false })
 end
 
 -- 둥근 아치형 자립 입간판 파일런(충효로 4424 한국타이어 실물 표지)
@@ -6696,7 +6692,7 @@ ChunghyoRo["충효로 4439"] = function(model: Model)
 		{ { text = "경 복 궁", color = rgb(238, 232, 218), sy = 0.8 } },
 		112
 	)
-	-- 우측 바위 뒤 5.6m 한국 전통 소나무(구부러진 적갈색 줄기+가지+3단 다층 침엽수관, LeafyGrass)
+	-- 우측 바위 뒤 5.6m 한국 전통 소나무(구부러진 적갈색 줄기+가지+3단 다층 침엽수관, Grass + Shrub 명칭)
 	local barkLook: Dress.Look = { color = rgb(78, 52, 38), family = "wood_slat" }
 	local pineTrunkPieces: { BasePart } = {
 		Dress.box(F, "PnTr1", 6.35, 1.15, -2.55, 0.34, 2.3, 0.34, barkLook),
@@ -6722,14 +6718,14 @@ ChunghyoRo["충효로 4439"] = function(model: Model)
 	do
 		Dress.box(
 			F,
-			"PineCanopyPad",
+			"PineShrubPad",
 			pad.u,
 			pad.v,
 			pad.w,
 			pad.su,
 			pad.sv,
 			pad.sw,
-			{ color = rgb(38, 66, 36), material = Enum.Material.LeafyGrass },
+			{ color = rgb(38, 66, 36), material = Enum.Material.Grass },
 			false
 		)
 	end
@@ -6745,18 +6741,18 @@ ChunghyoRo["충효로 4439"] = function(model: Model)
 			text = "경 복 궁",
 			color = rgb(40, 74, 68),
 			x = 0.27,
-			y = 0.44,
+			y = 0.42,
 			sx = 0.44,
-			sy = 0.74,
+			sy = 0.78,
 			thick = 0.032,
 		},
 		{
-			text = "Kyeongbok Palace",
+			text = "Gyeongbok Palace",
 			color = rgb(84, 78, 80),
 			x = 0.27,
 			y = 0.84,
 			sx = 0.36,
-			sy = 0.16,
+			sy = 0.22,
 		},
 		{
 			text = "갈비살 · 보리굴비 · 육회비빔밥\n숯불구이전문점",
@@ -6764,7 +6760,7 @@ ChunghyoRo["충효로 4439"] = function(model: Model)
 			x = 0.73,
 			y = 0.52,
 			sx = 0.48,
-			sy = 0.64,
+			sy = 0.66,
 		},
 	}, { depth = 0.12, trim = 0.035, trimCol = rgb(146, 130, 134), canvasH = 112 })
 	signBox(F, -2.6, 1.98, -2.55, 6.8, 0.56, rgb(148, 128, 34), rgb(222, 198, 52), {
@@ -6812,16 +6808,39 @@ ChunghyoRo["충효로 4439"] = function(model: Model)
 			w = -0.38,
 		})
 	end
+	-- 2nd-angle 0_89gpboMW 실측: 강남1길 배면 대형 '경복궁' 간판(좌측 버건디 원형 장식 + 큰 짙은 녹색 붓글씨 56% 높이!)
 	signBox(B, -5.0, 2.38, -0.31, 4.2, 1.48, rgb(76, 74, 70), rgb(232, 230, 224), {
-		{ text = "경복궁", color = rgb(43, 92, 78), y = 0.28, sy = 0.36, thick = 0.03 },
-		{ text = "Gyeongbok Palace", color = rgb(88, 92, 86), y = 0.52, sy = 0.14 },
+		{
+			text = "경복궁",
+			color = rgb(43, 92, 78),
+			x = 0.62,
+			y = 0.3,
+			sx = 0.68,
+			sy = 0.56,
+			thick = 0.036,
+		},
+		{
+			text = "Gyeongbok Palace",
+			color = rgb(88, 92, 86),
+			x = 0.62,
+			y = 0.56,
+			sx = 0.62,
+			sy = 0.2,
+		},
 		{
 			text = "갈비살 · 보리굴비 · 육회비빔밥\n숯불구이전문점",
 			color = rgb(82, 74, 66),
-			y = 0.78,
-			sy = 0.3,
+			y = 0.82,
+			sy = 0.34,
 		},
+	}, { canvasH = 128 })
+	local sealRing = Dress.box(B, "RearSignSeal", -6.38, 2.66, -0.175, 0.03, 0.58, 0.58, {
+		color = rgb(118, 36, 46),
 	})
+	sealRing.Shape = Enum.PartType.Cylinder
+	sealRing.CFrame = B.cf
+		* CFrame.new(Vector3.new(-6.38, 2.66, -0.175) * SPM)
+		* CFrame.Angles(0, math.pi * 0.5, 0)
 	wallUtils(B, {
 		wOff = -0.38,
 		lamps = {
@@ -7255,7 +7274,7 @@ ChunghyoRo["충효로 4433"] = function(model: Model)
 	local darkAnnex: Dress.Look = { color = rgb(56, 60, 66), family = "metal_panel" }
 	local blueEave: Dress.Look = { color = rgb(44, 88, 134), material = METAL }
 
-	Dress.mass(F, "Body", -h, h, 0, TOP, 0, b.D, silverMetal)
+	Dress.mass(F, "SupplyBody", -h, h, 0, TOP, 0, b.D, silverMetal)
 	Dress.parapet(b, TOP, 0.4, silverMetal, rgb(124, 128, 134))
 	-- 가로 골 금속 사이딩 리브(정면 F + 노출 남측면 L + 배면 B 상부)
 	wallJoints(
@@ -7336,7 +7355,7 @@ ChunghyoRo["충효로 4433"] = function(model: Model)
 			text = "우림산업(주) 미원비료경북총판",
 			color = rgb(232, 246, 234),
 			y = 0.16,
-			sy = 0.2,
+			sy = 0.26,
 		},
 		{ text = "영남농자재", color = WHITE, y = 0.62, sy = 0.74, thick = 0.044 },
 	}, { canvasH = 128 })
@@ -7522,7 +7541,7 @@ ChunghyoRo["충효로 4433"] = function(model: Model)
 	local hutLime = rgb(208, 238, 66)
 	signBox(L, -0.4, 3.45, 5.72, 5.65, 1.08, rgb(24, 32, 44), hutSignBg, {
 		{ text = "안전 · 철물 · 공구", color = hutLime, y = 0.42, sy = 0.72, thick = 0.04 },
-		{ text = "대흥종합자재", color = WHITE, y = 0.86, sy = 0.24, thick = 0.02 },
+		{ text = "대흥종합자재", color = WHITE, y = 0.86, sy = 0.3, thick = 0.02 },
 	}, { depth = 0.16, trimCol = hutLime, canvasH = 128 })
 
 	-- 5) 야드 자재 적재물: 파란 드럼통 6기 + 파란 탱크 2기 + 붉은/목재 팔레트 위 시멘트·비료 포대 더미 + 남서 변 자재 스크린('안전용품 · 기계임대', 전화번호 제외)
@@ -7620,27 +7639,17 @@ ChunghyoRo["충효로 4433"] = function(model: Model)
 		{ noVert = true }
 	)
 	Dress.box(B, "RearBlueEave", 0, TOP - 0.05, 0.14, b.W + 0.16, 0.28, 0.28, blueEave)
-	for _, bu in { -2.4, 0.4 } do
-		sashWindow(
-			B,
-			bu,
-			1.55,
-			1.25,
-			0.85,
-			{ frame = WHITE, glass = rgb(44, 52, 58), cols = 2, w = 0.28 }
-		)
+	-- 2nd-angle XlomMoKXrz 실측: 서측 배면 어두운 차콜 컨테이너에 흰틀 2분할 창 3개(수평 방범바 포함)
+	for _, bu in { -2.55, 0.1, 2.75 } do
+		sashWindow(B, bu, 1.55, 1.25, 0.92, {
+			frame = WHITE,
+			glass = rgb(44, 52, 58),
+			cols = 2,
+			w = 0.28,
+			grilleCol = rgb(224, 226, 228),
+			grilleRows = 2,
+		})
 	end
-	doorDetail(B, 3.1, {
-		width = 1.0,
-		height = 2.12,
-		wOff = 0.28,
-		frameCol = rgb(44, 102, 58),
-		solidLeaf = true,
-		leafCol = rgb(52, 114, 66),
-		walkable = false,
-		double = false,
-		noMat = true,
-	})
 
 	-- 설비: 우수관·투광등·전기함·CCTV
 	downpipe(F, h - 0.14, TOP, rgb(154, 158, 164))
@@ -7680,7 +7689,7 @@ ChunghyoRo["충효로 4430"] = function(model: Model)
 	local rearSilver: Dress.Look = { color = rgb(172, 176, 182), family = "metal_panel" }
 	local plinthLook: Dress.Look = { color = rgb(114, 118, 122), family = "painted_concrete" }
 
-	Dress.mass(F, "Body", -h, h, 0, TOP, 0, b.D, silverPanel)
+	Dress.mass(F, "GarageMainBody", -h, h, 0, TOP, 0, b.D, silverPanel)
 	Dress.parapet(b, TOP, 0.35, silverPanel, rgb(64, 68, 74))
 	Dress.box(F, "PlinthF", 0, 0.16, 0.04, b.W, 0.32, 0.08, plinthLook)
 	-- PlinthR 은 좌측 백색 별동(-hr..-4.6) 및 정비 베이(-1.6, +2.9)·우측 문(+8.2) 구간을 비우고 분할 배치
@@ -8191,17 +8200,17 @@ ChunghyoRo["충효로 4428"] = function(model: Model)
 		{ text = "안\n동\n아\n구\n찜", color = rgb(24, 26, 30), sy = 0.86, thick = 0.032 },
 	}, { frameCol = rgb(138, 142, 148), canvasH = 260 })
 	windowSticker(F, 1.65, 1.25, 0.22, 1.68, 1.25, rgb(236, 234, 230), {
-		{ text = "안동아구찜", color = rgb(188, 34, 38), y = 0.28, sy = 0.42, thick = 0.025 },
+		{ text = "안동아구찜", color = rgb(188, 34, 38), y = 0.3, sy = 0.56, thick = 0.028 },
 		{
 			text = "아구탕 · 해물찜",
 			color = rgb(148, 36, 38),
-			y = 0.72,
-			sy = 0.36,
+			y = 0.74,
+			sy = 0.44,
 			thick = 0.02,
 		},
 	}, { solidGlass = true, canvasH = 112 })
 	windowSticker(F, 6.25, 1.35, 0.22, 1.28, 1.55, rgb(238, 236, 234), {
-		{ text = "포장·배달", color = rgb(192, 34, 38), sy = 0.56, thick = 0.028 },
+		{ text = "포장·배달", color = rgb(192, 34, 38), sy = 0.72, thick = 0.032 },
 	}, { solidGlass = true, canvasH = 112 })
 	flushPlate(F, 0, 0.21, "4428")
 
@@ -8271,25 +8280,38 @@ ChunghyoRo["충효로 4428"] = function(model: Model)
 		sill = rgb(138, 128, 120),
 		stain = true,
 	})
-	-- 남측(R) 간판 3종(슬림 백색 코너 랩 + 유리 밀착 붉은 포스터)
+	-- 남측(R) 간판 3종(mu4VbuNvOy 실측: 슬림 백색 코너 랩 + 우단 하늘청색 포인트 패널 + 유리 밀착 붉은 포스터)
 	signBox(R, -3.15, 3.04, 0.2, 5.5, 0.78, rgb(142, 146, 152), rgb(236, 238, 240), {
 		{
 			text = '<font color="#1E3E8A">안동</font> <font color="#1C1E22">아구찜</font>',
 			color = rgb(28, 30, 34),
+			x = 0.42,
+			sx = 0.72,
 			sy = 0.76,
 			thick = 0.04,
 		},
 	}, { depth = 0.14, trim = 0.03, trimCol = rgb(142, 146, 152), canvasH = 112 })
+	Dress.box(
+		R,
+		"SouthSignBlueAccent",
+		-0.92,
+		3.04,
+		0.375,
+		0.96,
+		0.72,
+		0.02,
+		{ color = rgb(52, 128, 198) }
+	)
 	windowSticker(R, -2.0, 1.35, 0.22, 1.38, 1.48, rgb(238, 236, 234), {
-		{ text = "포장·배달", color = rgb(192, 34, 38), sy = 0.56, thick = 0.028 },
+		{ text = "포장·배달", color = rgb(192, 34, 38), sy = 0.72, thick = 0.032 },
 	}, { solidGlass = true, canvasH = 112 })
 	windowSticker(R, -4.2, 1.25, 0.22, 1.48, 1.2, rgb(236, 234, 230), {
-		{ text = "안동아구찜", color = rgb(188, 34, 38), y = 0.28, sy = 0.42, thick = 0.025 },
+		{ text = "안동아구찜", color = rgb(188, 34, 38), y = 0.3, sy = 0.56, thick = 0.028 },
 		{
 			text = "아구탕 · 해물찜",
 			color = rgb(148, 36, 38),
-			y = 0.72,
-			sy = 0.36,
+			y = 0.74,
+			sy = 0.44,
 			thick = 0.02,
 		},
 	}, { solidGlass = true, canvasH = 112 })
@@ -8376,7 +8398,7 @@ ChunghyoRo["충효로 4426"] = function(model: Model)
 	local whiteTrim: Dress.Look = { color = rgb(238, 240, 242), material = METAL }
 	local plinthLook: Dress.Look = { color = rgb(174, 176, 178), family = "painted_concrete" }
 
-	Dress.mass(F, "Body", -h, h, 0, EAVE, 0, b.D, lapDark)
+	Dress.mass(F, "BoutiqueBody", -h, h, 0, EAVE, 0, b.D, lapDark)
 	Dress.box(F, "BasePlinth", 0, 0.19, 0.04, b.W, 0.38, 0.08, plinthLook)
 	Dress.gable(F, "FrontGable", EAVE, b.W, RISE, 0.18, lapDark)
 	Dress.gable(b.back, "BackGable", EAVE, b.W, RISE, 0.18, lapDark)
@@ -8444,15 +8466,21 @@ ChunghyoRo["충효로 4426"] = function(model: Model)
 	end
 	safeWeld(F, trimPieces, "WhiteGableTrim", whiteTrim, false, true)
 
-	-- 2층 전면 6분할 흰 프레임 리본창(흰 슬라이딩 섀시 + 가로 바)
-	sashWindow(F, 0, 4.55, b.W - 0.6, 1.55, {
+	-- 2nd-angle 7teMeLb6he 실측: 2층 흰 프레임 창을 좌측 4분할 리본창 + 우측 독립 2분할 창(사이 어두운 기둥)으로 정확히 분리!
+	sashWindow(F, -1.75, 4.55, 7.6, 1.55, {
 		frame = rgb(238, 240, 242),
 		glass = rgb(68, 84, 96),
-		cols = 6,
+		cols = 4,
 		sashCol = rgb(232, 234, 236),
 		sill = rgb(224, 226, 228),
 	})
-	Dress.box(F, "Ribbon2FTransom", 0, 4.95, 0.11, b.W - 0.64, 0.045, 0.04, whiteTrim)
+	sashWindow(F, 4.15, 4.55, 3.1, 1.55, {
+		frame = rgb(238, 240, 242),
+		glass = rgb(68, 84, 96),
+		cols = 2,
+		sashCol = rgb(232, 234, 236),
+		sill = rgb(224, 226, 228),
+	})
 
 	-- 1층 좌·중 쇼윈도(3분할 + 내부 쉬어 화이트 커튼 힌트 + 짙은 원목 구조기둥 5기 + 콘크리트 주차 마당) + 우측 후퇴 부티크 입구
 	Dress.box(F, "BoutiqueForecourt", 0, 0.03, 1.25, b.W, 0.06, 2.5, {
@@ -8542,13 +8570,13 @@ ChunghyoRo["충효로 4426"] = function(model: Model)
 	})
 	fitSignCanvas(canSignR, 1.65, 0.34, { { text = "에뜨앤파티", color = WHITE } }, 104)
 	roundBlade(F, h - 0.1, 3.62, 0.88, rgb(242, 242, 240), {
-		{ text = "에뜨 앤 파티", color = rgb(72, 54, 68), y = 0.34, sy = 0.36, thick = 0.022 },
+		{ text = "에뜨 앤 파티", color = rgb(72, 54, 68), y = 0.34, sy = 0.44, thick = 0.024 },
 		{
 			text = "한복대여전문점",
 			color = rgb(184, 50, 68),
-			y = 0.7,
-			sy = 0.32,
-			thick = 0.022,
+			y = 0.72,
+			sy = 0.4,
+			thick = 0.024,
 		},
 	}, { rimCol = rgb(44, 46, 52), armCol = rgb(36, 38, 42), canvasH = 112 })
 	menuBoard(F, 4.45, 1.35, 0.22, 1.05, 1.55, rgb(184, 178, 174), rgb(232, 224, 218), {
@@ -8641,11 +8669,10 @@ ChunghyoRo["충효로 4424"] = function(model: Model)
 	local darkMetal: Dress.Look = { color = rgb(40, 40, 44), family = "metal_panel" }
 	local redBrick: Dress.Look = { color = rgb(154, 88, 66), family = "brick_red" }
 	local eastLower: Dress.Look = { color = rgb(208, 210, 212), family = "painted_concrete" }
-	local whiteSlab: Dress.Look = { color = rgb(222, 222, 220), family = "painted_concrete" }
 	local crimsonCanopy: Dress.Look = { color = rgb(132, 34, 42), material = METAL }
 
-	-- Interior/Garages.luau 호환: 통 Body + TireBay 마커(Garages.luau 가 자동으로 뚫고 실내·셔터·리프트를 배치한다!)
-	Dress.mass(F, "Body", -h, h, 0, TOP, 0, b.D, darkMetal)
+	-- Interior/Garages.luau 호환: 통 매스 + TireBay 마커(Garages.luau 가 자동으로 뚫고 실내·셔터·리프트를 배치한다!)
+	Dress.mass(F, "GarageBody", -h, h, 0, TOP, 0, b.D, darkMetal)
 	Dress.box(F, "TireBay", 0, 1.65, 0.08, 8.6, 3.2, 0.14, { color = rgb(24, 26, 30) })
 	Dress.parapet(b, TOP, 0.45, darkMetal, rgb(36, 36, 40))
 
@@ -8720,7 +8747,7 @@ ChunghyoRo["충효로 4424"] = function(model: Model)
 	)
 	signBox(F, -1.55, 4.25, 1.48, 7.6, 1.12, rgb(156, 160, 166), rgb(186, 190, 196), {
 		{ text = "HANKOOK", color = rgb(28, 30, 34), y = 0.4, sy = 0.78, thick = 0.045 },
-		{ text = "driving emotion", color = rgb(62, 66, 74), y = 0.84, sy = 0.24 },
+		{ text = "driving emotion", color = rgb(62, 66, 74), y = 0.84, sy = 0.3 },
 	}, { depth = 0.16, trim = 0.04, canvasH = 112 })
 	-- 중앙 강렬한 오렌지 스우시 + 검정 사선 슬래시(캐노피 베젤 1.675 바깥 배치)
 	local slashO = Dress.box(F, "CanopyOrangeSlash", 2.48, 4.25, 1.695, 0.26, 1.1, 0.03, {
@@ -8772,7 +8799,7 @@ ChunghyoRo["충효로 4424"] = function(model: Model)
 			x = 0.44,
 			y = 0.52,
 			sx = 0.22,
-			sy = 0.48,
+			sy = 0.56,
 		},
 		{
 			text = "한복, 은",
@@ -8845,7 +8872,7 @@ ChunghyoRo["충효로 4424"] = function(model: Model)
 	})
 	downpipe(F, -h + 0.14, TOP, rgb(32, 34, 38))
 
-	-- 동측 노출면(R, 4422 주차마당 방향!) & 배면(B): 따뜻한 적벽돌 2·3층 + 흰 수평 슬래브 띠 + 연회색 1층 + 알루미늄 창!
+	-- 동측 노출면(R, 4422 주차마당 방향, 1dfvPtO3BJ 실측): 연속 따뜻한 적갈색 벽돌 2·3층 + 연회색 1층 + 알루미늄 창(허구 흰 슬래브 띠 제거!)
 	Dress.wall(R, "EastLower1F", -hr, hr, 0, 3.85, 0.08, eastLower)
 	Dress.wall(R, "EastBrick23F", -hr, hr, 3.85, TOP, 0.08, redBrick)
 	wallJoints(
@@ -8860,8 +8887,6 @@ ChunghyoRo["충효로 4424"] = function(model: Model)
 		0.095,
 		{ stagger = true }
 	)
-	Dress.box(R, "EastSlabBand1", 0, 3.85, 0.09, R.width + 0.06, 0.28, 0.12, whiteSlab)
-	Dress.box(R, "EastSlabBand2", 0, 7.15, 0.09, R.width + 0.06, 0.26, 0.12, whiteSlab)
 	for _, ev in { 5.45, 8.65 } do
 		for _, eu in { -2.2, 2.6 } do
 			sashWindow(R, eu, ev, 1.8, 1.08, {
@@ -9453,9 +9478,12 @@ ChunghyoRo["충효로 4429"] = function(model: Model)
 		local pu = -7.05 + (pi + 0.5) * 1.32
 		Dress.box(F, "CafeLeftWhitePanel", pu, 0.87, 0.19, 1.24, 1.14, 0.025, whitePanelLook, false)
 	end
-	-- Part Four: 양면(F 충효로 + R 교차로) 모두 선명한 틸그린 차양(door=4.2 통로 높이 >2.52m 완전 확보!)
-	local tealAwning = rgb(18, 114, 110)
-	ribbedAwning(F, 0, 2.86, b.W - 0.5, 0.88, 0.32, tealAwning, rgb(34, 40, 44))
+	-- DAb-qVTGfw / aQwxfIDcMD 실측: 양면(F 충효로 + R 교차로) 짙은 올리브차콜·백색 스트라이프 차양(door=4.2 통로 높이 >2.52m 완전 확보!)
+	local tealAwning = rgb(34, 66, 58)
+	local awningStripe = rgb(198, 202, 198)
+	ribbedAwning(F, 0, 2.86, b.W - 0.5, 0.88, 0.32, tealAwning, rgb(34, 40, 44), {
+		stripeCol = awningStripe,
+	})
 	sillStain(F, 0, 3.52, b.W - 0.6, rgb(104, 100, 94), 0.148)
 	sillStain(F, -h + 0.24, 3.35, 0.44, rgb(98, 94, 88), 0.148)
 	sillStain(F, -0.35, 3.35, 0.48, rgb(98, 94, 88), 0.148)
@@ -9510,7 +9538,9 @@ ChunghyoRo["충효로 4429"] = function(model: Model)
 
 	-- 서측 코너면(R, 강남1길 8.1m, 교차로 (405,95) 직면): 전폭 틸그린 차양 + 대형 'CAFFÈ LATERRE' + 백색 윙 옥상 난간
 	glazing(R, -hr + 0.35, hr - 0.55, 0.12, 2.65, 4, rgb(28, 30, 34), rgb(64, 78, 86), true)
-	ribbedAwning(R, -0.15, 2.84, 7.5, 0.92, 0.34, tealAwning, rgb(34, 40, 44))
+	ribbedAwning(R, -0.15, 2.84, 7.5, 0.92, 0.34, tealAwning, rgb(34, 40, 44), {
+		stripeCol = awningStripe,
+	})
 	local chSignR = Dress.sign(R, 0.05, 3.22, 0.165, 6.4, 0.66, nil, {
 		{ text = "CAFFÈ LATERRE", color = rgb(24, 26, 30), sy = 0.78, thick = 0.04 },
 	}, { lit = true })
@@ -9560,7 +9590,7 @@ ChunghyoRo["충효로 4429"] = function(model: Model)
 	})
 	Dress.box(R, "SWShrubBed", 2.6, 0.34, 0.52, 1.8, 0.64, 0.65, {
 		color = rgb(88, 72, 48),
-		material = Enum.Material.LeafyGrass,
+		material = Enum.Material.Grass,
 	}, false)
 
 	-- 동측면(L, 강남10길 8.1m): 전면 밝은 흰 스타코 + 수직 코발트블루 계단실 커튼월(스타코 9.25 내부 수납!) + 1층 로비문 + 우측 차고 셔터
@@ -10164,9 +10194,9 @@ ChunghyoRo["충효로 4423"] = function(model: Model)
 		{ color = rgb(138, 128, 146) },
 		false
 	)
-	Dress.box(F, "StepFlower", -1.85, 0.52, 0.08, 0.34, 0.32, 0.34, {
+	Dress.box(F, "StepPlant", -1.85, 0.52, 0.08, 0.34, 0.32, 0.34, {
 		color = rgb(118, 62, 142),
-		material = Enum.Material.LeafyGrass,
+		material = Enum.Material.Grass,
 	}, false)
 
 	-- 4구역: 우측 2분할 카페 쇼윈도(하단 45% 어두운 반투명 시트지 위 흰색 기하학 병·잔 선화 일러스트! 흰 사각 점 3개 제거!)
@@ -10256,7 +10286,7 @@ ChunghyoRo["충효로 4423"] = function(model: Model)
 		)
 		Dress.box(F, "SillPlant", potSpec.u, 0.835, 0.14, 0.22, 0.22, 0.22, {
 			color = rgb(72, 114, 58),
-			material = Enum.Material.LeafyGrass,
+			material = Enum.Material.Grass,
 		}, false)
 	end
 
@@ -10489,7 +10519,7 @@ ChunghyoRo["충효로 4421"] = function(model: Model)
 		grilleRows = 6,
 		sill = rgb(156, 158, 156),
 	})
-	-- 좌측 하단 회양목 화단 2기(doorN=0.8 과 3.3m 이상 이격, CanCollide=false, LeafyGrass 실제 메시)
+	-- 좌측 하단 회양목 화단 2기(doorN=0.8 과 3.3m 이상 이격, CanCollide=false, Grass + Hedge 명칭으로 실제 메시 생성)
 	Dress.box(
 		N,
 		"HedgeCurbL",
@@ -10504,7 +10534,7 @@ ChunghyoRo["충효로 4421"] = function(model: Model)
 	)
 	Dress.box(N, "BoxwoodHedgeL", -5.7, 0.48, 0.52, 2.8, 0.52, 0.58, {
 		color = rgb(56, 88, 36),
-		material = Enum.Material.LeafyGrass,
+		material = Enum.Material.Grass,
 	}, false)
 	Dress.box(
 		N,
@@ -10520,10 +10550,15 @@ ChunghyoRo["충효로 4421"] = function(model: Model)
 	)
 	Dress.box(N, "BoxwoodHedgeC", -3.15, 0.48, 0.52, 1.25, 0.52, 0.58, {
 		color = rgb(56, 88, 36),
-		material = Enum.Material.LeafyGrass,
+		material = Enum.Material.Grass,
 	}, false)
 
-	-- 우측 1층 계단실 로비 입구 + 상단 트랜섬 나란한 검정 현판 2기('한림조경개발(주)' + '지구환경건설(주)') + 4421 번호판
+	-- 우측 1층 계단실 로비 입구(1dfvPtO3BJ 실측: 돌출 화강석 현관 후드 + 갈색 화강석 상감 띠 + 나란한 검정 현판 2기 + 4421 번호판)
+	Dress.box(N, "LobbyCanopyHood", 5.9, 3.22, 0.31, 3.55, 0.54, 0.44, stone, false)
+	Dress.box(N, "LobbyCanopyInlay", 5.9, 3.22, 0.54, 3.32, 0.24, 0.03, {
+		color = rgb(126, 98, 92),
+		family = "granite_panel",
+	}, false)
 	glazing(N, towerU0 + 0.15, hn - 0.35, 0.12, 2.82, 2, bronzeFrame, rgb(64, 80, 90), true)
 	doorDetail(N, 5.9, {
 		width = 2.05,
@@ -10558,12 +10593,12 @@ ChunghyoRo["충효로 4421"] = function(model: Model)
 		stain = true,
 	})
 	windowSticker(N, -5.7, 5.58, 0.16, 3.1, 1.25, nil, {
-		{ text = "지구환경건설", color = WHITE, y = 0.28, sy = 0.44, thick = 0.02 },
+		{ text = "지구환경건설", color = WHITE, y = 0.28, sy = 0.56, thick = 0.024 },
 		{
 			text = "가축분뇨처리시설 설계시공\n수질관리관",
 			color = rgb(228, 240, 236),
 			y = 0.74,
-			sy = 0.4,
+			sy = 0.42,
 		},
 	})
 	sashWindow(N, -0.1, 5.55, 7.2, 1.8, {
@@ -10574,12 +10609,12 @@ ChunghyoRo["충효로 4421"] = function(model: Model)
 		stain = true,
 	})
 	windowSticker(N, -0.1, 5.6, 0.16, 5.8, 1.25, nil, {
-		{ text = "한림조경개발(주)", color = WHITE, y = 0.34, sy = 0.55, thick = 0.03 },
+		{ text = "한림조경개발(주)", color = WHITE, y = 0.34, sy = 0.62, thick = 0.032 },
 		{
 			text = "조경식재공사업 · 조경시설물설치공사업",
 			color = rgb(228, 240, 236),
 			y = 0.76,
-			sy = 0.26,
+			sy = 0.32,
 		},
 	})
 

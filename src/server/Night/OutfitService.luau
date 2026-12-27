@@ -26,7 +26,12 @@ end
 local function mayWear(p: any, id: number): boolean
 	local o = Outfits.LIST[id]
 	return o ~= nil
-		and (o.grade == 1 or OutfitService.OPEN_ALL or table.find(p.nightLooks, id) ~= nil)
+		and (
+			o.grade == 1
+			or OutfitService.OPEN_ALL
+			or table.find(p.nightLooks, id) ~= nil
+			or (o.level ~= nil and Progress.level(p.nightStamps) >= o.level)
+		)
 end
 
 function OutfitService.addPlayer(player: Player)
@@ -128,10 +133,15 @@ function OutfitService.give(player: Player, grade: number): boolean
 end
 
 -- 일거리나 좀비에게서 나올 때가 되었는지 굴려 본다
-function OutfitService.roll(player: Player, source: "mission" | "zombie", boss: boolean)
+function OutfitService.roll(
+	player: Player,
+	source: "mission" | "zombie",
+	boss: boolean,
+	luck: number
+)
 	local grade = Progress.drop(source, boss, false, function(n)
 		return rng:NextInteger(1, math.max(1, n))
-	end, Progress.LOOKS)
+	end, Progress.LOOKS, luck)
 	if grade then
 		OutfitService.give(player, grade)
 	end

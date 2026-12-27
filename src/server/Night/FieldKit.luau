@@ -1,5 +1,5 @@
 --!strict
--- 대기실(학교 운동장): 다섯 등급 방울총 진열대, 탈것, 연습 표적, 안내판. 좀비가 들어올 수 없는 구간이다.
+-- 대기실(학교 운동장): 방울총 진열대(다섯 등급과 별 무기 다섯), 다른 맵으로 가는 문, 탈것, 연습 표적, 안내판. 좀비가 들어올 수 없는 구간이다.
 -- 지금은 시험 기간이라 신화까지 누구나 골라 쓸 수 있다(OPEN_ALL).
 
 local CollectionService = game:GetService("CollectionService")
@@ -7,12 +7,14 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
+local Maps = require(ReplicatedStorage.Shared.Night.Maps)
 local OutfitModel = require(ReplicatedStorage.Shared.Night.OutfitModel)
 local Outfits = require(ReplicatedStorage.Shared.Night.Outfits)
 local Rules = require(ReplicatedStorage.Shared.Night.Rules)
 local Theme = require(ReplicatedStorage.Shared.Ui.Theme)
 local WeaponModel = require(ReplicatedStorage.Shared.Night.WeaponModel)
 local Weapons = require(ReplicatedStorage.Shared.Night.Weapons)
+local Gate = require(script.Parent.Arenas.Gate)
 local RankService = require(script.Parent.RankService)
 local DriveService = require(script.Parent.Parent.World.DriveService)
 
@@ -93,7 +95,7 @@ local function stand(folder: Folder, id: number, cf: CFrame, onPick: (Player, nu
 	part(folder, C, Vector3.new(2.2, 5, 5), cf * CFrame.new(0, 1.7, 0) * up, INK, nil, true)
 	part(folder, C, Vector3.new(0.2, 5.3, 5.3), cf * CFrame.new(0, 2.8, 0) * up, w.color, NEON)
 	-- 등급이 높을수록 높고 밝은 빛기둥
-	local tall = 6 + id * 7
+	local tall = 6 + math.min(id, 5) * 7
 	for i = 1, 2 do
 		local beam = part(
 			folder,
@@ -103,7 +105,7 @@ local function stand(folder: Folder, id: number, cf: CFrame, onPick: (Player, nu
 			w.color,
 			NEON
 		)
-		beam.Transparency = 0.93 - id * 0.02
+		beam.Transparency = 0.93 - math.min(id, 5) * 0.02
 	end
 	local show = Instance.new("Model")
 	show.Name = "Show_" .. id
@@ -384,13 +386,43 @@ local function ranking(folder: Folder)
 	end)
 end
 
-function FieldKit.start(onPick: (Player, number) -> (), onOpen: (Player, number) -> ())
+local function comma(n: number): string
+	local s = tostring(n)
+	local out = s:reverse():gsub("(%d%d%d)", "%1,"):reverse()
+	return if out:sub(1, 1) == "," then out:sub(2) else out
+end
+
+function FieldKit.start(
+	onPick: (Player, number) -> (),
+	onOpen: (Player, number) -> (),
+	onTravel: (Player, number) -> ()
+)
 	local folder = Instance.new("Folder")
 	folder.Name = "NightField"
-	for id = 1, #Weapons.LIST do
+	for id = 1, 5 do
 		local a = math.rad((id - 3) * 27)
 		local x, z = math.cos(a) * 17, math.sin(a) * 17
 		stand(folder, id, ground(x, z, Vector3.new(-x, 0, -z)), onPick)
+	end
+	-- 별 무기: 북쪽 울타리 앞에 한 줄로
+	for id = 6, #Weapons.LIST do
+		stand(folder, id, ground((id - 8) * 7, -26, Vector3.new(0, 0, 1)), onPick)
+	end
+	-- 다른 맵으로 가는 문: 남쪽에 한 줄로
+	for id = 2, #Maps.LIST do
+		local map = Maps.LIST[id]
+		Gate.build(
+			folder,
+			ground((id - 3.5) * 9, 26, Vector3.new(0, 0, -1)),
+			map.color,
+			map.name,
+			string.format("%s · %s점부터", map.rank, comma(map.need)),
+			map.note,
+			"밤에 떠나기",
+			function(player)
+				onTravel(player, id)
+			end
+		)
 	end
 	local spots = {
 		{ "bubblekart", -6, 20 },

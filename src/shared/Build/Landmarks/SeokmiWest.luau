@@ -27,6 +27,7 @@ local SPM = Config.StudsPerMeter
 local rgb = Color3.fromRGB
 local V = Vector3.new
 local METAL = Enum.Material.Metal
+local FONT_LATIN_BOLD = "rbxasset://fonts/families/BuilderSans.json"
 
 -- 실측 팔레트 (Level-L 크롭 기반)
 local WHITE = rgb(242, 244, 246)
@@ -298,6 +299,17 @@ local function makeForsythiaSprigProto(scratch: Instance): (BasePart, CFrame)
 		table.insert(pieces, p)
 	end
 	addStick(V(1.56, 0.06, 0.06), CFrame.new(0, 0.22, 0.02))
+	-- 위와 옆으로 부풀어 오른 덤불(늘어진 가지만으로는 술 장식처럼 보인다)
+	for i = 0, 17 do
+		local a = i * 2.4
+		local r = 0.25 + (i % 6) * 0.13
+		local out = V(math.cos(a) * r * 1.35, 0, math.sin(a) * r * 0.8)
+		addStick(
+			V(0.16, 0.8 + (i % 4) * 0.17, 0.13),
+			CFrame.new(out.X, 0.5 + (i % 3) * 0.1, out.Z - 0.1)
+				* CFrame.Angles(math.sin(a) * 0.9, i, -math.cos(a) * 0.9)
+		)
+	end
 	for i = -3, 3 do
 		local u = i * 0.24
 		local droop = 0.55 + (math.abs(i) % 3) * 0.18
@@ -461,6 +473,50 @@ local function buildWeldedMullionGrid(
 	mesh.Parent = f.parent
 end
 
+-- SurfaceGui 캔버스 높이 보정(60~75% 글자 높이) + 순수 ASCII 영문만 BuilderSans ExtraBold(한글 CJK 글꼴 보존!)
+local function fitSignCanvas(signPart: Instance?, canvasH: number, opts: { noRichText: boolean? }?)
+	if not signPart then
+		return
+	end
+	local hPx = math.clamp(math.floor(canvasH + 0.5), 92, 320)
+	for _, sg in signPart:GetDescendants() do
+		if not sg:IsA("SurfaceGui") then
+			continue
+		end
+		local host = sg.Parent
+		if host and host:IsA("BasePart") then
+			local oldH = sg.CanvasSize.Y
+			local faceW = if sg.Face == Enum.NormalId.Left
+					or sg.Face == Enum.NormalId.Right
+				then host.Size.Z
+				else host.Size.X
+			local aspect = math.max(0.4, faceW / math.max(0.05, host.Size.Y))
+			local wPx = math.clamp(math.floor(hPx * aspect + 0.5), 92, 2048)
+			sg.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize
+			sg.CanvasSize = Vector2.new(wPx, hPx)
+			local ratio = hPx / math.max(oldH, 1)
+			for _, desc in sg:GetDescendants() do
+				if desc:IsA("UIStroke") then
+					desc.Thickness = math.max(1, desc.Thickness * ratio)
+				end
+			end
+		end
+		for _, desc in sg:GetDescendants() do
+			if desc:IsA("TextLabel") then
+				if opts and opts.noRichText then
+					desc.RichText = false
+				end
+				desc.TextScaled = true
+				local plain = string.gsub(desc.Text, "<[^>]+>", "")
+				if #plain > 0 and not string.find(plain, "[\128-\255]") then
+					desc.FontFace =
+						Font.new(FONT_LATIN_BOLD, Enum.FontWeight.ExtraBold, Enum.FontStyle.Normal)
+				end
+			end
+		end
+	end
+end
+
 -- 1) 패턴 석재 옹벽(강남1길 서변~도서관 배후 곡선) + 상단 황금빛 개나리 군락
 local function buildRetainingWallAndForsythia(out: Instance, sprigProto: BasePart, sprigOff: CFrame)
 	-- 258-1 공 실측 경계선 (강남1길 서측 보도 바깥 >= 3.98m 이격, 도서관 북·서 배후 여유 >= 5.5m)
@@ -551,24 +607,49 @@ local function buildRetainingWallAndForsythia(out: Instance, sprigProto: BasePar
 			LOOK_WALL_CAP,
 			true
 		)
-		-- 수평 석재 줄눈 띠 2줄 + 5.5m 간격 세로 신축이음 줄 + 배수공(weep holes)
-		Dress.box(f, "RetWallSeamH", 0, hAvg * 0.36, 0.02, len + 0.1, 0.06, 0.04, LOOK_WALL_JOINT)
-		Dress.box(f, "RetWallSeamH", 0, hAvg * 0.70, 0.02, len + 0.1, 0.06, 0.04, LOOK_WALL_JOINT)
+		-- 수평 석재 줄눈 띠 2줄 + 5.5m 간격 세로 신축이음 줄(구간당 1파트 용접) + 도로 가시 구간 배수공(weep holes)
+		local jointPieces: { BasePart } = {
+			Dress.box(
+				f,
+				"RetWallSeamH",
+				0,
+				hAvg * 0.36,
+				0.02,
+				len + 0.1,
+				0.06,
+				0.04,
+				LOOK_WALL_JOINT
+			),
+			Dress.box(
+				f,
+				"RetWallSeamH",
+				0,
+				hAvg * 0.70,
+				0.02,
+				len + 0.1,
+				0.06,
+				0.04,
+				LOOK_WALL_JOINT
+			),
+		}
 		local joints = math.max(1, math.floor(len / 5.5))
 		for j = 0, joints do
 			local u = -len * 0.5 + len * j / joints
-			Dress.box(
-				f,
-				"RetWallJointV",
-				u,
-				hAvg * 0.5,
-				0.02,
-				0.09,
-				hAvg - 0.15,
-				0.05,
-				LOOK_WALL_JOINT
+			table.insert(
+				jointPieces,
+				Dress.box(
+					f,
+					"RetWallJointV",
+					u,
+					hAvg * 0.5,
+					0.02,
+					0.09,
+					hAvg - 0.15,
+					0.05,
+					LOOK_WALL_JOINT
+				)
 			)
-			if j < joints then
+			if i <= 8 and j < joints then
 				local uw = u + (len / joints) * 0.5
 				local weep = Dress.box(
 					f,
@@ -585,9 +666,14 @@ local function buildRetainingWallAndForsythia(out: Instance, sprigProto: BasePar
 				weep.CFrame *= CFrame.Angles(0, math.pi / 2, 0)
 			end
 		end
+		local jMesh = Dress.weld(jointPieces, "RetWallJoints_" .. tostring(i), LOOK_WALL_JOINT)
+		jMesh.CanCollide = false
+		jMesh.CanQuery = false
+		jMesh.Parent = wallFolder
 
 		-- 상단 개나리 군락(실사 PBR Shrub_Azalea 노란 개나리 + 벽면 앞으로 늘어지는 용접 꽃가지)
-		local steps = math.max(2, math.floor(len / 2.2))
+		local spacing = if i <= 9 then 2.2 else 3.6
+		local steps = math.max(2, math.floor(len / spacing))
 		for k = 0, steps - 1 do
 			local t = (k + 0.5) / steps
 			local u = -len * 0.5 + len * t
@@ -1234,6 +1320,8 @@ local function buildArchedSolarRoof(
 )
 	local solarLook: Dress.Look =
 		{ color = rgb(44, 56, 72), family = "metal_panel", reflect = 0.22 }
+	local framePieces: { BasePart } = {}
+	local solarPieces: { BasePart } = {}
 	local segs = 5
 	for i = 0, segs - 1 do
 		local t = (i + 0.5) / segs - 0.5 -- -0.4..+0.4
@@ -1254,6 +1342,7 @@ local function buildArchedSolarRoof(
 			LOOK_WHITE_PANEL
 		)
 		rib.CFrame *= CFrame.Angles(0, 0, pitchRad)
+		table.insert(framePieces, rib)
 		local pv = Dress.box(
 			f,
 			tag .. "_Solar_" .. tostring(i),
@@ -1266,23 +1355,40 @@ local function buildArchedSolarRoof(
 			solarLook
 		)
 		pv.CFrame *= CFrame.Angles(0, 0, pitchRad)
+		table.insert(solarPieces, pv)
 	end
-	-- 지붕 지지 경사 강재 스트럿 4조
+	local frameMesh = Dress.weld(framePieces, tag .. "_Frame", LOOK_WHITE_PANEL)
+	frameMesh.CanCollide = false
+	frameMesh.CanQuery = false
+	frameMesh.Parent = f.parent
+	local solarMesh = Dress.weld(solarPieces, tag .. "_Solar", solarLook)
+	solarMesh.CanCollide = false
+	solarMesh.CanQuery = false
+	solarMesh.Parent = f.parent
+	-- 지붕 지지 경사 강재 스트럿 6본(1파트 용접)
+	local strutPieces: { BasePart } = {}
 	for _, su in { -spanU * 0.36, 0, spanU * 0.36 } do
 		for _, sd in { -chordD * 0.34, chordD * 0.34 } do
-			Dress.box(
-				f,
-				tag .. "_Strut",
-				uCenter + su,
-				baseY + 0.58,
-				depthCenter + sd,
-				0.14,
-				1.35,
-				0.14,
-				LOOK_SILVER_METAL
+			table.insert(
+				strutPieces,
+				Dress.box(
+					f,
+					tag .. "_Strut",
+					uCenter + su,
+					baseY + 0.58,
+					depthCenter + sd,
+					0.14,
+					1.35,
+					0.14,
+					LOOK_SILVER_METAL
+				)
 			)
 		end
 	end
+	local strutMesh = Dress.weld(strutPieces, tag .. "_Struts", LOOK_SILVER_METAL)
+	strutMesh.CanCollide = false
+	strutMesh.CanQuery = false
+	strutMesh.Parent = f.parent
 end
 
 -- 4) 대형 노란 프레임 건물: 안동시립어린이도서관 (강남5길 113-14) + 붉은 벽돌 광장 + 북측 주차장 + 고양이 울타리
@@ -1301,11 +1407,6 @@ local function buildChildrenLibraryComplex(
 	local frontZ = 6.8 -- 전면 외벽(+Z)
 	local F: Dress.Face = {
 		cf = base * CFrame.new(V(0, 0, frontZ) * SPM),
-		width = 34.0,
-		parent = lib,
-	}
-	local B: Dress.Face = {
-		cf = base * CFrame.new(V(0, 0, -frontZ) * SPM) * CFrame.Angles(0, math.pi, 0),
 		width = 34.0,
 		parent = lib,
 	}
@@ -1460,15 +1561,18 @@ local function buildChildrenLibraryComplex(
 	-- 1층 정문 돌출 캐노피(리세스 벽 -1.40 에서 전면 +1.525 까지 연결) + '안동시립어린이도서관' 간판 + 4연 유리문
 	Dress.box(F, "EntryCanopyTop", 4.9, 3.42, 0.05, 5.8, 0.78, 2.95, LOOK_WHITE_PANEL, true)
 	Dress.box(F, "EntryCanopyTrim", 4.9, 3.12, 0.08, 5.86, 0.20, 2.98, LOOK_DARK_METAL)
-	Dress.sign(F, 4.9, 3.44, 1.58, 5.4, 0.62, WHITE, {
-		{ text = "안동시립어린이도서관", color = INK, y = 0.36, sy = 0.56 },
-		{
-			text = "Andong Municipal Children's Library",
-			color = rgb(78, 86, 98),
-			y = 0.78,
-			sy = 0.22,
-		},
-	}, { lit = true })
+	fitSignCanvas(
+		Dress.sign(F, 4.9, 3.44, 1.58, 5.4, 0.62, WHITE, {
+			{ text = "안동시립어린이도서관", color = INK, y = 0.36, sy = 0.56 },
+			{
+				text = "Andong Municipal Children's Library",
+				color = rgb(78, 86, 98),
+				y = 0.78,
+				sy = 0.22,
+			},
+		}, { lit = true }),
+		116
+	)
 	Dress.box(
 		F,
 		"EntryGlassDoors",
@@ -1503,9 +1607,12 @@ local function buildChildrenLibraryComplex(
 	)
 	buildWeldedMullionGrid(F, "NorthWinMul3F", 11.1, 9.55, 1.02, 5.15, 1.28, 4, 1, LOOK_DARK_METAL)
 	-- 백색 상단 정면 '강남5길 113-14' 입체 문자 (h5_crops1 실측)
-	Dress.sign(F, 11.1, 7.65, 0.94, 5.4, 0.72, nil, {
-		{ text = "강남5길 113-14", color = rgb(62, 68, 76), sy = 0.72 },
-	}, { lit = false })
+	fitSignCanvas(
+		Dress.sign(F, 11.1, 7.65, 0.94, 5.4, 0.72, nil, {
+			{ text = "강남5길 113-14", color = rgb(62, 68, 76), sy = 0.78, thick = 0.025 },
+		}, { lit = false }),
+		108
+	)
 	-- 1~2층 대형 반사 청색 커튼월 + 낮은 화단 기단 (벽면 w=0 밀착)
 	Dress.box(
 		F,
@@ -1536,6 +1643,7 @@ local function buildChildrenLibraryComplex(
 	end
 
 	-- 북면(N, 석미 102동·주차장 방향! r5zZKeu · ZI6V42dd · Ve2mOS_ 실측): 대형 노란 테두리 원형창 2개 + 세로 청색 계단창!
+	local portholeMuls: { BasePart } = {}
 	for _, pu in { -2.4, 1.2 } do
 		local ring =
 			Dress.box(N, "NorthPortholeRing", pu, 8.65, 0.06, 0.18, 2.65, 2.65, LOOK_YELLOW_FRAME)
@@ -1547,9 +1655,19 @@ local function buildChildrenLibraryComplex(
 		})
 		pGlass.Shape = Enum.PartType.Cylinder
 		pGlass.CFrame *= CFrame.Angles(0, math.pi / 2, 0)
-		Dress.box(N, "NorthPortholeMulV", pu, 8.65, 0.18, 0.07, 2.10, 0.06, LOOK_DARK_METAL)
-		Dress.box(N, "NorthPortholeMulH", pu, 8.65, 0.18, 2.10, 0.07, 0.06, LOOK_DARK_METAL)
+		table.insert(
+			portholeMuls,
+			Dress.box(N, "NorthPortholeMulV", pu, 8.65, 0.18, 0.07, 2.10, 0.06, LOOK_DARK_METAL)
+		)
+		table.insert(
+			portholeMuls,
+			Dress.box(N, "NorthPortholeMulH", pu, 8.65, 0.18, 2.10, 0.07, 0.06, LOOK_DARK_METAL)
+		)
 	end
+	local portholeMulU = Dress.weld(portholeMuls, "NorthPortholeMuls", LOOK_DARK_METAL)
+	portholeMulU.CanCollide = false
+	portholeMulU.CanQuery = false
+	portholeMulU.Parent = lib
 	Dress.box(
 		N,
 		"NorthStairGlass",
@@ -1577,31 +1695,23 @@ local function buildChildrenLibraryComplex(
 	-- ── (D) 남측 백색 + 노란 띠 별관 + 제2 아치형 태양광 지붕 (u = -16.2 .. -10.8, 높이 9.6m) ──
 	Dress.mass(F, "LibSouthAnnex", -16.2, -10.8, 0, 9.6, 1.2, depthM, LOOK_WHITE_PANEL)
 	Dress.box(F, "SouthYellowBand", -13.5, 4.15, -1.10, 5.5, 0.72, 0.24, LOOK_YELLOW_FRAME)
+	local slotWinLook: Dress.Look = { color = GLASS_BLUE, reflect = 0.28 }
+	local slotWins: { BasePart } = {}
 	for i = 0, 4 do
 		local su = -15.4 + i * 0.96
-		Dress.box(
-			F,
-			"SouthSlotWin3F",
-			su,
-			7.6,
-			-1.16,
-			0.44,
-			1.75,
-			0.08,
-			{ color = GLASS_BLUE, reflect = 0.28 }
+		table.insert(
+			slotWins,
+			Dress.box(F, "SouthSlotWin3F", su, 7.6, -1.16, 0.44, 1.75, 0.08, slotWinLook)
 		)
-		Dress.box(
-			F,
-			"SouthSlotWin2F",
-			su,
-			5.2,
-			-1.16,
-			0.44,
-			1.25,
-			0.08,
-			{ color = GLASS_BLUE, reflect = 0.28 }
+		table.insert(
+			slotWins,
+			Dress.box(F, "SouthSlotWin2F", su, 5.2, -1.16, 0.44, 1.25, 0.08, slotWinLook)
 		)
 	end
+	local slotWinU = Dress.weld(slotWins, "SouthSlotWins", slotWinLook)
+	slotWinU.CanCollide = false
+	slotWinU.CanQuery = false
+	slotWinU.Parent = lib
 	-- 남측 전면 1층 낮은 노란 프레임 확장 날개 (uh1g-jmi 좌측 실측)
 	Dress.mass(F, "SouthLowWing", -15.8, -10.6, 0, 3.6, -0.4, 6.2, LOOK_YELLOW_FRAME)
 	Dress.box(
@@ -1617,29 +1727,7 @@ local function buildChildrenLibraryComplex(
 	)
 	buildArchedSolarRoof(F, "SouthArchRoof", -13.5, 9.6, -6.2, 5.4, 7.2, 1.35)
 
-	-- 후면(B)·남면(S) 창호 및 옥상 두겁
-	Dress.box(
-		B,
-		"LibBackRibbon2F",
-		0,
-		5.4,
-		0.04,
-		22.0,
-		1.4,
-		0.08,
-		{ color = GLASS_BLUE, reflect = 0.24 }
-	)
-	Dress.box(
-		B,
-		"LibBackRibbon3F",
-		0,
-		8.6,
-		0.04,
-		22.0,
-		1.4,
-		0.08,
-		{ color = GLASS_BLUE, reflect = 0.24 }
-	)
+	-- 남면(S) 창호 및 옥상 두겁(배면 B는 옹벽·언덕 밀착 비가시로 생략)
 	Dress.box(
 		S,
 		"LibSouthWin",
@@ -1681,11 +1769,22 @@ local function buildChildrenLibraryComplex(
 		parent = lib,
 	}
 	Dress.box(plazaF, "LibPlazaBrick", 0, 0.07, 0, 21.5, 0.14, 13.8, LOOK_PLAZA_BRICK, true)
-	-- 광장 밝은 기하학 격자 포장 띠
+	-- 광장 밝은 기하학 격자 포장 띠(1파트 용접)
+	local plazaBands: { BasePart } = {}
 	for _, pu in { -6.0, 0.0, 6.0 } do
-		Dress.box(plazaF, "LibPlazaBandU", pu, 0.145, 0, 0.36, 0.02, 13.5, LOOK_PLAZA_BAND)
+		table.insert(
+			plazaBands,
+			Dress.box(plazaF, "LibPlazaBandU", pu, 0.145, 0, 0.36, 0.02, 13.5, LOOK_PLAZA_BAND)
+		)
 	end
-	Dress.box(plazaF, "LibPlazaBandZ", 0, 0.145, 0, 21.2, 0.02, 0.36, LOOK_PLAZA_BAND)
+	table.insert(
+		plazaBands,
+		Dress.box(plazaF, "LibPlazaBandZ", 0, 0.145, 0, 21.2, 0.02, 0.36, LOOK_PLAZA_BAND)
+	)
+	local plazaBandU = Dress.weld(plazaBands, "LibPlazaBands", LOOK_PLAZA_BAND)
+	plazaBandU.CanCollide = false
+	plazaBandU.CanQuery = false
+	plazaBandU.Parent = lib
 	-- 광장 전면 경계 짙은 원통형 볼라드 5개 + 원형 화강석 플랜터 화분 5개
 	for i = -2, 2 do
 		local bol = Dress.box(
@@ -1725,41 +1824,62 @@ local function buildChildrenLibraryComplex(
 		family = "slate_stone",
 	}, true)
 	stone.CFrame *= CFrame.Angles(0, 0, math.rad(2))
-	Dress.sign(monF, 0, 1.35, 0.38, 2.35, 0.72, nil, {
-		{ text = "안동\n시립어린이도서관", color = rgb(214, 198, 128), sy = 0.84 },
-	}, { lit = false })
+	fitSignCanvas(
+		Dress.sign(monF, 0, 1.35, 0.38, 2.35, 0.72, nil, {
+			{ text = "안동\n시립어린이도서관", color = rgb(214, 198, 128), sy = 0.84 },
+		}, { lit = false }),
+		116
+	)
 
-	-- 시그니처 파란색 각진 도서관 가로등 기둥 4기 + 흰 원형 3점 장식 + 노란 제설함 (PAIRS uh1g-jmi 실측)
+	-- 시그니처 파란색 각진 도서관 가로등 기둥 4기 + 흰 원형 3점 장식(1파트 용접) + 노란 제설함 (PAIRS uh1g-jmi 실측)
 	local pylonSpots: { { number } } = {
 		{ -107.2, 87.5, 68 },
 		{ -101.8, 97.5, 58 },
 		{ -116.5, 55.5, 80 },
 		{ -137.5, 72.5, 168 },
 	}
+	local pylonLook: Dress.Look = { color = PYLON_BLUE, material = METAL }
+	local dotLook: Dress.Look = { color = WHITE }
 	for idx, ps in pylonSpots do
 		local pf: Dress.Face = {
 			cf = CFrame.new(V(ps[1], 0, ps[2]) * SPM) * CFrame.Angles(0, math.rad(ps[3]), 0),
 			width = 1,
 			parent = lib,
 		}
-		Dress.box(pf, "BluePylon_" .. tostring(idx), 0, 2.25, 0, 0.34, 4.5, 0.18, {
-			color = PYLON_BLUE,
-			material = METAL,
-		}, true)
-		local head =
-			Dress.box(pf, "BluePylonHead_" .. tostring(idx), 0, 4.65, 0.42, 0.34, 0.24, 1.15, {
-				color = PYLON_BLUE,
-				material = METAL,
-			})
+		Dress.box(pf, "BluePylon_" .. tostring(idx), 0, 2.25, 0, 0.34, 4.5, 0.18, pylonLook, true)
+		local head = Dress.box(
+			pf,
+			"BluePylonHead_" .. tostring(idx),
+			0,
+			4.65,
+			0.42,
+			0.34,
+			0.24,
+			1.15,
+			pylonLook
+		)
 		head.CFrame *= CFrame.Angles(math.rad(-26), 0, 0)
+		local dotPieces: { BasePart } = {}
 		for dIdx = 1, 3 do
-			local dot =
-				Dress.box(pf, "BluePylonDot", 0, 2.35 + dIdx * 0.42, 0.10, 0.04, 0.16, 0.16, {
-					color = WHITE,
-				})
+			local dot = Dress.box(
+				pf,
+				"BluePylonDot",
+				0,
+				2.35 + dIdx * 0.42,
+				0.10,
+				0.04,
+				0.16,
+				0.16,
+				dotLook
+			)
 			dot.Shape = Enum.PartType.Cylinder
 			dot.CFrame *= CFrame.Angles(0, math.pi / 2, 0)
+			table.insert(dotPieces, dot)
 		end
+		local dotU = Dress.weld(dotPieces, "BluePylonDots_" .. tostring(idx), dotLook)
+		dotU.CanCollide = false
+		dotU.CanQuery = false
+		dotU.Parent = lib
 	end
 	-- 광장 가로등 옆 노란색 제설함 (uh1g-jmi PAIRS 실측)
 	local binF: Dress.Face = {
@@ -1805,9 +1925,14 @@ local function buildChildrenLibraryComplex(
 	}
 	Dress.box(parkF, "LibParkingAsphalt", 0, 0.04, 0, 24.0, 0.08, 22.0, LOOK_ASPHALT, true)
 	local carKinds: { Vehicles.VehicleKind } = { "sedan", "suv", "crossover", "compact", "sedan" }
+	local parkLineLook: Dress.Look = { color = WHITE }
+	local parkLines: { BasePart } = {}
 	for k = 0, 5 do
 		local u = -7.5 + k * 2.65
-		Dress.box(parkF, "LibParkLine", u - 1.32, 0.09, 6.2, 0.12, 0.014, 4.9, { color = WHITE })
+		table.insert(
+			parkLines,
+			Dress.box(parkF, "LibParkLine", u - 1.32, 0.09, 6.2, 0.12, 0.014, 4.9, parkLineLook)
+		)
 		if k < 5 then
 			Dress.box(parkF, "LibWheelStop", u, 0.14, 8.0, 1.65, 0.11, 0.16, LOOK_DARK_STONE, true)
 			local cp = parkF.cf * (V(u, 0.08, 6.1) * SPM)
@@ -1821,7 +1946,11 @@ local function buildChildrenLibraryComplex(
 			)
 		end
 	end
-	-- 주차장 서측 목재·강재 지붕 쉼터 (Ve2mOS_ 우측 실측)
+	local parkLineU = Dress.weld(parkLines, "LibParkLines", parkLineLook)
+	parkLineU.CanCollide = false
+	parkLineU.CanQuery = false
+	parkLineU.Parent = lib
+	-- 주차장 서측 목재·강재 지붕 쉼터 (Ve2mOS_ 우측 실측; 기둥 4본 개별 충돌 유지로 내부 통행 개방)
 	Dress.box(parkF, "BikeShelterRoof", -10.2, 2.38, 5.2, 2.8, 0.14, 5.6, LOOK_WOOD, true)
 	for _, sz in { 2.8, 7.6 } do
 		Dress.box(

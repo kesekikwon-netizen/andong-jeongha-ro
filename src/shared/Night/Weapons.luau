@@ -1,5 +1,5 @@
 --!strict
--- 방울총 다섯 등급. 등급이 오를수록 모양·방울·소리·효과가 뚜렷이 달라진다.
+-- 방울총 열 자루: 다섯 등급(1~5번)과, 레벨 10마다 하나씩 열리는 별 무기(6~10번). 등급이 오를수록 모양·방울·소리·효과가 뚜렷이 달라진다.
 -- 세기의 비는 한 마리 상대로 1 : 1.3 : 1.5 : 1.6 : 2.4, 떼 상대로 1 : 1.3 : 1.7 : 2.6 : 3.3 쯤이다.
 -- 낮은 등급도 쓸모가 있고, 높은 등급은 세기보다 다루는 재미와 효과가 다르다.
 -- power: 한 방이 좀비를 덮는 양, blast: 터질 때 둘레까지 덮는 반지름(m), home: 가까운 좀비를 따라간다.
@@ -23,6 +23,15 @@ export type Weapon = {
 	splash: number,
 	ring: number,
 	flash: number,
+	-- 별 무기만의 재주
+	level: number?, -- 이 레벨이 되면 저절로 열린다
+	helix: number?, -- 방울이 꽈배기처럼 돌며 나아가는 반지름(studs)
+	chain: number?, -- 맞은 좀비에게서 옆으로 번지는 수
+	lob: number?, -- 포물선으로 날아갈 때의 중력(studs/s²)
+	works: boolean?, -- 터질 때 불꽃놀이
+	pull: number?, -- 둘레의 좀비를 끌어모으는 반지름(m)
+	pierce: number?, -- 한 방울이 뚫고 지나가는 좀비 수
+	dragon: boolean?, -- 뒤로 용의 몸이 따라온다
 }
 
 local Weapons = {}
@@ -123,9 +132,118 @@ Weapons.LIST = {
 		ring = 14,
 		flash = 22,
 	},
+	{
+		name = "회오리 방울총",
+		grade = "레벨 10",
+		note = "두 줄기 방울이 꽈배기처럼 돌며 나갑니다",
+		color = Color3.fromRGB(72, 226, 206),
+		rate = 9,
+		count = 2,
+		spread = 0,
+		speed = 170,
+		size = 1.9,
+		power = 0.7,
+		blast = 0,
+		home = false,
+		trail = 0.7,
+		muzzle = 3.5,
+		splash = 11,
+		ring = 11,
+		flash = 16,
+		level = 10,
+		helix = 1.5,
+	},
+	{
+		name = "번개 방울총",
+		grade = "레벨 20",
+		note = "맞은 좀비에게서 옆의 셋으로 번개가 번집니다",
+		color = Color3.fromRGB(255, 232, 80),
+		rate = 5,
+		count = 1,
+		spread = 0,
+		speed = 210,
+		size = 2.2,
+		power = 2.2,
+		blast = 0,
+		home = false,
+		trail = 0.35,
+		muzzle = 3.9,
+		splash = 16,
+		ring = 13,
+		flash = 26,
+		level = 20,
+		chain = 3,
+	},
+	{
+		name = "폭죽 방울총",
+		grade = "레벨 30",
+		note = "높이 날아가 불꽃놀이처럼 터집니다",
+		color = Color3.fromRGB(255, 104, 84),
+		rate = 1.8,
+		count = 1,
+		spread = 0,
+		speed = 95,
+		size = 3.2,
+		power = 6,
+		blast = 6,
+		home = false,
+		trail = 0.9,
+		muzzle = 3.8,
+		splash = 40,
+		ring = 22,
+		flash = 34,
+		level = 30,
+		lob = 60,
+		works = true,
+	},
+	{
+		name = "소용돌이 방울총",
+		grade = "레벨 40",
+		note = "좀비들을 한곳으로 끌어모아 터집니다",
+		color = Color3.fromRGB(122, 96, 255),
+		rate = 1.3,
+		count = 1,
+		spread = 0,
+		speed = 130,
+		size = 4.4,
+		power = 7,
+		blast = 6,
+		home = false,
+		trail = 0.8,
+		muzzle = 4.4,
+		splash = 40,
+		ring = 24,
+		flash = 34,
+		level = 40,
+		pull = 11,
+	},
+	{
+		name = "무지개 용",
+		grade = "레벨 50",
+		note = "무지개 용이 날아가며 좀비들을 꿰뚫습니다",
+		color = Color3.fromRGB(110, 236, 150),
+		rate = 2.2,
+		count = 1,
+		spread = 0,
+		speed = 120,
+		size = 5,
+		power = 4.5,
+		blast = 0,
+		home = true,
+		trail = 1.1,
+		muzzle = 4.8,
+		splash = 26,
+		ring = 20,
+		flash = 34,
+		level = 50,
+		pierce = 8,
+		dragon = true,
+	},
 } :: { Weapon }
 
 Weapons.BLAST_SHARE = 0.4 -- 터질 때 둘레의 좀비가 받는 몫
+Weapons.CHAIN_SHARE = 0.5 -- 번개가 번진 좀비가 받는 몫
+Weapons.CHAIN_REACH = 10 -- 번개가 번지는 거리(m)
 Weapons.ATTR = "Weapon" -- 도구에 적는 번호
 
 function Weapons.of(id: unknown): Weapon

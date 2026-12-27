@@ -44,6 +44,19 @@ local SPECS: { [string]: Spec } = {
 		cut = 0.4,
 		voices = 8,
 	},
+	-- 별 무기
+	shoot6 = {
+		ids = { 9126089635, 9126089491, 9126090057, 9126090096 },
+		volume = 0.5,
+		pitch = 1.75,
+		cut = 0.35,
+		voices = 8,
+	},
+	shoot7 = { ids = { 9119834849, 9119835016 }, volume = 0.6, pitch = 1.9, cut = 0.3, voices = 6 },
+	shoot8 = { ids = { 9113218938 }, volume = 0.8, pitch = 2.4, cut = 0.6, voices = 4 },
+	shoot9 = { ids = { 9113218938 }, volume = 1, pitch = 1.5, cut = 1.3, voices = 4 },
+	shoot10 = { ids = { 9119198150 }, volume = 0.9, pitch = 1.7, cut = 0.9, voices = 5 },
+	zap = { ids = { 9119834849, 9119835019 }, volume = 0.6, pitch = 2.3, cut = 0.22, voices = 5 },
 	-- 맞는 소리: 물 튀김 + 방울
 	hit = {
 		ids = { 9117942767, 9117940486, 9117940312, 9117940942 },

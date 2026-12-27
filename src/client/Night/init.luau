@@ -10,8 +10,10 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
+local Maps = require(ReplicatedStorage.Shared.Night.Maps)
 local Progress = require(ReplicatedStorage.Shared.Night.Progress)
 local Rules = require(ReplicatedStorage.Shared.Night.Rules)
+local Arena = require(script.Arena)
 local BubbleGun = require(script.BubbleGun)
 local Damage = require(script.Damage)
 local Duel = require(script.Duel)
@@ -175,7 +177,9 @@ local function caught(userId: number, seconds: number)
 	local hold: Attachment? = nil
 	if who == player then
 		NightHud.news(
-			"방울에 갇혔습니다! 운동장으로 돌아갑니다",
+			if Arena.map() == 1
+				then "방울에 갇혔습니다! 운동장으로 돌아갑니다"
+				else "방울에 갇혔습니다! 시작 자리로 돌아갑니다",
 			Color3.fromRGB(255, 118, 158),
 			seconds
 		)
@@ -234,8 +238,9 @@ function Night.start()
 	BubbleGun.start(event, feed, NightHud.combo)
 	Wardrobe.start(event)
 	Duel.start()
+	Arena.start(event)
 
-	event.OnClientEvent:Connect(function(action: string, a: any, b: any, _: any, byUser: any)
+	event.OnClientEvent:Connect(function(action: string, a: any, b: any, c: any, byUser: any)
 		if action == "float" then
 			if byUser == player.UserId then
 				floated += 1
@@ -267,8 +272,13 @@ function Night.start()
 		elseif action == "locked" then
 			local w = Weapons.of(a)
 			NightHud.news(
-				if a >= 3
-					then w.grade .. " 무기는 좀비에게서만 얻을 수 있습니다"
+				if w.level
+					then string.format(
+						"레벨 %d이 되면 저절로 열리는 별 무기입니다",
+						w.level
+					)
+					elseif a >= 3 then w.grade
+						.. " 무기는 좀비에게서만 얻을 수 있습니다"
 					else "일거리나 좀비 사냥으로 먼저 얻어야 합니다",
 				w.color,
 				3
@@ -280,7 +290,7 @@ function Night.start()
 			local char = player.Character
 			local root = char and char:FindFirstChild("HumanoidRootPart")
 			if root and root:IsA("BasePart") then
-				Fx.blast(root.Position, 5 + a * 2, w.color:ToHSV())
+				Fx.blast(root.Position, 5 + math.min(a, 6) * 2, w.color:ToHSV())
 			end
 			NightHud.news(w.grade .. " · " .. w.name .. "! " .. w.note, w.color, 3)
 		elseif action == "wardrobe" then
@@ -325,10 +335,65 @@ function Night.start()
 				6
 			)
 		elseif action == "boss" then
+			if b == Arena.map() then
+				NightHud.news(
+					string.format(
+						if b == 1
+							then "%s이 나타났습니다! 모두 힘을 합쳐 띄우세요"
+							else "%s이 나타났습니다! 땅을 구르면 뛰어넘으세요",
+						Rules.KINDS[a].name
+					),
+					Color3.fromRGB(255, 120, 90),
+					6
+				)
+				Sounds.here("rumble", 0.8)
+			end
+		elseif action == "gate" then
+			local map = Maps.of(a)
 			NightHud.news(
-				"탈춤 대왕이 나타났습니다! 모두 힘을 합쳐 띄우세요",
-				Color3.fromRGB(255, 120, 90),
-				6
+				if b == "day"
+					then map.name .. "의 문은 밤에 열립니다"
+					else string.format(
+						"%s 등급(%d점)이 되면 갈 수 있습니다",
+						map.rank,
+						map.need
+					),
+				map.color,
+				3.5
+			)
+		elseif action == "rank" then
+			local map = Maps.of(b)
+			if c == player.UserId then
+				Sounds.here("sparkle")
+				Sounds.here("pick", 0.7)
+				NightHud.news(
+					string.format(
+						'%s 등급이 되었습니다! "%s" 맵의 문이 열렸습니다',
+						map.rank,
+						map.name
+					),
+					map.color,
+					8
+				)
+			else
+				NightHud.news(
+					string.format("%s 님이 %s 등급이 되었습니다!", a, map.rank),
+					map.color,
+					4
+				)
+			end
+		elseif action == "star" then
+			Sounds.here("sparkle", 0.7)
+			local gun = ""
+			for _, w in Weapons.LIST do
+				if w.level == b then
+					gun = string.format(' 별 무기 "%s"이 열렸습니다', w.name)
+				end
+			end
+			NightHud.news(
+				string.format("%s 님이 레벨 %d이 되었습니다!%s", a, b, gun),
+				Color3.fromRGB(130, 244, 224),
+				9
 			)
 		end
 	end)
@@ -340,11 +405,13 @@ function Night.start()
 		NightHud.growth(
 			(player:GetAttribute("NightLevel") or 1) :: number,
 			(player:GetAttribute("NightStamps") or 0) :: number,
-			(player:GetAttribute("NightDaily") or 0) :: number
+			(player:GetAttribute("NightDaily") or 0) :: number,
+			(player:GetAttribute("NightPoints") or 0) :: number
 		)
 	end
 	player:GetAttributeChangedSignal("NightDaily"):Connect(growth)
 	player:GetAttributeChangedSignal("NightStamps"):Connect(growth)
+	player:GetAttributeChangedSignal("NightPoints"):Connect(growth)
 	growth()
 
 	if RunService:IsStudio() then
@@ -379,7 +446,16 @@ function Night.start()
 		NightHud.sound(now ~= "day" or BubbleGun.aiming())
 		if now == "night" then
 			NightHud.score(floated, (player:GetAttribute("NightScore") or 0) :: number)
-			NightHud.town((workspace:GetAttribute("TownDamage") or 0) :: number)
+			local map = Arena.map()
+			if map == 1 then
+				NightHud.town((workspace:GetAttribute("TownDamage") or 0) :: number)
+			else
+				NightHud.arena(
+					Maps.LIST[map].name,
+					Maps.LIST[map].color,
+					(workspace:GetAttribute("BossLeft_" .. map) or Maps.LIST[map].quota) :: number
+				)
+			end
 			local b = workspace:GetAttribute("NightBeat")
 			if b ~= beat then
 				beat = b

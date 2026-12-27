@@ -252,6 +252,116 @@ function Fx.blast(at: Vector3, radius: number, hue: number)
 	end
 end
 
+-- 두 점 사이의 번개
+function Fx.bolt(a: Vector3, b: Vector3, color: Color3)
+	local last = a
+	local n = 6
+	for i = 1, n do
+		local p = a:Lerp(b, i / n)
+		if i < n then
+			p += Vector3.new(math.random() - 0.5, math.random() - 0.5, math.random() - 0.5) * 3.4
+		end
+		local bit = Instance.new("Part")
+		bit.Anchored = true
+		bit.CanCollide = false
+		bit.CanQuery = false
+		bit.CanTouch = false
+		bit.CastShadow = false
+		bit.Material = Enum.Material.Neon
+		bit.Color = color:Lerp(Color3.new(1, 1, 1), 0.35)
+		bit.Size = Vector3.new(0.3, 0.3, (p - last).Magnitude + 0.2)
+		bit.CFrame = CFrame.lookAt((p + last) / 2, p)
+		bit.Parent = workspace
+		TweenService:Create(
+			bit,
+			TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+			{ Transparency = 1, Size = Vector3.new(0.05, 0.05, bit.Size.Z) }
+		):Play()
+		Debris:AddItem(bit, 0.3)
+		last = p
+	end
+	Fx.flash(b, color, 16, 3, 0.2)
+end
+
+-- 속이 빈 큰 고리: 가는 막대로 둘러 화면을 가리지 않는다
+function Fx.hoop(
+	at: Vector3,
+	tilt: CFrame,
+	from: number,
+	to: number,
+	spin: number,
+	seconds: number,
+	color: Color3
+)
+	local n = 18
+	for i = 1, n do
+		local a = i / n * math.pi * 2
+		local function put(r: number, more: number): (CFrame, Vector3)
+			local w = a + more
+			return CFrame.new(at)
+				* tilt
+				* CFrame.new(math.cos(w) * r, 0, math.sin(w) * r)
+				* CFrame.Angles(0, -w, 0),
+				Vector3.new(0.28, 0.28, 2 * math.pi * r / n * 0.8)
+		end
+		local p = Instance.new("Part")
+		p.Anchored = true
+		p.CanCollide = false
+		p.CanQuery = false
+		p.CanTouch = false
+		p.CastShadow = false
+		p.Material = Enum.Material.Neon
+		p.Color = color
+		p.Transparency = 0.1
+		p.CFrame, p.Size = put(from, 0)
+		p.Parent = workspace
+		local cf, long = put(to, spin)
+		TweenService
+			:Create(p, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				CFrame = cf,
+				Size = long,
+				Transparency = 1,
+			})
+			:Play()
+		Debris:AddItem(p, seconds + 0.05)
+	end
+end
+
+-- 불꽃놀이: 큰 터짐 둘레로 작은 터짐이 이어진다
+function Fx.works(at: Vector3, radius: number, hue: number)
+	for i = 1, 5 do
+		task.delay(0.08 * i, function()
+			local a = i / 5 * math.pi * 2
+			local p = at
+				+ Vector3.new(math.cos(a), 0.4 + math.random() * 0.7, math.sin(a))
+					* radius
+					* 0.55
+			local h = (hue + i / 5) % 1
+			Fx.burst("splash", p, Vector3.yAxis, 26)
+			local tilt = CFrame.Angles(math.random() * 3, 0, math.random() * 3)
+			Fx.hoop(p, tilt, 0.6, radius * 0.45, 0.3, 0.45, Color3.fromHSV(h, 0.7, 1))
+		end)
+	end
+	Fx.burst("ember", at, Vector3.yAxis, 30)
+end
+
+-- 소용돌이: 큰 고리들이 돌며 가운데로 빨려 든다
+function Fx.vortex(at: Vector3, radius: number, color: Color3)
+	for i = 0, 3 do
+		task.delay(i * 0.16, function()
+			Fx.hoop(
+				at + Vector3.new(0, 0.5 + i * 1.1, 0),
+				CFrame.Angles(0, i, 0),
+				radius * (1 - i * 0.12),
+				0.8,
+				1.1,
+				0.6,
+				color:Lerp(Color3.fromHSV(0.62 + i * 0.09, 0.6, 1), 0.5)
+			)
+		end)
+	end
+end
+
 function Fx.shake(at: Vector3, power: number)
 	local cam = workspace.CurrentCamera
 	if cam then
@@ -287,11 +397,21 @@ function Fx.start()
 		end
 	end
 	spot.Parent = workspace
+	-- 흔들린 시선이 다음 장면에 남으면 카메라가 조금씩 땅이나 하늘로 돌아간다. 먼저 되돌린다.
+	local before: CFrame? = nil
+	RunService:BindToRenderStep("NightUnshake", Enum.RenderPriority.Camera.Value - 1, function()
+		local cam = workspace.CurrentCamera
+		if before and cam then
+			cam.CFrame = before
+		end
+		before = nil
+	end)
 	RunService:BindToRenderStep("NightShake", Enum.RenderPriority.Camera.Value + 8, function(dt)
 		if shake > 0.01 then
 			local cam = workspace.CurrentCamera
 			local t = os.clock() * 34
 			if cam then
+				before = cam.CFrame
 				cam.CFrame *= CFrame.Angles(
 					math.noise(t, 0) * 0.05 * shake,
 					math.noise(0, t) * 0.05 * shake,

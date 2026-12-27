@@ -1,5 +1,6 @@
 --!strict
 -- 좀비가 다닐 수 있는 땅을 2 m 칸으로 나눈 지도. 건물·담·차를 피해 골목으로 다니게 한다.
+-- 서쪽 끝(X0~TOWN_X)은 다른 맵의 몫이고, 그 맵을 지을 때 addArena() 로 채운다.
 -- flow() 는 플레이어들이 선 칸에서 바깥으로 거리를 매기고, step() 은 가까워지는 이웃 칸을 준다.
 
 local RunService = game:GetService("RunService")
@@ -9,8 +10,9 @@ local Rules = require(game:GetService("ReplicatedStorage").Shared.Night.Rules)
 
 local SPM = Config.StudsPerMeter
 local CELL = 2 * SPM
-local X0, Z0 = -300 * SPM, -420 * SPM
-local NX, NZ = 480, 440
+local X0, Z0 = -720 * SPM, -420 * SPM
+local TOWN_X = -300 * SPM
+local NX, NZ = 690, 440
 local BUDGET = 0.004 -- 한 프레임에 쓰는 시간(초)
 local BASE = 1024
 
@@ -48,6 +50,9 @@ end
 local function survey(i: number)
 	local ix, iz = (i - 1) % NX, (i - 1) // NX
 	local x, z = X0 + (ix + 0.5) * CELL, Z0 + (iz + 0.5) * CELL
+	if x < TOWN_X then
+		return
+	end
 	local hit =
 		workspace:Raycast(Vector3.new(x, 2.4 * SPM, z), Vector3.new(0, -4 * SPM, 0), rayParams)
 	if not hit or hit.Position.Y > 0.9 * SPM or hit.Position.Y < -1.2 * SPM then
@@ -92,6 +97,89 @@ function WalkGrid.build()
 end
 
 local NEAR4 = { 1, -1, NX, -NX }
+
+-- 다른 맵의 바닥을 잰다. 가운데에서 걸어서 닿지 않는 칸(지붕 위, 집 안)은 뺀다.
+function WalkGrid.addArena(
+	center: Vector3,
+	start: Vector3,
+	radius: number,
+	folder: Instance
+): { number }
+	local down = RaycastParams.new()
+	down.FilterType = Enum.RaycastFilterType.Include
+	down.FilterDescendantsInstances = { folder }
+	down.RespectCanCollide = true
+	local around = OverlapParams.new()
+	around.FilterType = Enum.RaycastFilterType.Include
+	around.FilterDescendantsInstances = { folder }
+	around.RespectCanCollide = true
+	around.MaxParts = 1
+	local found: { [number]: boolean } = {}
+	local n = math.ceil(radius / CELL)
+	local t = os.clock()
+	for dx = -n, n do
+		for dz = -n, n do
+			local i = WalkGrid.index(center + Vector3.new(dx * CELL, 0, dz * CELL))
+			if i then
+				local ix, iz = (i - 1) % NX, (i - 1) // NX
+				local x, z = X0 + (ix + 0.5) * CELL, Z0 + (iz + 0.5) * CELL
+				local at = Vector3.new(x, center.Y, z)
+				if (at - center).Magnitude < radius and not Rules.isSafe(at, 1.05) then
+					local hit = workspace:Raycast(
+						at + Vector3.new(0, 4.6 * SPM, 0),
+						Vector3.new(0, -6 * SPM, 0),
+						down
+					)
+					local y = if hit then hit.Position.Y else 0
+					local box = CFrame.new(x, y + 1.25 * SPM, z)
+					if
+						hit
+						and #workspace:GetPartBoundsInBox(
+								box,
+								Vector3.new(1.3, 1.5, 1.3) * SPM,
+								around
+							)
+							== 0
+					then
+						height[i] = y
+						found[i] = true
+					end
+				end
+			end
+			if os.clock() - t > BUDGET then
+				RunService.Heartbeat:Wait()
+				t = os.clock()
+			end
+		end
+	end
+	local first = WalkGrid.nearest(start)
+	local queue = { first }
+	local reached: { [number]: boolean } = {}
+	if first then
+		reached[first] = true
+	end
+	local head = 1
+	while queue[head] do
+		local i = queue[head] :: number
+		head += 1
+		for _, off in { 1, -1, NX, -NX } do
+			local j = i + off
+			if found[j] and not reached[j] and math.abs(height[j] - height[i]) < 0.7 * SPM then
+				reached[j] = true
+				table.insert(queue, j)
+			end
+		end
+	end
+	local open = {}
+	for i in found do
+		if reached[i] then
+			table.insert(open, i)
+		else
+			height[i] = -1e9
+		end
+	end
+	return open
+end
 
 -- 여러 출발점에서 함께 퍼지는 너비 우선 탐색
 function WalkGrid.flow(sources: { number }, maxSteps: number, maxCells: number)

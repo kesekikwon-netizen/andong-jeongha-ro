@@ -27,6 +27,7 @@ local CONCRETE = Enum.Material.Concrete
 local NEON = Enum.Material.Neon
 local PLASTIC = Enum.Material.SmoothPlastic
 local FABRIC = Enum.Material.Fabric
+local FONT_LATIN_BOLD = "rbxasset://fonts/families/BuilderSans.json"
 local GLASS_BLUE = rgb(44, 58, 66)
 local GLASS_DARK = rgb(30, 36, 40)
 local GLASS_WARM = rgb(52, 44, 38)
@@ -1023,6 +1024,50 @@ local function addrPlate(f: Dress.Face, u: number, v: number, w: number, numText
 	}, { lit = false })
 end
 
+-- SurfaceGui 캔버스 높이 보정(60~75% 글자 높이) + 순수 ASCII 영문만 BuilderSans ExtraBold(한글 CJK 글꼴 보존!)
+local function fitSignCanvas(signPart: Instance?, canvasH: number, opts: { noRichText: boolean? }?)
+	if not signPart then
+		return
+	end
+	local hPx = math.clamp(math.floor(canvasH + 0.5), 92, 320)
+	for _, sg in signPart:GetDescendants() do
+		if not sg:IsA("SurfaceGui") then
+			continue
+		end
+		local host = sg.Parent
+		if host and host:IsA("BasePart") then
+			local oldH = sg.CanvasSize.Y
+			local faceW = if sg.Face == Enum.NormalId.Left
+					or sg.Face == Enum.NormalId.Right
+				then host.Size.Z
+				else host.Size.X
+			local aspect = math.max(0.4, faceW / math.max(0.05, host.Size.Y))
+			local wPx = math.clamp(math.floor(hPx * aspect + 0.5), 92, 2048)
+			sg.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize
+			sg.CanvasSize = Vector2.new(wPx, hPx)
+			local ratio = hPx / math.max(oldH, 1)
+			for _, desc in sg:GetDescendants() do
+				if desc:IsA("UIStroke") then
+					desc.Thickness = math.max(1, desc.Thickness * ratio)
+				end
+			end
+		end
+		for _, desc in sg:GetDescendants() do
+			if desc:IsA("TextLabel") then
+				if opts and opts.noRichText then
+					desc.RichText = false
+				end
+				desc.TextScaled = true
+				local plain = string.gsub(desc.Text, "<[^>]+>", "")
+				if #plain > 0 and not string.find(plain, "[\128-\255]") then
+					desc.FontFace =
+						Font.new(FONT_LATIN_BOLD, Enum.FontWeight.ExtraBold, Enum.FontStyle.Normal)
+				end
+			end
+		end
+	end
+end
+
 -- 양면 원형 돌출 간판(cafe 아늑 코너 원형 간판)
 local function roundPoleBlade(
 	f: Dress.Face,
@@ -1044,11 +1089,14 @@ local function roundPoleBlade(
 	})
 	disc.Shape = Enum.PartType.Cylinder
 	for _, s in { -1, 1 } do
-		Dress.sign({
-			cf = disc.CFrame * CFrame.Angles(0, s * math.pi / 2, 0),
-			width = dia,
-			parent = f.parent,
-		}, 0, 0, 0.09, dia * 0.84, dia * 0.72, nil, labels, { lit = true })
+		fitSignCanvas(
+			Dress.sign({
+				cf = disc.CFrame * CFrame.Angles(0, s * math.pi / 2, 0),
+				width = dia,
+				parent = f.parent,
+			}, 0, 0, 0.09, dia * 0.84, dia * 0.72, nil, labels, { lit = true }),
+			108
+		)
 	end
 end
 
@@ -2767,7 +2815,7 @@ Gangnam11["강남11길 36"] = function(model: Model)
 		return
 	end
 	clearUnverifiedYard(model, "yard_053")
-	local F, L, B = b.front, b.left, b.back
+	local F, L = b.front, b.left
 	local h = b.W / 2
 	local VB = 0.85 -- 상승 대지 높이 (0.85m)
 	local TOP = VB + 6.45 -- 7.30m
@@ -2805,8 +2853,22 @@ Gangnam11["강남11길 36"] = function(model: Model)
 	Dress.box(F, "RoofGutter", 0, TOP - 0.02, 0.25, b.W + 0.2, 0.08, 0.10, roofDark)
 
 	-- 창 + 중앙 아치 흰 현관 포치(5단 콘크리트 계단!) + 2층 시그니처 넓은 흰 5단 가로판 발코니 난간
-	windowRich(F, -4.0, VB + 1.75, 1.85, 1.48, { frame = WHITE, glass = GLASS_DARK, cols = 2 })
-	windowRich(F, -4.0, VB + 4.95, 1.85, 1.48, { frame = WHITE, glass = GLASS_BLUE, cols = 2 })
+	windowRich(
+		F,
+		-4.0,
+		VB + 1.75,
+		1.85,
+		1.48,
+		{ frame = WHITE, glass = GLASS_DARK, cols = 2, stain = false }
+	)
+	windowRich(
+		F,
+		-4.0,
+		VB + 4.95,
+		1.85,
+		1.48,
+		{ frame = WHITE, glass = GLASS_BLUE, cols = 2, stain = false }
+	)
 	Dress.box(F, "ArchFrame", -0.2, VB + 1.46, -0.08, 1.95, 2.65, 0.10, { color = CREAM })
 	doorDetail(F, -0.2, VB + 0.06, -0.04, 1.32, 2.28, WHITE, rgb(228, 228, 224), {
 		glass = true,
@@ -2835,7 +2897,7 @@ Gangnam11["강남11길 36"] = function(model: Model)
 		VB + 1.72,
 		3.65,
 		2.12,
-		{ frame = WHITE, glass = GLASS_DARK, cols = 3, w = -0.12 }
+		{ frame = WHITE, glass = GLASS_DARK, cols = 3, w = -0.12, stain = false }
 	)
 	windowRich(
 		F,
@@ -2843,7 +2905,7 @@ Gangnam11["강남11길 36"] = function(model: Model)
 		VB + 4.95,
 		5.45,
 		1.78,
-		{ frame = WHITE, glass = GLASS_BLUE, cols = 4, w = -1.08 }
+		{ frame = WHITE, glass = GLASS_BLUE, cols = 4, w = -1.08, stain = false }
 	)
 	weldedRail(F, "TerraceRail2F", 3.55, VB + 3.45, -0.08, 4.65, 1.08, 5, {
 		color = WHITE,
@@ -2888,9 +2950,23 @@ Gangnam11["강남11길 36"] = function(model: Model)
 	)
 	placeShrubOnFace(F, "YardBushL", -3.85, 0.1, 2.8, 1.55, 1.65, 1.15, rgb(86, 112, 58), "boxwood")
 	placeShrubOnFace(F, "YardFern", 2.15, 0.1, 3.6, 1.1, 0.72, 0.85, rgb(78, 112, 54), "fern")
+	-- 우측 마당 키 큰 한국 소나무(1WUfCPGy 2nd angle 실측!)
+	local pinePos = (F.cf * CFrame.new(V(4.1, 0.08, 2.8) * SPM)).Position / SPM
+	MeshTemplates.place(
+		"Tree_Pine",
+		F.parent,
+		{
+			positionM = pinePos,
+			targetHeightM = 5.6,
+			yawRad = 0.9,
+			role = "LandmarkTree",
+			canCollide = false,
+			castShadow = true,
+		} :: any
+	)
 	downpipe(F, -5.85, 0.1, TOP, 0.04, INK)
 	rooftopTank(F, -3.2, TOP + 0.24, b.D - 2.4)
-	dressBackAndSides({ L, B }, { VB + 1.75, VB + 4.9 }, WHITE, GLASS_BLUE, TOP)
+	dressBackAndSides({ L }, { VB + 1.75, VB + 4.9 }, WHITE, GLASS_BLUE, TOP)
 end
 
 -- ============================================================================
@@ -2905,7 +2981,7 @@ Gangnam11["강남11길 38"] = function(model: Model)
 		return
 	end
 	clearUnverifiedYard(model, "yard_107")
-	local F, L, R, B = b.front, b.left, b.right, b.back
+	local F, L, R = b.front, b.left, b.right
 	local h = b.W / 2
 	local VB = 0.95 -- 상승 대지 높이 (0.95m)
 	local sidingW: Dress.Look = { color = rgb(228, 226, 220), family = "wood_slat" }
@@ -2971,12 +3047,13 @@ Gangnam11["강남11길 38"] = function(model: Model)
 		true
 	)
 	roofR.CFrame *= CFrame.Angles(math.rad(12), 0, 0)
-	-- 창 + 서까래 반투명 파티오 캐노피
+	-- 창 + 서까래 반투명 파티오 캐노피(서까래 7본 1파트 용접, CanCollide=false)
 	windowRich(F, -3.75, VB + 2.15, 1.92, 1.26, {
 		frame = WHITE,
 		glass = GLASS_DARK,
 		cols = 2,
 		w = -0.08,
+		stain = false,
 	})
 	windowRich(
 		F,
@@ -2984,7 +3061,7 @@ Gangnam11["강남11길 38"] = function(model: Model)
 		VB + 1.85,
 		3.62,
 		1.86,
-		{ frame = WHITE, glass = GLASS_DARK, cols = 3, w = -0.48 }
+		{ frame = WHITE, glass = GLASS_DARK, cols = 3, w = -0.48, stain = false }
 	)
 	windowRich(
 		F,
@@ -2992,14 +3069,30 @@ Gangnam11["강남11길 38"] = function(model: Model)
 		VB + 2.15,
 		1.02,
 		0.72,
-		{ frame = WHITE, glass = GLASS_DARK, cols = 2, w = -0.48 }
+		{ frame = WHITE, glass = GLASS_DARK, cols = 2, w = -0.48, stain = false }
 	)
+	local rafterLook: Dress.Look = { color = WHITE, material = METAL }
+	local rafters: { BasePart } = {}
 	for i = 0, 6 do
-		Dress.box(F, "CanopyRafter", -1.2 + i * 1.12, VB + 2.84, 0.15, 0.05, 0.06, 1.35, {
-			color = WHITE,
-			material = METAL,
-		})
+		table.insert(
+			rafters,
+			Dress.box(
+				F,
+				"CanopyRafter",
+				-1.2 + i * 1.12,
+				VB + 2.84,
+				0.15,
+				0.05,
+				0.06,
+				1.35,
+				rafterLook
+			)
+		)
 	end
+	local rafterU = Dress.weld(rafters, "CanopyRafters", rafterLook)
+	rafterU.CanCollide = false
+	rafterU.CanQuery = false
+	rafterU.Parent = F.parent
 	Dress.box(
 		F,
 		"CanopyBeam",
@@ -3033,10 +3126,12 @@ Gangnam11["강남11길 38"] = function(model: Model)
 		true
 	)
 	Dress.box(F, "CurbPlinth", 0.65, 0.14, YW, 10.35, 0.36, 0.30, curbLow, true)
-	-- 2단 엇갈림 쪼갠 블록(Split-Face) 옹벽(y = 0.30..1.04m, 각 블록 요철·음영 재현!)
+	-- 2단 엇갈림 쪼갠 블록(Split-Face) 옹벽(y = 0.30..1.04m, 각 블록 요철·음영 재현; 비충돌 베벨만 단별 1파트 용접!)
 	for row = 0, 1 do
 		local vy = 0.48 + row * 0.36
 		local ux = -4.25 + row * 0.38
+		local bevelLook = if row == 0 then blockHi else blockLo
+		local bevels: { BasePart } = {}
 		while ux < 5.45 do
 			local bw = math.min(0.76, 5.75 - ux)
 			if bw > 0.25 then
@@ -3052,19 +3147,28 @@ Gangnam11["강남11길 38"] = function(model: Model)
 					if row == 0 then blockLo else blockHi,
 					true
 				)
-				Dress.box(
-					F,
-					"SplitFaceBevel",
-					ux + bw * 0.5,
-					vy,
-					YW + 0.175,
-					bw - 0.12,
-					0.24,
-					0.04,
-					if row == 0 then blockHi else blockLo
+				table.insert(
+					bevels,
+					Dress.box(
+						F,
+						"SplitFaceBevel",
+						ux + bw * 0.5,
+						vy,
+						YW + 0.175,
+						bw - 0.12,
+						0.24,
+						0.04,
+						bevelLook
+					)
 				)
 			end
 			ux += 0.82
+		end
+		if #bevels >= 2 then
+			local bevelU = Dress.weld(bevels, "SplitFaceBevels_" .. tostring(row), bevelLook)
+			bevelU.CanCollide = false
+			bevelU.CanQuery = false
+			bevelU.Parent = F.parent
 		end
 	end
 	-- 2m 높이 적갈색(녹슨 갈색) 금속 세로줄눈 담장(y = 1.02..2.52m, 전체 2.52m, metal_panel!)
@@ -3111,9 +3215,12 @@ Gangnam11["강남11길 38"] = function(model: Model)
 		color = RED_MAIL,
 		material = METAL,
 	})
-	Dress.sign(F, -3.28, 1.94, YW + 0.23, 0.30, 0.16, nil, {
-		{ text = "POST", color = WHITE, sy = 0.72 },
-	}, { lit = false })
+	fitSignCanvas(
+		Dress.sign(F, -3.28, 1.94, YW + 0.23, 0.30, 0.16, nil, {
+			{ text = "POST", color = WHITE, sy = 0.72 },
+		}, { lit = false }),
+		92
+	)
 	placeShrubOnFace(
 		F,
 		"YardPineL",
@@ -3127,7 +3234,7 @@ Gangnam11["강남11길 38"] = function(model: Model)
 		"pine_dwarf"
 	)
 	downpipe(F, -1.58, 0.1, VB + 3.6, -0.05, INK)
-	dressBackAndSides({ L, R, B }, { VB + 1.85 }, WHITE, GLASS_DARK, VB + 3.6)
+	dressBackAndSides({ L, R }, { VB + 1.85 }, WHITE, GLASS_DARK, VB + 3.6)
 end
 
 -- ============================================================================
@@ -3230,15 +3337,17 @@ Gangnam11["강남11길 42"] = function(model: Model)
 	Dress.box(F, "HexRoofRidge", 0.15, VB + 3.36, 0.30, 2.35, 0.22, 0.64, porchRoof)
 	addrPlate(F, 1.36, VB + 1.45, 1.22, "42")
 
-	-- 좌측 보조 창 + 처마 아래 페스툰 줄전구(6각형 둘레!)
+	-- 좌측 보조 창 + 처마 아래·난간 페스툰/로프 줄전구(총 13개 1파트 용접, CanCollide=false)
 	windowRich(
 		F,
 		-3.55,
 		VB + 1.32,
 		1.02,
 		1.26,
-		{ frame = WHITE, glass = GLASS_DARK, cols = 2, rows = 3 }
+		{ frame = WHITE, glass = GLASS_DARK, cols = 2, rows = 3, stain = false }
 	)
+	local bulbLook: Dress.Look = { color = WARM_GLOW, material = NEON }
+	local bulbs: { BasePart } = {}
 	for _, bp in
 		{
 			{ -2.35, 0.72 },
@@ -3249,17 +3358,17 @@ Gangnam11["강남11길 42"] = function(model: Model)
 			{ 2.45, 0.72 },
 		}
 	do
-		Dress.box(F, "EaveFestoonBulb", bp[1], VB + 2.42, bp[2], 0.08, 0.10, 0.08, {
-			color = WARM_GLOW,
-			material = NEON,
-		})
+		table.insert(
+			bulbs,
+			Dress.box(F, "EaveFestoonBulb", bp[1], VB + 2.42, bp[2], 0.08, 0.10, 0.08, bulbLook)
+		)
 	end
 
 	-- 도로변(w = 3.30m, SOUTH_WEST 여유 >= 0.7m!) 0.95m 높은 짙은 갈색 목재 데크 + 우측 개방 5단 계단 + 랜딩!
 	local DW = 3.30
-	-- 좌측 데크 본체(u = -4.35..+0.35) + 우측 데크 날개(u = +2.25..+4.45) + 뒷 랜딩(w = 0..1.96, 6각형 포치와 >= 0.56m 개방!)
+	-- 좌측 데크 본체(u = -4.35..+0.35) + 우측 데크 확장 날개(u = +2.25..+6.45, ZK00yfK-rT 실측!) + 뒷 랜딩
 	Dress.box(F, "DeckLeft", -2.0, VB * 0.5 - 0.02, DW * 0.5, 4.70, VB + 0.04, DW, deckDark, true)
-	Dress.box(F, "DeckRight", 3.35, VB * 0.5 - 0.02, DW * 0.5, 2.20, VB + 0.04, DW, deckDark, true)
+	Dress.box(F, "DeckRight", 4.35, VB * 0.5 - 0.02, DW * 0.5, 4.20, VB + 0.04, DW, deckDark, true)
 	Dress.box(
 		F,
 		"DeckRearBridge",
@@ -3273,6 +3382,14 @@ Gangnam11["강남11길 42"] = function(model: Model)
 		true
 	)
 	Dress.box(F, "DeckHatchDoor", -0.85, 0.34, DW + 0.02, 0.85, 0.62, 0.04, espresso)
+	-- 우측 데크 위 짙은 원목 피크닉 테이블 + 벤치 2조(ZK00yfK-rT 2nd angle 실측!)
+	Dress.box(F, "DeckPicnicTop", 4.35, VB + 0.72, 1.85, 1.55, 0.07, 0.72, espresso, true)
+	for _, lx in { 3.78, 4.92 } do
+		Dress.box(F, "DeckPicnicLeg", lx, VB + 0.36, 1.85, 0.09, 0.68, 0.64, deckDark, true)
+	end
+	for _, bw in { 1.32, 2.38 } do
+		Dress.box(F, "DeckPicnicBench", 4.35, VB + 0.42, bw, 1.55, 0.07, 0.28, espresso, true)
+	end
 	-- 데크 속에 깎아 넣은 5단 짙은 목재 진입 계단(u = +0.35..+2.25, w = 3.16 -> 1.89m, 0 -> 0.95m!)
 	for i = 0, 4 do
 		Dress.box(
@@ -3290,18 +3407,32 @@ Gangnam11["강남11길 42"] = function(model: Model)
 	end
 	-- 데크 둘레 가느다란 검은 철제 난간 + 4기 사각 목재 볼라드 조명 포스트 + 줄전구(PAIRS2 42 실측!)
 	weldedRail(F, "PorchRailDeckL", -2.0, VB, DW - 0.04, 4.60, 0.86, 12, ironDark, false)
-	weldedRail(F, "PorchRailDeckR", 3.35, VB, DW - 0.04, 2.12, 0.86, 6, ironDark, false)
-	for _, lu in { -4.25, 0.32, 2.28, 4.35 } do
+	weldedRail(F, "PorchRailDeckR", 4.35, VB, DW - 0.04, 4.10, 0.86, 11, ironDark, false)
+	for _, lu in { -4.25, 0.32, 2.28, 6.35 } do
 		Dress.box(F, "LanternTallPost", lu, VB + 0.45, DW - 0.02, 0.11, 0.92, 0.11, deckDark, true)
 		wallLantern(F, lu, VB + 0.84, DW - 0.02, "post")
 	end
-	-- 난간 위 로프 라이트 줄전구 7개
+	-- 난간 위 로프 라이트 줄전구 7개(처마 전구 6개와 함께 1파트 용접)
 	for i = 0, 6 do
-		Dress.box(F, "RopeLightBulb", -3.9 + i * 0.68, VB + 0.76, DW - 0.02, 0.075, 0.09, 0.075, {
-			color = WARM_GLOW,
-			material = NEON,
-		})
+		table.insert(
+			bulbs,
+			Dress.box(
+				F,
+				"RopeLightBulb",
+				-3.9 + i * 0.68,
+				VB + 0.76,
+				DW - 0.02,
+				0.075,
+				0.09,
+				0.075,
+				bulbLook
+			)
+		)
 	end
+	local bulbsU = Dress.weld(bulbs, "FestoonBulbs", bulbLook)
+	bulbsU.CanCollide = false
+	bulbsU.CanQuery = false
+	bulbsU.Parent = F.parent
 	-- 좌측 데크 위 에어컨 실외기 + 우측 계단 옆 빨간 우체통 + 좌측 화분·관목
 	acUnit(F, -2.95, VB + 0.34, 1.35, false, 0.65)
 	Dress.box(F, "MailboxRed", 2.48, 0.82, DW + 0.06, 0.30, 0.24, 0.16, {
@@ -3322,7 +3453,7 @@ Gangnam11["강남11길 42"] = function(model: Model)
 		"azalea"
 	)
 	downpipe(F, -5.25, 0.1, TOP, 0.02, WHITE)
-	dressBackAndSides({ L, R, B }, { VB + 1.75 }, WHITE, GLASS_DARK, TOP)
+	dressBackAndSides({ L, R }, { VB + 1.75 }, WHITE, GLASS_DARK, TOP)
 end
 
 -- ============================================================================
@@ -3419,9 +3550,13 @@ Gangnam11["강남11길 46"] = function(model: Model)
 	fanGlass.Shape = Enum.PartType.Cylinder
 	fanGlass.CFrame *= CFrame.Angles(0, math.pi / 2, 0)
 	Dress.box(F, "FanlightBaseMask", -1.9, 5.12, -0.1, 1.58, 0.58, 0.12, sidingW)
-	-- 연속 흑백 줄무늬 어닝 밸런스(분리된 네모 점 제거 → 처마 아래 연속 스트라이프 어닝!)
+	-- 연속 흑백 줄무늬 어닝 밸런스(색상별 2파트 용접, CanCollide=false)
+	local stripeWhite: Dress.Look = { color = WHITE }
+	local stripeDarkP: { BasePart } = {}
+	local stripeLightP: { BasePart } = {}
 	for i = 0, 27 do
 		local sx = -5.15 + i * 0.24
+		local isDark = i % 2 == 0
 		local st = Dress.box(
 			F,
 			"StripeAwning",
@@ -3431,10 +3566,19 @@ Gangnam11["강남11길 46"] = function(model: Model)
 			0.24,
 			0.24,
 			0.58,
-			if i % 2 == 0 then fasciaDark else { color = WHITE }
+			if isDark then fasciaDark else stripeWhite
 		)
 		st.CFrame *= CFrame.Angles(math.rad(20), 0, 0)
+		table.insert(if isDark then stripeDarkP else stripeLightP, st)
 	end
+	local stripeDarkU = Dress.weld(stripeDarkP, "StripeAwningDark", fasciaDark)
+	stripeDarkU.CanCollide = false
+	stripeDarkU.CanQuery = false
+	stripeDarkU.Parent = F.parent
+	local stripeLightU = Dress.weld(stripeLightP, "StripeAwningLight", stripeWhite)
+	stripeLightU.CanCollide = false
+	stripeLightU.CanQuery = false
+	stripeLightU.Parent = F.parent
 
 	-- 1층 정면 벽 개구부(출입문 u=0.15..2.05, v=0.02..2.75 완전 개방!) + 따뜻한 카페 투시 유리창
 	Dress.wall(F, "Front1F", -h, h, 0, 3.4, 0.14, sidingW, {
@@ -3467,9 +3611,12 @@ Gangnam11["강남11길 46"] = function(model: Model)
 		})
 	end
 	-- 대형 흰색 'cafe 아늑' 간판(Part 3 55~80% 규칙: sy=0.74, sv=0.72, 전화번호 제외!)
-	Dress.sign(F, -1.15, 3.55, CW + 0.06, 4.65, 0.72, nil, {
-		{ text = "cafe 아늑", color = WHITE, sy = 0.74, thick = 0.028 },
-	}, { lit = true })
+	fitSignCanvas(
+		Dress.sign(F, -1.15, 3.55, CW + 0.06, 4.65, 0.72, nil, {
+			{ text = "cafe 아늑", color = WHITE, sy = 0.74, thick = 0.028 },
+		}, { lit = true }),
+		132
+	)
 	-- 남서 코너 양면 원형 흰색 돌출 간판 '아늑'(sy = 0.62)
 	roundPoleBlade(F, -5.25, 0.1, 2.55, 1.85, 0.72, WHITE, {
 		{ text = "아늑", color = INK, y = 0.46, sy = 0.62, thick = 0.024 },
@@ -3483,8 +3630,22 @@ Gangnam11["강남11길 46"] = function(model: Model)
 		Dress.box(F, "HalfTimberPost", pu, 4.53, 1.55, 0.10, 1.14, 0.10, latticeWood)
 	end
 	Dress.box(F, "HalfTimberReturnL", -4.92, 4.53, 0.68, 0.10, 1.12, 1.78, latticeWood)
-	windowRich(F, 3.65, 5.45, 0.86, 1.38, { frame = WHITE, glass = GLASS_DARK, cols = 2, rows = 3 })
-	windowRich(F, 3.65, 3.72, 0.80, 0.84, { frame = WHITE, glass = GLASS_DARK, cols = 2, rows = 2 })
+	windowRich(
+		F,
+		3.65,
+		5.45,
+		0.86,
+		1.38,
+		{ frame = WHITE, glass = GLASS_DARK, cols = 2, rows = 3, stain = false }
+	)
+	windowRich(
+		F,
+		3.65,
+		3.72,
+		0.80,
+		0.84,
+		{ frame = WHITE, glass = GLASS_DARK, cols = 2, rows = 2, stain = false }
+	)
 	wallLantern(F, 3.65, 6.26, 0.04)
 
 	-- 좌측 0.88m 높은 마호가니 목재 데크(w = 0..3.30m!) + 우측 6단 넓은 마호가니 계단 + 3단 실내 하강 계단(도보 100% 통과!)
@@ -3531,9 +3692,12 @@ Gangnam11["강남11길 46"] = function(model: Model)
 		color = WHITE,
 		material = NEON,
 	})
-	Dress.sign(F, -0.18, 0.62, DW + 0.04, 0.34, 0.24, WHITE, {
-		{ text = "CCTV", color = rgb(44, 48, 54), sy = 0.68 },
-	}, { lit = false })
+	fitSignCanvas(
+		Dress.sign(F, -0.18, 0.62, DW + 0.04, 0.34, 0.24, WHITE, {
+			{ text = "CCTV", color = rgb(44, 48, 54), sy = 0.68 },
+		}, { lit = false }),
+		92
+	)
 	weldedRail(F, "PorchRailCafe", -2.50, DH, DW - 0.04, 5.35, 0.82, 12, fasciaDark, false)
 	-- 6단 넓은 마호가니 진입 계단(u = +0.25..+2.75, w = 3.30 -> 1.50m, 단차 0.147m!)
 	for i = 0, 5 do
@@ -3609,11 +3773,16 @@ Gangnam11["강남11길 46"] = function(model: Model)
 		material = PLASTIC,
 	}, false)
 
-	-- 높은 데크(y=0.88m) 위 흰/크림 피라미드 파라솔 + 노란 야외 테이블·의자 2·노란 수납벤치!
+	-- 높은 데크(y=0.88m) 위 흰/크림 피라미드 파라솔(캐노피 3단 1파트 용접, CanCollide=false) + 노란 야외 테이블·의자 2·노란 수납벤치!
 	Dress.box(F, "ParasolPole", -3.15, DH + 1.12, 1.85, 0.06, 2.24, 0.06, fasciaDark)
-	Dress.box(F, "ParasolCanopy", -3.15, DH + 2.15, 1.85, 2.65, 0.14, 2.15, parasolCream)
-	Dress.box(F, "ParasolPeak1", -3.15, DH + 2.29, 1.85, 1.85, 0.14, 1.48, parasolCream)
-	Dress.box(F, "ParasolPeak2", -3.15, DH + 2.42, 1.85, 0.95, 0.12, 0.76, parasolCream)
+	local parasolTopU = Dress.weld({
+		Dress.box(F, "ParasolCanopy", -3.15, DH + 2.15, 1.85, 2.65, 0.14, 2.15, parasolCream),
+		Dress.box(F, "ParasolPeak1", -3.15, DH + 2.29, 1.85, 1.85, 0.14, 1.48, parasolCream),
+		Dress.box(F, "ParasolPeak2", -3.15, DH + 2.42, 1.85, 0.95, 0.12, 0.76, parasolCream),
+	}, "ParasolTop", parasolCream)
+	parasolTopU.CanCollide = false
+	parasolTopU.CanQuery = false
+	parasolTopU.Parent = F.parent
 	Dress.box(F, "YellowTableTop", -2.25, DH + 0.70, 1.75, 0.76, 0.05, 0.68, cafeYellow)
 	Dress.box(F, "YellowTableLeg", -2.25, DH + 0.35, 1.75, 0.07, 0.68, 0.07, cafeYellow)
 	for _, cu in { -2.85, -1.65 } do
@@ -3680,8 +3849,14 @@ Gangnam11["강남11길 46"] = function(model: Model)
 	cctvCam(F, 2.95, 3.15, CW)
 	downpipe(F, 5.25, 0.1, TOP, 0.04, WHITE)
 	dressBackAndSides({ R }, { 4.85 }, WHITE, GLASS_BLUE, TOP)
-	windowRich(L, 0, 4.35, 1.38, 1.08, { frame = WHITE, glass = GLASS_BLUE, cols = 2 })
-	windowRich(B, 1.95, 4.35, 1.38, 1.08, { frame = WHITE, glass = GLASS_BLUE, cols = 2 })
+	windowRich(
+		L,
+		0,
+		4.35,
+		1.38,
+		1.08,
+		{ frame = WHITE, glass = GLASS_BLUE, cols = 2, stain = false }
+	)
 	acUnit(L, -2.6, 0.75, 0.12, true, 1.0)
 	gasPipeAndMeter(B, -2.5, 0.15, 3.2, 0.12, true)
 end

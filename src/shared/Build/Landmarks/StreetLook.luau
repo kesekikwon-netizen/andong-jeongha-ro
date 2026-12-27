@@ -119,13 +119,41 @@ local function streets(district: Instance)
 end
 
 -- 새 벽돌처럼 붉은 벽과 새하얀 벽을 세월만큼 가라앉힌다
+local SCHOOL = "안동강남초등학교"
 local function age(p: BasePart)
 	local h, s, v = p.Color:ToHSV()
-	if p.Material == Enum.Material.Brick and (h < 0.07 or h > 0.95) and s > 0.36 then
+	if
+		p.Material == Enum.Material.Brick
+		and (p:FindFirstAncestor(SCHOOL) or p:FindFirstAncestor("SchoolCampus"))
+	then
+		-- 강남초는 짙은 적벽돌이다(거리뷰 2026-04)
+		p.Color = Color3.fromHSV(0.036, 0.47, 0.5 + hash(p.Position) * 0.03)
+	elseif p.Material == Enum.Material.Brick and (h < 0.07 or h > 0.95) and s > 0.36 then
 		p.Color = Color3.fromHSV(0.06, 0.16 + hash(p.Position) * 0.1, math.min(v, 0.58))
+	elseif p.Material == Enum.Material.WoodPlanks and s < 0.18 and v > 0.7 then
+		if not p:FindFirstAncestor("ShopFit") then
+			p.MaterialVariant = "RoVinylSiding"
+			p.Color = Color3.fromHSV(0.12, 0.02, 0.92)
+		end
 	elseif s < 0.14 and v > 0.84 and p.Size.Magnitude > 4 * SPM then
 		p.Color = Color3.fromHSV(0.09, math.max(s, 0.035), 0.76 + (v - 0.84) * 0.4)
 	end
+end
+
+-- 전봇대 보호대: 어깨 높이까지 오는 빛바랜 노랑에 검은 띠
+local function guard(p: BasePart)
+	if p.Size.X < 1.2 * SPM then
+		return
+	end
+	local foot = p.Position.Y - p.Size.X / 2
+	p.Size = Vector3.new(1.1 * SPM, p.Size.Y, p.Size.Z)
+	p.CFrame += Vector3.yAxis * (foot + 0.15 * SPM + p.Size.X / 2 - p.Position.Y)
+	p.Color = rgb(190, 156, 52)
+	local band = p:Clone()
+	band.Name = "PoleSafetyBand"
+	band.Size = Vector3.new(0.36 * SPM, p.Size.Y * 1.01, p.Size.Z * 1.01)
+	band.Color = rgb(34, 34, 36)
+	band.Parent = p.Parent
 end
 
 local DRAPES = {
@@ -170,12 +198,21 @@ end
 return function(district: Instance)
 	streets(district)
 	local glass: { BasePart } = {}
+	local guards: { BasePart } = {}
+	local red: { BasePart } = {}
+	local hydrants: { Vector3 } = {}
 	for _, d in district:GetDescendants() do
 		if d:IsA("BasePart") then
 			if d.Name == "WindowGlass" then
 				table.insert(glass, d)
 			elseif d.Name == "Curtain" then
 				d:Destroy()
+			elseif string.find(d.Name, "PoleSafetyWrap", 1, true) then
+				table.insert(guards, d)
+			elseif d.Name == "CurbPaintRed" then
+				table.insert(red, d)
+			elseif string.find(d.Name, "Hydrant", 1, true) then
+				table.insert(hydrants, d.Position)
 			elseif
 				not d:FindFirstAncestor("PerimeterBarrier")
 				and not d:FindFirstAncestor("Playgrounds")
@@ -184,6 +221,19 @@ return function(district: Instance)
 				age(d)
 			end
 		end
+	end
+	-- 빨간 연석은 소화전 둘레에만 있다(거리뷰: 다른 곳은 회색 연석)
+	for _, p in red do
+		local near = false
+		for _, h in hydrants do
+			near = near or (h - p.Position).Magnitude < 7 * SPM
+		end
+		if not near then
+			p:Destroy()
+		end
+	end
+	for _, p in guards do
+		guard(p)
 	end
 	for _, p in glass do
 		drape(p)

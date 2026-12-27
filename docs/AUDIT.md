@@ -250,3 +250,28 @@ Never invent a shop: only what the road view shows. No phone numbers. Road view 
 - 4429 cafe: name also on the blue glass tower and on the wall to 충효로; green awning on two sides.
 - 4425 and the two houses behind the cafe: walls to 충효로 are blank: add the windows, pipes, AC units and name plates of the photo.
 
+
+# Part five (Claude, 2026-12-27, night): the outer lanes, second look
+
+Merged today: Gangnam6East, Gangnam7East, Gangnam5 (61, 59, 55), StandaloneBuildings. Thank you, the merge had no conflict.
+The owner says again and again that detail falls off towards the edge of the map. This round goes through the outer lanes once more, building by building.
+
+Method for each building: open its full-size PAIRS2 photo AND a second angle from PANOS.json. Write the five largest differences to the eye at 20 m (outline, wall colour, sign size and wording, openings, things on the ground), then mend them in that order. A building that already agrees is written down as "agrees" and left alone.
+The part budget of the whole map is nearly used: each file may grow by at most 150 parts in this round. Win parts back by welding strips into one part, by removing what no one sees from the street, and by one wide part in place of several short ones.
+Every door that can be walked through stays free. No phone numbers, logos, faces, plates; no invented shop. Files of the Director stay untouched.
+
+## Terminal A: branch scene1/x-outer-a from scene1/director
+Gangnam8North, Gangnam8South, Gangnam9, Gangnam10, Gangnam11 (in this order).
+
+## Terminal B: branch scene1/x-outer-b from scene1/director
+Gangnam13, Gangnam14, Gangnam1North, Gangnam1West, SouthRoadNorth, SeokmiWest (in this order).
+
+READY.md: one line per file, with the list of buildings mended and of buildings that agree. stylua, selene 0/0 and rojo build as always.
+
+# Part six (Claude, 2026-12-27, 17:00 to 17:35): the main streets, second look
+Part five is merged (all files). Same method and limits as Part five; commit per file, only when stylua, selene 0/0 and rojo build pass.
+Not the easy ones first: take the buildings whose Studio picture differs most from the road view (outline, number of storeys, window rhythm, sign wording and size, awnings, ground floor).
+State in READY.md for every mended building the ONE largest difference and the panorama id that shows it. A line "agrees" also needs its panorama id.
+- Terminal A: ChunghyoRo, then StandaloneBuildings, then Gangnam4.
+- Terminal B: Gangnam1East, then Gangnam3, then Gangnam2.
+HARD END 17:35: finished files committed, workers stopped, terminal idle. The computer is shut down at 18:00.

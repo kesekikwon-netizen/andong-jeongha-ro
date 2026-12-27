@@ -29,6 +29,7 @@ local CONCRETE = Enum.Material.Concrete
 local FABRIC = Enum.Material.Fabric
 local GAS_YELLOW = rgb(218, 174, 38)
 local PIPE_GRAY = rgb(146, 150, 156)
+local FONT_LATIN_BOLD = "rbxasset://fonts/families/BuilderSans.json"
 
 local Gangnam14 = {}
 
@@ -592,6 +593,45 @@ local function addCCTV(f: Dress.Face, u: number, v: number, wOff: number?)
 	Dress.box(f, "CCTVLens", u, v - 0.02, wz + 0.20, 0.08, 0.08, 0.03, { color = INK })
 end
 
+-- SurfaceGui 캔버스 높이 보정(60~75% 글자 높이) + 순수 ASCII 영문만 BuilderSans ExtraBold(한글 CJK 글꼴 보존!)
+local function fitSignCanvas(signPart: Instance?, canvasH: number, opts: { noRichText: boolean? }?)
+	if not signPart then
+		return
+	end
+	local sg = signPart:FindFirstChildWhichIsA("SurfaceGui", true)
+	if not sg then
+		return
+	end
+	local host = sg.Parent
+	local hPx = math.clamp(math.floor(canvasH + 0.5), 96, 320)
+	if host and host:IsA("BasePart") then
+		local oldH = sg.CanvasSize.Y
+		local aspect = math.max(0.4, host.Size.X / math.max(0.05, host.Size.Y))
+		local wPx = math.clamp(math.floor(hPx * aspect + 0.5), 96, 2048)
+		sg.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize
+		sg.CanvasSize = Vector2.new(wPx, hPx)
+		local ratio = hPx / math.max(oldH, 1)
+		for _, desc in sg:GetDescendants() do
+			if desc:IsA("UIStroke") then
+				desc.Thickness = math.max(1, desc.Thickness * ratio)
+			end
+		end
+	end
+	for _, desc in sg:GetDescendants() do
+		if desc:IsA("TextLabel") then
+			if opts and opts.noRichText then
+				desc.RichText = false
+			end
+			desc.TextScaled = true
+			local plain = string.gsub(desc.Text, "<[^>]+>", "")
+			if #plain > 0 and not string.find(plain, "[\128-\255]") then
+				desc.FontFace =
+					Font.new(FONT_LATIN_BOLD, Enum.FontWeight.ExtraBold, Enum.FontStyle.Normal)
+			end
+		end
+	end
+end
+
 -- 접지된 입간판(바닥 v=0 에 받침대 접지)
 local function standingSign(
 	f: Dress.Face,
@@ -602,7 +642,7 @@ local function standingSign(
 	boardCol: Color3,
 	frameCol: Color3,
 	labels: { Dress.Label }
-)
+): Part
 	Dress.box(f, "StandBase", u, 0.05, wOff, su + 0.12, 0.10, 0.34, {
 		color = frameCol,
 		material = METAL,
@@ -611,7 +651,7 @@ local function standingSign(
 		color = frameCol,
 		material = METAL,
 	}, true)
-	Dress.sign(f, u, 0.10 + sv / 2, wOff + 0.06, su, sv, boardCol, labels, { lit = false })
+	return Dress.sign(f, u, 0.10 + sv / 2, wOff + 0.06, su, sv, boardCol, labels, { lit = false })
 end
 
 -- 접지된 주황색 라바콘
@@ -1046,7 +1086,7 @@ Gangnam14["강남14길 16"] = function(model: Model)
 		color = rgb(92, 96, 102),
 		material = METAL,
 	})
-	Dress.sign(Wf, 0, 5.28, 0.26, Wf.width - 0.85, 2.04, rgb(218, 218, 214), {
+	local s16Main = Dress.sign(Wf, 0, 5.28, 0.26, Wf.width - 0.85, 2.04, rgb(218, 218, 214), {
 		{ text = "공임", color = INK, x = 0.23, y = 0.52, sx = 0.40, sy = 0.78, thick = 0.04 },
 		{
 			text = "우진모터스",
@@ -1058,15 +1098,17 @@ Gangnam14["강남14길 16"] = function(model: Model)
 			thick = 0.03,
 		},
 	})
+	fitSignCanvas(s16Main, 112)
 	signLamps(Wf, 0, 6.40, 0.24, Wf.width - 2.4, 4)
 	-- 상단 옥상 돌출 간판 '우진 Motors' (yYu9y4k1dB:78 실측)
 	Dress.box(Wf, "TopSignPanel", wh * 0.26, mainTop + 0.64, 0.08, 5.4, 0.96, 0.16, {
 		color = rgb(214, 214, 210),
 		material = METAL,
 	})
-	Dress.sign(Wf, wh * 0.26, mainTop + 0.64, 0.18, 5.1, 0.78, nil, {
+	local s16Top = Dress.sign(Wf, wh * 0.26, mainTop + 0.64, 0.18, 5.1, 0.78, nil, {
 		{ text = "우진  Motors", color = rgb(40, 44, 50), sy = 0.76, thick = 0.03 },
 	})
+	fitSignCanvas(s16Top, 108)
 	-- 우측 화단 소형 측백나무(ServiceBay 앞 비움, 구형 0건)
 	for _, pu in { 1.8, 3.3, 4.8 } do
 		placeShrubFace(Wf, pu, 0.02, 0.55, V(0.85, 1.35, 0.85), rgb(52, 86, 44), "pine_dwarf")
@@ -1149,9 +1191,7 @@ Gangnam14["강남14길 16"] = function(model: Model)
 	for _, wu in { -0.8, 3.4, 7.6 } do
 		win(Nf, wu, 5.45, 1.75, 1.25, { frame = INK, glass = rgb(72, 94, 108), cols = 2 })
 	end
-	addACUnit(Nf, 1.2, 1.65, 0.08, true)
 	addDownpipe(Nf, nh - 0.35, 0.08, mainTop - 0.1, PIPE_GRAY, 0.06)
-	addVentCap(Nf, -nh + 2.4, 2.65, 0.06)
 	addRoofGear(b, mainTop, mainCream, rgb(58, 62, 68), {
 		stairU = -2.8,
 		stairD = b.D - 4.2,
@@ -1215,17 +1255,20 @@ Gangnam14["강남14길 28"] = function(model: Model)
 		if hasShop then door else nil,
 		fw28
 	)
-	Dress.sign(F, -0.6, 3.00, fw28 + 0.055, 5.8, 0.58, rgb(22, 24, 28), {
+	local s28Drive = Dress.sign(F, -0.6, 3.00, fw28 + 0.055, 5.8, 0.58, rgb(22, 24, 28), {
 		{ text = "1실 1주차 무인텔", color = rgb(148, 206, 250), sy = 0.72, thick = 0.025 },
 	})
-	Dress.sign(F, 3.4, 3.00, fw28 + 0.055, 2.5, 0.56, rgb(92, 44, 52), {
+	fitSignCanvas(s28Drive, 108)
+	local s28Entry = Dress.sign(F, 3.4, 3.00, fw28 + 0.055, 2.5, 0.56, rgb(92, 44, 52), {
 		{ text = "모텔 출입구", color = WHITE, sy = 0.68, thick = 0.02 },
 	})
-	Dress.sign(F, 2.55, 1.92, fw28 + 0.03, 1.75, 0.48, nil, {
+	fitSignCanvas(s28Entry, 108)
+	local s28Name = Dress.sign(F, 2.55, 1.92, fw28 + 0.03, 1.75, 0.48, nil, {
 		{ text = "갤럭시", color = rgb(212, 178, 124), sy = 0.76, thick = 0.025 },
 	})
-	-- 1층 발광 객실 쇼케이스 라이트박스 3개(DkbEvRsCXN:250 실측: 추상 다색 패널, 출입구와 겹치면 건너뜀)
-	local boxCols = { rgb(66, 88, 138), rgb(134, 68, 112), rgb(78, 116, 136), rgb(118, 92, 68) }
+	fitSignCanvas(s28Name, 108)
+	-- 1층 발광 객실 쇼케이스 라이트박스 3개(박스당 단일 발광 패널로 12→3파트 절감!)
+	local boxCols = { rgb(66, 88, 138), rgb(134, 68, 112), rgb(78, 116, 136) }
 	for bIdx, bu in { -7.4, -4.6, 6.8 } do
 		if hasShop and math.abs(bu - door) < 2.15 then
 			continue
@@ -1234,22 +1277,10 @@ Gangnam14["강남14길 28"] = function(model: Model)
 			color = INK,
 			material = METAL,
 		})
-		for row = 0, 1 do
-			for col = 0, 1 do
-				local c = boxCols[(bIdx + row * 2 + col) % 4 + 1]
-				Dress.box(
-					F,
-					"ShowcaseTile",
-					bu + (col - 0.5) * 0.94,
-					1.38 + (0.5 - row) * 0.58,
-					fw28 + 0.065,
-					0.88,
-					0.52,
-					0.015,
-					{ color = c, material = Enum.Material.Neon }
-				)
-			end
-		end
+		Dress.box(F, "ShowcaseTile", bu, 1.38, fw28 + 0.065, 1.88, 1.14, 0.015, {
+			color = boxCols[bIdx],
+			material = Enum.Material.Neon,
+		})
 	end
 	addCCTV(F, -3.5, 3.12, fw28 + 0.02)
 	addDownpipe(F, -h + 0.25, 0.08, TOP - 0.1, INK, 0.08)
@@ -1333,9 +1364,10 @@ Gangnam14["강남14길 28"] = function(model: Model)
 			material = METAL,
 		})
 	end
-	Dress.sign(Sf, 0, TOP + 1.08, 0.10, 8.2, 1.16, rgb(38, 40, 46), {
+	local s28Roof = Dress.sign(Sf, 0, TOP + 1.08, 0.10, 8.2, 1.16, rgb(38, 40, 46), {
 		{ text = "갤럭시모텔", color = WHITE, sy = 0.76, thick = 0.03 },
 	})
+	fitSignCanvas(s28Roof, 116)
 
 	-- 서측(Wf, 충효로 면 — 8Vh2yTxhBN:95 실측!): 우측 블랙 타워 + 은색 대각선 X자 브레이싱!
 	local wh = Wf.width / 2
@@ -1389,8 +1421,6 @@ Gangnam14["강남14길 28"] = function(model: Model)
 			})
 		end
 	end
-	addACUnit(Nf, -5.6, 3.9, 0.08, true)
-	addACUnit(Nf, 5.0, 3.9, 0.08, true)
 	addUtilityStack(Nf, 9.6, 0.08, 6.2, 0.08)
 	addDownpipe(Nf, -10.8, 0.08, TOP - 0.1, INK, 0.08)
 	addRoofGear(b, TOP, lightWall, rgb(36, 38, 42), { stairU = -6.2, tankU = 5.4 })
@@ -1663,7 +1693,7 @@ Gangnam14["강남14길 56"] = function(model: Model)
 	local h, TOP = b.W / 2, 13.6
 
 	Dress.mass(F, "UpperMass", -h, h, 3.6, TOP, 0, b.D, upperCream)
-	Dress.parapet(b, TOP, 0.56, upperCream, rgb(118, 116, 112))
+	Dress.parapet(b, TOP, 0.56, upperCream, rgb(42, 46, 52))
 
 	-- 동측(강남14길) 1층: 로즈베이지 화강석 + 검정 돌출 캐노피 2개 + 청록 드라이브인 + 보행 입구 + 입간판·라바콘
 	if hasShop then
@@ -1700,7 +1730,7 @@ Gangnam14["강남14길 56"] = function(model: Model)
 		if hasShop then door else nil,
 		fw56
 	)
-	Dress.sign(F, -1.2, 3.18, fw56 + 0.54, 6.4, 0.68, rgb(22, 24, 28), {
+	local s56Main = Dress.sign(F, -1.2, 3.18, fw56 + 0.54, 6.4, 0.68, rgb(22, 24, 28), {
 		{
 			text = '<font color="#F4F4EE">올인</font>  <font color="#E6BA3C">MOTEL</font>',
 			color = WHITE,
@@ -1708,9 +1738,11 @@ Gangnam14["강남14길 56"] = function(model: Model)
 			thick = 0.03,
 		},
 	})
-	Dress.sign(F, 5.2, 3.18, fw56 + 0.54, 3.8, 0.66, rgb(22, 24, 28), {
+	fitSignCanvas(s56Main, 112)
+	local s56Right = Dress.sign(F, 5.2, 3.18, fw56 + 0.54, 3.8, 0.66, rgb(22, 24, 28), {
 		{ text = "ALL  IN", color = rgb(228, 224, 214), sy = 0.68, thick = 0.025 },
 	})
+	fitSignCanvas(s56Right, 108)
 	-- 좌측 1층 창 + 입간판('주차장') + 라바콘 2개 + 화단 관목
 	if not hasShop or math.abs(-6.6 - door) > 1.95 then
 		win(
@@ -1769,9 +1801,10 @@ Gangnam14["강남14길 56"] = function(model: Model)
 	Dress.box(Nf, "NorthGableTrim", 0, TOP + 0.08, 0.14, Nf.width + 0.2, 0.22, 0.24, fasciaBlack)
 	Dress.box(Nf, "NorthNicheFrame", -0.8, 8.5, 0.10, 5.4, 8.8, 0.16, trimStone)
 	Dress.box(Nf, "NorthNicheBack", -0.8, 8.5, 0.15, 4.6, 8.1, 0.08, upperCream)
-	Dress.sign(Nf, -0.8, 8.5, 0.22, 2.2, 7.4, nil, {
+	local s56North = Dress.sign(Nf, -0.8, 8.5, 0.22, 2.2, 7.4, nil, {
 		{ text = "모\n텔\n올\n인", color = rgb(62, 60, 62), sy = 0.88, thick = 0.03 },
 	})
+	fitSignCanvas(s56North, 168)
 	-- 북면 서쪽(+u) 수직 유리 계단창
 	glazing(Nf, nh - 2.8, nh - 0.6, 3.8, TOP - 0.2, 2, INK, rgb(76, 108, 128), true, 0.14)
 	addDownpipe(Nf, -nh + 0.35, 0.08, TOP - 0.1, PIPE_GRAY, 0.08)
@@ -1799,12 +1832,14 @@ Gangnam14["강남14길 56"] = function(model: Model)
 	for _, tv in { 4.2, 6.8, 9.4, 12.0 } do
 		Dress.box(Wf, "TowerMullion", -8.6, tv, 0.25, 2.46, 0.10, 0.06, fasciaBlack)
 	end
-	Dress.sign(Wf, -6.1, 8.6, 0.24, 1.35, 8.2, nil, {
+	local s56WestV = Dress.sign(Wf, -6.1, 8.6, 0.24, 1.35, 8.2, nil, {
 		{ text = "A\nL\nL\n\nI\nN", color = rgb(58, 64, 72), sy = 0.90, thick = 0.025 },
 	})
-	Dress.sign(Wf, -7.4, TOP + 2.35, 0.18, 5.4, 1.05, rgb(36, 40, 46), {
+	fitSignCanvas(s56WestV, 184)
+	local s56WestRoof = Dress.sign(Wf, -7.4, TOP + 2.35, 0.18, 5.4, 1.05, rgb(36, 40, 46), {
 		{ text = "MOTEL", color = WHITE, sy = 0.76, thick = 0.03 },
 	})
+	fitSignCanvas(s56WestRoof, 112)
 	-- 남쪽(+u) 클래식 삼각 박공(WestStairTower 와 0겹침하도록 남쪽 본동 중심 u=+2.8 면에 배치) + 3×3 아치 창
 	local wfWing: Dress.Face = {
 		cf = Wf.cf * CFrame.new(V(2.8, 0, 0) * SPM),
@@ -1831,13 +1866,18 @@ Gangnam14["강남14길 56"] = function(model: Model)
 	Dress.wall(Sf, "SouthPlinth1F", -nh, nh, 0, 3.6, 0.12, baseStone)
 	for _, v in { 5.2, 8.5, 11.8 } do
 		for _, wu in { -3.4, 0.6, 4.4 } do
-			win(Sf, wu, v, 1.45, 1.36, { frame = WHITE, glass = rgb(72, 96, 110), cols = 2 })
+			win(
+				Sf,
+				wu,
+				v,
+				1.45,
+				1.36,
+				{ frame = WHITE, glass = rgb(72, 96, 110), cols = 2, stain = false }
+			)
 		end
 	end
-	addACUnit(Sf, -4.8, 3.9, 0.08, true)
-	addACUnit(Sf, 4.8, 3.9, 0.08, true)
 	addDownpipe(Sf, nh - 0.35, 0.08, TOP - 0.1, PIPE_GRAY, 0.08)
-	addRoofGear(b, TOP, upperCream, rgb(118, 116, 112), { stairU = -5.5, tankU = 5.0 })
+	addRoofGear(b, TOP, upperCream, rgb(42, 46, 52), { stairU = -5.5, tankU = 5.0 })
 	addrPlate(F, -h + 0.65, "56", fw56)
 end
 
@@ -1853,8 +1893,8 @@ end
 Gangnam14["강남14길 62"] = function(model: Model)
 	local darkBase: Dress.Look =
 		{ color = rgb(32, 34, 38), family = "granite_panel", reflect = 0.08 }
-	local midChar: Dress.Look = { color = rgb(78, 80, 84), family = "slate_stone" }
-	local ribDark: Dress.Look = { color = rgb(58, 60, 66), material = METAL }
+	local midChar: Dress.Look = { color = rgb(48, 50, 56), family = "slate_stone" }
+	local ribDark: Dress.Look = { color = rgb(36, 38, 44), material = METAL }
 	local taupeStone: Dress.Look = { color = rgb(162, 146, 132), family = "stone_light" }
 	local b, hasShop, r0, r1, door = openGround(model, -6.2, 3.5, darkBase)
 	if not b then
@@ -1867,7 +1907,7 @@ Gangnam14["강남14길 62"] = function(model: Model)
 	local h, TOP = b.W / 2, 10.6
 
 	Dress.mass(F, "UpperMass", -h, h, 3.5, TOP, 0, b.D, midChar)
-	Dress.parapet(b, TOP, 0.50, midChar, rgb(44, 46, 50))
+	Dress.parapet(b, TOP, 0.50, midChar, rgb(32, 34, 38))
 
 	-- 동측(강남14길) 1층: 흑색 화강석 + 흑백 줄무늬 드라이브인 + 보행 출입구 + 녹회색 진입마당 + 노란 안내판 2개
 	if hasShop then
@@ -1905,7 +1945,7 @@ Gangnam14["강남14길 62"] = function(model: Model)
 		color = rgb(138, 152, 136),
 		family = "paving_block",
 	})
-	Dress.sign(F, -0.3, 3.04, fw62 + 0.055, 7.6, 0.70, rgb(22, 24, 28), {
+	local s62Main = Dress.sign(F, -0.3, 3.04, fw62 + 0.055, 7.6, 0.70, rgb(22, 24, 28), {
 		{
 			text = '<font color="#F4F4F0">뉴필</font> <font color="#D84A3E">MOTEL</font>',
 			color = WHITE,
@@ -1921,6 +1961,7 @@ Gangnam14["강남14길 62"] = function(model: Model)
 			thick = 0.025,
 		},
 	})
+	fitSignCanvas(s62Main, 112)
 	-- 양쪽 소형 노란 안내판 + 관목
 	for _, yu in { -3.85, 3.35 } do
 		standingSign(F, yu, fw62 + 0.32, 0.42, 0.56, rgb(228, 204, 52), INK, {
@@ -1946,7 +1987,7 @@ Gangnam14["강남14길 62"] = function(model: Model)
 	local archTop = Dress.box(F, "ArchPanelCrown", archU, 8.85, 0.14, 0.14, 3.85, 3.85, taupeStone)
 	archTop.Shape = Enum.PartType.Cylinder
 	archTop.CFrame *= CFrame.Angles(0, math.pi / 2, 0)
-	Dress.sign(F, archU, 7.10, 0.23, 3.45, 5.15, nil, {
+	local s62Arch = Dress.sign(F, archU, 7.10, 0.23, 3.45, 5.15, nil, {
 		{
 			text = '<font color="#1E3C72">NEW</font>\n<font color="#224682">필</font><font color="#F4F4F0">모텔</font>\nMOTEL\n1실 1주차',
 			color = rgb(34, 32, 32),
@@ -1954,6 +1995,7 @@ Gangnam14["강남14길 62"] = function(model: Model)
 			thick = 0.025,
 		},
 	})
+	fitSignCanvas(s62Arch, 184)
 	-- 좌측(-u 남) 다크 플루팅 석재 날개 + 수직 장창 2개(8jLzQojrgr:270 실측)
 	weldedRibs(F, "LeftWingRibs", -h + 0.3, -4.5, 3.7, TOP - 0.3, 0.015, 8, ribDark, true)
 	for _, wu in { -7.6, -5.8 } do
@@ -1983,14 +2025,16 @@ Gangnam14["강남14길 62"] = function(model: Model)
 		color = rgb(168, 42, 42),
 		material = METAL,
 	})
-	Dress.sign(Wf, -5.2, 5.65, 0.22, 2.55, 2.55, rgb(28, 30, 34), {
+	local s62WestL = Dress.sign(Wf, -5.2, 5.65, 0.22, 2.55, 2.55, rgb(28, 30, 34), {
 		{ text = "뉴필\n모텔", color = WHITE, y = 0.36, sy = 0.54, thick = 0.025 },
 		{ text = "MOTEL", color = rgb(216, 74, 58), y = 0.80, sy = 0.24, thick = 0.02 },
 	})
-	Dress.sign(Wf, 5.6, 5.45, 0.18, 2.45, 3.65, rgb(24, 26, 30), {
+	fitSignCanvas(s62WestL, 144)
+	local s62WestR = Dress.sign(Wf, 5.6, 5.45, 0.18, 2.45, 3.65, rgb(24, 26, 30), {
 		{ text = "FEEL\n모텔", color = rgb(146, 198, 242), y = 0.34, sy = 0.42, thick = 0.025 },
 		{ text = "1실\n1주차", color = rgb(228, 196, 112), y = 0.76, sy = 0.36, thick = 0.02 },
 	})
+	fitSignCanvas(s62WestR, 160)
 	for _, su in { -6.5, -2.5, 2.0, 6.5 } do
 		placeShrubFace(Wf, su, 0.02, 0.52, V(1.3, 0.72, 0.65), rgb(52, 84, 44), "boxwood")
 	end
@@ -1999,7 +2043,14 @@ Gangnam14["강남14길 62"] = function(model: Model)
 	for _, fSide in { Nf, Sf } do
 		for _, v in { 5.45, 8.65 } do
 			for _, wu in { -8.0, -2.8, 2.8, 8.0 } do
-				win(fSide, wu, v, 1.55, 1.35, { frame = INK, glass = rgb(70, 102, 130), cols = 2 })
+				win(
+					fSide,
+					wu,
+					v,
+					1.55,
+					1.35,
+					{ frame = INK, glass = rgb(70, 102, 130), cols = 2, stain = false }
+				)
 			end
 		end
 	end
@@ -2008,12 +2059,10 @@ Gangnam14["강남14길 62"] = function(model: Model)
 		color = rgb(206, 208, 206),
 		family = "metal_panel",
 	}, true)
-	addACUnit(Nf, -5.2, 3.9, 0.08, true)
-	addACUnit(Nf, 5.2, 3.9, 0.08, true)
 	addUtilityStack(Sf, -10.5, 0.08, 6.2, 0.08)
 	addDownpipe(F, -h + 0.22, 0.08, TOP - 0.1, INK, 0.08)
 	addDownpipe(F, h - 0.22, 0.08, TOP - 0.1, INK, 0.08)
-	addRoofGear(b, TOP, midChar, rgb(44, 46, 50), { stairU = -5.2, tankU = 4.6 })
+	addRoofGear(b, TOP, midChar, rgb(32, 34, 38), { stairU = -5.2, tankU = 4.6 })
 	addrPlate(F, -h + 0.65, "62", fw62)
 end
 
@@ -2025,7 +2074,7 @@ end
 Gangnam14["강남14길 65"] = function(model: Model)
 	local panelGray: Dress.Look = { color = rgb(118, 126, 136), family = "metal_panel" }
 	local ribCol: Dress.Look = { color = rgb(94, 102, 112), material = METAL }
-	local trimDark: Dress.Look = { color = rgb(62, 68, 76), family = "roof_metal" }
+	local trimDark: Dress.Look = { color = rgb(74, 114, 152), family = "roof_metal" }
 	local plinthLook: Dress.Look = { color = rgb(144, 144, 140), family = "concrete_warm" }
 	local b, hasShop, r0, r1, door = openGround(model, 2.4, 3.45, panelGray, V(-0.32, 0, 0.95))
 	if not b then
@@ -2198,8 +2247,8 @@ local function buildMotelIris66(model: Model)
 	local whiteHood = rgb(232, 230, 226)
 	local whiteSill = rgb(222, 220, 216)
 	local plinthBrown: Dress.Look = { color = rgb(104, 78, 72), family = "granite_panel" }
-	-- AUDIT.md 실측: 풍화된 구리(copper) 양파돔 + 청동 첨탑
-	local domeCopper: Dress.Look = { color = rgb(164, 88, 56), material = METAL, reflect = 0.14 }
+	-- AUDIT.md 실측: 깊은 버건디-적갈 구리(oxblood copper) 양파돔 + 청동 첨탑
+	local domeCopper: Dress.Look = { color = rgb(140, 56, 48), material = METAL, reflect = 0.14 }
 	local finialCopper: Dress.Look = { color = rgb(92, 54, 42), material = METAL }
 	local b, hasShop, r0, r1, door = openGround(model, -2.6, 3.5, castleStone, V(-0.93, 0, -0.37))
 	if not b then
@@ -2307,9 +2356,10 @@ local function buildMotelIris66(model: Model)
 		)
 	end
 	weldPieces(Wf.parent, rPieces, "TurretRBattlement", castleStone, false)
-	Dress.sign(Wf, rightTU, TOP + 1.85, 0.10, 3.3, 0.64, nil, {
+	local s66Turret = Dress.sign(Wf, rightTU, TOP + 1.85, 0.10, 3.3, 0.64, nil, {
 		{ text = "MOTEL IRIS", color = rgb(32, 30, 30), sy = 0.76, thick = 0.025 },
 	})
+	fitSignCanvas(s66Turret, 108)
 	buildCastleDome(Wf, rightTU, TOP + 2.60, -1.85, 0.96, domeCopper, finialCopper)
 	-- 3) 층별 아치 창 4열(중앙 3열 + 우측 탑 1열 = 층당 4개, 1·2·3층 흰색 아치 후드, AUDIT.md Part 3 실측!) + 프리즈 '모 텔' / '아 이 리 스'
 	local fw66 = if hasShop then 0.14 else 0
@@ -2346,12 +2396,14 @@ local function buildMotelIris66(model: Model)
 			})
 		end
 	end
-	Dress.sign(Wf, -3.4, TOP - 0.52, 0.14, 2.8, 0.60, nil, {
+	local s66FriezeL = Dress.sign(Wf, -3.4, TOP - 0.52, 0.14, 2.8, 0.60, nil, {
 		{ text = "모 텔", color = rgb(36, 34, 34), sy = 0.78, thick = 0.025 },
 	})
-	Dress.sign(Wf, 2.8, TOP - 0.52, 0.14, 4.4, 0.60, nil, {
+	fitSignCanvas(s66FriezeL, 104)
+	local s66FriezeR = Dress.sign(Wf, 2.8, TOP - 0.52, 0.14, 4.4, 0.60, nil, {
 		{ text = "아 이 리 스", color = rgb(36, 34, 34), sy = 0.78, thick = 0.025 },
 	})
+	fitSignCanvas(s66FriezeR, 104)
 	-- 1층 서측 성곽 앞 경사 흰색 골판 지붕 + 촘촘한 골판 리브(AUDIT.md Part 3 & PAIRS2/66 실측! canopyU1=0.0 으로 66W RaisedOffice +0.34m 이격, +14°: 벽 1.99m < 1층 창턱 2.18m, 도로쪽 1.37m)
 	local canopyU0 = if hasShop then math.max(-6.8, door + 1.15) else -6.8
 	local canopyU1 = 0.0
@@ -2392,17 +2444,20 @@ local function buildMotelIris66(model: Model)
 			material = METAL,
 		})
 	end
-	Dress.sign(Ef, -eh + 4.1, 7.6, 0.18, 1.15, 4.2, nil, {
+	local s66EastV = Dress.sign(Ef, -eh + 4.1, 7.6, 0.18, 1.15, 4.2, nil, {
 		{ text = "I\nR\nI\nS", color = rgb(124, 52, 46), sy = 0.88, thick = 0.025 },
 	})
+	fitSignCanvas(s66EastV, 168)
 	local bw66 = if hasShop then 0.12 else 0
 	Dress.box(Ef, "EastFascia", 1.8, 3.08, bw66 + 0.10, Ef.width - 4.0, 0.88, 0.20, trimStone)
-	Dress.sign(Ef, -0.8, 3.08, bw66 + 0.22, 5.4, 0.72, nil, {
+	local s66EastL = Dress.sign(Ef, -0.8, 3.08, bw66 + 0.22, 5.4, 0.72, nil, {
 		{ text = "MOTEL  IRIS", color = rgb(86, 40, 36), sy = 0.72, thick = 0.03 },
 	})
-	Dress.sign(Ef, 5.5, 3.08, bw66 + 0.22, 5.0, 0.72, nil, {
+	fitSignCanvas(s66EastL, 112)
+	local s66EastR = Dress.sign(Ef, 5.5, 3.08, bw66 + 0.22, 5.0, 0.72, nil, {
 		{ text = "모 텔  주 차 장", color = rgb(86, 40, 36), sy = 0.72, thick = 0.03 },
 	})
+	fitSignCanvas(s66EastR, 112)
 	garageCurtain(Ef, 5.5, 4.9, 2.52, rgb(32, 88, 114), rgb(224, 224, 220), nil, bw66)
 	-- 중앙 아치형 로비 입구 + 양쪽 반원 아치 창 + 화분(Side1F 바깥에 깔끔히 돌출)
 	richDoor(Ef, -0.8, 1.55, 2.38, INK, rgb(56, 76, 92), bw66 + 0.02)
@@ -2460,11 +2515,11 @@ local function buildMotelIris66(model: Model)
 					sill = whiteSill,
 					hood = "arch",
 					hoodColor = whiteHood,
+					stain = false,
 				})
 			end
 		end
 	end
-	addACUnit(Nf, -3.5, 3.9, 0.08, true)
 	addUtilityStack(Sf, -4.5, 0.08, 6.0, 0.08)
 	addRoofGear(b, TOP, castleStone, rgb(124, 122, 118), { stairU = -1.0, tankU = 3.2 })
 	addrPlate(Ef, -eh + 0.65, "66", bw66)
@@ -2587,7 +2642,7 @@ local function buildIrisForecourt66(model: Model)
 		color = rgb(22, 74, 142),
 		material = METAL,
 	})
-	Dress.sign(Wf, 6.55, 3.92, -0.18, 5.55, 0.78, rgb(28, 94, 174), {
+	local s66Vertex = Dress.sign(Wf, 6.55, 3.92, -0.18, 5.55, 0.78, rgb(28, 94, 174), {
 		{
 			text = '<font color="#E6F4FF">버텍스</font>  <font color="#FFFFFF">VERTEX</font>',
 			color = WHITE,
@@ -2595,14 +2650,16 @@ local function buildIrisForecourt66(model: Model)
 			thick = 0.03,
 		},
 	})
+	fitSignCanvas(s66Vertex, 116)
 	Dress.box(Wf, "GreenValance", 4.85, 3.12, -0.30, 9.15, 0.64, 0.16, {
 		color = rgb(28, 66, 54),
 		material = METAL,
 	})
-	Dress.sign(Wf, 2.5, 3.12, -0.20, 4.4, 0.50, nil, {
+	local s66ValL = Dress.sign(Wf, 2.5, 3.12, -0.20, 4.4, 0.50, nil, {
 		{ text = "all about your car life", color = rgb(218, 228, 220), sy = 0.68 },
 	})
-	Dress.sign(Wf, 7.1, 3.12, -0.20, 3.8, 0.56, nil, {
+	fitSignCanvas(s66ValL, 96)
+	local s66ValR = Dress.sign(Wf, 7.1, 3.12, -0.20, 3.8, 0.56, nil, {
 		{
 			text = '<font color="#E04E4E">All</font> <font color="#58BCE2">That</font>',
 			color = WHITE,
@@ -2610,10 +2667,12 @@ local function buildIrisForecourt66(model: Model)
 			thick = 0.025,
 		},
 	})
+	fitSignCanvas(s66ValR, 108)
 	-- 앞마당 입간판 + 라바콘 2개
-	standingSign(Wf, 1.0, 0.35, 0.68, 0.96, rgb(218, 218, 214), rgb(64, 68, 74), {
+	local s66Stand = standingSign(Wf, 1.0, 0.35, 0.68, 0.96, rgb(218, 218, 214), rgb(64, 68, 74), {
 		{ text = "버텍스\n틴팅·세차", color = rgb(26, 78, 148), sy = 0.72, thick = 0.02 },
 	})
+	fitSignCanvas(s66Stand, 120)
 	roadCone(Wf, -0.2, 0.35)
 	roadCone(Wf, 9.0, 0.35)
 end
@@ -2721,7 +2780,7 @@ Gangnam14["강남14길 76"] = function(model: Model)
 		0.26,
 		{ color = GAS_YELLOW }
 	)
-	Dress.sign(F, -2.4, 3.12, fw76 + 0.055, 3.8, 0.58, rgb(32, 28, 30), {
+	local s76Park = Dress.sign(F, -2.4, 3.12, fw76 + 0.055, 3.8, 0.58, rgb(32, 28, 30), {
 		{
 			text = '<font color="#D84646">P</font> <font color="#F4F4F0">주차장</font>',
 			color = WHITE,
@@ -2729,12 +2788,14 @@ Gangnam14["강남14길 76"] = function(model: Model)
 			thick = 0.025,
 		},
 	})
-	-- 중앙 우산/아치형 금속 엠블럼 + 'H MOTEL' + 6구 객실 쇼케이스 액자 + 적갈색 화강석 단(rVRjs8y3Pq:275 실측)
+	fitSignCanvas(s76Park, 108)
+	-- 중앙 우산/아치형 금속 엠블럼 + 'H MOTEL' + 객실 쇼케이스 발광 띠(6→2파트 통합!) + 적갈색 화강석 단
 	Dress.box(F, "UmbrellaStem", 1.25, 2.32, fw76 + 0.035, 0.07, 0.82, 0.06, bronzeLook)
 	Dress.box(F, "UmbrellaArc", 1.25, 2.66, fw76 + 0.035, 0.92, 0.22, 0.06, bronzeLook)
-	Dress.sign(F, 2.55, 2.18, fw76 + 0.04, 2.55, 0.62, nil, {
+	local s76Name = Dress.sign(F, 2.55, 2.18, fw76 + 0.04, 2.55, 0.62, nil, {
 		{ text = "H MOTEL", color = rgb(212, 178, 134), sy = 0.74, thick = 0.025 },
 	})
+	fitSignCanvas(s76Name, 108)
 	Dress.box(
 		F,
 		"PhotoBand",
@@ -2746,34 +2807,20 @@ Gangnam14["강남14길 76"] = function(model: Model)
 		0.06,
 		{ color = rgb(26, 28, 32) }
 	)
-	local pCols = {
-		rgb(146, 104, 88),
-		rgb(78, 108, 128),
-		rgb(134, 96, 118),
-		rgb(118, 110, 86),
-		rgb(84, 96, 124),
-		rgb(142, 92, 76),
-	}
-	for idx = 1, 6 do
-		local rIdx = if idx <= 3 then 0 else 1
-		local cIdx = (idx - 1) % 3
-		Dress.box(
-			F,
-			"RoomFrame",
-			1.95 + (cIdx - 1) * 1.08,
-			1.38 + (0.5 - rIdx) * 0.40,
-			fw76 + 0.068,
-			0.88,
-			0.32,
-			0.02,
-			{ color = pCols[idx], material = Enum.Material.Neon }
-		)
-	end
+	Dress.box(F, "RoomFrame", 1.95, 1.58, fw76 + 0.068, 3.12, 0.32, 0.02, {
+		color = rgb(134, 96, 118),
+		material = Enum.Material.Neon,
+	})
+	Dress.box(F, "RoomFrame", 1.95, 1.18, fw76 + 0.068, 3.12, 0.32, 0.02, {
+		color = rgb(84, 108, 128),
+		material = Enum.Material.Neon,
+	})
 	Dress.box(F, "ShowcaseLedge", 1.95, 0.44, fw76 + 0.14, 3.85, 0.88, 0.28, baseBrown)
-	-- 우측 '모텔입구' + 자갈 화단 + 회양목 + 노란 곰 볼라드 2개
-	Dress.sign(F, 6.2, 3.12, fw76 + 0.055, 3.4, 0.58, rgb(32, 28, 30), {
+	-- 우측 '모텔입구' + 자갈 화단 + 회양목
+	local s76Entry = Dress.sign(F, 6.2, 3.12, fw76 + 0.055, 3.4, 0.58, rgb(32, 28, 30), {
 		{ text = "모텔입구", color = WHITE, sy = 0.72, thick = 0.025 },
 	})
+	fitSignCanvas(s76Entry, 108)
 	Dress.box(F, "CobblePlanter", 8.3, 0.22, fw76 + 0.31, 2.8, 0.44, 0.62, {
 		color = rgb(148, 146, 142),
 		material = Enum.Material.Cobblestone,
@@ -2789,7 +2836,7 @@ Gangnam14["강남14길 76"] = function(model: Model)
 	Dress.box(F, "BannerBlueAccent", -h + 1.48, 1.92, fw76 + 0.10, 0.36, 2.00, 0.10, {
 		color = rgb(44, 148, 206),
 	})
-	Dress.sign(F, -h + 2.98, 2.14, fw76 + 0.10, 2.64, 1.56, rgb(110, 80, 158), {
+	local s76Purple = Dress.sign(F, -h + 2.98, 2.14, fw76 + 0.10, 2.64, 1.56, rgb(110, 80, 158), {
 		{ text = "Best of the Best", color = rgb(214, 224, 242), y = 0.15, sy = 0.18 },
 		{ text = "H MOTEL", color = WHITE, y = 0.49, sy = 0.46, thick = 0.03 },
 		{
@@ -2800,9 +2847,11 @@ Gangnam14["강남14길 76"] = function(model: Model)
 			thick = 0.02,
 		},
 	})
-	Dress.sign(F, -h + 2.98, 1.14, fw76 + 0.10, 2.64, 0.44, rgb(38, 48, 118), {
+	fitSignCanvas(s76Purple, 164)
+	local s76Navy = Dress.sign(F, -h + 2.98, 1.14, fw76 + 0.10, 2.64, 0.44, rgb(38, 48, 118), {
 		{ text = "펜션형 (각종행사 및 단체)", color = WHITE, sy = 0.68 },
 	})
+	fitSignCanvas(s76Navy, 96)
 	Dress.box(F, "UtilityHatch76", -h + 2.8, 0.02, fw76 + 0.56, 0.92, 0.08, 0.56, {
 		color = rgb(146, 54, 48),
 		material = METAL,
@@ -2822,9 +2871,10 @@ Gangnam14["강남14길 76"] = function(model: Model)
 			})
 		end
 	end
-	Dress.sign(F, 0, TOP + 1.08, 0.10, 6.6, 1.12, rgb(42, 38, 42), {
+	local s76Roof = Dress.sign(F, 0, TOP + 1.08, 0.10, 6.6, 1.12, rgb(42, 38, 42), {
 		{ text = "H  MOTEL", color = WHITE, sy = 0.76, thick = 0.03 },
 	})
+	fitSignCanvas(s76Roof, 116)
 
 	-- 서측(Wf, 충효로 면 — 8A756XW4vF:110 실측!, -u=N 북측 돌출 5층 테라코타 발코니 탑 + 옥상 'MOTEL'!)
 	local wh = Wf.width / 2
@@ -2859,9 +2909,10 @@ Gangnam14["강남14길 76"] = function(model: Model)
 			material = METAL,
 		}, false, false)
 	end
-	Dress.sign(Wf, towerU - 0.9, TOP + 0.45, 0.56, 1.75, 2.15, rgb(164, 54, 58), {
+	local s76WestH = Dress.sign(Wf, towerU - 0.9, TOP + 0.45, 0.56, 1.75, 2.15, rgb(164, 54, 58), {
 		{ text = "H", color = WHITE, sy = 0.82, thick = 0.03 },
 	})
+	fitSignCanvas(s76WestH, 128)
 	for _, v in { 5.4, 8.6, 11.8, 15.0 } do
 		for _, wu in { -3.2, 1.2, 5.4, 8.8 } do
 			win(Wf, wu, v, 1.48, 1.32, {
@@ -2873,9 +2924,10 @@ Gangnam14["강남14길 76"] = function(model: Model)
 			})
 		end
 	end
-	Dress.sign(Wf, 3.8, TOP + 1.08, 0.10, 5.2, 1.08, rgb(42, 38, 42), {
+	local s76WestRoof = Dress.sign(Wf, 3.8, TOP + 1.08, 0.10, 5.2, 1.08, rgb(42, 38, 42), {
 		{ text = "MOTEL", color = rgb(212, 118, 98), sy = 0.76, thick = 0.03 },
 	})
+	fitSignCanvas(s76WestRoof, 116)
 
 	-- 남측(Sf, PAIRS2/76.jpg 코너 발코니 + 수직 유리띠 + 남측 경사면 개나리·흰 골판 컨테이너 창고!) & 북측(Nf)
 	Dress.box(Sf, "SouthSideClad", 0, (3.7 + TOP) / 2, 0.03, Sf.width, TOP - 3.7, 0.06, sideBeige)
@@ -2893,7 +2945,14 @@ Gangnam14["강남14길 76"] = function(model: Model)
 			)
 		end
 		for _, wu in { -3.2, 3.2 } do
-			win(Nf, wu, v, 1.55, 1.32, { frame = WHITE, glass = rgb(70, 86, 100), cols = 2 })
+			win(
+				Nf,
+				wu,
+				v,
+				1.55,
+				1.32,
+				{ frame = WHITE, glass = rgb(70, 86, 100), cols = 2, stain = false }
+			)
 		end
 		-- 남측 코너 발코니 난간(PAIRS2/76.jpg 실측, JulietRailS 명칭 사용!)
 		Dress.box(Sf, "CornerLedgeS", 6.2, v - 0.68, 0.36, 2.4, 0.18, 0.68, sideBeige)
@@ -3003,8 +3062,6 @@ Gangnam14["강남14길 76"] = function(model: Model)
 		color = rgb(124, 118, 110),
 		material = Enum.Material.CorrodedMetal,
 	})
-	addACUnit(Nf, -5.2, 4.1, 0.08, true)
-	addACUnit(Nf, 5.2, 4.1, 0.08, true)
 	addUtilityStack(Sf, -6.4, 0.08, 6.8, 0.08)
 	addDownpipe(F, -h + 0.25, 0.08, TOP - 0.1, INK, 0.08)
 	addDownpipe(F, h - 0.25, 0.08, TOP - 0.1, INK, 0.08)
@@ -3103,9 +3160,10 @@ Gangnam14["강남14길 81"] = function(model: Model)
 	})
 	weldedRibs(F, "GalbiLouvres", -4.98, -4.52, 0.12, 3.35, 0.10, 18, steelBeam, true)
 	richDoor(F, -6.15, 1.48, 2.28, INK, rgb(44, 52, 56), 0.13)
-	Dress.sign(F, -6.15, 2.66, 0.16, 2.05, 0.56, nil, {
+	local s81Main = Dress.sign(F, -6.15, 2.66, 0.16, 2.05, 0.56, nil, {
 		{ text = "풍부 한우갈비", color = rgb(216, 134, 128), sy = 0.72, thick = 0.025 },
 	})
+	fitSignCanvas(s81Main, 108)
 	for idx, pu in { -4.45, -4.05, -3.65 } do
 		addPotPlant(F, pu, 0.02, 0.36, rgb(172, 174, 172), 0.26 + idx * 0.03, 0.24, "pot_plant")
 	end
@@ -3277,11 +3335,9 @@ Gangnam14["강남14길 81"] = function(model: Model)
 	end
 	-- 동면(Ef, +u = NNE: 북쪽 본동 2~4층은 u_Ef = -upperSplit..+h = -1.9..+7.3!)
 	for _, v in { 5.2, 8.5, 11.8 } do
-		win(Ef, 0.4, v, 1.65, 1.35, { frame = INK, glass = deepBlueGlass, cols = 2 })
-		win(Ef, 4.4, v, 1.65, 1.35, { frame = INK, glass = deepBlueGlass, cols = 2 })
+		win(Ef, 0.4, v, 1.65, 1.35, { frame = INK, glass = deepBlueGlass, cols = 2, stain = false })
+		win(Ef, 4.4, v, 1.65, 1.35, { frame = INK, glass = deepBlueGlass, cols = 2, stain = false })
 	end
-	addACUnit(Ef, 2.4, 3.9, 0.08, true)
-	addACUnit(Ef, -0.4, 3.9, 0.08, true)
 	addUtilityStack(Ef, 5.8, 0.08, 6.2, 0.08)
 	addDownpipe(Nf, -nh + 0.25, 0.08, TOP - 0.1, INK, 0.08)
 	addDownpipe(Ef, h - 0.25, 0.08, TOP - 0.1, INK, 0.08)

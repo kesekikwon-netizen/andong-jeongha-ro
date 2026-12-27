@@ -27,10 +27,17 @@ type Shot = {
 	spec: Weapons.Weapon,
 	hue: number,
 	shell: BasePart?,
+	-- 별 무기
+	phase: number, -- 꽈배기의 시작 각
+	hit: { [number]: boolean }?, -- 꿰뚫은 좀비
+	left: number, -- 더 꿰뚫을 수 있는 수
+	head: Shot?, -- 용의 몸이면 머리
+	lag: number, -- 머리보다 늦는 시간(초)
+	path: { { at: Vector3, t: number } }?, -- 머리가 지나온 자리
 }
 
 local player = Players.LocalPlayer
-local POOL = 120
+local POOL = 150
 local SPM = Config.StudsPerMeter
 -- 이어 맞힐수록 총소리가 노래처럼 올라간다
 local TUNE = { 1, 1.122, 1.26, 1.498, 1.682, 1.498, 1.26, 1.122 }
@@ -66,11 +73,12 @@ local function launch(
 	dir: Vector3,
 	mine: boolean,
 	size: number,
-	spec: Weapons.Weapon
-)
+	spec: Weapons.Weapon,
+	phase: number?
+): Shot?
 	local part = table.remove(pool)
 	if not part then
-		return
+		return nil
 	end
 	hue = (hue + 0.083) % 1
 	part.Color = Color3.fromHSV(hue, 0.7, 1)
@@ -104,7 +112,7 @@ local function launch(
 		shell.Size = Vector3.one * size * 1.6
 		shell.Transparency = 0.62
 	end
-	table.insert(shots, {
+	local shot: Shot = {
 		part = part,
 		pos = from,
 		vel = dir * spec.speed,
@@ -114,11 +122,71 @@ local function launch(
 		spec = spec,
 		hue = hue,
 		shell = if shell and shell:IsA("BasePart") then shell else nil,
-	})
+		phase = phase or 0,
+		hit = if spec.pierce then {} else nil,
+		left = spec.pierce or 1,
+		head = nil,
+		lag = 0,
+		path = if spec.dragon then {} else nil,
+	}
+	table.insert(shots, shot)
+	return shot
+end
+
+-- 총 한 번에 나가는 방울들. 남의 총도 같은 모양으로 보인다.
+local function volley(
+	from: Vector3,
+	way: Vector3,
+	target: Vector3?,
+	mine: boolean,
+	size: number,
+	spec: Weapons.Weapon
+)
+	local right = way:Cross(Vector3.yAxis)
+	right = if right.Magnitude > 0.01 then right.Unit else Vector3.xAxis
+	local up = right:Cross(way)
+	if spec.lob then
+		-- 겨눈 자리에 떨어지도록 위로 띄워 쏜다
+		local shot = launch(from, way, mine, size, spec)
+		if shot then
+			local far = if target then target - from else way * 90
+			local t = math.clamp(far.Magnitude / spec.speed, 0.25, 1.6)
+			shot.vel = far / t + Vector3.new(0, spec.lob * t / 2, 0)
+		end
+		return
+	elseif spec.dragon then
+		local head = launch(from, way, mine, size, spec)
+		if head then
+			for i = 1, 7 do
+				local body = launch(from, way, false, size * (0.86 - i * 0.085), spec)
+				if body then
+					body.head, body.lag = head, i * 0.055
+				end
+			end
+		end
+		return
+	end
+	for k = 1, spec.count do
+		local off = k - (spec.count + 1) / 2
+		if spec.helix then
+			launch(from, way, mine, size, spec, k * math.pi)
+		elseif spec.spread == 0 then
+			launch(from + right * off * 0.9, way, mine, size, spec)
+		else
+			launch(
+				from,
+				CFrame.fromAxisAngle(up, -off * spec.spread):VectorToWorldSpace(way),
+				mine,
+				size,
+				spec
+			)
+		end
+	end
 end
 
 local function retire(i: number)
 	local s = table.remove(shots, i) :: Shot
+	s.left = 0
 	-- 꼬리가 다 사라진 뒤에 치운다
 	s.part.Transparency = 1
 	local shell = s.part:FindFirstChild("Shell")
@@ -159,7 +227,7 @@ local function windowOpen(): boolean
 	return false
 end
 
--- 총을 들고 있는 동안: 조준점은 화면 가운데, 캐릭터는 늘 화면 앞쪽을 본다
+-- 총을 들고 있는 동안: 조준점은 화면 가운데 위쪽, 캐릭터는 늘 화면 앞쪽을 본다
 local function ready(): (Tool?, BasePart?, Humanoid?)
 	local char = player.Character
 	local root = char and char:FindFirstChild("HumanoidRootPart")
@@ -172,18 +240,30 @@ local function ready(): (Tool?, BasePart?, Humanoid?)
 end
 
 local locked = false
+local LOWEST = math.rad(-26) -- 이보다 땅을 내려다보지 않는다
+local LEVEL = math.rad(-9) -- 총을 드는 순간의 시선
 local function face()
 	local tool, root, hum = ready()
 	local cam = workspace.CurrentCamera
 	local on = tool ~= nil and not (hum :: Humanoid).Sit and not windowOpen()
 	if on and cam then
 		local look = cam.CFrame.LookVector
+		local pitch = math.asin(math.clamp(look.Y, -1, 1))
+		local want = if not locked then LEVEL else math.max(pitch, LOWEST)
+		if math.abs(want - pitch) > 0.001 then
+			-- 보는 점을 그대로 두고 카메라만 낮춰 돌린다
+			local _, yaw = cam.CFrame:ToOrientation()
+			local far = (cam.CFrame.Position - cam.Focus.Position).Magnitude
+			local turn = CFrame.fromOrientation(want, yaw, 0)
+			cam.CFrame = CFrame.new(cam.Focus.Position - turn.LookVector * far) * turn
+			look = turn.LookVector
+		end
 		local flat = Vector3.new(look.X, 0, look.Z)
 		if flat.Magnitude > 0.05 then
 			local r, h = root :: BasePart, hum :: Humanoid
 			h.AutoRotate = false
 			r.CFrame = CFrame.lookAt(r.Position, r.Position + flat)
-			h.CameraOffset = Vector3.new(1.9, 0.6, 0)
+			h.CameraOffset = Vector3.new(1.9, 1.7, 0)
 		end
 		if UserInputService.MouseEnabled then
 			UserInputService.MouseBehavior = Enum.MouseBehavior.LockCenter
@@ -217,9 +297,9 @@ local function shoot()
 		return
 	end
 	rayParams.FilterDescendantsInstances = { player.Character :: any }
-	-- 화면 가운데 앞쪽. 카메라와 캐릭터 사이에 있는 것은 건너뛴다.
+	-- 조준점 앞쪽. 카메라와 캐릭터 사이에 있는 것은 건너뛴다.
 	local v = cam.ViewportSize
-	local ray = cam:ViewportPointToRay(v.X / 2, v.Y / 2)
+	local ray = cam:ViewportPointToRay(v.X / 2, v.Y * Rules.SIGHT_Y)
 	local dir = ray.Direction.Unit
 	local origin = ray.Origin + dir * math.max(0, (root.Position - ray.Origin):Dot(dir) + 2)
 	local help = if UserInputService.MouseEnabled then math.rad(2.5) else math.rad(9)
@@ -239,40 +319,47 @@ local function shoot()
 	local id = (tool:GetAttribute(Weapons.ATTR) or 1) :: number
 	local spec = Weapons.of(id)
 	local size = spec.size * (1 + math.min(combo, 30) * 0.02)
-	local right = way:Cross(Vector3.yAxis)
-	right = if right.Magnitude > 0.01 then right.Unit else Vector3.xAxis
-	local up = right:Cross(way)
-	for k = 1, spec.count do
-		local off = k - (spec.count + 1) / 2
-		if spec.spread == 0 then
-			launch(from + right * off * 0.9, way, true, size, spec)
-		else
-			launch(
-				from,
-				CFrame.fromAxisAngle(up, -off * spec.spread):VectorToWorldSpace(way),
-				true,
-				size,
-				spec
-			)
-		end
-	end
+	volley(from, way, target, true, size, spec)
+	local heavy = spec.rate < 3 -- 느리고 묵직한 총
 	note = note % #TUNE + 1
 	Sounds.here("shoot" .. id, TUNE[note])
 	if id >= 3 then
-		Sounds.here("shoot1", TUNE[note] * (if id == 4 then 0.6 else 1.2))
+		Sounds.here("shoot1", TUNE[note] * (if heavy then 0.6 else 1.2))
 	end
-	if id == 5 and note % 4 == 1 then
+	if (id == 5 or id == 10) and note % 4 == 1 then
 		Sounds.here("sparkle")
 	end
-	Fx.burst("muzzle", from, way, if id == 4 then 34 else 5 + id * 2)
-	Fx.ring(from, way, 0.6, if id == 4 then 9 else 2.4 + id * 0.5, 0.2, spec.color)
-	Fx.flash(from, spec.color, spec.flash * 0.7, if id == 4 then 5 else 1.6, 0.12)
-	Fx.shake(from, if id == 4 then 0.45 else 0.04)
+	Fx.burst("muzzle", from, way, if heavy then 34 else 5 + math.min(id, 6) * 2)
+	Fx.ring(from, way, 0.6, if heavy then 9 else 2.4 + math.min(id, 6) * 0.5, 0.2, spec.color)
+	Fx.flash(from, spec.color, spec.flash * 0.7, if heavy then 5 else 1.6, 0.12)
+	Fx.shake(from, if heavy then 0.4 else 0.04)
 	feed:FireServer(from + way * 60)
 end
 
--- 터지는 방울(전설·신화)
-local function burst(s: Shot, at: Vector3)
+-- 터지는 방울(전설·신화)과 별 무기의 재주
+local function burst(s: Shot, at: Vector3, struck: number?)
+	local spec = s.spec
+	if spec.chain and struck then
+		-- 옆의 좀비로 번개가 번진다
+		local seen = { [struck] = true }
+		local last = at
+		for _ = 1, spec.chain do
+			local id, next = Zombies.around(at, Weapons.CHAIN_REACH * SPM, seen)
+			if not id or not next then
+				break
+			end
+			seen[id] = true
+			Fx.bolt(last, next, spec.color)
+			last = next
+		end
+		Sounds.at("zap", at)
+	end
+	if spec.pull then
+		Fx.vortex(at, spec.pull * SPM, spec.color)
+	end
+	if spec.works then
+		Fx.works(at, spec.blast * SPM, s.hue)
+	end
 	if s.spec.blast > 0 then
 		Fx.blast(at, s.spec.blast * SPM * 0.8, s.hue)
 		Sounds.at("burst", at, if s.spec.home then 1.5 else 0.9)
@@ -300,16 +387,42 @@ local function step(dt: number)
 	for i = #shots, 1, -1 do
 		local s = shots[i]
 		local age = now - s.born
+		local head = s.head
+		if head then
+			-- 용의 몸: 머리가 지나온 길을 조금 늦게 따라간다
+			local path = head.path :: { { at: Vector3, t: number } }
+			local want = now - s.lag
+			local at = s.pos
+			for j = #path, 1, -1 do
+				if path[j].t <= want then
+					at = path[j].at
+					break
+				end
+			end
+			s.pos = at
+			s.part.CFrame = CFrame.new(at)
+			if s.shell then
+				s.shell.CFrame = s.part.CFrame
+			end
+			if (head.left <= 0 and now > head.born + s.lag) or age > 4 then
+				retire(i)
+			end
+			continue
+		end
 		if s.spec.home and age > 0.08 then
 			-- 가까운 좀비 쪽으로 휘어 간다
-			local _, at = Zombies.around(s.pos, 14 * SPM)
+			local _, at = Zombies.around(s.pos, 14 * SPM, s.hit)
 			if at then
 				local want = (at - s.pos).Unit * s.spec.speed
 				s.vel = s.vel:Lerp(want, math.min(1, dt * 7)).Unit * s.spec.speed
 			end
 		end
+		if s.spec.lob then
+			s.vel -= Vector3.new(0, s.spec.lob * dt, 0)
+		end
 		local to = s.pos + s.vel * dt
-		local a = Zombies.hitTest(s.pos, to, s.size * 0.5)
+		local wide = s.size * 0.5 + (s.spec.helix or 0) * 0.5
+		local a = Zombies.hitTest(s.pos, to, wide, s.hit)
 		if a then
 			Zombies.nudge(a, s.vel.Unit, s.part.Color)
 			Sounds.at("hit", to)
@@ -320,12 +433,17 @@ local function step(dt: number)
 			if s.mine then
 				Fx.shake(to, 0.06 + s.spec.power * 0.02)
 			end
-			burst(s, to)
+			burst(s, to, a.id)
 			if s.mine then
 				event:FireServer("hit", a.id)
 			end
-			retire(i)
-			continue
+			s.left -= 1
+			if s.hit and s.left > 0 then
+				s.hit[a.id] = true
+			else
+				retire(i)
+				continue
+			end
 		end
 		local friend = if s.mine then Duel.hitTest(s.pos, to, s.size * 0.5) else nil
 		if friend and Duel.canFight() then
@@ -366,7 +484,21 @@ local function step(dt: number)
 			retire(i)
 		else
 			s.pos = to
-			s.part.CFrame = CFrame.new(to + Vector3.new(0, math.sin(age * 14 + i) * 0.25, 0))
+			local show = to + Vector3.new(0, math.sin(age * 14 + s.phase) * 0.25, 0)
+			if s.spec.helix then
+				local turn = CFrame.lookAt(Vector3.zero, s.vel)
+				local a1 = age * 15 + s.phase
+				local r = s.spec.helix * math.min(1, age * 7)
+				show = to + turn * Vector3.new(math.cos(a1) * r, math.sin(a1) * r, 0)
+			elseif s.path then
+				-- 용이 굽이친다
+				local side = CFrame.lookAt(Vector3.zero, s.vel).RightVector
+				show = to
+					+ side * math.sin(age * 9) * 2.2 * math.min(1, age * 4)
+					+ Vector3.new(0, math.cos(age * 7) * 1.2 * math.min(1, age * 4), 0)
+				table.insert(s.path, { at = show, t = now })
+			end
+			s.part.CFrame = CFrame.new(show)
 			if s.shell then
 				s.shell.CFrame = s.part.CFrame
 			end
@@ -454,7 +586,7 @@ function BubbleGun.start(e: RemoteEvent, f: UnreliableRemoteEvent, comboChanged:
 		local from = tool and muzzle(tool)
 		if from and (to - from).Magnitude > 1 then
 			local spec = Weapons.of((tool :: Tool):GetAttribute(Weapons.ATTR))
-			launch(from, (to - from).Unit, false, spec.size, spec)
+			volley(from, (to - from).Unit, nil, false, spec.size, spec)
 		end
 	end)
 	event.OnClientEvent:Connect(function(action: string, _: any, _: any, _: any, byUser: any)

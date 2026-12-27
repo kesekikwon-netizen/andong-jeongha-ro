@@ -15,6 +15,7 @@ local WHITE = rgb(246, 246, 246)
 local INK = rgb(28, 30, 34)
 local METAL = Enum.Material.Metal
 local WOOD = Enum.Material.WoodPlanks
+local FONT_LATIN_BOLD = "rbxasset://fonts/families/BuilderSans.json"
 
 local Gangnam3 = {}
 
@@ -379,6 +380,18 @@ local function fitSignCanvas(
 				for _, desc in child:GetDescendants() do
 					if desc:IsA("UIStroke") then
 						desc.Thickness = math.max(1, desc.Thickness * ratio)
+					end
+				end
+			end
+			for _, desc in child:GetDescendants() do
+				if desc:IsA("TextLabel") then
+					local plain = string.gsub(desc.Text, "<[^>]+>", "")
+					if #plain > 0 and not string.find(plain, "[\128-\255]") then
+						desc.FontFace = Font.new(
+							FONT_LATIN_BOLD,
+							Enum.FontWeight.ExtraBold,
+							Enum.FontStyle.Normal
+						)
 					end
 				end
 			end
@@ -3059,14 +3072,22 @@ Gangnam3["강남3길 11"] = function(model: Model)
 		end
 	end
 
-	-- 연보라-백색 전폭 간판('YEHWAN 주식회사 예환' + 기하 산 마크 + 우측 산림용역업, 전화/팩스 제외!)
+	-- 연보라-백색 전폭 간판('YEHWAN' 영문 + '주식회사 예환' + 기하 산 마크 + 우측 산림용역업, 전화/팩스 제외!)
 	signBox(F, 0.4, 3.04, 0.15, 6.9, 0.92, rgb(156, 154, 168), rgb(212, 210, 224), {
 		{
-			text = "YEHWAN  주식회사 예환",
+			text = "YEHWAN",
 			color = rgb(36, 40, 48),
-			x = 0.36,
-			sx = 0.52,
-			sy = 0.68,
+			x = 0.21,
+			sx = 0.15,
+			sy = 0.38,
+			thick = 0.025,
+		},
+		{
+			text = "주식회사 예환",
+			color = rgb(36, 40, 48),
+			x = 0.465,
+			sx = 0.33,
+			sy = 0.64,
 			thick = 0.028,
 		},
 		{

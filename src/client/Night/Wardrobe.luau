@@ -27,6 +27,11 @@ local GRADES = {
 		Color3.fromRGB(255, 134, 200),
 		"신화 룰렛이 맞는 순간에만 나옵니다",
 	},
+	{
+		"별",
+		Color3.fromRGB(130, 244, 224),
+		"레벨 10마다 하나씩 저절로 열립니다",
+	},
 }
 local WIDE, HIGH = 780, 470
 
@@ -56,6 +61,10 @@ local function owned(id: number): boolean
 	if Outfits.LIST[id].grade == 1 or player:GetAttribute("NightLookOpen") == true then
 		return true
 	end
+	local need = Outfits.LIST[id].level
+	if need then
+		return ((player:GetAttribute("NightLevel") or 1) :: number) >= need
+	end
 	local list = string.split((player:GetAttribute("NightLooks") or "") :: string, ",")
 	return table.find(list, tostring(id)) ~= nil
 end
@@ -66,7 +75,9 @@ local function preview()
 	nameText.Text = o.name
 	nameText.TextColor3 = g[2] :: Color3
 	local mine = owned(chosen)
-	noteText.Text = (g[1] :: string) .. " · " .. (g[3] :: string)
+	noteText.Text = if o.level
+		then string.format("별 · 레벨 %d이 되면 저절로 열립니다", o.level)
+		else (g[1] :: string) .. " · " .. (g[3] :: string)
 	wearButton.Text = if not mine
 		then "아직 얻지 못했습니다"
 		elseif player:GetAttribute("NightLook") == chosen then "입고 있습니다"
@@ -253,8 +264,8 @@ function Wardrobe.start(e: RemoteEvent)
 
 	for i, g in GRADES do
 		local b = Theme.button(card, (g[1] :: string) .. " " .. #Outfits.ofGrade(i))
-		b.Position = UDim2.fromOffset(282 + (i - 1) * 88, 14)
-		b.Size = UDim2.fromOffset(82, 36)
+		b.Position = UDim2.fromOffset(282 + (i - 1) * 74, 14)
+		b.Size = UDim2.fromOffset(69, 36)
 		b.Activated:Connect(function()
 			tab = i
 			chosen = Outfits.ofGrade(i)[1]

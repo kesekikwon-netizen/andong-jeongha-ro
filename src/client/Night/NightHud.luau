@@ -8,6 +8,7 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local DayCycle = require(ReplicatedStorage.Shared.DayCycle)
+local Maps = require(ReplicatedStorage.Shared.Night.Maps)
 local Progress = require(ReplicatedStorage.Shared.Night.Progress)
 local Rules = require(ReplicatedStorage.Shared.Night.Rules)
 local Theme = require(ReplicatedStorage.Shared.Ui.Theme)
@@ -96,6 +97,14 @@ function NightHud.score(floated: number, score: number)
 	scoreText.Text = string.format("띄운 좀비 %d · 오늘 밤 %d점", floated, score)
 end
 
+-- 다른 맵: 이름과 대왕까지 남은 수
+function NightHud.arena(name: string, color: Color3, left: number)
+	townText.Text = if left > 0
+		then string.format("%s · 대왕까지 %d마리", name, left)
+		else string.format("%s · 대왕이 나타났습니다!", name)
+	townText.TextColor3 = color
+end
+
 function NightHud.town(percent: number)
 	townText.Text = string.format("정하동 피해 %d%%", percent)
 	townText.TextColor3 = Color3.fromRGB(170, 190, 200)
@@ -103,9 +112,13 @@ function NightHud.town(percent: number)
 end
 
 -- 레벨과 도장, 오늘 채운 몫(낮에도 보인다)
-function NightHud.growth(level: number, stamps: number, daily: number)
+function NightHud.growth(level: number, stamps: number, daily: number, points: number)
+	local rank = Maps.rank(points)
+	local up = Maps.LIST[rank + 1]
 	growText.Text = string.format(
-		"레벨 %d · 도장 %d/%d · 오늘 %d/%d",
+		"%s%s\n레벨 %d · 도장 %d/%d · 오늘 %d/%d",
+		Maps.LIST[rank].rank,
+		if up then string.format(" · 다음 맵까지 %d점", up.need - points) else "",
 		level,
 		stamps,
 		Progress.STAMPS,
@@ -269,7 +282,8 @@ function NightHud.start(hold: (boolean) -> (), dash: () -> ())
 	grow.AutomaticSize = Enum.AutomaticSize.XY
 	pad(grow, 12, 7)
 	growText = text(grow, Theme.SIZE_BODY, YELLOW)
-	NightHud.growth(1, 0, 0)
+	growText.TextXAlignment = Enum.TextXAlignment.Left
+	NightHud.growth(1, 0, 0, 0)
 
 	-- 하트와 부스터: 소지품 줄 바로 위
 	status = Theme.glassCard(gui)
@@ -321,7 +335,7 @@ function NightHud.start(hold: (boolean) -> (), dash: () -> ())
 	sight.Name = "Sight"
 	sight.AnchorPoint = Vector2.new(0.5, 0.5)
 	sight.Size = UDim2.fromOffset(26, 26)
-	sight.Position = UDim2.fromScale(0.5, 0.5)
+	sight.Position = UDim2.fromScale(0.5, Rules.SIGHT_Y)
 	sight.BackgroundTransparency = 1
 	sight.Visible = false
 	sight.Parent = gui

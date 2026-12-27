@@ -24,7 +24,7 @@ end
 -- 방울 하나가 덮는 양: 어느 총이든 1초에 8쯤, 등급마다 5%씩만 세다
 function DuelService.power(id: number): number
 	local w = Weapons.of(id)
-	return 8 / (w.rate * w.count) * (0.95 + id * 0.05)
+	return 8 / (w.rate * w.count) * (0.95 + math.min(id, 5) * 0.05)
 end
 
 -- 다 덮였으면 true

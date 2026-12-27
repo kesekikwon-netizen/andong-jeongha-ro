@@ -228,6 +228,17 @@ MaterialLibrary.ENTRIES = {
 		studsPerTile = 6.0,
 		pattern = Enum.MaterialPattern.Regular,
 	},
+	-- 흰 비늘판(비닐 사이딩): 색 그림 없이 결만 둔다. 나뭇결 그림은 흰 벽을 낡은 돌처럼 보이게 한다
+	{
+		name = "RoVinylSiding",
+		base = Enum.Material.WoodPlanks,
+		color = "",
+		normal = RBX_METAL.n,
+		roughness = "",
+		metalness = "",
+		studsPerTile = 6.0,
+		pattern = Enum.MaterialPattern.Regular,
+	},
 	-- 경사지붕 아스팔트 슁글 / 기와 / 골강판
 	{
 		name = "RoRoofShingle",

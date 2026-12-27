@@ -44,6 +44,11 @@ local Config = {
 	NightFromHour = 20,
 	NightToHour = 6,
 	DayStartHour = 9,
+	-- 낮만 돌린다(소유자 지시 2026-12-27 "일단 낮시간만"). 밤 게임을 다시 켤 때 false 로 바꾼다.
+	-- 켜져 있으면 시각이 DayOnlyFrom 과 DayOnlyTo 사이를 천천히 오가고 밤은 오지 않는다.
+	DayOnly = true,
+	DayOnlyFrom = 9,
+	DayOnlyTo = 16.5,
 }
 
 return table.freeze(Config)

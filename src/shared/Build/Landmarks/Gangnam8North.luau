@@ -839,11 +839,64 @@ Gangnam8North["강남8길 69"] = function(model: Model)
 	Dress.box(F, "YardWallBase", -2.75, 0.15, 0.36, 5.1, 0.38, 0.24, coping, true)
 	Dress.box(F, "YardWall", -2.75, 0.89, 0.36, 5.1, 1.12, 0.22, darkBrick, true)
 	Dress.box(F, "YardCoping", -2.75, 1.48, 0.36, 5.18, 0.08, 0.28, coping)
-	-- 남측(L) 1층 크림색 패널 별채 + 파란 지붕 테두리 + 벽돌 담장
+	-- 남측(L) 1층 크림색 패널 별채 + 파란 지붕 테두리 + 벽돌 담장(두겁 포함) + 아치형 양개 철제 대문 포털(_NJ5ZS:322 실측!)
 	Dress.box(L, "SouthAnnex", -1.6, 1.35, 0.22, 5.0, 2.65, 0.42, creamWall, true)
 	Dress.box(L, "AnnexRoofTrim", -1.6, 2.74, 0.26, 5.2, 0.16, 0.54, blueTrim)
 	Dress.box(L, "AnnexYardWall", -1.6, 0.65, 0.54, 5.1, 1.25, 0.18, darkBrick, true)
+	Dress.box(L, "AnnexYardCap", -1.6, 1.31, 0.54, 5.18, 0.08, 0.24, coping)
 	win(L, -3.1, 1.55, 1.15, 0.85, { frame = INK, glass = GLASS_DARK, cols = 1, w = 0.4 })
+	-- 남측(L) 아치형 벽돌 대문 포털 + 짙은 철제 양개 대문 + 우측 기둥 69 번호판 + 코너 흰 화분 4단 용접
+	Dress.box(L, "GateArchTopL", 2.55, 2.48, 0.52, 3.25, 0.48, 0.34, darkBrick, true)
+	Dress.box(L, "GateArchCapL", 2.55, 2.76, 0.52, 3.36, 0.09, 0.4, coping)
+	for _, pu in { 1.12, 3.98 } do
+		Dress.box(L, "GatePierL", pu, 1.24, 0.52, 0.42, 2.48, 0.34, darkBrick, true)
+	end
+	Dress.box(
+		L,
+		"GateDoorL",
+		2.55,
+		1.12,
+		0.54,
+		2.42,
+		2.16,
+		0.07,
+		{ color = rgb(44, 42, 44), material = METAL },
+		true
+	)
+	Dress.box(
+		L,
+		"GateSeamL",
+		2.55,
+		1.12,
+		0.585,
+		0.04,
+		2.14,
+		0.02,
+		{ color = rgb(146, 148, 152), material = METAL }
+	)
+	win(L, 2.35, 5.3, 3.1, 1.32, { frame = INK, glass = GLASS_DARK, cols = 3 })
+	do
+		local pPieces: { BasePart } = {}
+		for i = 0, 3 do
+			local p = Instance.new("Part")
+			p.Anchored = true
+			p.Size = V(0.56, 0.32, 0.34) * SPM
+			p.Position = V(-3.6 + i * 0.62, 0.14, 0) * SPM
+			p.Parent = L.parent
+			table.insert(pPieces, p)
+		end
+		local pMesh, pCenter = Dress.weld(
+			pPieces,
+			"CornerWhitePlanters",
+			{ color = rgb(232, 232, 226), material = Enum.Material.SmoothPlastic }
+		)
+		pMesh.CanCollide = false
+		pMesh.CFrame = L.cf * CFrame.new(V(0, 0, 0.88) * SPM) * pCenter
+		pMesh.Parent = L.parent
+	end
+	Dress.sign(L, 3.98, 1.9, 0.72, 0.3, 0.3, rgb(28, 58, 104), {
+		{ text = "69", color = WHITE, sy = 0.72 },
+	}, { lit = false })
 	-- 흰 창틀 창(PAIRS2/69 실측: 1층 좁은 세로창 + 2연창, 2층 창)·설비·번호판
 	win(F, -0.35, 2.22, 1.55, 1.25, { frame = WHITE, glass = GLASS_DARK, cols = 2 })
 	win(F, -2.05, 2.28, 0.58, 1.12, { frame = WHITE, glass = GLASS_DARK, cols = 1 })
@@ -1099,8 +1152,8 @@ Gangnam8North["강남8길 70"] = function(model: Model)
 	local h, TOP = b.W / 2, 10.6
 	local door = b.doorU or -2.8
 	local stone: Dress.Look = { color = rgb(118, 122, 128), family = "granite_panel" }
-	local brick: Dress.Look = { color = rgb(142, 102, 88), family = "brick_red" }
-	local darkBase: Dress.Look = { color = rgb(54, 50, 52), family = "granite_panel" }
+	local brick: Dress.Look = { color = rgb(146, 102, 86), family = "brick_red" }
+	local darkBase: Dress.Look = { color = rgb(68, 54, 52), family = "granite_panel" }
 	local fadedRed: Dress.Look = { color = rgb(142, 64, 54), family = "metal_panel" }
 	local split = -0.6
 
@@ -1111,6 +1164,18 @@ Gangnam8North["강남8길 70"] = function(model: Model)
 	end
 	Dress.mass(F, "BodyLeft", -h, split, 3.4, TOP, 0, b.D, stone)
 	Dress.mass(F, "BodyRight", split, h, 3.4, TOP, 0, b.D, brick)
+	-- 우측 벽돌면 2층 창 높이 짙은 차콜 수평 띠(_NJ5ZS:79 실측)
+	Dress.box(
+		F,
+		"Band2FR",
+		(split + h) / 2,
+		5.45,
+		0.03,
+		h - split + 0.04,
+		0.56,
+		0.06,
+		{ color = rgb(54, 52, 54), family = "granite_panel" }
+	)
 	Dress.wall(F, "Base1F", -h, h, 0, 3.4, 0.16, darkBase, {
 		{ u0 = door - 0.95, u1 = door + 0.95, v0 = 0.02, v1 = 2.48 },
 		{ u0 = -0.35, u1 = 4.55, v0 = 0.08, v1 = 2.48 },
@@ -1118,7 +1183,7 @@ Gangnam8North["강남8길 70"] = function(model: Model)
 	for _, f in { L, R, B } do
 		Dress.wall(f, "Side1F", -f.width / 2, f.width / 2, 0, 3.4, 0.12, darkBase)
 	end
-	-- 우측 1층 돌출 화강석 상인방 띠(실측 PAIRS2/70)
+	-- 우측 1층 돌출 갈회색 화강석 상인방 띠(실측 PAIRS2/70 & _NJ5ZS:79)
 	Dress.box(F, "RightFrieze", (split + h) / 2, 3.05, 0.22, h - split + 0.06, 0.68, 0.24, darkBase)
 
 	-- 좌측 바랜 적갈색 파시아 + '모네트A' 잔상 글자(밝은 주황 무문구판 제거, PAIRS2/70 실측!) + 우편함 6단
@@ -1138,8 +1203,8 @@ Gangnam8North["강남8길 70"] = function(model: Model)
 	}, { lit = false })
 	doorTrim(F, door, { w = 1.9, vTop = 2.48, frame = INK, shutter = true, wOff = 0.1 })
 	addMailboxBank(F, -0.78, 1.85, 6, 0.16)
-	-- 우측 정육/식육 쇼윈도 + 3장 분홍·자주 한우 포스터(Dress.sign 문구 포함, 무문구 분홍판 0건!)
-	shopGlass(F, -0.35, 4.55, 0.08, 2.48, 4, INK, rgb(56, 38, 42), hasInt, 0.06)
+	-- 우측 정육/식육 쇼윈도 + 3장 어두운 바탕 위 자주 한우 포스터(_NJ5ZS:79 실측)
+	shopGlass(F, -0.35, 4.55, 0.08, 2.48, 4, INK, rgb(42, 32, 36), hasInt, 0.06)
 	for _, pspec in
 		{
 			{ 0.45, "한우\n생갈비" },
@@ -1149,23 +1214,45 @@ Gangnam8North["강남8길 70"] = function(model: Model)
 	do
 		local pu = pspec[1] :: number
 		local ptxt = pspec[2] :: string
-		Dress.box(F, "PosterBack", pu, 1.48, 0.11, 1.04, 1.06, 0.02, { color = rgb(36, 28, 32) })
-		Dress.sign(F, pu, 1.48, 0.13, 0.92, 0.94, rgb(138, 46, 78), {
-			{ text = ptxt, color = WHITE, sy = 0.66, thick = 0.02 },
+		Dress.box(F, "PosterBack", pu, 1.48, 0.11, 1.06, 1.08, 0.02, { color = rgb(34, 28, 32) })
+		Dress.sign(F, pu, 1.48, 0.13, 0.92, 0.66, rgb(148, 48, 86), {
+			{ text = ptxt, color = WHITE, sy = 0.68, thick = 0.02 },
 		}, { lit = false })
 	end
-	-- 2톤 바둑판 체크 전면 포장(PAIRS2/70 실측, y=-0.04 접지) + 설비
-	for ci = 0, 5 do
-		local cx = -4.3 + ci * 0.78
-		local isDark = ci % 2 == 0
-		Dress.box(F, "CheckTileF", cx, 0.005, 0.55, 0.76, 0.09, 0.76, {
-			color = if isDark then rgb(98, 72, 62) else rgb(172, 114, 92),
-			family = "paving_block",
+	-- 2톤 바둑판 체크 전면 포장(12조각 → 2색 Dress.weld 용접으로 -10파트 절감!)
+	do
+		local darkP: { BasePart } = {}
+		local lightP: { BasePart } = {}
+		for ci = 0, 5 do
+			local cx = -4.3 + ci * 0.78
+			local isDark = ci % 2 == 0
+			local pf = Instance.new("Part")
+			pf.Anchored = true
+			pf.Size = V(0.76, 0.09, 0.76) * SPM
+			pf.Position = V(cx, 0.005, 0.55) * SPM
+			pf.Parent = F.parent
+			table.insert(if isDark then darkP else lightP, pf)
+			local pb = Instance.new("Part")
+			pb.Anchored = true
+			pb.Size = V(0.76, 0.09, 0.76) * SPM
+			pb.Position = V(cx, 0.005, 1.32) * SPM
+			pb.Parent = F.parent
+			table.insert(if isDark then lightP else darkP, pb)
+		end
+		local dm, dc = Dress.weld(darkP, "CheckTileDark", {
+			color = rgb(98, 72, 62),
+			material = CONCRETE,
 		})
-		Dress.box(F, "CheckTileB", cx, 0.005, 1.32, 0.76, 0.09, 0.76, {
-			color = if isDark then rgb(172, 114, 92) else rgb(98, 72, 62),
-			family = "paving_block",
+		dm.CanCollide = false
+		dm.CFrame = F.cf * dc
+		dm.Parent = F.parent
+		local lm, lc = Dress.weld(lightP, "CheckTileLight", {
+			color = rgb(172, 114, 92),
+			material = CONCRETE,
 		})
+		lm.CanCollide = false
+		lm.CFrame = F.cf * lc
+		lm.Parent = F.parent
 	end
 	addACUnit(F, 4.25, 4.8, 0.02)
 	addDownpipe(F, h - 0.22, 0.1, TOP - 0.2, PIPE_GRAY, 0.02)
@@ -1302,7 +1389,7 @@ Gangnam8North["강남8길 7-7"] = function(model: Model)
 	Dress.plate(F, -4.8, "7-7")
 end
 
--- 7) 강남8길 7-5: 백색 조약돌 드라이비트 2층 단독 + 청록 우측벽 + 1층 대형 검은 유리 선룸 + 슬레이트 옹벽 자갈 정원(전정 소나무·철쭉)
+-- 7) 강남8길 7-5: 백색 조약돌 드라이비트 2층 단독 + 우측(동측) 돌출 경사 백색 날개 + 좌측 검은 유리 선룸 + 슬레이트 옹벽 자갈 정원
 Gangnam8North["강남8길 7-5"] = function(model: Model)
 	local b = openModel(model, { everything = true, facing = V(0, 0, 1) })
 	if not b then
@@ -1311,72 +1398,69 @@ Gangnam8North["강남8길 7-5"] = function(model: Model)
 	local F, L, R, B = b.front, b.left, b.right, b.back
 	local h, TOP = b.W / 2, 7.0
 	local whiteDry: Dress.Look = { color = rgb(224, 224, 220), family = "dryvit" }
-	local turqSide: Dress.Look = { color = rgb(24, 134, 156), family = "painted_concrete" }
 	local roofDark: Dress.Look = { color = rgb(44, 48, 52), material = METAL }
 	local sunGlass: Dress.Look = { color = rgb(28, 36, 44), reflect = 0.34 }
 	local slateWall: Dress.Look = { color = rgb(88, 90, 96), family = "slate_stone" }
 
 	Dress.mass(F, "MainMass", -h, h, 0, TOP, 0, b.D, whiteDry)
-	-- 우측면(R) 청록 포인트 외벽(AUDIT.md L194 & PAIRS2/7-5 실측!)
-	Dress.wall(R, "TurquoiseSide", -R.width / 2, R.width / 2, 0, TOP, 0.05, turqSide)
 	panelJoints(F, 3.2, TOP - 0.4, 1.8, 2.4, rgb(196, 196, 192), 0.008)
-	-- 좌측 전방 돌출 타워(w=+0.55m 돌출, PAIRS2/7-5 실측!) + 우측 경사 금속 지붕
-	Dress.mass(F, "LeftTower", -h, -1.6, 0, TOP + 1.8, -0.52, b.D * 0.72, whiteDry)
+	-- 우측(동측 +u) 전방 돌출 백색 날개 + 경사 금속 지붕(gvZ4907:23 실측: 우측이 높고 좌측이 낮은 비대칭, 청록 옆벽 제거!)
+	Dress.mass(F, "RightTower", 1.5, h, 0, TOP + 1.8, -0.58, b.D * 0.74, whiteDry)
 	local towerRoof = Dress.box(
 		F,
 		"TowerRoof",
-		(-h - 1.6) / 2,
+		(1.5 + h) / 2,
 		TOP + 1.92,
 		-b.D * 0.32,
-		-1.6 + h + 0.45,
+		h - 1.5 + 0.45,
 		0.16,
-		b.D * 0.72 + 0.85,
+		b.D * 0.74 + 0.85,
 		roofDark
 	)
-	towerRoof.CFrame *= CFrame.Angles(0, 0, -0.14)
-	local rightRoof = Dress.box(
+	towerRoof.CFrame *= CFrame.Angles(0, 0, 0.14)
+	local leftRoof = Dress.box(
 		F,
-		"RightShedRoof",
-		(-1.6 + h) / 2,
-		TOP + 0.42,
+		"LeftShedRoof",
+		(-h + 1.5) / 2,
+		TOP + 0.38,
 		-b.D * 0.5,
-		h + 1.6 + 0.55,
+		1.5 + h + 0.55,
 		0.18,
 		b.D + 0.45,
 		roofDark
 	)
-	rightRoof.CFrame *= CFrame.Angles(0, 0, -0.18)
-	-- 1층 대형 검은 유리 선룸 + 슬레이트 옹벽(w=2.05m, y=-0.04..0.56m) + 자갈 정원(전정 소나무·철쭉·회양목, PAIRS2/7-5 실측!)
-	Dress.box(F, "SunroomRoof", 0.55, 2.88, 0.36, 7.8, 0.16, 0.78, roofDark)
-	Dress.box(F, "SunroomGlass", 0.55, 1.45, 0.28, 7.55, 2.7, 0.45, sunGlass, true)
+	leftRoof.CFrame *= CFrame.Angles(0, 0, 0.18)
+	-- 1층 좌·중 대형 검은 유리 선룸 + 좌측 슬레이트 옹벽 자갈 정원 + 우측 전면 포장 진입로(gvZ4907:23 실측!)
+	Dress.box(F, "SunroomRoof", -2.15, 2.88, 0.36, 7.1, 0.16, 0.78, roofDark)
+	Dress.box(F, "SunroomGlass", -2.15, 1.45, 0.28, 6.85, 2.7, 0.45, sunGlass, true)
 	for i = 0, 4 do
-		Dress.box(F, "SunPost", -3.22 + i * 1.88, 1.45, 0.52, 0.08, 2.75, 0.08, roofDark)
+		Dress.box(F, "SunPost", -5.55 + i * 1.7, 1.45, 0.52, 0.08, 2.75, 0.08, roofDark)
 	end
-	Dress.box(F, "SunTransom", 0.55, 2.25, 0.52, 7.55, 0.06, 0.06, roofDark)
-	doorTrim(F, -4.2, { w = 1.15, vTop = 2.35, frame = INK, solidDoor = true, wOff = 0.54 })
-	Dress.box(F, "GardenRetainF", 0.95, 0.26, 2.02, 7.6, 0.60, 0.26, slateWall, true)
-	Dress.box(F, "GardenRetainL", -2.72, 0.26, 1.235, 0.26, 0.60, 1.31, slateWall, true)
-	Dress.box(F, "GardenRetainR", 4.62, 0.26, 1.235, 0.26, 0.60, 1.31, slateWall, true)
+	Dress.box(F, "SunTransom", -2.15, 2.25, 0.52, 6.85, 0.06, 0.06, roofDark)
+	doorTrim(F, 2.85, { w = 1.15, vTop = 2.35, frame = INK, solidDoor = true, wOff = 0.6 })
+	Dress.box(F, "GardenRetainF", -2.35, 0.26, 2.02, 6.4, 0.60, 0.26, slateWall, true)
+	Dress.box(F, "GardenRetainL", -5.42, 0.26, 1.235, 0.26, 0.60, 1.31, slateWall, true)
+	Dress.box(F, "GardenRetainR", 0.72, 0.26, 1.235, 0.26, 0.60, 1.31, slateWall, true)
 	Dress.box(
 		F,
 		"GardenCapF",
-		0.95,
+		-2.35,
 		0.58,
 		2.02,
-		7.68,
+		6.48,
 		0.06,
 		0.30,
 		{ color = rgb(146, 146, 142), material = CONCRETE }
 	)
-	Dress.box(F, "GardenGravel", 0.95, 0.24, 1.28, 7.1, 0.56, 1.34, {
+	Dress.box(F, "GardenGravel", -2.35, 0.24, 1.28, 5.9, 0.56, 1.34, {
 		color = rgb(182, 170, 148),
 		material = Enum.Material.Pebble,
 	}, true)
 	for _, gspec in
 		{
-			{ -1.45, V(1.65, 1.05, 1.35), rgb(56, 98, 46), "boxwood", "GardenBoxwood" },
-			{ 0.85, V(1.15, 0.85, 1.05), rgb(188, 66, 96), "azalea", "GardenAzalea" },
-			{ 3.15, V(1.75, 1.35, 1.55), rgb(48, 86, 42), "pine_dwarf", "GardenClippedPine" },
+			{ -4.25, V(1.65, 1.05, 1.35), rgb(56, 98, 46), "boxwood", "GardenBoxwood" },
+			{ -2.15, V(1.15, 0.85, 1.05), rgb(188, 66, 96), "azalea", "GardenAzalea" },
+			{ -0.25, V(1.75, 1.35, 1.55), rgb(48, 86, 42), "pine_dwarf", "GardenClippedPine" },
 		}
 	do
 		local gcf = F.cf * CFrame.new(V(gspec[1] :: number, 0.50, 1.28) * SPM)
@@ -1392,20 +1476,23 @@ Gangnam8North["강남8길 7-5"] = function(model: Model)
 			castShadow = true,
 		})
 	end
-	-- 2층 창 + 벽등 + 설비
-	win(F, -3.55, 5.5, 1.25, 1.55, { frame = INK, glass = GLASS_DARK, cols = 1, w = 0.52 })
-	win(F, 1.8, 5.1, 2.1, 1.25, { frame = INK, glass = GLASS_DARK, cols = 2 })
-	Dress.box(F, "WallLamp", -3.45, 2.1, 0.58, 0.16, 0.26, 0.14, { color = INK, material = METAL })
-	addMailboxBank(F, -5.05, 1.35, 1, 0.54)
-	addACUnit(R, -1.5, 1.4, 0.06)
-	addDownpipe(F, h - 0.18, 0.1, TOP - 0.1, INK, 0.02)
+	-- 2층 창 + 우측 돌출 날개 정사각 2단 창(gvZ4907:23 실측) + 벽등 + 설비
+	win(F, 3.65, 5.5, 1.25, 1.45, { frame = INK, glass = GLASS_DARK, cols = 1, w = 0.58 })
+	win(F, 4.35, 1.85, 1.05, 1.05, { frame = INK, glass = GLASS_DARK, cols = 1, w = 0.58 })
+	win(F, -2.0, 5.1, 2.2, 1.25, { frame = INK, glass = GLASS_DARK, cols = 2 })
+	Dress.box(F, "WallLamp", 3.65, 2.1, 0.64, 0.16, 0.26, 0.14, { color = INK, material = METAL })
+	addMailboxBank(F, 4.95, 1.35, 1, 0.6)
+	addACUnit(R, -1.5, 1.4, 0.04)
+	addDownpipe(F, -h + 0.18, 0.1, TOP - 0.1, INK, 0.02)
 	addGasUtility(L, 1.8, 0.1, 4.5, 0.02)
-	addVentCap(F, 4.4, 4.2, 0.02)
+	addVentCap(F, -4.4, 4.2, 0.02)
 	sideDetail({ L, R, B }, { 5.1 }, INK, GLASS_DARK, rgb(206, 206, 202), TOP)
-	Dress.plate(F, -5.05, "7-5")
+	Dress.sign(F, 4.95, 1.9, 0.62, 0.34, 0.3, rgb(28, 58, 104), {
+		{ text = "7-5", color = WHITE, sy = 0.72 },
+	}, { lit = false })
 end
 
--- 8) 강남8길 7 에버빌: 진회색 화강석 3층 + 흑갈색 석재 기둥·두꺼운 상인방 띠 + '에버빌' 명판 + 비대칭 마름모 백색 방범창 + 거친돌 코너
+-- 8) 강남8길 7 에버빌: 짙은 갈회색 화강석 3층 + 동측 1층 개방 필로티(gvZ4907:329) + 서측 거친돌 코너 콰인·백색 마름모 방범창(ohilaj1w:18)
 Gangnam8North["강남8길 7"] = function(model: Model)
 	local b = openModel(model, { everything = true })
 	if not b then
@@ -1413,57 +1500,85 @@ Gangnam8North["강남8길 7"] = function(model: Model)
 	end
 	local F, L, R, B = b.front, b.left, b.right, b.back
 	local h, TOP = b.W / 2, 10.6
-	local stone: Dress.Look = { color = rgb(112, 112, 116), family = "granite_panel" }
-	local darkBase: Dress.Look = { color = rgb(46, 44, 48), family = "tile_dark" }
-	local quoin: Dress.Look = { color = rgb(156, 152, 146), material = Enum.Material.Slate }
+	local stone: Dress.Look = { color = rgb(88, 84, 86), family = "granite_panel" }
+	local lowerStone: Dress.Look = { color = rgb(124, 124, 128), family = "granite_panel" }
+	local darkBase: Dress.Look = { color = rgb(44, 40, 42), family = "tile_dark" }
 
-	Dress.mass(F, "GroundCore", -h, h, 0, 3.4, 0, b.D, stone)
+	-- 1층 좌·중 코어 + 우측(동측) 개방 필로티 주차장(gvZ4907:329 실측: 흑갈 기둥·콘크리트 바닥·흰 주차선·내부 우편함)
+	Dress.mass(F, "GroundCoreW", -h, 1.6, 0, 3.4, 0, b.D, darkBase)
+	Dress.mass(F, "PilotiBack", 1.6, h, 0, 3.4, b.D - 3.0, b.D, darkBase)
+	Dress.box(F, "PilotiPierR", h - 0.42, 1.7, -0.42, 0.72, 3.4, 0.72, darkBase, true)
+	Dress.box(F, "PilotiPad", (1.6 + h) / 2, 0.02, -(b.D - 3.0) / 2, h - 1.6, 0.12, b.D - 3.0, {
+		color = rgb(164, 162, 156),
+		family = "painted_concrete",
+	}, true)
+	Dress.box(
+		F,
+		"PilotiLine",
+		(1.6 + h) / 2,
+		0.085,
+		-(b.D - 3.4) / 2,
+		0.09,
+		0.01,
+		b.D - 4.0,
+		{ color = WHITE }
+	)
+	Dress.box(F, "LowerPlinthF", (-h + 1.6) / 2, 0.72, 0.02, 1.6 + h, 1.44, 0.04, lowerStone)
 	Dress.mass(F, "UpperBody", -h, h, 3.4, TOP, 0, b.D, stone)
-	-- 시그니처 흑갈색 석재 기둥 프레임 + 두꺼운 돌출 상인방 띠(0JDdR6D:99 실측!) + '에버빌' 명판
+	-- 흑갈색 석재 상인방 띠 + '에버빌' 명판
 	Dress.box(F, "BlackBandF", 0, 3.35, 0.12, b.W + 0.16, 0.62, 0.24, darkBase)
 	Dress.box(R, "BlackBandR", 0, 3.35, 0.12, b.D + 0.16, 0.62, 0.24, darkBase)
-	for _, pu in { -h + 0.32, h - 0.32 } do
-		Dress.box(F, "DarkCornerPier", pu, 1.55, 0.06, 0.64, 3.1, 0.12, darkBase)
-	end
-	Dress.sign(F, 0.72, 2.38, 0.16, 1.38, 0.36, rgb(32, 34, 38), {
+	Dress.sign(F, -0.6, 2.52, 0.16, 1.38, 0.36, rgb(32, 34, 38), {
 		{ text = "에 버 빌", color = WHITE, sy = 0.76, thick = 0.02 },
 	}, { lit = false })
 	Dress.sign(F, -4.9, 1.48, 0.16, 0.44, 0.36, rgb(186, 42, 48), {
 		{ text = "임대\n안내", color = WHITE, sy = 0.74 },
 	}, { lit = false })
-	-- 1층 비대칭 마름모 백색 방범창(좌측 넓은 3칸 + 우측 정사각, 0JDdR6D:99 실측!) + 좌측 현관·우편함
-	win(F, -1.75, 2.1, 2.35, 1.28, { frame = WHITE, glass = GLASS_DARK, cols = 3 })
-	weldedGrille(F, "DiamondGrilleFL", -1.75, 2.1, 0.14, 2.35, 1.28, 8, WHITE, true)
-	win(F, 2.95, 2.1, 1.35, 1.28, { frame = WHITE, glass = GLASS_DARK, cols = 2 })
-	weldedGrille(F, "DiamondGrilleFR", 2.95, 2.1, 0.14, 1.35, 1.28, 5, WHITE, true)
-	for _, wu in { -3.1, 2.5 } do
-		win(R, wu, 2.1, 1.7, 1.28, { frame = WHITE, glass = GLASS_DARK, cols = 2 })
-		weldedGrille(R, "DiamondGrilleR", wu, 2.1, 0.14, 1.7, 1.28, 6, WHITE, true)
-	end
-	doorTrim(F, -4.15, { w = 1.7, vTop = 2.45, frame = INK, solidDoor = true })
-	addMailboxBank(F, -5.25, 1.55, 4, 0.04)
-	Dress.sign(F, -4.15, 1.42, 0.14, 0.44, 0.28, WHITE, {
+	-- 1층 백색 마름모 방범창 2개(ohilaj1w:18 실측) + 좌측 현관·필로티 내부 우편함
+	win(F, -2.55, 2.08, 2.1, 1.24, { frame = WHITE, glass = GLASS_DARK, cols = 3 })
+	weldedGrille(F, "DiamondGrilleFL", -2.55, 2.08, 0.14, 2.1, 1.24, 7, WHITE, true)
+	win(F, 0.2, 2.08, 1.4, 1.24, { frame = WHITE, glass = GLASS_DARK, cols = 2 })
+	weldedGrille(F, "DiamondGrilleFR", 0.2, 2.08, 0.14, 1.4, 1.24, 5, WHITE, true)
+	doorTrim(F, -4.65, { w = 1.55, vTop = 2.42, frame = INK, solidDoor = true })
+	addMailboxBank(F, 3.65, 1.48, 4, -(b.D - 3.04))
+	Dress.sign(F, -4.65, 1.42, 0.14, 0.44, 0.28, WHITE, {
 		{ text = "CCTV\n녹화중", color = rgb(28, 58, 118), sy = 0.72 },
 	}, { lit = false })
-	-- 2~3층 창 + 남측 코너 거친돌 교차 콰인(quoins)
+	-- 2~3층 창 + 남서 코너(-h) 거친돌 교차 콰인(ohilaj1w:18 실측, 9개 → 1파트 Dress.weld 용접!)
 	for _, lv in { 5.4, 8.6 } do
-		win(R, -3.2, lv, 1.85, 1.4, { frame = INK, glass = GLASS_BLUE, cols = 2 })
-		win(R, 2.6, lv, 1.85, 1.4, { frame = INK, glass = GLASS_BLUE, cols = 2 })
-		win(F, -1.8, lv, 2.2, 1.4, { frame = INK, glass = GLASS_BLUE, cols = 2 })
-		win(F, 2.4, lv, 2.2, 1.4, { frame = INK, glass = GLASS_BLUE, cols = 2 })
+		win(R, -2.8, lv, 1.85, 1.4, { frame = INK, glass = GLASS_BLUE, cols = 2 })
+		win(R, 2.4, lv, 1.85, 1.4, { frame = INK, glass = GLASS_BLUE, cols = 2 })
+		win(F, -2.0, lv, 2.1, 1.4, { frame = INK, glass = GLASS_BLUE, cols = 2 })
+		win(F, 2.2, lv, 2.1, 1.4, { frame = INK, glass = GLASS_BLUE, cols = 2 })
 	end
-	for qi = 0, 8 do
-		local qW = if qi % 2 == 0 then 0.56 else 0.36
-		Dress.box(R, "Quoin", -R.width / 2 + qW / 2, 3.9 + qi * 0.74, 0.06, qW, 0.62, 0.1, quoin)
+	do
+		local qPieces: { BasePart } = {}
+		for qi = 0, 8 do
+			local qW = if qi % 2 == 0 then 0.56 else 0.36
+			local p = Instance.new("Part")
+			p.Anchored = true
+			p.Size = V(qW, 0.62, 0.1) * SPM
+			p.Position = V(-h + qW / 2, 1.8 + qi * 0.96, 0.06) * SPM
+			p.Parent = F.parent
+			table.insert(qPieces, p)
+		end
+		local qMesh, qCenter = Dress.weld(
+			qPieces,
+			"CornerQuoins",
+			{ color = rgb(156, 152, 146), material = Enum.Material.Slate }
+		)
+		qMesh.CanCollide = false
+		qMesh.CFrame = F.cf * qCenter
+		qMesh.Parent = F.parent
 	end
-	addGasUtility(R, 4.6, 0.1, 5.2, 0.02)
+	addGasUtility(F, 1.45, 0.1, 5.2, 0.04)
 	addDownpipe(F, h - 0.22, 0.1, TOP - 0.2, PIPE_GRAY, 0.02)
 	addACUnit(R, 0.2, 4.9, 0.02)
-	addCCTV(F, -3.1, 2.95, 0.04)
-	addCableBox(F, -4.85, 2.35, 0.02)
+	addCCTV(F, -3.5, 2.95, 0.04)
+	addCableBox(F, -5.25, 2.35, 0.02)
 	sideDetail({ L, B }, { 5.4, 8.6 }, INK, GLASS_BLUE, nil, TOP)
 	addRoofGear(b, TOP, stone, INK, { stairU = -3.4, tankU = 2.6 })
-	Dress.plate(F, -4.9, "7")
+	Dress.plate(F, -5.25, "7")
 end
 
 -- 9) 강남8길 68 방앗간: 밝은 회색 타일 외벽 2층 + 좌측 녹색 롤러·패널 전면 + 컬러 포스터·금장 대문·킥보드(doorAt=-2.6)
@@ -1531,9 +1646,10 @@ Gangnam8North["강남8길 68"] = function(model: Model)
 	)
 	shopGlass(F, -0.35, 2.75, 0.08, 2.48, 2, INK, rgb(76, 114, 94), hasInt, 0.06)
 	doorTrim(F, door, { w = 1.9, vTop = 2.48, frame = INK, shutter = true, wOff = 0.1 })
-	fasciaSign(F, -1.1, 3.16, 0.28, 6.2, 0.94, rgb(188, 190, 194), rgb(242, 240, 244), {
-		{ text = "방 앗 간", color = rgb(46, 44, 58), sy = 0.74, thick = 0.025 },
-	}, { lamps = 3 })
+	-- 좌측·중앙 베이에만 맞춰 연보라흰색 '방앗간' 간판 정렬(SAoBy:86 실측: 우측 유리창 위는 빈 회색 석재!)
+	fasciaSign(F, -2.55, 3.16, 0.26, 4.1, 0.94, rgb(188, 190, 194), rgb(232, 228, 240), {
+		{ text = "방앗간", color = rgb(44, 42, 58), sy = 0.72, thick = 0.025 },
+	}, { lamps = 2, lit = false })
 	-- 창문 '소매떡 판매' + 컬러 포스터(PAIRS2/68 실측, 무문구 WindowNoticeBlank 대체!) + 노란 입간판
 	Dress.sign(F, 1.25, 1.72, 0.12, 0.72, 0.36, WHITE, {
 		{ text = "소매떡\n판매", color = rgb(186, 42, 46), sy = 0.74, thick = 0.02 },
@@ -1614,7 +1730,7 @@ Gangnam8North["강남8길 68"] = function(model: Model)
 	Dress.plate(F, -0.95, "68")
 end
 
--- 10) 강남8길 65 ROSABLOOM: 갈회색 금속 패널 3층 + 빨간 가로줄 2선(AUDIT.md L195) + 흰 창·난간 + 동측(L) 'ROSABLOOM'
+-- 10) 강남8길 65 ROSABLOOM: 밝은 은회색 금속 패널 3층 + 주황빨강 가로줄 3선(QaA5Z:283 실측!) + 동측(L) 창·현관·코너 차양
 Gangnam8North["강남8길 65"] = function(model: Model)
 	local b = openModel(model, { everything = true, facing = V(0, 0, -1) })
 	if not b then
@@ -1622,57 +1738,50 @@ Gangnam8North["강남8길 65"] = function(model: Model)
 	end
 	local F, L, R, B = b.front, b.left, b.right, b.back
 	local h, TOP = b.W / 2, 10.6
-	local brownGrayPanel: Dress.Look = { color = rgb(142, 136, 132), family = "metal_panel" }
-	local redLine: Dress.Look = { color = rgb(198, 56, 36), material = METAL }
-	local silverRail: Dress.Look = { color = rgb(186, 190, 196), material = METAL }
+	local silverPanel: Dress.Look = { color = rgb(176, 180, 184), family = "metal_panel" }
+	local redLine: Dress.Look = { color = rgb(212, 62, 34), material = METAL }
+	local darkRail: Dress.Look = { color = rgb(92, 92, 96), material = METAL }
 
-	Dress.mass(F, "MainMass", -h, h, 0, TOP, 0, b.D, brownGrayPanel)
-	panelJoints(F, 0.8, TOP - 0.3, 0.9, 1.6, rgb(108, 102, 98), 0.008)
-	panelJoints(L, 3.6, TOP - 0.3, 0.9, 1.6, rgb(108, 102, 98), 0.008)
-	-- 실측 빨간 가로 2선(PAIRS2/65 & AUDIT.md L195: 하단 0.35m + 1F/2F 경계 3.55m 2선!)
-	for _, bv in { 0.35, 3.55 } do
+	Dress.mass(F, "MainMass", -h, h, 0, TOP, 0, b.D, silverPanel)
+	panelJoints(F, 0.8, TOP - 0.3, 1.1, 1.8, rgb(134, 138, 144), 0.008)
+	panelJoints(L, 0.8, TOP - 0.3, 1.1, 1.8, rgb(134, 138, 144), 0.008)
+	-- 실측 주황빨강 가로 3선(QaA5Z:283 & PAIRS2/65: 하단 0.35m + 1F/2F 3.55m + 2F/3F 6.85m!)
+	for _, bv in { 0.35, 3.55, 6.85 } do
 		Dress.box(F, "RedLineF", 0, bv, 0.08, b.W + 0.1, 0.24, 0.14, redLine)
 		Dress.box(L, "RedLineL", 0, bv, 0.08, b.D + 0.1, 0.24, 0.14, redLine)
 		Dress.box(R, "RedLineR", 0, bv, 0.08, b.D + 0.1, 0.24, 0.14, redLine)
 	end
-	-- 동측 도로면(L) 1층 실측 상가 'ROSABLOOM'(보라-분홍 간판 + 청록 프레임 유리 쇼윈도, 무문구 DoorDecalBand 제거!)
+	-- 동측 도로면(L, QaA5Z:283 실측): 좌측 1F 4칸 흰 창 + 중앙 어두운 유리 현관 + 우측 북동 코너 돌출 주황빨강 차양('ROSABLOOM')
 	local ls = L.width / 2
-	shopGlass(
-		L,
-		-ls + 0.85,
-		ls - 0.85,
-		0.08,
-		2.65,
-		4,
-		rgb(42, 86, 92),
-		rgb(46, 74, 82),
-		false,
-		0.06
-	)
-	doorTrim(
-		L,
-		0.6,
-		{ w = 1.65, vTop = 2.52, frame = rgb(42, 86, 92), shutter = true, wOff = 0.09 }
-	)
-	fasciaSign(L, 0, 3.12, 0.26, L.width - 1.4, 0.56, rgb(76, 62, 84), rgb(156, 114, 152), {
-		{ text = "ROSABLOOM", color = WHITE, sy = 0.74, thick = 0.02 },
-	}, { lamps = 3 })
-	Dress.sign(L, -2.1, 1.52, 0.12, 1.4, 0.32, WHITE, {
-		{ text = "ROSABLOOM", color = rgb(94, 58, 92), sy = 0.70 },
+	win(L, -2.55, 1.78, 3.1, 1.38, { frame = WHITE, glass = GLASS_DARK, cols = 4 })
+	Dress.box(L, "WinVisor1FL", -2.55, 2.52, 0.12, 3.24, 0.1, 0.22, redLine)
+	doorTrim(L, 0.55, { w = 1.95, vTop = 2.48, frame = INK, solidDoor = true, wOff = 0.08 })
+	Dress.box(L, "CornerCanopyL", ls - 1.35, 2.98, 0.38, 2.75, 0.28, 0.78, redLine)
+	shopGlass(L, ls - 2.6, ls - 0.15, 0.08, 2.62, 2, rgb(42, 86, 92), rgb(46, 74, 82), false, 0.06)
+	Dress.sign(L, ls - 1.35, 2.98, 0.79, 2.25, 0.24, rgb(146, 108, 144), {
+		{ text = "ROSABLOOM", color = WHITE, sy = 0.72, thick = 0.02 },
 	}, { lit = false })
-	-- 북측면(F) 1~3층 흰 창 + 빨간 눈썹 차양 + 가는 스테인리스 난간 + 중앙 2단 실외기(PAIRS2/65 실측!)
-	for _, lv in { 1.9, 5.4, 8.6 } do
+	-- 북측면(F) 1~3층 흰 창 + 주황빨강 눈썹 차양 + 어두운 세로 난간 + 중앙 2단 실외기
+	for _, lv in { 1.9, 5.2, 8.5 } do
 		win(F, -2.5, lv, 2.8, 1.4, { frame = WHITE, glass = GLASS_BLUE, cols = 2 })
 		win(F, 2.3, lv, 2.8, 1.4, { frame = WHITE, glass = GLASS_BLUE, cols = 2 })
 		Dress.box(F, "WinVisorL", -2.5, lv + 0.78, 0.12, 2.98, 0.1, 0.24, redLine)
 		Dress.box(F, "WinVisorR", 2.3, lv + 0.78, 0.12, 2.98, 0.1, 0.24, redLine)
-		weldedRail(F, "WinRailL", -2.5, lv - 0.72, 0.16, 2.9, 0.65, 12, silverRail, false)
-		weldedRail(F, "WinRailR", 2.3, lv - 0.72, 0.16, 2.9, 0.65, 12, silverRail, false)
+		weldedRail(F, "WinRailL", -2.5, lv - 0.72, 0.16, 2.9, 0.65, 12, darkRail, false)
+		weldedRail(F, "WinRailR", 2.3, lv - 0.72, 0.16, 2.9, 0.65, 12, darkRail, false)
 	end
-	for _, lv in { 5.4, 8.6 } do
-		win(L, 0, lv, 4.6, 1.45, { frame = WHITE, glass = GLASS_BLUE, cols = 3 })
-		weldedRail(L, "WinRailE", 0, lv - 0.72, 0.16, 4.7, 0.65, 14, silverRail, false)
+	-- 동측면(L) 2~3층 좌·우 창 + 빨강 눈썹 차양 + 어두운 세로 난간 + 3층 우측 돌출 발코니(QaA5Z:283 실측!)
+	for _, lv in { 5.2, 8.5 } do
+		win(L, -2.55, lv, 3.1, 1.38, { frame = WHITE, glass = GLASS_BLUE, cols = 2 })
+		win(L, 1.35, lv, 2.1, 1.32, { frame = WHITE, glass = GLASS_BLUE, cols = 2 })
+		Dress.box(L, "WinVisorEL", -2.55, lv + 0.76, 0.12, 3.24, 0.1, 0.24, redLine)
+		weldedRail(L, "WinRailEL", -2.55, lv - 0.72, 0.16, 3.18, 0.65, 12, darkRail, false)
+		if lv == 5.2 then
+			weldedRail(L, "WinRailER", 1.35, lv - 0.7, 0.16, 2.2, 0.65, 9, darkRail, false)
+		end
 	end
+	Dress.box(L, "BalconySlab3F", 1.65, 7.22, 0.36, 3.2, 0.18, 0.72, redLine)
+	weldedRail(L, "GuardRail3FL", 1.65, 7.32, 0.68, 3.1, 0.88, 12, darkRail, false)
 	addACUnit(F, -0.1, 0.55, 0.04)
 	addACUnit(F, -0.1, 1.25, 0.04)
 	addDownpipe(F, h - 0.2, 0.1, TOP - 0.2, PIPE_GRAY, 0.02)
@@ -1680,14 +1789,8 @@ Gangnam8North["강남8길 65"] = function(model: Model)
 	addCCTV(L, -ls + 0.6, 2.95, 0.04)
 	addCableBox(F, 4.8, 1.85, 0.02)
 	addVentCap(L, ls - 0.6, 4.6, 0.02)
-	sideDetail({ R, B }, { 5.4, 8.6 }, WHITE, GLASS_BLUE, rgb(108, 102, 98), TOP)
-	addRoofGear(
-		b,
-		TOP,
-		brownGrayPanel,
-		rgb(198, 56, 36),
-		{ stairU = -3.4, tankU = 2.8, rail = true }
-	)
+	sideDetail({ R, B }, { 5.2, 8.5 }, WHITE, GLASS_BLUE, rgb(134, 138, 144), TOP)
+	addRoofGear(b, TOP, silverPanel, rgb(212, 62, 34), { stairU = -3.4, tankU = 2.8, rail = true })
 	Dress.plate(F, -4.9, "65")
 	Dress.plate(L, ls - 0.65, "65")
 end
@@ -1704,16 +1807,16 @@ Gangnam8North["강남8길 7-14"] = function(model: Model)
 	local darkGranite: Dress.Look = { color = rgb(62, 48, 50), family = "granite_panel" }
 	local roughFrieze: Dress.Look = { color = rgb(154, 136, 128), material = Enum.Material.Slate }
 
-	-- 1층 부분 필로티(좌·중 개방 주차, 어두운 천장, 후면창, 얼룩 콘크리트 바닥 + 흰 주차선, PAIRS2/7-14 실측!)
+	-- 1층 부분 필로티(u_mJ5:145 실측: 좌측[-h..-2.8] 황동 로비 코어, 중·우측[-2.8..+h] 개방 주차장·어두운 천장·후면창·주차선!)
 	Dress.mass(F, "PilotiBack", -h, h, 0, 3.4, b.D - 3.6, b.D, darkGranite)
-	Dress.mass(F, "LobbyCore", 2.8, h, 0, 3.4, 0, b.D - 3.6, darkGranite)
-	Dress.box(F, "PilotiPierL", -h + 0.45, 1.7, -0.45, 0.85, 3.4, 0.85, darkGranite, true)
-	Dress.box(F, "PilotiCeiling", -1.9, 3.36, -(b.D - 3.6) / 2, 8.8, 0.1, b.D - 3.6, {
+	Dress.mass(F, "LobbyCore", -h, -2.8, 0, 3.4, 0, b.D - 3.6, darkGranite)
+	Dress.box(F, "PilotiPierR", h - 0.45, 1.7, -0.45, 0.85, 3.4, 0.85, darkGranite, true)
+	Dress.box(F, "PilotiCeiling", 1.9, 3.36, -(b.D - 3.6) / 2, 8.8, 0.1, b.D - 3.6, {
 		color = rgb(34, 34, 38),
 		material = CONCRETE,
 	})
 	-- 필로티 후면벽 창(AUDIT.md L196: "back wall with window")
-	win(F, -1.9, 1.95, 2.2, 1.15, {
+	win(F, 1.9, 1.95, 2.2, 1.15, {
 		frame = INK,
 		glass = GLASS_DARK,
 		cols = 2,
@@ -1721,14 +1824,14 @@ Gangnam8North["강남8길 7-14"] = function(model: Model)
 		stain = false,
 	})
 	for _, bv in { 1.25, 2.25 } do
-		Dress.box(F, "PierBandL", -h + 0.45, bv, 0.02, 0.88, 0.14, 0.04, roseStone)
-		Dress.box(F, "PierBandR", 3.25, bv, 0.02, 0.92, 0.14, 0.04, roseStone)
+		Dress.box(F, "PierBandR", h - 0.45, bv, 0.02, 0.88, 0.14, 0.04, roseStone)
+		Dress.box(F, "PierBandL", -3.25, bv, 0.02, 0.92, 0.14, 0.04, roseStone)
 	end
-	Dress.box(F, "PilotiPad", -1.9, 0.02, -(b.D - 3.6) / 2, 8.8, 0.12, b.D - 3.6, {
+	Dress.box(F, "PilotiPad", 1.9, 0.02, -(b.D - 3.6) / 2, 8.8, 0.12, b.D - 3.6, {
 		color = rgb(138, 134, 128),
 		family = "painted_concrete",
 	}, true)
-	for _, lu in { -4.4, -1.8, 0.8 } do
+	for _, lu in { -0.8, 1.8, 4.4 } do
 		Dress.box(
 			F,
 			"PilotiBayLine",
@@ -1741,14 +1844,14 @@ Gangnam8North["강남8길 7-14"] = function(model: Model)
 			{ color = WHITE }
 		)
 	end
-	for _, gu in { -h + 0.88, 2.78 } do
+	for _, gu in { -2.78, h - 0.88 } do
 		Dress.box(F, "HazardStripeY", gu, 0.75, -1.8, 0.04, 0.35, 3.2, { color = GAS_YELLOW })
 		Dress.box(F, "HazardStripeB", gu, 0.45, -1.8, 0.04, 0.25, 3.2, { color = INK })
 	end
 	Dress.box(
 		F,
 		"DrainGrate",
-		-1.9,
+		1.9,
 		0.085,
 		-0.25,
 		0.55,
@@ -1757,31 +1860,31 @@ Gangnam8North["강남8길 7-14"] = function(model: Model)
 		{ color = rgb(62, 66, 70), material = METAL }
 	)
 	Dress.mass(F, "UpperBody", -h, h, 3.4, TOP, 0, b.D, roseStone)
-	-- 거친 석재 0.85m 상인방 띠 + 상·하 흑갈 화강석 몰딩 + 우측 황동 프레임 유리 로비(PAIRS2/7-14 실측)
-	Dress.box(F, "StoneLintel", -1.8, 3.2, 0.12, 9.4, 0.85, 0.22, roughFrieze)
-	Dress.box(F, "LintelTrimTop", -1.8, 3.66, 0.14, 9.5, 0.1, 0.26, darkGranite)
-	Dress.box(F, "LintelTrimBot", -1.8, 2.74, 0.14, 9.5, 0.1, 0.26, darkGranite)
-	doorTrim(F, 4.75, { w = 2.2, vTop = 2.45, frame = rgb(176, 134, 62), solidDoor = true })
-	addMailboxBank(F, 3.25, 1.48, 4, 0.04)
-	Dress.sign(F, 4.75, 1.48, 0.14, 0.54, 0.34, WHITE, {
+	-- 거친 석재 0.85m 상인방 띠 + 상·하 흑갈 화강석 몰딩 + 좌측 황동 프레임 유리 로비(u_mJ5:145 실측!)
+	Dress.box(F, "StoneLintel", 1.8, 3.2, 0.12, 9.4, 0.85, 0.22, roughFrieze)
+	Dress.box(F, "LintelTrimTop", 1.8, 3.66, 0.14, 9.5, 0.1, 0.26, darkGranite)
+	Dress.box(F, "LintelTrimBot", 1.8, 2.74, 0.14, 9.5, 0.1, 0.26, darkGranite)
+	doorTrim(F, -4.75, { w = 2.2, vTop = 2.45, frame = rgb(176, 134, 62), solidDoor = true })
+	addMailboxBank(F, -3.25, 1.48, 4, 0.04)
+	Dress.sign(F, -4.75, 1.48, 0.14, 0.54, 0.34, WHITE, {
 		{ text = "외부인\n출입금지", color = rgb(186, 36, 40), sy = 0.72 },
 	}, { lit = false })
-	Dress.sign(F, 3.25, 2.38, 0.12, 0.62, 0.28, rgb(44, 44, 48), {
+	Dress.sign(F, -3.25, 2.38, 0.12, 0.62, 0.28, rgb(44, 44, 48), {
 		{ text = "CCTV", color = rgb(236, 206, 56), sy = 0.74 },
 	}, { lit = false })
 	for _, lv in { 5.4, 8.6 } do
-		win(F, -2.2, lv, 2.5, 1.5, { frame = WHITE, glass = GLASS_BLUE, cols = 2 })
-		win(F, 1.1, lv, 1.2, 0.95, { frame = WHITE, glass = GLASS_BLUE, cols = 1 })
-		win(F, 4.75, lv, 2.2, 2.1, { frame = INK, glass = GLASS_BLUE, cols = 2 })
+		win(F, 2.2, lv, 2.5, 1.5, { frame = WHITE, glass = GLASS_BLUE, cols = 2 })
+		win(F, -1.1, lv, 1.2, 0.95, { frame = WHITE, glass = GLASS_BLUE, cols = 1 })
+		win(F, -4.75, lv, 2.2, 2.1, { frame = INK, glass = GLASS_BLUE, cols = 2 })
 	end
-	addGasUtility(F, -h + 0.25, 0.1, 4.2, 0.04)
-	addDownpipe(F, h - 0.2, 0.1, TOP - 0.2, PIPE_GRAY, 0.02)
-	addACUnit(F, -4.5, 5.1, 0.02)
-	addCCTV(F, 2.9, 2.95, 0.06)
-	addVentCap(F, 0.8, 4.1, 0.02)
+	addGasUtility(F, h - 0.25, 0.1, 4.2, 0.04)
+	addDownpipe(F, -h + 0.2, 0.1, TOP - 0.2, PIPE_GRAY, 0.02)
+	addACUnit(F, 4.5, 5.1, 0.02)
+	addCCTV(F, -2.9, 2.95, 0.06)
+	addVentCap(F, -0.8, 4.1, 0.02)
 	sideDetail({ L, R, B }, { 5.4, 8.6 }, WHITE, GLASS_BLUE, nil, TOP)
-	addRoofGear(b, TOP, roseStone, INK, { stairU = 3.8, tankU = -2.4 })
-	Dress.plate(F, 3.15, "7-14")
+	addRoofGear(b, TOP, roseStone, INK, { stairU = -3.8, tankU = 2.4 })
+	Dress.plate(F, -3.15, "7-14")
 end
 
 -- 12) 강남8길 47-18 가인빌: 차분한 회색 석재 3층 + 흑색 광택 타일 1층(줄눈) + 진한 적주황 포털 + 하단 백청 포스터 2종·좌측 노란 보드
@@ -1858,33 +1961,27 @@ Gangnam8North["강남8길 47-18"] = function(model: Model)
 		{ text = "강남8길", color = WHITE, sy = 0.72 },
 	}, { lit = false })
 	addCCTV(F, -5.2, 3.05, 0.06)
-	-- 좌측(L) 노란 창문/벽면 복지센터 보드(PAIRS2/47-18 좌측 실측, 전화번호 제외) + 녹색 필로티 램프·화분
-	fasciaSign(L, 2.8, 2.85, 0.24, 4.4, 1.12, rgb(44, 46, 52), rgb(228, 198, 52), {
+	-- 북측면(L, _O6dix:169 실측): 좌측 개방 필로티 진입로(녹색 바닥·황흑 기둥) + 우측 코너 소형 청황 복지센터 보드(비실재 대형 노란 간판 제거!)
+	Dress.box(L, "PilotiOpeningL", -3.45, 1.55, 0.06, 3.1, 3.05, 0.14, { color = rgb(22, 24, 28) })
+	for _, gu in { -4.95, -1.95 } do
+		Dress.box(L, "HazardPierY", gu, 0.72, 0.12, 0.18, 0.34, 0.1, { color = GAS_YELLOW })
+		Dress.box(L, "HazardPierB", gu, 0.42, 0.12, 0.18, 0.24, 0.1, { color = INK })
+	end
+	win(L, 0.45, 2.25, 1.15, 0.92, { frame = INK, glass = GLASS_DARK, cols = 2, w = 0.04 })
+	Dress.sign(L, 3.85, 1.55, 0.12, 1.45, 1.05, rgb(228, 198, 52), {
 		{
-			text = "강남 재가 복지 센터",
+			text = "강남재가복지센터\n슬기로운재가복지센터",
 			color = rgb(24, 52, 124),
-			sy = 0.68,
-			thick = 0.025,
-		},
-	}, { lamps = 2 })
-	Dress.sign(L, 2.8, 1.38, 0.14, 3.4, 1.25, rgb(228, 198, 52), {
-		{
-			text = "방문요양 · 방문목욕\n장기요양등급 신청안내",
-			color = rgb(24, 52, 124),
-			sy = 0.6,
+			y = 0.36,
+			sy = 0.5,
 			thick = 0.02,
 		},
+		{ text = "요양보호사 수시모집", color = rgb(168, 42, 48), y = 0.8, sy = 0.26 },
 	}, { lit = false })
-	Dress.sign(L, -3.6, 1.65, 0.14, 1.65, 1.05, rgb(42, 86, 168), {
-		{
-			text = "강남재가복지센터\n요양보호사 수시모집",
-			color = rgb(252, 232, 112),
-			sy = 0.64,
-		},
-	}, { lit = false })
+	win(L, -3.45, 5.4, 1.85, 1.35, { frame = INK, glass = GLASS_BLUE, cols = 2 })
 	Dress.box(L, "OrangeWinFrame", -0.8, 5.4, 0.1, 3.2, 1.85, 0.16, redOrange)
 	win(L, -0.8, 5.4, 2.6, 1.35, { frame = INK, glass = GLASS_BLUE, cols = 2, w = 0.14 })
-	Dress.box(L, "GreenRamp", 0.5, 0.02, 0.65, 3.4, 0.12, 1.2, {
+	Dress.box(L, "GreenRamp", -3.45, 0.02, 0.65, 3.4, 0.12, 1.2, {
 		color = rgb(58, 122, 92),
 		family = "painted_concrete",
 	})
@@ -1971,21 +2068,36 @@ Gangnam8North["강남8길 66"] = function(model: Model)
 	Dress.sign(F, 1.15, 1.55, 0.12, 1.35, 0.62, nil, {
 		{ text = "청 원", color = WHITE, sy = 0.78, stroke = INK, thick = 0.02 },
 	}, { lit = false })
-	-- 녹색 기와 처마 + 하부 소핏 + 처마 끝 막새 줄 + 2층 돌출 '청원 식육식당' 간판
+	-- 녹색 기와 처마 + 하부 소핏 + 처마 끝 막새 줄(13개 → 1파트 Dress.weld 용접으로 -12파트 절감!) + 2층 돌출 간판
 	Dress.box(F, "EaveSoffit", -0.8, 3.06, 0.42, 7.35, 0.14, 0.84, {
 		color = rgb(118, 100, 94),
 		family = "granite_panel",
 	})
 	local eave = Dress.box(F, "GreenTileEave", -0.8, 3.28, 0.42, 7.4, 0.22, 0.78, tileGreen)
 	eave.CFrame *= CFrame.Angles(0.3, 0, 0)
-	for i = 0, 12 do
-		local tu = -4.2 + i * 0.56
-		Dress.box(F, "TileRoll", tu, 3.16, 0.76, 0.18, 0.16, 0.12, tileGreen)
+	do
+		local tPieces: { BasePart } = {}
+		for i = 0, 12 do
+			local p = Instance.new("Part")
+			p.Anchored = true
+			p.Size = V(0.18, 0.16, 0.12) * SPM
+			p.Position = V(-4.2 + i * 0.56, 3.16, 0.76) * SPM
+			p.Parent = F.parent
+			table.insert(tPieces, p)
+		end
+		local tMesh, tCenter = Dress.weld(
+			tPieces,
+			"TileRollRow",
+			{ color = tileGreen.color, material = Enum.Material.Slate }
+		)
+		tMesh.CanCollide = false
+		tMesh.CFrame = F.cf * tCenter
+		tMesh.Parent = F.parent
 	end
 	Dress.blade(F, 2.85, 5.4, 0.54, 2.2, rgb(118, 34, 46), {
 		{ text = "청원\n식육\n식당", color = WHITE, sy = 0.78, thick = 0.02 },
 	})
-	-- 우측 계단실 청색 유리 커튼월 + 초록 아치 캐노피(갈빗대 포함) + 현관
+	-- 우측 계단실 청색 유리 커튼월 + 화분 진열대까지 넓게 덮는 초록 아치 캐노피(QaA5Z:143 실측: u=3.15, su=3.5!) + 현관
 	win(
 		F,
 		4.0,
@@ -1994,7 +2106,7 @@ Gangnam8North["강남8길 66"] = function(model: Model)
 		5.2,
 		{ frame = INK, glass = rgb(44, 108, 166), cols = 2, rows = 3, w = 0.32 }
 	)
-	awningRibbed(F, 4.0, 2.62, 2.25, 0.68, 0.24, rgb(42, 92, 72), 4)
+	awningRibbed(F, 3.15, 2.62, 3.5, 0.74, 0.24, rgb(42, 92, 72), 5)
 	doorTrim(F, 4.0, { w = 1.65, vTop = 2.38, frame = INK, solidDoor = true, wOff = 0.32 })
 	-- PAIRS2/66 실측 전면 소품(출입문 door=-2.45 좌우 비움): 흰 상판 평상 테이블 + 2단 진열대 + 다수 화분(12기!)
 	Dress.box(F, "ShopBench", 0.45, 0.4, 0.64, 1.75, 0.1, 0.74, { color = rgb(232, 232, 228) })
@@ -2161,25 +2273,52 @@ Gangnam8North["강남8길 7-4"] = function(model: Model)
 		Dress.mass(F, "GroundCore", -h, h, 0, 3.4, 0, b.D, blackBase)
 	end
 	Dress.mass(F, "UpperBody", -h, h, 3.4, TOP, 0, b.D, stone)
-	-- PAIRS2/7-4 우측면(R) 실측: 분홍·회색 교대 2톤 화강석 패널
-	for row = 0, 3 do
-		local py = 4.25 + row * 1.75
-		for col = 0, 3 do
-			if (row + col) % 2 == 0 then
-				Dress.box(
-					R,
-					"PinkStonePanel",
-					-4.5 + col * 3.0,
-					py,
-					0.015,
-					2.85,
-					1.65,
-					0.03,
-					pinkGranite
-				)
+	-- PAIRS2/7-4 우측면(R) 실측: 분홍·회색 교대 2톤 화강석 패널(8개 → 1파트 Dress.weld 용접으로 -7파트 절감!)
+	do
+		local pPieces: { BasePart } = {}
+		for row = 0, 3 do
+			local py = 4.25 + row * 1.75
+			for col = 0, 3 do
+				if (row + col) % 2 == 0 then
+					local p = Instance.new("Part")
+					p.Anchored = true
+					p.Size = V(2.85, 1.65, 0.03) * SPM
+					p.Position = V(-4.5 + col * 3.0, py, 0.015) * SPM
+					p.Parent = R.parent
+					table.insert(pPieces, p)
+				end
 			end
 		end
+		local pMesh, pCenter = Dress.weld(
+			pPieces,
+			"PinkStonePanels",
+			{ color = pinkGranite.color, material = CONCRETE }
+		)
+		pMesh.CanCollide = false
+		pMesh.CFrame = R.cf * pCenter
+		pMesh.Parent = R.parent
 	end
+	-- 좌측(동측, FillerL [-7.2,-4.8] 바깥) '대 운' 주거 로비 포털 + 금장 유리문 + 분홍/회색 2톤 계단탑(gvZ4907:203 실측, 상가 출입문 비침범!)
+	Dress.box(F, "DaeunPortal", -5.9, 1.7, 0.14, 2.2, 3.4, 0.28, blackBase)
+	doorTrim(
+		F,
+		-5.9,
+		{ w = 1.65, vTop = 2.38, frame = rgb(186, 152, 68), solidDoor = true, wOff = 0.28 }
+	)
+	Dress.sign(F, -5.9, 2.86, 0.3, 1.65, 0.44, rgb(32, 32, 36), {
+		{ text = "대  운", color = WHITE, sy = 0.76, thick = 0.02 },
+	}, { lit = false })
+	for _, py in { 4.8, 8.2 } do
+		Dress.box(F, "StairPinkBand", -5.9, py, 0.04, 2.2, 1.25, 0.06, pinkGranite)
+	end
+	win(
+		F,
+		-5.9,
+		6.4,
+		1.65,
+		3.8,
+		{ frame = INK, glass = rgb(52, 118, 174), cols = 2, rows = 3, stain = false }
+	)
 	-- 투명 유리는 북향 룸([-4.8,+7.2]) 안쪽인 [-4.5, +6.6]에만 배치(FillerL [-7.2,-4.8] 비침범)
 	Dress.wall(F, "Black1F", -h, h, 0, 3.4, 0.16, blackBase, {
 		{ u0 = -4.5, u1 = door - 0.95, v0 = 0.08, v1 = 2.55 },
@@ -2281,6 +2420,8 @@ Gangnam8North["강남8길 64"] = function(model: Model)
 	for _, pu in { -1.6, 2.6 } do
 		Dress.box(F, "GatePillar", pu, 1.45, 0.82, 0.56, 2.88, 0.46, yellowBrick, true)
 	end
+	-- 은색 아치 장식 양개 철제 대문 뒤 어두운 현관 음영(20m 입체감 확보, PAIRS2/64 & QaA5Z:143 실측)
+	Dress.box(F, "GateShadowBack", 0.5, 1.18, 0.06, 3.55, 2.32, 0.08, { color = rgb(44, 46, 50) })
 	-- 은색 아치 장식 양개 철제 대문(Dress.weld Color3, 반투명 뒤쪽 그림자 깊이로 실제 철문 느낌!)
 	do
 		local gPieces: { BasePart } = {}
@@ -2340,11 +2481,28 @@ Gangnam8North["강남8길 64"] = function(model: Model)
 	weldedGrille(F, "WallCutoutGrille", 4.05, 1.18, 0.88, 1.25, 0.62, 6, WHITE, false)
 	Dress.box(F, "BlueCrate", 4.35, 0.18, 0.48, 0.52, 0.38, 0.38, { color = rgb(44, 108, 186) })
 	Dress.box(F, "GreenCrate", 4.9, 0.18, 0.48, 0.52, 0.38, 0.38, { color = rgb(42, 132, 74) })
-	-- 2층 창 + 기와 처마 + 우편함·설비
+	-- 2층 창 + 좌측 2층 테라스 벽돌 난간(QaA5Z:143 실측) + 기와 처마(11개 → 1파트 Dress.weld 용접으로 -10파트 절감!)
 	win(F, 0.6, 5.45, 2.45, 1.48, { frame = INK, glass = GLASS_BLUE, cols = 2 })
+	Dress.box(F, "TerraceWall2FL", -3.45, 4.15, 0.24, 2.75, 0.92, 0.22, yellowBrick)
 	Dress.box(F, "TileCoping", 0.6, TOP + 0.18, 0.14, 6.2, 0.28, 0.42, tileRoof)
-	for i = 0, 10 do
-		Dress.box(F, "RoofTileRoll", -2.3 + i * 0.58, TOP + 0.1, 0.34, 0.18, 0.16, 0.12, tileRoof)
+	do
+		local rPieces: { BasePart } = {}
+		for i = 0, 10 do
+			local p = Instance.new("Part")
+			p.Anchored = true
+			p.Size = V(0.18, 0.16, 0.12) * SPM
+			p.Position = V(-2.3 + i * 0.58, TOP + 0.1, 0.34) * SPM
+			p.Parent = F.parent
+			table.insert(rPieces, p)
+		end
+		local rMesh, rCenter = Dress.weld(
+			rPieces,
+			"RoofTileRollRow",
+			{ color = tileRoof.color, material = Enum.Material.Slate }
+		)
+		rMesh.CanCollide = false
+		rMesh.CFrame = F.cf * rCenter
+		rMesh.Parent = F.parent
 	end
 	addMailboxBank(F, 2.65, 1.48, 1, 0.36)
 	addDownpipe(F, -h + 0.22, 0.1, TOP - 0.1, rgb(124, 118, 110), 0.02)
@@ -2386,31 +2544,35 @@ Gangnam8North["강남8길 59"] = function(model: Model)
 		Dress.wall(f, "Side1F", -f.width / 2, f.width / 2, 0, 3.4, 0.12, stone)
 	end
 
-	-- [상가1] 좌측 백두동물병원: 바랜 분홍 어닝(AUDIT.md L199!) + 적갈색 입체 글자 + 창문 진료띠
+	-- [상가1] 좌측 백두동물병원: 바랜 분홍 어닝 + 차분한 짙은 자주 입체 글자(PAIRS2/59 & UN1Lq:310 실측: 흰 네온 테두리 제거!)
 	shopGlass(F, -5.3, door - 0.95, 0.08, 2.48, 1, INK, GLASS_DARK, hasInt, 0.06)
 	shopGlass(F, door + 0.95, -0.5, 0.08, 2.48, 2, INK, GLASS_DARK, hasInt, 0.06)
 	doorTrim(F, door, { w = 1.9, vTop = 2.48, frame = INK, shutter = true, wOff = 0.1 })
 	awningRibbed(F, door, 2.55, 2.85, 0.68, 0.24, fadedPink, 4)
-	Dress.sign(F, -2.9, 3.06, 0.2, 4.4, 0.68, nil, {
+	Dress.sign(F, -2.9, 3.04, 0.2, 4.4, 0.68, nil, {
 		{
 			text = "백두동물병원",
-			color = rgb(124, 34, 42),
+			color = rgb(104, 28, 34),
 			sy = 0.78,
-			stroke = rgb(214, 214, 218),
-			thick = 0.015,
+			stroke = rgb(38, 26, 28),
+			thick = 0.012,
 		},
-	})
+	}, { lit = false })
 	Dress.sign(F, -4.72, 1.05, 0.13, 1.05, 0.24, rgb(32, 34, 38), {
 		{ text = "대동물 진료", color = WHITE, sy = 0.72 },
 	}, { lit = false })
 	Dress.sign(F, -1.38, 1.05, 0.13, 1.65, 0.24, rgb(32, 34, 38), {
 		{ text = "백두동물병원 · 출장진료", color = WHITE, sy = 0.7 },
 	}, { lit = false })
+	-- 좌측 코너 노란 주차금지 A-입간판(UN1Lq:310 실측, door=-3.2 비움!)
+	Dress.sign(F, -5.2, 0.44, 0.56, 0.48, 0.68, rgb(234, 202, 54), {
+		{ text = "주차\n금지", color = INK, sy = 0.72, thick = 0.02 },
+	}, { lit = false })
 
-	-- [상가2] 중앙 Ce cconno 가죽공방: 흰 보드 + 바랜 분홍 어닝(2.25m) + 세로 안내판 + 창문 영문 레터링
+	-- [상가2] 중앙 Ce cconno 가죽공방: 무광 연보라백 보드(투광등 없음, PAIRS2/59 실측) + 바랜 분홍 어닝 + 세로 안내판
 	shopGlass(F, 0.1, 3.55, 0.08, 2.48, 2, WHITE, rgb(86, 88, 92), hasInt, 0.06)
 	awningRibbed(F, 2.15, 2.55, 2.25, 0.62, 0.22, fadedPink, 3)
-	fasciaSign(F, 1.82, 3.12, 0.26, 3.7, 0.88, rgb(188, 190, 196), rgb(232, 228, 232), {
+	fasciaSign(F, 1.82, 3.12, 0.24, 3.7, 1.0, rgb(188, 190, 196), rgb(226, 224, 232), {
 		{ text = "Ce  cconno", color = rgb(58, 60, 68), y = 0.44, sy = 0.56, thick = 0.02 },
 		{
 			text = "leather studio · 가죽공방",
@@ -2418,7 +2580,7 @@ Gangnam8North["강남8길 59"] = function(model: Model)
 			y = 0.82,
 			sy = 0.22,
 		},
-	}, { lamps = 2 })
+	}, { lamps = 0, lit = false })
 	Dress.sign(F, -0.18, 2.08, 0.18, 0.42, 0.76, WHITE, {
 		{ text = "가죽공방\n원데이\n클래스", color = rgb(62, 64, 72), sy = 0.72 },
 	}, { lit = false })
@@ -2432,17 +2594,16 @@ Gangnam8North["강남8길 59"] = function(model: Model)
 		},
 	}, { lit = false })
 
-	-- [상가3] 우측 계단실 청색 유리 커튼월 + 주황 '허브향기' 간판·현관(비실재 분홍 상자 제거!)
+	-- [상가3] 우측 계단실 청색 유리 커튼월 + 주황 '허브향기' 간판·현관
 	Dress.box(F, "TowerCanopy", 5.2, 2.86, 0.26, 2.35, 0.48, 0.46, {
-		color = rgb(206, 72, 36),
+		color = rgb(198, 68, 34),
 		material = METAL,
 	})
-	Dress.sign(F, 5.2, 2.86, 0.51, 2.0, 0.34, nil, {
+	Dress.sign(F, 5.2, 2.86, 0.51, 1.85, 0.32, nil, {
 		{
 			text = "허브향기",
-			color = rgb(36, 32, 30),
-			sy = 0.78,
-			stroke = WHITE,
+			color = rgb(44, 32, 26),
+			sy = 0.74,
 			thick = 0.015,
 		},
 	}, { lit = false })
@@ -2455,19 +2616,24 @@ Gangnam8North["강남8길 59"] = function(model: Model)
 		6.4,
 		{ frame = INK, glass = rgb(44, 108, 166), cols = 2, rows = 4, stain = false }
 	)
-	-- 전면 적벽돌 주차장(y=-0.04 접지, 흰 주차선 포함, PAIRS2/59 실측) + 2~3층 창 + 발코니 난간 + 설비
-	Dress.box(F, "BrickApron", -0.5, 0.005, 1.45, 10.4, 0.09, 2.8, {
+	-- 전면 적벽돌 주차장(y=-0.04 접지, 흰 주차선 포함, PAIRS2/59 실측) + 2~3층 창(중앙 가로 소창 포함!) + 발코니 난간
+	Dress.box(F, "BrickApron", -0.85, 0.005, 1.45, 9.4, 0.09, 2.8, {
 		color = rgb(158, 92, 72),
 		family = "paving_block",
 	})
-	for _, lu in { -3.8, -1.1, 1.6, 4.3 } do
+	for _, lu in { -3.8, -1.1, 1.6, 3.8 } do
 		Dress.box(F, "ParkingLine", lu, 0.055, 1.45, 0.09, 0.01, 2.6, { color = WHITE })
 	end
 	for _, lv in { 5.4, 8.6 } do
 		win(F, -3.2, lv, 2.2, 1.45, { frame = WHITE, glass = GLASS_BLUE, cols = 2 })
-		win(F, 1.6, lv, 2.0, 1.2, { frame = WHITE, glass = GLASS_BLUE, cols = 2 })
+		win(F, 1.8, lv, 1.85, 1.25, { frame = WHITE, glass = GLASS_BLUE, cols = 2 })
 	end
-	weldedRail(F, "GuardRail2F", -3.2, 4.65, 0.16, 2.35, 0.72, 9, {
+	win(F, -0.6, 5.65, 1.35, 0.62, { frame = WHITE, glass = GLASS_BLUE, cols = 2, stain = false })
+	weldedRail(F, "GuardRail2FL", -3.2, 4.65, 0.16, 2.35, 0.72, 9, {
+		color = rgb(192, 196, 202),
+		material = METAL,
+	}, false)
+	weldedRail(F, "GuardRail2FR", 1.8, 4.75, 0.16, 1.95, 0.56, 8, {
 		color = rgb(192, 196, 202),
 		material = METAL,
 	}, false)
@@ -2492,7 +2658,7 @@ Gangnam8North["강남8길 47-14"] = function(model: Model)
 	local F, L, R, B = b.front, b.left, b.right, b.back
 	local h, TOP = b.W / 2, 7.4
 	local door = b.doorU or -2.6
-	local stone: Dress.Look = { color = rgb(164, 164, 168), family = "granite_panel" }
+	local stone: Dress.Look = { color = rgb(142, 142, 146), family = "granite_panel" }
 	local blackStone: Dress.Look = { color = rgb(28, 30, 34), family = "granite_panel" }
 	local tealAwning = rgb(16, 144, 168)
 
@@ -2507,11 +2673,13 @@ Gangnam8North["강남8길 47-14"] = function(model: Model)
 		{ u0 = door - 0.95, u1 = door + 0.95, v0 = 0.02, v1 = 2.48 },
 		{ u0 = door + 0.95, u1 = 4.65, v0 = 0.08, v1 = 2.48 },
 	})
+	-- 측면 1층도 검은 화강석(0JBN7:120 실측!) + 측면 정사각 창
 	for _, f in { L, R, B } do
-		Dress.wall(f, "Side1F", -f.width / 2, f.width / 2, 0, 3.4, 0.12, stone)
+		Dress.wall(f, "Side1F", -f.width / 2, f.width / 2, 0, 3.4, 0.12, blackStone)
 	end
+	win(R, -2.6, 1.9, 1.25, 1.15, { frame = INK, glass = GLASS_DARK, cols = 2, w = 0.14 })
 
-	-- Story Flower 쇼윈도 + 출입문 + 청록 어닝 + 조명 꽃 진열대(PAIRS2/47-14 실측, 무문구 WindowBoardR 제거!)
+	-- Story Flower 쇼윈도 + 출입문 + 청록 어닝 + 슬림 빨간 뱃지·하단 빨간 밑줄 + 검은 벽등(PAIRS2/47-14 실측!)
 	shopGlass(F, -4.65, door - 0.95, 0.08, 2.48, 1, INK, rgb(44, 52, 48), hasInt, 0.06)
 	shopGlass(F, door + 0.95, 4.65, 0.08, 2.48, 3, INK, rgb(44, 52, 48), hasInt, 0.06)
 	doorTrim(F, door, { w = 1.9, vTop = 2.48, frame = INK, shutter = false, wOff = 0.1 })
@@ -2519,19 +2687,41 @@ Gangnam8North["강남8길 47-14"] = function(model: Model)
 	Dress.sign(F, 3.9, 2.18, 0.8, 1.35, 0.22, nil, {
 		{ text = "스토리 플라워", color = WHITE, sy = 0.74 },
 	}, { lit = false })
-	-- 검은 석재 위 은색 0.6m 입체 'Story Flower'(78%) + 빨간 뱃지 '이야기가 있는 꽃'(64%)(전화번호 제외)
-	Dress.sign(F, -1.65, 3.04, 0.2, 1.95, 0.34, rgb(196, 44, 52), {
-		{ text = "이야기가 있는 꽃", color = WHITE, sy = 0.64, thick = 0.02 },
-	}, { lit = true })
-	Dress.sign(F, 1.65, 3.04, 0.22, 4.5, 0.76, nil, {
+	-- 검은 석재 위 슬림 빨간 뱃지(0.22m) + 은색 입체 'Story Flower' + 얇은 빨간 밑줄(전화번호 제외)
+	Dress.sign(F, -1.65, 2.98, 0.2, 1.85, 0.22, rgb(196, 44, 52), {
+		{ text = "이야기가 있는 꽃", color = WHITE, sy = 0.68, thick = 0.02 },
+	}, { lit = false })
+	Dress.sign(F, 1.65, 3.04, 0.22, 4.5, 0.72, nil, {
 		{
 			text = "Story Flower",
 			color = rgb(208, 212, 218),
 			sy = 0.78,
 			stroke = INK,
-			thick = 0.025,
+			thick = 0.022,
 		},
-	}, { lit = true })
+	}, { lit = false })
+	Dress.box(
+		F,
+		"SignRedUnderline",
+		1.5,
+		2.86,
+		0.18,
+		4.4,
+		0.045,
+		0.03,
+		{ color = rgb(196, 44, 52) }
+	)
+	Dress.box(
+		F,
+		"WallLantern",
+		-3.45,
+		2.38,
+		0.24,
+		0.16,
+		0.26,
+		0.16,
+		{ color = INK, material = METAL }
+	)
 	Dress.blade(F, -3.55, 3.2, 0.44, 0.88, rgb(188, 38, 46), {
 		{ text = "이야기가\n있는 꽃\nStory", color = WHITE, sy = 0.72, thick = 0.02 },
 	})
@@ -2594,7 +2784,7 @@ Gangnam8North["강남8길 13"] = function(model: Model)
 	end
 	local F, L, R, B = b.front, b.left, b.right, b.back
 	local h, TOP = b.W / 2, 10.6
-	local stone: Dress.Look = { color = rgb(192, 184, 180), family = "granite_panel" }
+	local stone: Dress.Look = { color = rgb(198, 188, 182), family = "granite_panel" }
 	local blackGranite: Dress.Look = { color = rgb(48, 44, 44), family = "granite_panel" }
 	local brickIn: Dress.Look = { color = rgb(118, 72, 58), family = "brick_red" }
 
@@ -2631,6 +2821,19 @@ Gangnam8North["강남8길 13"] = function(model: Model)
 	}, { lit = false })
 
 	Dress.mass(F, "UpperBody", -h, h, 3.4, TOP, 0, b.D, stone)
+	-- 2F/3F·최상단 짙은 차콜 수평 띠 + 우측 코너 랩 청색 계단탑(43C-RUd:71 & kH2ZYIn:132 실측!)
+	for _, bv in { 6.55, 9.95 } do
+		Dress.box(F, "DarkTrimBandF", 0, bv, 0.04, b.W + 0.08, 0.24, 0.08, blackGranite)
+		Dress.box(L, "DarkTrimBandL", 0, bv, 0.04, b.D + 0.08, 0.24, 0.08, blackGranite)
+	end
+	win(
+		R,
+		-R.width / 2 + 1.05,
+		6.9,
+		1.7,
+		6.2,
+		{ frame = INK, glass = rgb(54, 114, 166), cols = 1, rows = 4, stain = false }
+	)
 	win(
 		F,
 		-4.1,
@@ -2668,14 +2871,22 @@ Gangnam8North["강남8길 47-13"] = function(model: Model)
 	end
 	local F, L, R, B = b.front, b.left, b.right, b.back
 	local h, TOP = b.W / 2, 7.0
-	local concrete: Dress.Look = { color = rgb(164, 164, 160), family = "painted_concrete" }
+	local concrete: Dress.Look = { color = rgb(146, 146, 142), family = "painted_concrete" }
 	local blueSteel: Dress.Look = { color = rgb(28, 98, 168), material = METAL }
 	local steelGray: Dress.Look = { color = rgb(88, 92, 98), material = METAL }
 	local tileEave: Dress.Look = { color = rgb(104, 48, 44), material = Enum.Material.Slate }
 
 	Dress.mass(F, "MainMass", -h, h, 0, TOP, 0, b.D, concrete)
-	panelJoints(F, 0.8, TOP - 0.4, 1.5, 2.2, rgb(134, 134, 130), 0.008)
-	-- 1층 중앙 유리 출입구(무문구 노란 원판 제거!) + 좌측 갈색 보조문 + 우측 창고 양개문 + 빨간 음료 자판기 2대
+	panelJoints(F, 0.8, TOP - 0.4, 1.5, 2.2, rgb(120, 120, 116), 0.008)
+	-- 1층 중앙 유리 출입구 + 좌측 소형 가로창·갈색 보조문 + 우측 창고 양개문 + 빨간 음료 자판기 2대(PAIRS2/47-13 실측)
+	win(
+		F,
+		-5.15,
+		1.48,
+		0.85,
+		0.36,
+		{ frame = WHITE, glass = rgb(164, 174, 178), cols = 2, stain = false }
+	)
 	doorTrim(F, -0.6, { w = 2.25, vTop = 2.42, frame = INK, solidDoor = true })
 	Dress.box(F, "ServiceDoor", -3.95, 1.15, 0.08, 0.96, 2.25, 0.06, {
 		color = rgb(104, 48, 44),
@@ -2770,8 +2981,22 @@ Gangnam8North["강남8길 47-13"] = function(model: Model)
 	end
 	addPotPlant(F, -6.2, -0.02, 1.85, rgb(124, 118, 112), 0.24, 0.92, "azalea")
 	addPotPlant(F, -5.2, -0.02, 1.75, rgb(124, 118, 112), 0.24, 0.78, "boxwood")
-	-- 2층 전폭 흰 띠창 + 상단 붉은 기와 처마띠 + 설비 + 담장 우측 47-13 번호판(PAIRS2/47-13 실측!)
-	win(F, 0, 5.15, b.W - 1.2, 1.65, { frame = WHITE, glass = GLASS_BLUE, cols = 6 })
+	-- 우측 골목 경계 낮은 콘크리트 블록 + 노란 측면 벽(0JBN7:235 실측!)
+	Dress.box(F, "RightAlleyCurb", 5.65, 0.44, 2.48, 1.65, 0.92, 0.24, {
+		color = rgb(156, 156, 152),
+		material = CONCRETE,
+	}, true)
+	Dress.box(R, "YellowAlleyFace", -R.width / 2 - 1.4, 0.56, 0.14, 2.8, 1.16, 0.18, {
+		color = rgb(224, 188, 52),
+		family = "painted_concrete",
+	}, true)
+	-- 2층 전폭 밝은 백색 2단 띠창(하늘빛 반사유리, PAIRS2/47-13 실측!) + 상단 붉은 기와 처마띠 + 설비 + 47-13 번호판
+	win(F, 0, 5.15, b.W - 1.2, 1.65, {
+		frame = WHITE,
+		glass = rgb(136, 158, 174),
+		cols = 6,
+		rows = 2,
+	})
 	Dress.box(F, "TopTileStrip", 0, TOP - 0.12, 0.18, b.W + 0.18, 0.34, 0.32, tileEave)
 	addACUnit(L, 1.8, 2.1, 0.02)
 	addDownpipe(F, h - 0.22, 0.1, TOP - 0.2, PIPE_GRAY, 0.02)
@@ -2785,7 +3010,7 @@ Gangnam8North["강남8길 47-13"] = function(model: Model)
 	}, { lit = false })
 end
 
--- 21) 강남8길 60: 진녹색 세로 골판(rgb 40,110,60) 단층 편의점 + 세로줄 띠간판 패널 + 작은 창(doorAt=-2.5)
+-- 21) 강남8길 60: 밝은 풀녹색 세로 골판(rgb 72,148,84) 단층 편의점 + 최상단 세로줄 3색 띠간판(상부 흰벽·물탱크 제거!) + 작은 창(doorAt=-2.5)
 Gangnam8North["강남8길 60"] = function(model: Model)
 	-- 북향 룸([-5.25,+5.25])에서 ShopPlan ShopSeat(±0.8m) 회피를 위해 doorAt=-2.5 배치
 	local b, hasInt = openModel(model, { doorAt = -2.5 })
@@ -2793,29 +3018,36 @@ Gangnam8North["강남8길 60"] = function(model: Model)
 		return
 	end
 	local F, L, R, B = b.front, b.left, b.right, b.back
-	local h, TOP = b.W / 2, 4.2
+	local h, TOP = b.W / 2, 3.65
 	local door = b.doorU or -2.5
-	local greenWall: Dress.Look = { color = rgb(40, 110, 60), family = "metal_panel" }
+	local greenWall: Dress.Look = { color = rgb(72, 148, 84), family = "metal_panel" }
+	local concretePlinth: Dress.Look = { color = rgb(156, 156, 150), material = CONCRETE }
 
 	if hasInt then
 		prepareInterior(model, b, door, greenWall)
 	else
 		Dress.mass(F, "GroundCore", -h, h, 0, 3.4, 0, b.D, greenWall)
 	end
-	Dress.mass(F, "UpperBand", -h, h, 3.4, TOP, 0, b.D, {
-		color = rgb(232, 232, 228),
-		family = "painted_concrete",
+	-- PAIRS2/60 실측: 상부 흰 벽(3.4..4.2) 없음! 띠간판이 지붕 최상단(TOP=3.65), 하단 노출 콘크리트 기단
+	Dress.box(F, "RoofCapFlat", 0, TOP - 0.12, -b.D / 2, b.W + 0.08, 0.24, b.D + 0.08, {
+		color = rgb(138, 142, 146),
+		material = CONCRETE,
 	})
-	-- PAIRS2/60 & AUDIT.md L200 실측: 작은 창(좌 소창 -4.35..-3.45, 우 2연 소창 0.25..3.45, v=0.92..2.18!)
+	Dress.box(R, "SideBlueTrim", 0, TOP - 0.06, 0.16, b.D + 0.24, 0.22, 0.28, {
+		color = rgb(42, 108, 178),
+		material = METAL,
+	})
 	Dress.wall(F, "Green1F", -h, h, 0, 3.4, 0.16, greenWall, {
 		{ u0 = -4.55, u1 = -3.5, v0 = 0.92, v1 = 2.18 },
 		{ u0 = door - 0.95, u1 = door + 0.95, v0 = 0.02, v1 = 2.48 },
 		{ u0 = 0.25, u1 = 3.45, v0 = 0.92, v1 = 2.18 },
 	})
+	Dress.box(F, "BasePlinthL", -4.2, 0.12, 0.165, 1.9, 0.28, 0.03, concretePlinth)
+	Dress.box(F, "BasePlinthR", 2.0, 0.12, 0.165, 6.4, 0.28, 0.03, concretePlinth)
 	for _, f in { L, R, B } do
 		Dress.wall(f, "Side1F", -f.width / 2, f.width / 2, 0, 3.4, 0.12, greenWall)
 	end
-	-- 전고 세로 금속 골판 리브(1파트 Dress.weld Color3, 창문 개구부 제외하고 0.05..2.80m 전체!)
+	-- 전고 세로 금속 골판 리브(1파트 Dress.weld Color3, 창문 개구부 제외하고 0.28..2.65m 전체!)
 	do
 		local rPieces: { BasePart } = {}
 		local function addRib(uPos: number, v0: number, v1: number)
@@ -2833,49 +3065,65 @@ Gangnam8North["강남8길 60"] = function(model: Model)
 			local inWinR = u > 0.2 and u < 3.5
 			if not inDoor then
 				if inWinL or inWinR then
-					addRib(u, 0.05, 0.9)
-					addRib(u, 2.2, 2.82)
+					addRib(u, 0.28, 0.9)
+					addRib(u, 2.2, 2.66)
 				else
-					addRib(u, 0.05, 2.82)
+					addRib(u, 0.28, 2.66)
 				end
 			end
 			u += 0.24
 		end
 		local rMesh, rCenter =
-			Dress.weld(rPieces, "GreenWallRibs", { color = rgb(28, 84, 44), material = METAL })
+			Dress.weld(rPieces, "GreenWallRibs", { color = rgb(52, 118, 62), material = METAL })
 		rMesh.CanCollide = false
 		rMesh.CastShadow = false
 		rMesh.CFrame = F.cf * CFrame.new(V(0, 0, 0.168) * SPM) * rCenter
 		rMesh.Parent = F.parent
 	end
 
-	-- 1층 편의점 소형 창 + 출입문 + 6분할 세로줄 3색 띠간판 패널(상표 로고 제외 '24시 편의점')
+	-- 1층 편의점 소형 창 + 은색 문틀 출입문 + 지붕 끝선 6분할 세로줄 3색 띠간판(세로줄 6개 → 1파트 Dress.weld 용접!)
 	shopGlass(F, -4.55, -3.5, 0.92, 2.18, 1, WHITE, GLASS_BLUE, hasInt, 0.06)
 	shopGlass(F, 0.25, 3.45, 0.92, 2.18, 2, WHITE, GLASS_BLUE, hasInt, 0.06)
-	doorTrim(F, door, { w = 1.9, vTop = 2.48, frame = WHITE, shutter = false, wOff = 0.1 })
-	Dress.box(F, "FasciaWhite", 0, 3.35, 0.24, b.W + 0.2, 1.08, 0.34, { color = WHITE })
+	doorTrim(
+		F,
+		door,
+		{ w = 1.78, vTop = 2.48, frame = rgb(208, 212, 216), shutter = false, wOff = 0.1 }
+	)
+	Dress.box(F, "FasciaWhite", 0, 3.16, 0.26, b.W + 0.2, 1.06, 0.36, { color = WHITE })
 	Dress.box(
 		F,
 		"StripeOrange",
 		0,
-		3.72,
-		0.42,
+		3.52,
+		0.45,
 		b.W + 0.2,
 		0.18,
 		0.03,
 		{ color = rgb(224, 114, 38) }
 	)
-	Dress.box(F, "StripeGreen", 0, 3.35, 0.42, b.W + 0.2, 0.26, 0.03, { color = rgb(24, 118, 66) })
-	Dress.box(F, "StripeRed", 0, 2.98, 0.42, b.W + 0.2, 0.18, 0.03, { color = rgb(198, 36, 44) })
-	for _, du in { -4.4, -2.5, -0.6, 1.2, 3.1, 4.9 } do
-		Dress.box(F, "CanopyRibV", du, 3.35, 0.44, 0.055, 1.1, 0.035, { color = INK })
+	Dress.box(F, "StripeGreen", 0, 3.16, 0.45, b.W + 0.2, 0.26, 0.03, { color = rgb(24, 118, 66) })
+	Dress.box(F, "StripeRed", 0, 2.8, 0.45, b.W + 0.2, 0.18, 0.03, { color = rgb(198, 36, 44) })
+	do
+		local cPieces: { BasePart } = {}
+		for _, du in { -4.4, -2.5, -0.6, 1.2, 3.1, 4.9 } do
+			local p = Instance.new("Part")
+			p.Anchored = true
+			p.Size = V(0.055, 1.08, 0.035) * SPM
+			p.Position = V(du, 3.16, 0.47) * SPM
+			p.Parent = F.parent
+			table.insert(cPieces, p)
+		end
+		local cMesh, cCenter = Dress.weld(cPieces, "CanopyRibsV", { color = INK, material = METAL })
+		cMesh.CanCollide = false
+		cMesh.CFrame = F.cf * cCenter
+		cMesh.Parent = F.parent
 	end
-	Dress.box(F, "FasciaCenterFrame", -1.55, 3.35, 0.43, 1.72, 1.16, 0.05, { color = INK })
-	Dress.sign(F, -1.55, 3.35, 0.47, 1.6, 1.06, WHITE, {
+	Dress.box(F, "FasciaCenterFrame", -2.5, 3.16, 0.46, 1.72, 1.12, 0.05, { color = INK })
+	Dress.sign(F, -2.5, 3.16, 0.5, 1.6, 1.02, WHITE, {
 		{ text = "24시\n편의점", color = rgb(24, 112, 66), sy = 0.74, thick = 0.025 },
 	})
-	-- 창문·벽면 실측 표지(담배 표지 + 문구 포함 홍보 포스터 2종, 무문구 판 0건!)
-	Dress.sign(F, -3.72, 1.52, 0.14, 0.44, 0.56, rgb(32, 74, 138), {
+	-- 창문·벽면 실측 표지(좌측 창과 출입문 사이 60 번호판 + '담배' 표지 + 홍보 포스터 2종!)
+	Dress.sign(F, -3.32, 1.44, 0.18, 0.4, 0.52, rgb(32, 74, 138), {
 		{ text = "담배", color = WHITE, sy = 0.66, thick = 0.02 },
 	}, { lit = false })
 	Dress.sign(F, 1.05, 1.55, 0.12, 1.24, 0.96, rgb(186, 218, 240), {
@@ -2900,11 +3148,10 @@ Gangnam8North["강남8길 60"] = function(model: Model)
 	addACUnit(L, 1.8, 1.15, 0.14)
 	addDownpipe(F, -h + 0.2, 0.1, TOP - 0.1, WHITE, 0.16)
 	addGasUtility(R, -1.8, 0.1, 3.2, 0.02)
-	addCCTV(F, -4.75, 2.7, 0.18)
-	addVentCap(F, 4.65, 2.5, 0.16)
-	sideDetail({ L, R, B }, { 1.85 }, WHITE, GLASS_BLUE, rgb(28, 84, 44), TOP)
-	addRoofGear(b, TOP, { color = WHITE }, rgb(44, 48, 52), { noStair = true, tankU = 2.4 })
-	Dress.plate(F, -4.95, "60")
+	addCCTV(F, -4.75, 2.58, 0.18)
+	addVentCap(F, 4.65, 2.45, 0.16)
+	sideDetail({ L, R, B }, { 1.85 }, WHITE, GLASS_BLUE, rgb(52, 118, 62), TOP)
+	Dress.plate(F, -3.32, "60")
 end
 
 return Gangnam8North

@@ -7,8 +7,10 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local Jobs = require(ReplicatedStorage.Shared.Missions.Jobs)
+local Quiz = require(ReplicatedStorage.Shared.Missions.Quiz)
 local CommerceService = require(script.Parent.Parent.Economy.CommerceService)
 local Carry = require(script.Parent.Carry)
+local MissionBoard = require(script.Parent.MissionBoard)
 local ProgressService = require(script.Parent.Parent.Night.ProgressService)
 
 local MissionService = {}
@@ -18,6 +20,7 @@ local REACH = 6 * SPM -- 이 안에 있어야 다음 단계로 넘어간다
 local MIN_STEP = 0.4
 local REST = 3 -- 끝낸 뒤 다음 일까지
 local WALK = 4.2 -- m/s, 배달 제한 시간 계산용
+local GAUGE = 0.34 -- 표시가 가운데(0)에서 이 안에 있으면 성공(끝은 1)
 local FASTEST = 35 -- m/s, 차로 가도 이보다 빠를 수는 없다
 
 type Active = {
@@ -30,6 +33,9 @@ type Active = {
 	minTime: number,
 	deadline: number?,
 	lastTable: string?,
+	seen: { [Model]: boolean }, -- 이미 들른 방
+	quiz: Quiz.Question?,
+	bonus: number, -- 이만큼 남기고 끝내면 웃돈
 }
 type Offer = { shop: Model, counter: BasePart, at: number }
 
@@ -104,7 +110,9 @@ local function enter(player: Player, a: Active): boolean
 	local step = a.job.steps[a.index]
 	local at = stations(a.shop)
 	local target: BasePart? = nil
-	a.deadline = nil
+	local kept = if step.keep then a.deadline else nil
+	a.deadline = kept
+	a.quiz = nil
 	a.minTime = math.max(MIN_STEP, (step.hold or 0) * 0.8)
 	local text = step.text
 	if step.station == "table*" then
@@ -121,6 +129,19 @@ local function enter(player: Player, a: Active): boolean
 		text = string.sub(name, 6) .. "번 " .. text
 	elseif step.station then
 		target = at[step.station]
+	elseif step.to == "room" then
+		local list: { Model } = {}
+		for _, m in shops[tostring(step.room)] or {} do
+			if m ~= a.shop and not a.seen[m] then
+				table.insert(list, m)
+			end
+		end
+		if #list > 0 then
+			local m = list[rng:NextInteger(1, #list)]
+			a.seen[m] = true
+			target = stations(m).counter
+			text = string.gsub(m.Name, "^강남초 ", "") .. " " .. text
+		end
 	else
 		local from = a.shop:GetPivot().Position
 		if step.to == "lobby" then
@@ -139,6 +160,7 @@ local function enter(player: Player, a: Active): boolean
 			local m = (target.Position - from).Magnitude / SPM
 			a.minTime = m / FASTEST
 			a.deadline = workspace:GetServerTimeNow() + 30 + m * 1.5 / WALK
+			a.bonus = 25
 			local owner = target:FindFirstAncestorOfClass("Model")
 			if owner then
 				text = owner.Name .. " · " .. text
@@ -148,6 +170,13 @@ local function enter(player: Player, a: Active): boolean
 	if not target then
 		return false
 	end
+	if step.time then
+		a.deadline = workspace:GetServerTimeNow() + step.time
+		a.bonus = step.time * 0.35
+	end
+	if step.quiz then
+		a.quiz = Quiz.make(step.quiz, rng)
+	end
 	a.target = target
 	a.drop = CFrame.new(target.Position - Vector3.new(0, 0.2 * SPM, 0))
 	a.stepAt = os.clock()
@@ -156,11 +185,14 @@ local function enter(player: Player, a: Active): boolean
 		title = a.job.title,
 		text = text,
 		action = step.action,
-		hold = step.hold or 0.3,
+		hold = step.hold or (if step.gauge then 0 else 0.3),
 		index = a.index,
 		total = #a.job.steps,
 		position = target.Position,
 		deadline = a.deadline,
+		gauge = step.gauge,
+		touch = step.touch,
+		quiz = if a.quiz then { text = a.quiz.text, choices = a.quiz.choices } else nil,
 	})
 	return true
 end
@@ -194,6 +226,9 @@ local function begin(player: Player, id: string)
 		minTime = MIN_STEP,
 		deadline = nil,
 		lastTable = nil,
+		seen = {},
+		quiz = nil,
+		bonus = 25,
 	}
 	active[player] = a
 	if not enter(player, a) then
@@ -208,6 +243,8 @@ local function finish(player: Player, a: Active, late: boolean, early: boolean)
 	elseif early then
 		wage += 2000
 	end
+	local extra = if late then 0 else MissionBoard.finish(player, a.job.id)
+	wage += extra
 	active[player] = nil
 	rest[player] = os.clock() + REST
 	Carry.clear(player.Character)
@@ -225,14 +262,36 @@ local function finish(player: Player, a: Active, late: boolean, early: boolean)
 		type = "done",
 		title = a.job.title,
 		text = if late
-			then "늦어서 절반만 받았습니다"
+			then "시간을 넘겨 절반만 받았습니다"
+			elseif extra > 0 then "오늘의 미션을 해냈습니다"
 			elseif early then "빨리 와서 웃돈을 받았습니다"
 			else "수고하셨습니다",
 		wage = if paid then wage else 0,
 	})
 end
 
-local function advance(player: Player)
+-- 끝낸 자리의 효과는 둘레 사람 모두에게 보인다
+local function effect(player: Player, a: Active, kind: string, good: boolean)
+	local at = (a.target :: BasePart).Position
+	local ring = stations(a.shop).ring
+	for _, other in Players:GetPlayers() do
+		local r = rootOf(other)
+		if other == player or (r and (r.Position - at).Magnitude < 80 * SPM) then
+			remote:FireClient(other, {
+				type = "fx",
+				kind = kind,
+				at = at,
+				good = good,
+				shop = a.shop,
+				ring = if ring then ring.Position else nil,
+				from = player.Character,
+			})
+		end
+	end
+end
+
+-- given: 퀴즈는 고른 번호, 힘 조절은 표시의 자리(-1 … 1)
+local function advance(player: Player, given: unknown)
 	local a = active[player]
 	local root = rootOf(player)
 	if not a or not root or not a.target or not player.Character then
@@ -246,6 +305,34 @@ local function advance(player: Player)
 	if gap.Magnitude > REACH then
 		return
 	end
+	if a.quiz then
+		if given ~= a.quiz.answer then
+			local was = a.quiz.choices[a.quiz.answer]
+			a.quiz = Quiz.make(step.quiz :: string, rng)
+			a.stepAt = os.clock()
+			remote:FireClient(player, {
+				type = "retry",
+				text = "아깝습니다! 답은 "
+					.. was
+					.. " 입니다. 새 문제를 풀어 보세요",
+				quiz = { text = a.quiz.text, choices = a.quiz.choices },
+			})
+			return
+		end
+	elseif step.gauge then
+		if type(given) ~= "number" or not (math.abs(given) <= GAUGE) then
+			a.stepAt = os.clock()
+			effect(player, a, step.effect or "miss", false)
+			remote:FireClient(
+				player,
+				{ type = "retry", text = "아깝습니다! 다시 해 보세요" }
+			)
+			return
+		end
+	end
+	if step.effect then
+		effect(player, a, step.effect, true)
+	end
 	if step.drop then
 		Carry.drop(player.Character, a.drop, a.shop)
 	end
@@ -255,7 +342,7 @@ local function advance(player: Player)
 	local late, early = false, false
 	if a.deadline then
 		local left = a.deadline - workspace:GetServerTimeNow()
-		late, early = left < 0, left > 25
+		late, early = left < 0, left > a.bonus
 	end
 	a.index += 1
 	if a.index > #a.job.steps then
@@ -286,7 +373,12 @@ local function offer(player: Player, shop: Model, counter: BasePart)
 	end
 	if #list > 0 then
 		offers[player] = { shop = shop, counter = counter, at = os.clock() }
-		remote:FireClient(player, { type = "offer", shop = shop.Name, jobs = list })
+		remote:FireClient(player, {
+			type = "offer",
+			shop = shop.Name,
+			jobs = list,
+			school = shop:GetAttribute("schoolRoom") == true,
+		})
 	end
 end
 
@@ -308,10 +400,15 @@ function MissionService.start(remotes: Instance, district: Instance): number
 		if shop:IsA("Model") and type(kind) == "string" then
 			local at = stations(shop)
 			local able = false
-			for _, job in Jobs.forKind(kind) do
-				able = able or canDo(job, at)
-			end
 			local counter = at.counter or at.tools
+			for _, job in Jobs.forKind(kind) do
+				if canDo(job, at) then
+					able = true
+					if counter then
+						MissionBoard.add(job, shop, counter.Position)
+					end
+				end
+			end
 			if able and counter then
 				shops[kind] = shops[kind] or {}
 				table.insert(shops[kind], shop)
@@ -324,6 +421,10 @@ function MissionService.start(remotes: Instance, district: Instance): number
 				prompt.Name = "JobPrompt"
 				prompt.ObjectText = "아르바이트"
 				prompt.ActionText = "일하기"
+				if shop:GetAttribute("schoolRoom") then
+					prompt.ObjectText = "학교 미션"
+					prompt.ActionText = "해 보기"
+				end
 				prompt.KeyboardKeyCode = Enum.KeyCode.F
 				prompt.GamepadKeyCode = Enum.KeyCode.ButtonY
 				prompt.MaxActivationDistance = 2.6 * SPM
@@ -337,6 +438,22 @@ function MissionService.start(remotes: Instance, district: Instance): number
 		end
 	end
 
+	MissionBoard.build(function(player)
+		if active[player] then
+			remote:FireClient(
+				player,
+				{ type = "busy", text = "하던 일을 먼저 끝내세요." }
+			)
+			return
+		end
+		remote:FireClient(player, {
+			type = "offer",
+			shop = "오늘의",
+			jobs = MissionBoard.list(player),
+			school = true,
+		})
+	end)
+
 	r.OnServerEvent:Connect(function(player: Player, action: unknown, id: unknown)
 		local now = os.clock()
 		if now - (lastCall[player] or 0) < 0.15 then
@@ -344,7 +461,7 @@ function MissionService.start(remotes: Instance, district: Instance): number
 		end
 		lastCall[player] = now
 		if action == "step" then
-			advance(player)
+			advance(player, id)
 		elseif action == "start" and type(id) == "string" and #id < 40 then
 			begin(player, id)
 		elseif action == "cancel" and active[player] then
@@ -366,6 +483,7 @@ function MissionService.start(remotes: Instance, district: Instance): number
 	end
 	Players.PlayerRemoving:Connect(function(player)
 		active[player], offers[player], rest[player], lastCall[player] = nil, nil, nil, nil
+		MissionBoard.forget(player)
 	end)
 	return count
 end

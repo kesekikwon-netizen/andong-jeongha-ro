@@ -1,5 +1,5 @@
 --!strict
--- 외형 96벌: 일반 50, 희귀 30, 영웅 10, 전설 5, 신화 1. 겉모습만 바뀌고 세기는 같다.
+-- 외형 101벌: 일반 50, 희귀 30, 영웅 10, 전설 5, 신화 1, 그리고 레벨 10마다 하나씩 열리는 별 외형 5(6등급). 겉모습만 바뀌고 세기는 같다.
 -- 모양은 OutfitModel 이 부품으로 만든다. 번호는 저장되므로 순서를 바꾸지 않고 끝에만 더한다.
 
 export type Piece = { kind: string, color: Color3, second: Color3?, style: string? }
@@ -12,6 +12,7 @@ export type Outfit = {
 	leg: string, -- long, short
 	shoe: Color3,
 	pieces: { Piece },
+	level: number?, -- 이 레벨이 되면 저절로 열린다
 }
 
 local Outfits = {}
@@ -1253,7 +1254,101 @@ Outfits.LIST = {
 			{ kind = "plume", color = C.sky },
 		},
 	},
+	{
+		name = "새벽별 기사",
+		grade = 6,
+		level = 10,
+		top = C.teal,
+		sleeve = "long",
+		bottom = C.navy,
+		leg = "long",
+		shoe = C.silver,
+		pieces = {
+			{ kind = "knight", color = C.silver, second = C.teal },
+			{ kind = "pads", color = C.silver },
+			{ kind = "cape", color = C.teal },
+			{ kind = "star", color = C.gold },
+			{ kind = "halo", color = C.mint },
+		},
+	},
+	{
+		name = "번개 용사",
+		grade = 6,
+		level = 20,
+		top = C.yellow,
+		sleeve = "long",
+		bottom = C.black,
+		leg = "long",
+		shoe = C.yellow,
+		pieces = {
+			{ kind = "bolt", color = C.black },
+			{ kind = "visor", color = C.sky },
+			{ kind = "pads", color = C.black },
+			{ kind = "wings", style = "bird", color = C.yellow },
+			{ kind = "blades", color = C.sky },
+			{ kind = "halo", color = C.yellow },
+		},
+	},
+	{
+		name = "폭죽 대장",
+		grade = 6,
+		level = 30,
+		top = C.red,
+		sleeve = "long",
+		bottom = C.white,
+		leg = "long",
+		shoe = C.gold,
+		pieces = {
+			{ kind = "tophat", color = C.red, second = C.gold },
+			{ kind = "coat", color = C.red, second = C.gold },
+			{ kind = "jet", color = C.gold },
+			{ kind = "medal", color = C.gold },
+			{ kind = "orbs", color = C.orange },
+			{ kind = "halo", color = C.orange },
+		},
+	},
+	{
+		name = "소용돌이 마법사",
+		grade = 6,
+		level = 40,
+		top = C.purple,
+		sleeve = "long",
+		bottom = C.navy,
+		leg = "long",
+		shoe = C.lilac,
+		pieces = {
+			{ kind = "witch", color = C.purple, second = C.gold },
+			{ kind = "cape", color = C.navy },
+			{ kind = "crystal", color = C.lilac },
+			{ kind = "wings", style = "butterfly", color = C.purple },
+			{ kind = "orbs", color = C.sky },
+			{ kind = "halo", color = C.lilac },
+		},
+	},
+	{
+		name = "무지개 용왕",
+		grade = 6,
+		level = 50,
+		top = C.white,
+		sleeve = "long",
+		bottom = C.green,
+		leg = "long",
+		shoe = C.gold,
+		pieces = {
+			{ kind = "crown", color = C.gold },
+			{ kind = "antlers", color = C.gold },
+			{ kind = "wings", style = "galaxy", color = C.mint },
+			{ kind = "tail", style = "dino", color = C.green },
+			{ kind = "pads", color = C.gold },
+			{ kind = "cape", color = C.green },
+			{ kind = "orbs", color = C.mint },
+			{ kind = "halo", color = C.gold },
+			{ kind = "plume", color = C.pink },
+		},
+	},
 } :: { Outfit }
+
+Outfits.STAR = 6 -- 별 외형의 등급 번호
 
 function Outfits.ofGrade(grade: number): { number }
 	local out = {}

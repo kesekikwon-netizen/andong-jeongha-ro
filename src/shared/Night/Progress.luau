@@ -22,6 +22,9 @@ Progress.LOOKS = {
 	zombie = { [2] = 600, [3] = 6000, [4] = 90000 },
 }
 Progress.BOSS_LUCK = 300 -- 대왕을 띄우면 이만큼 잘 나온다
+-- 레벨 10마다 별 무기와 별 외형이 하나씩 열리고, 아이템이 나올 운도 이만큼씩 는다
+Progress.STAR_EVERY = 10
+Progress.STAR_LUCK = 0.5
 Progress.ROULETTE = 1000000 -- 신화: 룰렛 숫자와 띄운 순간이 맞아야 한다
 
 export type Odds = { mission: { [number]: number }, zombie: { [number]: number } }
@@ -39,6 +42,15 @@ end
 
 function Progress.level(stamps: number): number
 	return math.floor(stamps / Progress.STAMPS) + 1
+end
+
+function Progress.star(level: number): number
+	return math.floor(level / Progress.STAR_EVERY)
+end
+
+-- 맵의 운과 레벨의 운을 곱한 것
+function Progress.luck(s: State, map: number): number
+	return map * (1 + Progress.star(Progress.level(s.nightStamps)) * Progress.STAR_LUCK)
 end
 
 -- 하루 몫을 더한다. 돌려주는 값: 도장을 받았는가, 레벨이 올랐는가
@@ -82,7 +94,8 @@ function Progress.drop(
 	boss: boolean,
 	hitWheel: boolean,
 	roll: (number) -> number,
-	odds: Odds?
+	odds: Odds?,
+	luck: number? -- 1보다 크면 그만큼 잘 나온다
 ): number?
 	local t = odds or Progress.WEAPONS
 	if source == "mission" then
@@ -93,7 +106,8 @@ function Progress.drop(
 	end
 	for id = 4, 2, -1 do
 		local n = t.zombie[id]
-		if roll(if boss then math.ceil(n / Progress.BOSS_LUCK) else n) == 1 then
+		local chance = n / (luck or 1) / (if boss then Progress.BOSS_LUCK else 1)
+		if roll(math.max(1, math.ceil(chance))) == 1 then
 			return id
 		end
 	end

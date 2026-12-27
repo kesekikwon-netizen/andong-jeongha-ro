@@ -88,6 +88,12 @@ local function secondsAt(clock: number): number
 end
 
 function DayCycle.clockAt(serverTime: number): number
+	if Config.DayOnly then
+		-- 갔다가 되돌아오므로 해가 갑자기 건너뛰지 않는다
+		local t = serverTime / DAY_SECONDS % 2
+		local k = if t < 1 then t else 2 - t
+		return Config.DayOnlyFrom + (Config.DayOnlyTo - Config.DayOnlyFrom) * k
+	end
 	local s = (serverTime + secondsAt(Config.DayStartHour)) % DayCycle.LENGTH
 	local h = if s < DAY_SECONDS
 		then s / DAY_SECONDS * DAY_HOURS

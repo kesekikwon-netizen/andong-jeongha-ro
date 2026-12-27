@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
+local Maps = require(ReplicatedStorage.Shared.Night.Maps)
 local Rules = require(ReplicatedStorage.Shared.Night.Rules)
 local Theme = require(ReplicatedStorage.Shared.Ui.Theme)
 local Fx = require(script.Parent.Fx)
@@ -273,7 +274,7 @@ local function float(id: number, kind: number, mine: boolean?)
 	a.floatAt = os.clock()
 	a.spin = if id % 2 == 0 then 1 else -1
 	table.insert(floating, a)
-	Sounds.at("float", a.pos, if kind == Rules.BOSS then 0.6 else 1)
+	Sounds.at("float", a.pos, if Rules.isBoss(kind) then 0.6 else 1)
 	local s = Rules.KINDS[kind].scale
 	local chest = a.pos + Vector3.new(0, 3 * s, 0)
 	Fx.burst("splash", chest, nil, 70)
@@ -288,7 +289,9 @@ local function float(id: number, kind: number, mine: boolean?)
 	if mine then
 		popup(
 			chest + Vector3.new(0, 3 * s, 0),
-			"+" .. Rules.KINDS[kind].points,
+			"+"
+				.. Rules.KINDS[kind].points
+					* Maps.of(Players.LocalPlayer:GetAttribute("NightMap")).points,
 			Color3.fromHSV(id * 0.13 % 1, 0.45, 1)
 		)
 	end
@@ -301,11 +304,20 @@ function Zombies.dawn()
 end
 
 -- 방울이 a 에서 b 로 가는 동안 스친 좀비
-function Zombies.hitTest(from: Vector3, to: Vector3, radius: number): Actor?
+-- skip: 이미 꿰뚫은 좀비
+function Zombies.hitTest(
+	from: Vector3,
+	to: Vector3,
+	radius: number,
+	skip: { [number]: boolean }?
+): Actor?
 	local best, bestT = nil, 2
 	local d = to - from
 	local dd = math.max(d:Dot(d), 1e-6)
 	for _, a in actors do
+		if skip and skip[a.id] then
+			continue
+		end
 		local s = Rules.KINDS[a.kind].scale
 		local c = a.pos + Vector3.new(0, 3 * s, 0)
 		local t = math.clamp((c - from):Dot(d) / dd, 0, 1)
@@ -316,7 +328,8 @@ function Zombies.hitTest(from: Vector3, to: Vector3, radius: number): Actor?
 	return best
 end
 
--- 조준선에 가장 가까운 좀비의 가슴(조준 도움)
+-- 조준선에 가장 가까운 좀비의 가슴(조준 도움). 좌우는 가려 겨누고, 위아래는 넉넉히 도와준다.
+local TALL = 0.3 -- 위아래로 어긋난 각은 이만큼만 셈한다
 function Zombies.aim(origin: Vector3, dir: Vector3, angle: number, range: number): Vector3?
 	local best, bestA = nil, angle
 	for _, a in actors do
@@ -325,7 +338,11 @@ function Zombies.aim(origin: Vector3, dir: Vector3, angle: number, range: number
 		if d.Magnitude < range then
 			-- 몸통 어디를 가리켜도 맞는다
 			local body = math.atan(2.6 * Rules.KINDS[a.kind].scale / math.max(d.Magnitude, 1))
-			local w = math.max(0, d.Unit:Angle(dir) - body) + d.Magnitude * 1e-5
+			local side = Vector3.new(d.X, 0, d.Z):Angle(Vector3.new(dir.X, 0, dir.Z))
+			local rise = math.abs(math.asin(d.Unit.Y) - math.asin(dir.Y))
+			local w = math.max(0, side - body)
+				+ math.max(0, rise - body) * TALL
+				+ d.Magnitude * 1e-5
 			if w < bestA then
 				best, bestA = c, w
 			end
@@ -375,9 +392,16 @@ function Zombies.nearest(p: Vector3, range: number): Vector3?
 end
 
 -- 둘레 range 안에서 가장 가까운 좀비(번호, 가슴 자리)
-function Zombies.around(p: Vector3, range: number): (number?, Vector3?)
+function Zombies.around(
+	p: Vector3,
+	range: number,
+	skip: { [number]: boolean }?
+): (number?, Vector3?)
 	local best, at, bestD = nil, nil, range
 	for _, a in actors do
+		if skip and skip[a.id] then
+			continue
+		end
 		local c = a.pos + Vector3.new(0, 3 * Rules.KINDS[a.kind].scale, 0)
 		local d = (c - p).Magnitude
 		if d < bestD then
@@ -385,6 +409,14 @@ function Zombies.around(p: Vector3, range: number): (number?, Vector3?)
 		end
 	end
 	return best, at
+end
+
+-- 대왕이 구르기 전에 납작 움츠린다
+function Zombies.crouch(id: number)
+	local a = actors[id]
+	if a then
+		a.wobble = 3
+	end
 end
 
 function Zombies.count(): (number, number)
@@ -515,6 +547,8 @@ function Zombies.start(event: RemoteEvent, feed: UnreliableRemoteEvent)
 	event.OnClientEvent:Connect(function(action: string, id: any, kind: any, _: any, byUser: any)
 		if action == "float" then
 			float(id, kind, byUser == Players.LocalPlayer.UserId)
+		elseif action == "stomp" then
+			Zombies.crouch(id)
 		elseif action == "dawn" then
 			Zombies.dawn()
 		end

@@ -45,6 +45,8 @@ local STREETS = {
 	require(script.SouthJunctionStreet),
 	require(script.Gangnam1WestStreet),
 	require(script.EvervilleGates),
+	require(script.MuralHill),
+	require(script.SouthSlope),
 	require(script.DreamParkGate),
 	require(script.SeokmiGate),
 	require(script.SouthRoadEastStreet),
@@ -64,6 +66,7 @@ local STREETS = {
 	require(script.ForestAndParkFill),
 	require(script.SeokmiWest),
 	require(script.NamkwangBuilding),
+	require(script.GolfCorner),
 }
 
 function Landmarks.apply(district: Instance): (number, { string })

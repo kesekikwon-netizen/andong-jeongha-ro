@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local Theme = require(ReplicatedStorage.Shared.Ui.Theme)
+local MissionFx = require(script.Parent.MissionFx)
 local ReceiptToast = require(script.Parent.ReceiptToast)
 
 local MissionHud = {}
@@ -136,6 +137,73 @@ function MissionHud.start(remotes: Instance)
 	meters.TextXAlignment = Enum.TextXAlignment.Center
 	meters.TextStrokeTransparency = 0.4
 
+	-- 힘 조절: 가운데 초록 자리를 표시가 오간다
+	local gauge = Theme.glassCard(gui)
+	gauge.Name = "Gauge"
+	gauge.AnchorPoint = Vector2.new(0.5, 0)
+	gauge.Position = UDim2.fromScale(0.5, 0.62)
+	gauge.Size = UDim2.fromOffset(360, 44)
+	gauge.Visible = false
+	local function strip(color: Color3, x: number, w: number): Frame
+		local f = Instance.new("Frame")
+		f.BorderSizePixel = 0
+		f.BackgroundColor3 = color
+		f.AnchorPoint = Vector2.new(0.5, 0.5)
+		f.Position = UDim2.fromScale(x, 0.5)
+		f.Size = UDim2.new(w, 0, 0, 14)
+		f.Parent = gauge
+		return f
+	end
+	strip(Color3.fromRGB(214, 84, 76), 0.5, 0.9)
+	strip(Color3.fromRGB(240, 190, 70), 0.5, 0.56)
+	strip(Color3.fromRGB(86, 206, 120), 0.5, 0.9 * 0.3)
+	local needle = strip(Color3.new(1, 1, 1), 0.5, 0)
+	needle.Size = UDim2.fromOffset(6, 34)
+	local gaugeSpeed = 0
+	local function gaugeAt(): number
+		return math.sin(os.clock() * gaugeSpeed)
+	end
+
+	-- 퀴즈 창
+	local quiz = Theme.glassCard(gui)
+	quiz.Name = "Quiz"
+	quiz.BackgroundTransparency = 0.04
+	quiz.AnchorPoint = Vector2.new(0.5, 0.5)
+	quiz.Position = UDim2.fromScale(0.5, 0.5)
+	quiz.Size = UDim2.fromOffset(460, 240)
+	quiz.Visible = false
+	local question = text(quiz, 22, Theme.TEXT, UDim2.fromOffset(20, 14), UDim2.new(1, -40, 0, 60))
+	question.TextXAlignment = Enum.TextXAlignment.Center
+	local answers: { TextButton } = {}
+	for i = 1, 3 do
+		local b = button(
+			quiz,
+			"",
+			Theme.ACCENT,
+			UDim2.fromOffset(40, 82 + (i - 1) * 50),
+			UDim2.new(1, -80, 0, 42)
+		)
+		b.TextSize = 18
+		b.Activated:Connect(function()
+			quiz.Visible = false
+			remote:FireServer("step", i)
+		end)
+		answers[i] = b
+	end
+	local asked: any = nil
+	local shown: any = nil -- 이미 저절로 띄운 문제
+	local function ask()
+		if asked then
+			question.Text = asked.text
+			for i, b in answers do
+				b.Text = asked.choices[i]
+			end
+			quiz.Visible = true
+		end
+	end
+
+	local touching = false
+	local touchedAt = 0
 	local deadline: number? = nil
 	local target: Vector3? = nil
 
@@ -175,9 +243,29 @@ function MissionHud.start(remotes: Instance)
 	local function clear()
 		mute(nil)
 		card.Visible = false
+		gauge.Visible = false
+		quiz.Visible = false
+		asked = nil
+		gaugeSpeed = 0
+		touching = false
 		spot.Parent = nil
 		target = nil
 		deadline = nil
+	end
+
+	-- 안내판에서 고른 곳까지 길을 알려 준다(그곳에서 F로 시작한다)
+	local guiding = false
+	local function guide(job: any)
+		clear()
+		guiding = true
+		target = job.at
+		title.Text = "오늘의 미션"
+		body.Text = job.place .. "에서 " .. string.gsub(job.title, " %(끝냄%)$", "")
+		bar.Size = UDim2.fromScale(0, 1)
+		prompt.Enabled = false
+		spot.CFrame = CFrame.new(job.at) * CFrame.Angles(0, 0, math.pi / 2)
+		spot.Parent = workspace
+		card.Visible = true
 	end
 
 	-- 일 고르기 창
@@ -200,12 +288,12 @@ function MissionHud.start(remotes: Instance)
 		list.Visible = false
 	end)
 
-	local function showOffer(shop: string, jobs: { any })
+	local function showOffer(shop: string, jobs: { any }, school: boolean)
 		for _, row in rows do
 			row:Destroy()
 		end
 		table.clear(rows)
-		listTitle.Text = shop .. " 아르바이트"
+		listTitle.Text = shop .. (if school then " 미션" else " 아르바이트")
 		list.Size = UDim2.fromOffset(400, 56 + #jobs * 74)
 		for i, job in jobs do
 			local row = Instance.new("Frame")
@@ -220,14 +308,18 @@ function MissionHud.start(remotes: Instance)
 				Theme.won(job.wage)
 			local go = button(
 				row,
-				"시작",
+				if job.at then "안내" else "시작",
 				Theme.ACCENT,
 				UDim2.new(1, -80, 0, 24),
 				UDim2.fromOffset(76, 32)
 			)
 			go.Activated:Connect(function()
 				list.Visible = false
-				remote:FireServer("start", job.id)
+				if job.at then
+					guide(job)
+				else
+					remote:FireServer("start", job.id)
+				end
 			end)
 			table.insert(rows, row)
 		end
@@ -235,10 +327,21 @@ function MissionHud.start(remotes: Instance)
 	end
 
 	prompt.Triggered:Connect(function()
-		remote:FireServer("step")
+		if asked then
+			ask()
+		elseif gaugeSpeed > 0 then
+			remote:FireServer("step", gaugeAt())
+		else
+			remote:FireServer("step")
+		end
 	end)
 	quit.Activated:Connect(function()
-		remote:FireServer("cancel")
+		if guiding then
+			guiding = false
+			clear()
+		else
+			remote:FireServer("cancel")
+		end
 	end)
 
 	remote.OnClientEvent:Connect(function(data: any)
@@ -246,10 +349,34 @@ function MissionHud.start(remotes: Instance)
 			return
 		end
 		if data.type == "offer" then
-			showOffer(tostring(data.shop), data.jobs)
+			showOffer(tostring(data.shop), data.jobs, data.school == true)
+		elseif data.type == "fx" then
+			MissionFx.play(data)
+		elseif data.type == "retry" then
+			body.Text = data.text
+			if data.quiz then
+				-- 맞는 답을 읽을 틈을 두고 새 문제를 띄운다
+				asked = nil
+				task.delay(1.6, function()
+					if card.Visible and not asked then
+						asked = data.quiz
+					end
+				end)
+			end
 		elseif data.type == "step" then
 			list.Visible = false
+			guiding = false
 			target = data.position
+			asked = data.quiz
+			quiz.Visible = false
+			touching = data.touch == true
+			-- 뒤로 갈수록 표시가 빨라진다
+			gaugeSpeed = if data.gauge then 2.4 + data.index * 0.35 else 0
+			-- 껐다 켜야 떠 있던 안내의 글씨가 새 단계로 바뀐다
+			prompt.Enabled = false
+			task.delay(0.1, function()
+				prompt.Enabled = not touching
+			end)
 			mute(data.position)
 			deadline = data.deadline
 			title.Text = string.format("%s  %d/%d", data.title, data.index, data.total)
@@ -279,6 +406,27 @@ function MissionHud.start(remotes: Instance)
 		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 		if root and root:IsA("BasePart") then
 			local d = math.floor(((target :: Vector3) - root.Position).Magnitude / SPM + 0.5)
+			if guiding and d <= 3 then
+				guiding = false
+				clear()
+				ReceiptToast.show(
+					"오늘의 미션",
+					"다 왔습니다. F를 눌러 시작하세요"
+				)
+				return
+			end
+			gauge.Visible = gaugeSpeed > 0 and d <= 3
+			needle.Position = UDim2.fromScale(0.5 + gaugeAt() * 0.45, 0.5)
+			if asked and d <= 3 and shown ~= asked and not quiz.Visible then
+				shown = asked
+				ask()
+			elseif quiz.Visible and d > 5 then
+				quiz.Visible = false
+			end
+			if touching and d <= 3 and os.clock() - touchedAt > 0.5 then
+				touchedAt = os.clock()
+				remote:FireServer("step")
+			end
 			meters.Text = d .. " m"
 			arrow.Position = UDim2.fromOffset(0, 20 + math.sin(os.clock() * 5) * 3)
 			local left = if deadline then deadline - workspace:GetServerTimeNow() else nil

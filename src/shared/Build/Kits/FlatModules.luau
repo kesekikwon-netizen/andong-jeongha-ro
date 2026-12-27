@@ -31,10 +31,10 @@ local AC_DARK = Color3.fromRGB(58, 62, 66)
 
 -- ref/apartment_real.png 에서 읽은 유리 상태(청록 유리·어두운 실내·블라인드·커튼)
 local GLASS = {
-	Color3.fromRGB(84, 128, 124),
-	Color3.fromRGB(106, 148, 143),
-	Color3.fromRGB(72, 106, 108),
-	Color3.fromRGB(136, 164, 164),
+	Color3.fromRGB(106, 112, 109),
+	Color3.fromRGB(132, 138, 134),
+	Color3.fromRGB(82, 88, 88),
+	Color3.fromRGB(156, 162, 158),
 }
 local DARK = Color3.fromRGB(40, 42, 42)
 local BLIND = Color3.fromRGB(170, 166, 156)

@@ -1142,6 +1142,7 @@ local function buildGraniteVilla3F(
 		hasSilverDuct: boolean?,
 		fullBrownChecker: boolean?,
 		centerCheckerStrip: boolean?,
+		hasBlueCornerStrip: boolean?,
 	}
 )
 	-- PAIRS2 실측: 따뜻한 음영 회갈색 화강석(144,140,138) + 1층 짙은 브라운-차콜 석재 띠
@@ -1170,22 +1171,27 @@ local function buildGraniteVilla3F(
 		Dress.box(sf, "SideBeltTop", 0, TOP - 0.14, 0.04, sf.width + 0.06, 0.20, 0.08, darkBelt)
 	end
 
-	-- 1층 화강석 체커보드 패턴(PAIRS2/6·10·12 실측 밀도 100% 일치!)
+	-- 1층 화강석 체커보드 패턴(PAIRS2/6·10·12 실측 밀도 100% 일치, 순수 Color3 1파트 용접!)
+	local checkPieces: { BasePart } = {}
+	local checkCol: Dress.Look = { color = cfg.checkerCol }
 	if cfg.fullBrownChecker then
 		-- 6번지(겔로스): 1층 좌측 전체 4행×6열 적갈/회갈 체커 화강석!
 		for row = 0, 3 do
 			for col = 0, 5 do
 				if (row + col) % 2 == 0 then
-					Dress.box(
-						F,
-						"CheckTile",
-						-h + 0.65 + col * 1.24,
-						0.56 + row * 0.62,
-						0.025,
-						1.20,
-						0.60,
-						0.05,
-						checker
+					table.insert(
+						checkPieces,
+						Dress.box(
+							F,
+							"CheckTile",
+							-h + 0.65 + col * 1.24,
+							0.56 + row * 0.62,
+							0.025,
+							1.20,
+							0.60,
+							0.05,
+							checkCol
+						)
 					)
 				end
 			end
@@ -1195,16 +1201,19 @@ local function buildGraniteVilla3F(
 		for row = 0, 3 do
 			for col = 0, 2 do
 				if (row + col) % 2 == 0 then
-					Dress.box(
-						F,
-						"CheckTile",
-						-h + 2.85 + col * 0.78,
-						0.56 + row * 0.60,
-						0.025,
-						0.76,
-						0.58,
-						0.05,
-						checker
+					table.insert(
+						checkPieces,
+						Dress.box(
+							F,
+							"CheckTile",
+							-h + 2.85 + col * 0.78,
+							0.56 + row * 0.60,
+							0.025,
+							0.76,
+							0.58,
+							0.05,
+							checkCol
+						)
 					)
 				end
 			end
@@ -1214,19 +1223,30 @@ local function buildGraniteVilla3F(
 		for row = 0, 3 do
 			for col = 0, 3 do
 				if (row + col) % 2 == 0 then
-					Dress.box(
-						F,
-						"CheckTile",
-						-h + 2.55 + col * 0.88,
-						0.56 + row * 0.60,
-						0.025,
-						0.86,
-						0.58,
-						0.05,
-						checker
+					table.insert(
+						checkPieces,
+						Dress.box(
+							F,
+							"CheckTile",
+							-h + 2.55 + col * 0.88,
+							0.56 + row * 0.60,
+							0.025,
+							0.86,
+							0.58,
+							0.05,
+							checkCol
+						)
 					)
 				end
 			end
+		end
+	end
+	if #checkPieces >= 2 then
+		local okC, chkMesh = pcall(Dress.weld, checkPieces, "CheckTileGrid", checkCol)
+		if okC and chkMesh then
+			chkMesh.CanCollide = false
+			chkMesh.CastShadow = false
+			chkMesh.Parent = F.parent
 		end
 	end
 
@@ -1249,15 +1269,52 @@ local function buildGraniteVilla3F(
 		color = cfg.glassCol,
 		reflect = 0.26,
 	})
-	Dress.box(F, "StairVertMullion", stairU, 6.75, 0.125, 0.07, 6.32, 0.05, {
-		color = cfg.mullionCol,
-		material = METAL,
-	})
+	local stairMullLook: Dress.Look = { color = cfg.mullionCol, material = METAL }
+	local stairMullPieces: { BasePart } = {}
+	table.insert(
+		stairMullPieces,
+		Dress.box(F, "StairVertMullion", stairU, 6.75, 0.125, 0.07, 6.32, 0.05, stairMullLook)
+	)
 	for f = 0, 5 do
-		Dress.box(F, "StairTransom", stairU, 3.65 + f * 1.24, 0.125, 1.80, 0.08, 0.05, {
-			color = cfg.mullionCol,
-			material = METAL,
+		table.insert(
+			stairMullPieces,
+			Dress.box(
+				F,
+				"StairTransom",
+				stairU,
+				3.65 + f * 1.24,
+				0.125,
+				1.80,
+				0.08,
+				0.05,
+				stairMullLook
+			)
+		)
+	end
+	local okM, stairGrid = pcall(Dress.weld, stairMullPieces, "StairMullionGrid", stairMullLook)
+	if okM and stairGrid then
+		stairGrid.CanCollide = false
+		stairGrid.Parent = F.parent
+	end
+	if cfg.hasBlueCornerStrip then
+		-- 6·12번지 2~3층 좌측(남측) 모서리 선명한 파란 수직 유리 장식 띠(8m3t5rm:308 · yPIWBv:312 실측, reflect <= 0.04)
+		Dress.box(F, "BlueCornerFrame", -h + 0.30, 6.72, 0.05, 0.58, 6.40, 0.10, stairMullLook)
+		Dress.box(F, "BlueCornerGlass", -h + 0.30, 6.72, 0.105, 0.46, 6.26, 0.03, {
+			color = rgb(38, 122, 198),
+			reflect = 0.04,
 		})
+		local barPieces: { BasePart } = {}
+		for _, bv in { 5.12, 6.72, 8.32 } do
+			table.insert(
+				barPieces,
+				Dress.box(F, "BlueCornerBar", -h + 0.30, bv, 0.125, 0.56, 0.07, 0.04, stairMullLook)
+			)
+		end
+		local okB, blueBars = pcall(Dress.weld, barPieces, "BlueCornerBars", stairMullLook)
+		if okB and blueBars then
+			blueBars.CanCollide = false
+			blueBars.Parent = F.parent
+		end
 	end
 	for q = 0, 6 do
 		if q % 2 == 0 then
@@ -1380,7 +1437,7 @@ local function buildGraniteVilla3F(
 		end
 	end
 	if cfg.hasDividerRail12 then
-		-- 12번지 우측 경계 낮은 담장 위 가느다란 철제 난간(AUDIT.md: low wall with a rail between plots, Gangnam10Street DivCurb79 위!)
+		-- 12번지 우측 경계 깔끔한 낮은 콘크리트 담장(PAIRS2/12 실측: 상단 철제 난간 없음!)
 		local railFace: Dress.Face = {
 			cf = F.cf * CFrame.new(V(h + 0.12, 0, 2.55) * SPM) * CFrame.Angles(0, math.pi / 2, 0),
 			width = 4.4,
@@ -1390,10 +1447,6 @@ local function buildGraniteVilla3F(
 			color = rgb(166, 166, 162),
 			material = CONCRETE,
 		}, true)
-		weldedRail(railFace, "PlotDividerRail12", 0, 0.56, 0, 4.3, 0.46, 14, {
-			color = rgb(62, 66, 72),
-			material = METAL,
-		})
 	end
 
 	-- 2~3층 정면 입체 창호 + 백색 추락방지 난간 + 원형 배기구
@@ -1421,7 +1474,11 @@ local function buildGraniteVilla3F(
 		end
 		exhaustVent(sideF, 0, 5.45, 0.02)
 	end
-	utilityStack(F, -h + 0.22, 0.2, TOP - 0.3, 0.02)
+	if cfg.hasBlueCornerStrip then
+		utilityStack(L, b.D / 2 - 0.65, 0.2, TOP - 0.3, 0.02)
+	else
+		utilityStack(F, -h + 0.22, 0.2, TOP - 0.3, 0.02)
+	end
 	utilityStack(B, -h + 0.45, 0.2, TOP - 0.3, 0.02)
 	richDoor(B, 0, 0.04, 0.05, 0.96, 2.08, { color = rgb(92, 96, 102), material = METAL }, INK)
 	acUnitAssembly(B, -2.8, 0.12, 0.02, false)
@@ -1448,6 +1505,7 @@ Gangnam10["강남10길 6"] = function(model: Model)
 		glassCol = rgb(72, 100, 112),
 		hasSilverDuct = true,
 		fullBrownChecker = true,
+		hasBlueCornerStrip = true,
 	})
 end
 
@@ -1845,6 +1903,7 @@ Gangnam10["강남10길 12"] = function(model: Model)
 		hasSteps = true,
 		hasSilverDuct = true,
 		hasDividerRail12 = true,
+		hasBlueCornerStrip = true,
 	})
 end
 
@@ -3351,7 +3410,7 @@ end
 Gangnam10["강남10길 30"] = function(model: Model)
 	local brick: Dress.Look = { color = rgb(138, 76, 58), family = "brick_red" }
 	local terraRoof: Dress.Look = { color = rgb(144, 62, 48), family = "roof_tile" }
-	local porch: Dress.Look = { color = rgb(172, 186, 196), family = "painted_concrete" }
+	local porch: Dress.Look = { color = rgb(156, 192, 218), family = "painted_concrete" }
 	local sunFrame: Dress.Look = { color = rgb(58, 64, 72), family = "metal_panel" }
 	local plinthLook: Dress.Look = { color = rgb(156, 154, 150), family = "concrete_warm" }
 	local iron: Dress.Look = { color = rgb(44, 48, 54), material = METAL }
@@ -3429,14 +3488,9 @@ Gangnam10["강남10길 30"] = function(model: Model)
 	wallLantern(R, 1.65, ELEV + 2.45, 0.04)
 	richWindow(R, -1.6, ELEV + 1.72, 2.35, 1.40, WHITE, GLASS_DARK, { cols = 3 })
 	richWindow(R, 0.85, ELEV + 1.72, 1.35, 1.38, WHITE, GLASS_DARK, { cols = 2 })
-	addPlate(R, R.width / 2 - 0.55, ELEV + 2.38, "30", 0.09)
+	addPlate(R, R.width / 2 - 0.55, ELEV + 2.38, "30", 0.05)
 
-	-- 동측 박공면(B=ESE): 2층 외부 발코니 + 실외기·배관 (Part 3: 글자 없는 노란 빈 판 제거!)
-	Dress.box(B, "EastBalc", -2.2, ELEV + 4.15, 0.30, 2.6, 0.18, 0.60, {
-		color = rgb(196, 198, 200),
-		family = "painted_concrete",
-	})
-	weldedRail(B, "EastBalcRail", -2.2, ELEV + 4.24, 0.56, 2.55, 0.88, 9, iron)
+	-- 동측 박공면(B=ESE, 03Dm5t:344 실측): 돌출 발코니 없는 매끈한 적벽돌 벽 + 실외기·배관
 	acUnitAssembly(B, 2.6, ELEV + 0.08, 0.04, false)
 	utilityStack(B, h - 0.35, ELEV + 0.1, TOP - 0.2, 0.03)
 

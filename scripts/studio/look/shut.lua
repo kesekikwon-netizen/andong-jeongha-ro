@@ -1,0 +1,1 @@
+local n=0 for _,g in game.Players.LocalPlayer.PlayerGui:GetChildren() do if g:IsA("ScreenGui") then for _,d in g:GetDescendants() do if d:IsA("TextLabel") and d.Text=="옷장" then g.Enabled=false n+=1 break end end end end return n

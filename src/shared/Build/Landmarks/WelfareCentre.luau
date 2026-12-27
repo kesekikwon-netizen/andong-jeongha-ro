@@ -980,8 +980,8 @@ WelfareCentre["강남7길 17"] = function(model: Model)
 
 	local h = b.W * 0.5 -- 7.3m
 	local TOP = 10.4
-	local stone: Dress.Look = { color = rgb(134, 138, 142), family = "granite_panel" }
-	local jointCol = rgb(88, 92, 96)
+	local stone: Dress.Look = { color = rgb(94, 97, 101), family = "granite_panel" }
+	local jointCol = rgb(60, 63, 67)
 	local charcoal: Dress.Look = { color = rgb(36, 40, 46), material = METAL }
 	local navy = rgb(24, 48, 98)
 	local silverRail: Dress.Look = { color = rgb(164, 168, 174), material = METAL }

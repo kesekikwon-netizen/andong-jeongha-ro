@@ -28,6 +28,7 @@ local INK = rgb(30, 32, 36)
 local METAL = Enum.Material.Metal
 local CONCRETE = Enum.Material.Concrete
 local NEON = Enum.Material.Neon
+local FONT_LATIN_BOLD = "rbxasset://fonts/families/BuilderSans.json"
 -- #220 규칙: Dress.window / reflect > 0.05 는 glassTone 이 자동 어둡게 보정하므로 사진 본연의 자연 유리색 전달
 local GLASS_BLUE = rgb(88, 122, 138)
 local GLASS_TEAL = rgb(82, 118, 112)
@@ -224,6 +225,55 @@ end
 -- ============================================================================
 -- 공용 디테일 헬퍼(EXPERT_FACADE.md + #220 리뷰 준수)
 -- ============================================================================
+
+-- SurfaceGui 캔버스 높이 보정(60~75% 글자 높이) + 순수 영문 BuilderSans ExtraBold + noRichText 지원
+local function fitSignCanvas(signPart: Instance?, canvasH: number, opts: { noRichText: boolean? }?)
+	if not signPart then
+		return
+	end
+	local sg = signPart:FindFirstChildWhichIsA("SurfaceGui", true)
+	if not sg then
+		return
+	end
+	local host = sg.Parent
+	local hPx = math.clamp(math.floor(canvasH + 0.5), 96, 320)
+	if host and host:IsA("BasePart") then
+		local oldH = sg.CanvasSize.Y
+		local aspect = math.max(0.4, host.Size.X / math.max(0.05, host.Size.Y))
+		local wPx = math.clamp(math.floor(hPx * aspect + 0.5), 96, 2048)
+		sg.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize
+		sg.CanvasSize = Vector2.new(wPx, hPx)
+		local ratio = hPx / math.max(oldH, 1)
+		for _, desc in sg:GetDescendants() do
+			if desc:IsA("UIStroke") then
+				desc.Thickness = math.max(1, desc.Thickness * ratio)
+			end
+		end
+	end
+	for _, desc in sg:GetDescendants() do
+		if desc:IsA("TextLabel") then
+			if opts and opts.noRichText then
+				desc.RichText = false
+			end
+			desc.TextScaled = true
+			local plain = string.gsub(desc.Text, "<[^>]+>", "")
+			local ascii, total = 0, 0
+			for idx = 1, #plain do
+				local bVal = string.byte(plain, idx)
+				if bVal > 32 then
+					total += 1
+					if bVal < 128 then
+						ascii += 1
+					end
+				end
+			end
+			if total > 0 and ascii / total >= 0.65 then
+				desc.FontFace =
+					Font.new(FONT_LATIN_BOLD, Enum.FontWeight.ExtraBold, Enum.FontStyle.Normal)
+			end
+		end
+	end
+end
 
 -- 용접 리브·줄눈(1파트 Union; granite_panel 외벽에는 절대 호출 금지! look.color 는 반드시 Color3)
 local function weldedRibs(
@@ -954,10 +1004,10 @@ end
 -- 근거: PAIRS/Gangnam13__강남13길_36.jpg + rVRjs8y3:111 · zuiAo_q7:111 · O1nPIR:110 ·
 --       gfSByPoVsL:199 · vh7AbQwQlB:199 · nkOiCqgi:199 · zTYbk1SH:29 · RVfULeQu:24 · j79ZS7LT:18 · Wc12EAxak:16
 -- ============================================================================
-local CHURCH_SIDING: Dress.Look = { color = rgb(154, 162, 170), family = "metal_panel" }
-local CHURCH_HALL_SIDING: Dress.Look = { color = rgb(122, 128, 134), family = "metal_panel" }
-local CHURCH_SEAM_COL = rgb(116, 124, 132)
-local CHURCH_HALL_SEAM_COL = rgb(92, 98, 104)
+local CHURCH_SIDING: Dress.Look = { color = rgb(138, 144, 152), family = "metal_panel" }
+local CHURCH_HALL_SIDING: Dress.Look = { color = rgb(102, 108, 116), family = "metal_panel" }
+local CHURCH_SEAM_COL = rgb(104, 112, 120)
+local CHURCH_HALL_SEAM_COL = rgb(76, 82, 90)
 local CHURCH_ROOF: Dress.Look = { color = rgb(88, 96, 104), family = "roof_metal" }
 local CHURCH_TEAL_ROOF: Dress.Look = { color = rgb(94, 138, 132), family = "roof_metal" }
 local CHURCH_PLINTH: Dress.Look = { color = rgb(104, 106, 106), family = "painted_concrete" }
@@ -1025,10 +1075,11 @@ local function buildChurchSanctuary(model: Model)
 	cRing.CFrame = F.cf * CFrame.new(V(0, EAVE + RISE + 1.42, 0.08) * SPM) * rCenter
 	cRing.Parent = F.parent
 
-	-- 남측(F) 박공: '정하동성당' 단일행(Part 3 55~80% 큰 글씨) + 시그니처 원형 장미창(PAIRS2/36 & RVfULeQu:24 실측!)
-	Dress.sign(F, 0, EAVE + RISE * 0.62, 0.1, 5.8, 0.86, nil, {
-		{ text = "정하동성당", color = rgb(30, 52, 90), sy = 0.76, thick = 0.032 },
+	-- 남측(F) 박공: '정하동성당' 단일행(Part 5 ~70% 선명한 글씨) + 시그니처 원형 장미창(PAIRS2/36 & RVfULeQu:24 실측!)
+	local southChurchSign = Dress.sign(F, 0, EAVE + RISE * 0.62, 0.1, 5.8, 0.86, nil, {
+		{ text = "정하동성당", color = rgb(24, 46, 86), sy = 0.78, thick = 0.036 },
 	}, { lit = false })
+	fitSignCanvas(southChurchSign, 108)
 	local oculusFrame = Dress.box(F, "OculusFrame", 0, EAVE + RISE * 0.16, 0.08, 0.14, 1.08, 1.08, {
 		color = WHITE,
 		material = METAL,
@@ -1042,11 +1093,12 @@ local function buildChurchSanctuary(model: Model)
 	oculusGlass.Shape = Enum.PartType.Cylinder
 	oculusGlass.CFrame *= CFrame.Angles(0, math.pi / 2, 0)
 
-	-- 북측(B) 박공(gfSByPoVsL:199 실측): 2행 '천주교 / 정하동성당' + 하부 녹·빗물 얼룩 골강판 부속 창고 + 북측 콘크리트 옹벽·녹색 펜스
-	Dress.sign(B, 0, EAVE + RISE * 0.52, 0.1, 5.8, 1.3, nil, {
-		{ text = "천주교", color = rgb(30, 52, 90), y = 0.24, sy = 0.36, thick = 0.028 },
-		{ text = "정하동성당", color = rgb(30, 52, 90), y = 0.7, sy = 0.48, thick = 0.034 },
+	-- 북측(B) 박공(gfSByPoVsL:199 · VjXcPzdf:199 실측): 2행 '천주교 / 정하동성당' + 부속 창고 방범창 2개 + 콘크리트 옹벽·녹색 펜스
+	local northChurchSign = Dress.sign(B, 0, EAVE + RISE * 0.52, 0.1, 5.8, 1.3, nil, {
+		{ text = "천주교", color = rgb(24, 46, 86), y = 0.24, sy = 0.36, thick = 0.03 },
+		{ text = "정하동성당", color = rgb(24, 46, 86), y = 0.7, sy = 0.48, thick = 0.036 },
 	}, { lit = false })
+	fitSignCanvas(northChurchSign, 152)
 	Dress.mass(B, "NorthUtilityShed", -h + 0.6, 2.2, 0, 2.85, -1.8, 0, {
 		color = rgb(124, 128, 132),
 		family = "metal_panel",
@@ -1070,14 +1122,29 @@ local function buildChurchSanctuary(model: Model)
 		0.02,
 		0.02
 	)
-	-- gfSByPoVsL:199 실측: 부속 창고 상부 수직 녹·빗물 얼룩 + 북측 콘크리트 옹벽(0.95m, y=-0.04 접지) + 상부 녹색 펜스
-	for _, ru in { -6.6, -4.4, -2.1, 0.4 } do
-		local st = Dress.box(B, "NorthShedRust", ru, 2.15, 1.835, 0.24, 1.2, 0.012, {
-			color = rgb(118, 86, 62),
-			material = Enum.Material.CorrodedMetal,
+	-- VjXcPzdf:199 실측: 북측 컨테이너 창고 백색 2분할 방범창 2개(각 2파트 용접!)
+	for _, swu in { -4.2, 0.2 } do
+		Dress.box(B, "WindowGlass", swu, 1.78, 1.84, 1.05, 0.85, 0.03, {
+			color = GLASS_BLUE,
+			reflect = 0.18,
 		})
-		st.Transparency = 0.45
-		st.CastShadow = false
+		local wLook: Dress.Look = { color = WHITE, material = METAL }
+		local wp: { BasePart } = {
+			Dress.box(B, "SwT", swu, 2.22, 1.855, 1.13, 0.06, 0.07, wLook),
+			Dress.box(B, "SwB", swu, 1.34, 1.855, 1.13, 0.06, 0.07, wLook),
+			Dress.box(B, "SwL", swu - 0.535, 1.78, 1.855, 0.06, 0.88, 0.07, wLook),
+			Dress.box(B, "SwR", swu + 0.535, 1.78, 1.855, 0.06, 0.88, 0.07, wLook),
+			Dress.box(B, "SwM", swu, 1.78, 1.865, 0.045, 0.85, 0.06, wLook),
+		}
+		for bi = -2, 2 do
+			table.insert(
+				wp,
+				Dress.box(B, "SwBar", swu + bi * 0.2, 1.78, 1.89, 0.022, 0.82, 0.022, wLook)
+			)
+		end
+		local swMesh = Dress.weld(wp, "NorthShedBarWindow", wLook)
+		swMesh.CanCollide = false
+		swMesh.Parent = B.parent
 	end
 	Dress.box(
 		B,
@@ -1099,13 +1166,6 @@ local function buildChurchSanctuary(model: Model)
 		color = rgb(90, 80, 64),
 		material = Enum.Material.Ground,
 	}, true)
-	for _, su in { -6.8, -3.2, 0.8, 4.4, 7.2 } do
-		local ws = Dress.box(B, "NorthRetainStain", su, 0.52, 2.30, 0.48, 0.78, 0.012, {
-			color = STAIN_COL,
-		})
-		ws.Transparency = 0.62
-		ws.CastShadow = false
-	end
 	greenMeshFence(B, -h + 0.1, h + 1.36, 0.98, 2.18, 1.25)
 
 	-- 남측 출입구 현관(개방 포치 캐노피 + 유리문) + 좌우 예배당 창
@@ -1130,6 +1190,7 @@ local function buildChurchSanctuary(model: Model)
 				glass = GLASS_BLUE,
 				cols = 2,
 				grille = WHITE,
+				stain = false,
 			})
 			windowRich(sf, wu, 4.45, 1.48, 0.62, {
 				frame = WHITE,
@@ -1317,7 +1378,7 @@ local function buildChurchFrontHall(model: Model)
 		1.75,
 		1.45,
 		0.95,
-		{ frame = WHITE, glass = GLASS_BLUE, cols = 2, grille = WHITE }
+		{ frame = WHITE, glass = GLASS_BLUE, cols = 2, grille = WHITE, stain = false }
 	)
 	closedDoorDetail(
 		R,
@@ -1355,9 +1416,9 @@ local function buildChurchFrontHall(model: Model)
 		0.02,
 		0.72,
 		1.65,
-		4.6,
+		4.4,
 		1.65,
-		rgb(34, 62, 32),
+		rgb(32, 58, 30),
 		"pine_dwarf"
 	)
 	placeShrubOnFace(
@@ -1367,15 +1428,11 @@ local function buildChurchFrontHall(model: Model)
 		0.02,
 		0.72,
 		1.55,
-		4.1,
+		3.8,
 		1.55,
-		rgb(38, 68, 36),
+		rgb(32, 58, 30),
 		"pine_dwarf"
 	)
-	-- 후면·측면 설비(환기캡·단자함)
-	cableBox(R, -1.5, 1.45, 0.04)
-	ventCap(R, 1.4, 2.35, 0.04)
-	pottedPlant(R, 1.15, 0.02, 0.36, 0.32, 0.3, rgb(146, 86, 60), rgb(78, 118, 56), "pot_plant")
 end
 
 -- 3) 동측 사목관 + 벽돌 성당 마당 (vw-256-046547, 7.9×15.0m, j79ZS7LT:18 · Wc12EAxak:16 실측)
@@ -1414,19 +1471,30 @@ local function buildChurchEastWing(model: Model)
 		color = rgb(174, 174, 170),
 		family = "painted_concrete",
 	}, true)
-	-- 좌우 잔디 가장자리 공원 목재 벤치(j79ZS7LT:18 실측: 양측 보행로 변 배치!)
+	-- 좌우 잔디 가장자리 공원 목재 벤치(용접 2파트로 16→2 파트 절감!)
+	local benchWoodP: { BasePart } = {}
+	local benchIronP: { BasePart } = {}
 	for _, bz in { -1.7, -3.7, -5.4 } do
-		Dress.box(F, "YardBenchSeat", 2.35, 0.46, bz, 1.65, 0.08, 0.46, benchWood, true)
-		Dress.box(F, "YardBenchBack", 2.35, 0.8, bz - 0.2, 1.65, 0.38, 0.06, benchWood)
+		table.insert(benchWoodP, Dress.box(F, "YbS", 2.35, 0.46, bz, 1.65, 0.08, 0.46, benchWood))
+		table.insert(
+			benchWoodP,
+			Dress.box(F, "YbB", 2.35, 0.8, bz - 0.2, 1.65, 0.38, 0.06, benchWood)
+		)
 		for _, lx in { 1.66, 3.04 } do
-			Dress.box(F, "YardBenchLeg", lx, 0.28, bz, 0.06, 0.4, 0.42, ironDark, true)
+			table.insert(benchIronP, Dress.box(F, "YbL", lx, 0.28, bz, 0.06, 0.4, 0.42, ironDark))
 		end
 	end
-	Dress.box(F, "YardBenchSeatL", -2.35, 0.46, -2.9, 1.55, 0.08, 0.46, benchWood, true)
-	Dress.box(F, "YardBenchBackL", -2.35, 0.8, -3.1, 1.55, 0.38, 0.06, benchWood)
+	table.insert(benchWoodP, Dress.box(F, "YbSL", -2.35, 0.46, -2.9, 1.55, 0.08, 0.46, benchWood))
+	table.insert(benchWoodP, Dress.box(F, "YbBL", -2.35, 0.8, -3.1, 1.55, 0.38, 0.06, benchWood))
 	for _, lx in { -3.0, -1.7 } do
-		Dress.box(F, "YardBenchLegL", lx, 0.28, -2.9, 0.06, 0.4, 0.42, ironDark, true)
+		table.insert(benchIronP, Dress.box(F, "YbLL", lx, 0.28, -2.9, 0.06, 0.4, 0.42, ironDark))
 	end
+	local bwMesh = Dress.weld(benchWoodP, "YardBenchWood", benchWood)
+	bwMesh.CanCollide = true
+	bwMesh.Parent = F.parent
+	local biMesh = Dress.weld(benchIronP, "YardBenchLegs", ironDark)
+	biMesh.CanCollide = true
+	biMesh.Parent = F.parent
 	-- j79ZS7LT:18 · Wc12EAxak:16 실측: 쌍둥이 스테인리스 사다리형 트러스 현수막 지주(각 1파트 Dress.weld, Color3) + 안내 현수막(인물·전화번호 제외)
 	do
 		local trussPieces: { BasePart } = {}
@@ -1458,21 +1526,22 @@ local function buildChurchEastWing(model: Model)
 		end
 		trussProto:Destroy()
 	end
-	Dress.sign(F, 0, 2.55, -2.02, 4.75, 1.02, rgb(238, 236, 230), {
+	local yardBanner = Dress.sign(F, 0, 2.55, -2.02, 4.75, 1.02, rgb(238, 236, 230), {
 		{
 			text = "천주교 정하동성당",
 			color = rgb(36, 56, 92),
 			y = 0.34,
-			sy = 0.50,
-			thick = 0.028,
+			sy = 0.54,
+			thick = 0.03,
 		},
 		{
 			text = "안동교구 순례지 · 성당 마당",
 			color = rgb(88, 66, 44),
 			y = 0.76,
-			sy = 0.26,
+			sy = 0.28,
 		},
 	}, { lit = false })
+	fitSignCanvas(yardBanner, 128)
 	-- 마당 투광 보안등(y=-0.04 접지, 쌍등 헤드, Wc12EAxak:16 실측) + 좌측 낙엽수 1주(j79ZS7LT:18 실측)
 	Dress.box(F, "YardLampPole", -3.25, 2.22, -5.4, 0.09, 4.52, 0.09, ironDark, true)
 	Dress.box(F, "YardLampCross", -3.25, 4.46, -5.28, 0.52, 0.07, 0.14, ironDark)
@@ -1590,8 +1659,8 @@ local function buildChurchEastWing(model: Model)
 		"azalea"
 	)
 	cctvCam(F, 0.2, 2.85, -yardD + 0.04)
-	cableBox(L, -4.2, 1.45, 0.04)
-	gasPipeAndMeter(L, -5.8, 0.15, 2.8, 0.04)
+	-- Wc12EAxak:16 실측: 전면 우측(동반) 녹색 메쉬 펜스(좌측 벽돌 보행로 -1.9..+1.9 완전 개방 유지!) + 동측 경계 펜스
+	greenMeshFence(F, 1.98, h - 0.1, 0.04, -0.1, 1.15)
 	greenMeshFence(R, -R.width / 2 + 0.2, R.width / 2 - 0.2, 0.02, 0.05, 1.25)
 end
 
@@ -1816,7 +1885,7 @@ Gangnam13["강남13길 35"] = function(model: Model)
 		material = METAL,
 	})
 
-	-- 메인 입체 간판: Part 3 55~80% 글자 비율 + 둥근 '동부' 흑철 인장(RVfULeQu:150 · j79ZS7LT:198 실측, 비실재 외부 투광등 제거!)
+	-- 메인 입체 간판: j79ZS7LT:198 실측(슬림 0.62m 짙은 바 + 바보다 높이 솟은 큰 붉은 '소우촌' 0.84m + '동부' 흑철 인장!)
 	Dress.box(
 		F,
 		"SignBar",
@@ -1824,37 +1893,38 @@ Gangnam13["강남13길 35"] = function(model: Model)
 		2.98,
 		fw + 0.12,
 		6.2,
-		0.72,
+		0.62,
 		0.22,
 		{ color = rgb(34, 36, 40), material = METAL }
 	)
-	Dress.sign(F, -1.65, 2.98, fw + 0.26, 4.45, 0.66, nil, {
+	local hanwooSign = Dress.sign(F, -2.65, 2.98, fw + 0.25, 2.25, 0.56, nil, {
 		{
 			text = "한우의 명가",
 			color = rgb(236, 224, 208),
-			x = 0.26,
-			sx = 0.44,
-			sy = 0.58,
-			thick = 0.025,
+			sy = 0.68,
+			thick = 0.028,
 		},
+	}, { lit = true })
+	fitSignCanvas(hanwooSign, 108)
+	local souchonSign = Dress.sign(F, -0.25, 2.98, fw + 0.27, 2.35, 0.84, nil, {
 		{
 			text = "소우촌",
 			color = rgb(214, 48, 40),
-			x = 0.74,
-			sx = 0.48,
-			sy = 0.78,
-			thick = 0.035,
+			sy = 0.84,
+			thick = 0.04,
 		},
 	}, { lit = true })
+	fitSignCanvas(souchonSign, 112)
 	local seal = Dress.box(F, "DongbuSeal", 1.52, 2.98, fw + 0.24, 0.12, 0.66, 0.66, {
 		color = rgb(30, 32, 36),
 		material = METAL,
 	})
 	seal.Shape = Enum.PartType.Cylinder
 	seal.CFrame *= CFrame.Angles(0, math.pi / 2, 0)
-	Dress.sign(F, 1.52, 2.98, fw + 0.32, 0.56, 0.56, nil, {
-		{ text = "동\n부", color = rgb(232, 184, 112), sy = 0.76, thick = 0.02 },
+	local dongbuSign = Dress.sign(F, 1.52, 2.98, fw + 0.32, 0.56, 0.56, nil, {
+		{ text = "동\n부", color = rgb(232, 184, 112), sy = 0.78, thick = 0.022 },
 	}, { lit = true })
+	fitSignCanvas(dongbuSign, 108)
 
 	-- 2층 세로 루버 테라코타 우드 외장 띠 + 창 좌우 우드 기둥(RVfULeQu:150 실측: 2층 창을 감싸는 세로 테라코타 루버!)
 	Dress.box(F, "WoodBandF", -0.8, 4.16, 0.06, b.W - 2.2, 1.02, 0.1, cedarWood)
@@ -1933,12 +2003,16 @@ Gangnam13["강남13길 35"] = function(model: Model)
 	windowRich(R, 0, 5.42, 3.4, 1.35, { frame = INK, glass = GLASS_TEAL, cols = 2, w = 0.08 })
 	gasPipeAndMeter(R, -4.6, 0.15, 5.8, 0.14)
 	for _, bu in { -2.8, 2.4 } do
-		windowRich(B, bu, 5.2, 1.65, 1.25, { frame = INK, glass = GLASS_BLUE, cols = 2 })
+		windowRich(
+			B,
+			bu,
+			5.2,
+			1.65,
+			1.25,
+			{ frame = INK, glass = GLASS_BLUE, cols = 2, stain = false }
+		)
 	end
-	acUnit(B, 0, 1.85, 0.14, true, 0.9)
 	downpipe(B, -h + 0.45, 0.1, TOP, 0.14, INK)
-	cableBox(B, 3.4, 1.65, 0.14)
-	ventCap(B, -1.2, 3.4, 0.14)
 
 	-- NE 코너 '강남13길 35' 번호판 + CCTV (제3자 방범 브랜드·무문구 적색판 제거 — Part 3 규칙 준수!)
 	addrPlate(F, -h + 0.42, 1.65, fw + 0.045, "35")
@@ -2019,10 +2093,11 @@ Gangnam13["강남13길 31"] = function(model: Model)
 		openLeafCol = rgb(236, 236, 234),
 	})
 
-	-- 직접 부착 입체 조각 글씨 '채 움'(Part 3 55~80%!) + 상단 은색 돔 갓 조명(Wc12EAxak:196 시그니처!)
-	Dress.sign(F, -0.35, 3.85, 0.12, 4.4, 1.15, nil, {
-		{ text = "채   움", color = rgb(40, 38, 36), sy = 0.78, thick = 0.045 },
+	-- 직접 부착 입체 조각 글씨 '채 움'(Part 5 70%+ 선명한 글씨!) + 상단 은색 돔 갓 조명(Wc12EAxak:196 시그니처!)
+	local chaeumMain = Dress.sign(F, -0.35, 3.85, 0.12, 4.4, 1.05, nil, {
+		{ text = "채   움", color = rgb(36, 34, 32), sy = 0.82, thick = 0.048 },
 	}, { lit = true })
+	fitSignCanvas(chaeumMain, 112)
 	Dress.box(
 		F,
 		"DomeLampArm",
@@ -2041,51 +2116,58 @@ Gangnam13["강남13길 31"] = function(model: Model)
 	dome.Shape = Enum.PartType.Cylinder
 	dome.CFrame *= CFrame.Angles(0, 0, math.pi / 2)
 
-	-- 좌측(동편 -u) 유리창: ShopMullion 바깥으로 깔끔히 돌출(fw + 0.125)
-	Dress.sign(F, -3.15, 1.52, fw + 0.125, 1.35, 0.26, rgb(42, 44, 48), {
-		{ text = "고등어 정식", color = WHITE, sy = 0.72 },
+	-- 좌측(동편 -u) 유리창: ShopMullion 바깥 밀착(posterW, noRichText=true 로 &amp; 리터럴 완전 해소!)
+	local posterW = if hasShop then 0.18 else 0.13
+	local pMackerel = Dress.sign(F, -3.15, 1.52, posterW, 1.35, 0.26, rgb(42, 44, 48), {
+		{ text = "고등어 정식", color = WHITE, sy = 0.74 },
 	}, { lit = false })
-	Dress.sign(F, -3.15, 0.88, fw + 0.125, 3.1, 0.92, rgb(232, 232, 228), {
-		{ text = "닭계장 &amp; 찜닭 전문", color = rgb(58, 60, 62), y = 0.18, sy = 0.2 },
+	fitSignCanvas(pMackerel, 104, { noRichText = true })
+	local pMainL = Dress.sign(F, -3.15, 0.88, posterW, 3.1, 0.92, rgb(232, 232, 228), {
+		{ text = "닭계장 & 찜닭 전문", color = rgb(52, 54, 58), y = 0.18, sy = 0.22 },
 		{
 			text = "포근한 엄마의 손맛",
-			color = rgb(44, 62, 92),
+			color = rgb(38, 56, 88),
 			y = 0.46,
-			sy = 0.26,
-			thick = 0.02,
+			sy = 0.28,
+			thick = 0.022,
 		},
-		{ text = "채   움", color = rgb(36, 46, 62), y = 0.8, sy = 0.34, thick = 0.03 },
+		{ text = "채   움", color = rgb(32, 42, 58), y = 0.8, sy = 0.36, thick = 0.032 },
 	}, { lit = false })
+	fitSignCanvas(pMainL, 144, { noRichText = true })
 
-	-- 우측(서편 +u) 유리창(Wc12EAxak:196 실측): 베이지 반투명 상단 필름 + '배달도 됩니다' + 흰 타원형 메뉴판 2개 + 노란 메뉴판(전화번호 제외!)
-	Dress.sign(F, 3.15, 2.08, fw + 0.105, 2.85, 0.28, rgb(156, 138, 114), {
-		{ text = "배달도 됩니다", color = rgb(44, 36, 28), sy = 0.68, thick = 0.02 },
+	-- 우측(서편 +u) 유리창(Wc12EAxak:196 실측): 베이지 반투명 상단 필름 + '배달도 됩니다' + 흰 메뉴판 2개 + 노란 메뉴판(전화번호 제외!)
+	local pDelivery = Dress.sign(F, 3.15, 2.12, posterW, 2.85, 0.28, rgb(156, 138, 114), {
+		{ text = "배달도 됩니다", color = rgb(38, 30, 24), sy = 0.72, thick = 0.022 },
 	}, { lit = false })
-	Dress.sign(F, 3.15, 1.78, fw + 0.125, 1.68, 0.28, rgb(242, 242, 238), {
-		{ text = "안동 찜 닭", color = rgb(46, 42, 38), sy = 0.72, thick = 0.025 },
+	fitSignCanvas(pDelivery, 104, { noRichText = true })
+	local pJjim = Dress.sign(F, 3.15, 1.8, posterW, 1.68, 0.28, rgb(242, 242, 238), {
+		{ text = "안동 찜 닭", color = rgb(40, 36, 32), sy = 0.74, thick = 0.026 },
 	}, { lit = false })
-	Dress.sign(F, 3.15, 1.46, fw + 0.125, 1.56, 0.26, rgb(242, 242, 238), {
-		{ text = "삼  겹  살", color = rgb(46, 42, 38), sy = 0.72, thick = 0.025 },
+	fitSignCanvas(pJjim, 104, { noRichText = true })
+	local pSamgyeop = Dress.sign(F, 3.15, 1.49, posterW, 1.56, 0.26, rgb(242, 242, 238), {
+		{ text = "삼  겹  살", color = rgb(40, 36, 32), sy = 0.74, thick = 0.026 },
 	}, { lit = false })
-	Dress.sign(F, 3.15, 0.86, fw + 0.125, 3.15, 0.96, rgb(236, 202, 42), {
+	fitSignCanvas(pSamgyeop, 104, { noRichText = true })
+	local pYellow = Dress.sign(F, 3.15, 0.86, posterW, 3.15, 0.96, rgb(236, 202, 42), {
 		{
 			text = "채  움",
-			color = rgb(44, 38, 30),
+			color = rgb(40, 34, 26),
 			x = 0.2,
 			sx = 0.32,
 			y = 0.42,
-			sy = 0.42,
-			thick = 0.03,
+			sy = 0.44,
+			thick = 0.032,
 		},
 		{
 			text = "닭계장 정식 · 찜닭\n매운 불찜닭 · 삼겹살\n단체 환영 · 포장 가능",
-			color = rgb(38, 34, 28),
+			color = rgb(34, 30, 24),
 			x = 0.68,
 			sx = 0.62,
 			y = 0.52,
-			sy = 0.76,
+			sy = 0.78,
 		},
 	}, { lit = false })
+	fitSignCanvas(pYellow, 148, { noRichText = true })
 
 	-- 2층 좁은 청록 세로창 5열(Wc12EAxak:196 실측: 2단 프레임 + 창대 + 뚜렷한 빗물 얼룩!)
 	for _, wu in { -4.35, -2.2, -0.05, 2.1, 4.25 } do
@@ -2105,7 +2187,7 @@ Gangnam13["강남13길 31"] = function(model: Model)
 	glazing(L, -5.2, 4.8, 1.25, 2.42, 4, WHITE, GLASS_BLUE, true, 0.165)
 	glazing(L, -5.4, 5.0, 4.35, 6.05, 6, tealFrame, GLASS_TEAL, true, 0.38)
 	downpipe(L, 6.2, 0.1, TOP, 0.14, INK)
-	for i, pu in { -4.4, -2.8, -1.2, 0.6, 2.2, 3.8 } do
+	for i, pu in { 0.6, 2.2, 3.8 } do
 		pottedPlant(
 			L,
 			pu,
@@ -2145,11 +2227,16 @@ Gangnam13["강남13길 31"] = function(model: Model)
 	acUnit(R, 3.8, 2.25, 0.14, true, 0.85)
 	gasPipeAndMeter(R, -5.2, 0.15, 5.8, 0.14)
 	for _, bu in { -2.8, 2.6 } do
-		windowRich(B, bu, 5.25, 1.65, 1.25, { frame = tealFrame, glass = GLASS_TEAL, cols = 2 })
+		windowRich(
+			B,
+			bu,
+			5.25,
+			1.65,
+			1.25,
+			{ frame = tealFrame, glass = GLASS_TEAL, cols = 2, stain = false }
+		)
 	end
 	downpipe(B, -h + 0.45, 0.1, TOP, 0.14, INK)
-	cableBox(B, 3.6, 1.65, 0.14)
-	ventCap(B, -1.2, 3.4, 0.14)
 
 	-- NE 코너(좌측 -h+0.34) '강남13길 31' 번호판(sm1S5o3FcQ:169 실측!) + CCTV
 	addrPlate(F, -h + 0.34, 1.68, fw + 0.045, "31")

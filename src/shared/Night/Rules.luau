@@ -3,6 +3,7 @@
 -- 길이: 낮 12분, 노을 2분, 밤 30분(Config.DayMinutes, NightMinutes).
 
 local Config = require(script.Parent.Parent.Config)
+local Maps = require(script.Parent.Maps)
 
 local SPM = Config.StudsPerMeter
 
@@ -60,7 +61,11 @@ end
 Rules.FIELD = CFrame.new(58.8 * SPM, 0.12 * SPM, 7.9 * SPM) * CFrame.Angles(0, math.rad(6), 0)
 Rules.DOME = Vector3.new(43, 24, 35) * SPM -- 반지름(가로, 높이, 세로)
 
+-- 운동장 돔 안이거나, 다른 맵의 시작 자리 안
 function Rules.isSafe(p: Vector3, grow: number?): boolean
+	if p.X < -300 * SPM then
+		return Maps.onPad(p, grow)
+	end
 	local q = Rules.FIELD:PointToObjectSpace(p)
 	local r = Rules.DOME * (grow or 1)
 	return (q.X / r.X) ^ 2 + (q.Y / r.Y) ^ 2 + (q.Z / r.Z) ^ 2 < 1
@@ -79,6 +84,7 @@ Rules.GUN_RATE = 8 -- 초당 발사 수
 Rules.GUN_SPEED = 150 -- studs/s
 Rules.GUN_RANGE = 55 * SPM
 Rules.HEARTS = 3
+Rules.SIGHT_Y = 0.4 -- 조준점의 높이(화면 위에서부터). 가운데보다 높아야 땅이 아니라 앞을 겨눈다
 
 -- ── 좀비 ─────────────────────────────────────────────────────────────────
 -- need: 다 덮이는 데 필요한 방울 수, speed: m/s, gait: 걷는 모양
@@ -203,8 +209,90 @@ Rules.KINDS = {
 		weight = 0,
 		gait = "dance",
 	},
+	-- 아래는 다른 맵에서만 나온다(Maps 의 kinds, boss)
+	{
+		name = "연등 좀비",
+		need = 7,
+		speed = 2.0,
+		scale = 1.05,
+		points = 20,
+		weight = 0,
+		gait = "bob",
+	},
+	{
+		name = "달토끼 대왕",
+		need = 420,
+		speed = 2.3,
+		scale = 3.2,
+		points = 500,
+		weight = 0,
+		gait = "hop",
+	},
+	{
+		name = "초랭이 좀비",
+		need = 6,
+		speed = 3.1,
+		scale = 0.85,
+		points = 20,
+		weight = 0,
+		gait = "dance",
+	},
+	{
+		name = "장승 대왕",
+		need = 440,
+		speed = 1.8,
+		scale = 3.6,
+		points = 500,
+		weight = 0,
+		gait = "stomp",
+	},
+	{
+		name = "솜사탕 좀비",
+		need = 8,
+		speed = 2.3,
+		scale = 1.05,
+		points = 20,
+		weight = 0,
+		gait = "sway",
+	},
+	{
+		name = "태엽 곰 대왕",
+		need = 460,
+		speed = 2.0,
+		scale = 3.6,
+		points = 500,
+		weight = 0,
+		gait = "stomp",
+	},
+	{
+		name = "우주인 좀비",
+		need = 8,
+		speed = 2.6,
+		scale = 1.05,
+		points = 20,
+		weight = 0,
+		gait = "bob",
+	},
+	{
+		name = "우주 문어 대왕",
+		need = 480,
+		speed = 2.2,
+		scale = 3.6,
+		points = 500,
+		weight = 0,
+		gait = "bob",
+	},
 } :: { Kind }
 Rules.BOSS = 12
+-- 대왕은 모두 이 배보다 크다
+function Rules.isBoss(kind: number): boolean
+	return Rules.KINDS[kind].scale > 3
+end
+-- 다른 맵의 대왕은 땅을 굴러 둥근 물결을 낸다. 뛰어넘으면 피한다.
+Rules.STOMP_EVERY = 7 -- 초
+Rules.STOMP_WARN = 1.1 -- 움츠렸다가 구르기까지
+Rules.STOMP_SPEED = 13 * SPM
+Rules.STOMP_REACH = 26 * SPM
 -- 밤이 깊을수록 빨라진다(사람이 두 배로 빨라진 만큼 좀비도 따라온다)
 Rules.PACE = { 1.35, 1.5, 1.7 }
 Rules.DUEL_NEED = 16 -- 친구를 방울로 다 덮는 데 드는 양(가득 맞으면 2초)

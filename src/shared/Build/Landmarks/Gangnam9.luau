@@ -817,20 +817,6 @@ local function weldedSeams(
 	mesh.Parent = f.parent
 end
 
--- 간판 상부 거위목 투광등 암(EXPERT_FACADE.md 야간 간판 디테일)
-local function signLamps(f: Dress.Face, uPositions: { number }, v: number, wBase: number)
-	local armLook: Dress.Look = { color = CHARCOAL, material = METAL }
-	for _, su in uPositions do
-		Dress.box(f, "SignLampArm", su, v, wBase + 0.24, 0.04, 0.04, 0.48, armLook)
-		Dress.box(f, "SignLampHead", su, v - 0.05, wBase + 0.46, 0.16, 0.08, 0.12, armLook)
-		local lens = Dress.box(f, "SignLampLens", su, v - 0.09, wBase + 0.46, 0.12, 0.03, 0.09, {
-			color = WARM_BULB,
-			material = Enum.Material.Neon,
-		})
-		Geometry.nightLight(lens, Enum.NormalId.Bottom, 130, 5, 1.1, WARM_BULB)
-	end
-end
-
 -- =============================================================================
 -- 1) 강남9길 23 (vw-036-022065, W=6.8 D=10.4 2F, F=W 강남9길 / B=E 강남10·11길)
 -- 거리뷰 hsRT1-ig:101, XvhaIU:95, 8SLLzf:270, fBzW4n:277:
@@ -1329,7 +1315,7 @@ Gangnam9["강남9길 25"] = function(model: Model)
 	local rise = 1.85
 
 	local siding: Dress.Look = { color = rgb(192, 176, 152), family = "wood_slat" }
-	local seamLook: Dress.Look = { color = rgb(156, 140, 118), family = "wood_slat" }
+	local seamLook: Dress.Look = { color = rgb(156, 140, 118) }
 	local trimBoard: Dress.Look = { color = rgb(176, 162, 142), family = "painted_concrete" }
 	local brickBase: Dress.Look = { color = rgb(104, 72, 60), family = "brick_red" }
 	local waterTable: Dress.Look = { color = rgb(158, 154, 148), family = "granite_panel" }
@@ -1418,7 +1404,7 @@ Gangnam9["강남9길 25"] = function(model: Model)
 	detailedWindow(F, 2.02, 1.78, 1.82, 1.34, { frame = INK, tint = GLASS_DARK, cols = 2 })
 	detailedWindow(F, -1.25, 4.65, 1.72, 1.30, { frame = INK, tint = GLASS_BLUE, cols = 2 })
 	detailedWindow(F, 1.48, 4.65, 1.72, 1.30, { frame = INK, tint = GLASS_BLUE, cols = 2 })
-	addressPlate(F, -h + 0.42, 2.12, "25", 0.08)
+	addressPlate(F, -h + 0.42, 2.12, "25", 0.05)
 	mailbox(F, -h + 0.42, 1.42, 0.04, CHARCOAL, "25")
 	downspout(F, h - 0.16, 0.05, wallH, 0.04, CHARCOAL)
 	acUnit(F, 2.42, 0.96, 0.04, 1.0, 1)
@@ -1461,70 +1447,20 @@ Gangnam9["강남9길 25"] = function(model: Model)
 		"pot_plant"
 	)
 
-	-- 후면(B=E, 강남10·11길 방향: OiLsUH:255 실측 암갈색 벽돌 흰자갈 화단 + 중앙 2창 + 상부 2창 + 흑색 선홈통 + 배기 덕트)
+	-- 후면(B=E, 강남10·11길 방향: OiLsUH:255 실측 깔끔한 베이지 사이딩 + 중앙 1창·상부 2창 + 순백 자갈 벽돌 화단 + 흑색 선홈통)
 	detailedWindow(B, -0.05, 3.05, 1.92, 1.28, { frame = INK, tint = GLASS_DARK, cols = 2 })
 	detailedWindow(B, 0.78, 5.20, 0.96, 0.96, { frame = INK, tint = GLASS_DARK, cols = 1 })
 	detailedWindow(B, 2.22, 5.20, 0.96, 0.96, { frame = INK, tint = GLASS_DARK, cols = 1 })
-	detailedWindow(B, -2.05, 1.76, 1.12, 0.94, { frame = INK, tint = GLASS_DARK, cols = 2 })
-	weldedBars(
-		B,
-		"SecurityGrilleB1",
-		-2.05,
-		1.29,
-		0.12,
-		1.10,
-		0.94,
-		4,
-		2,
-		{ color = CHARCOAL, material = METAL }
-	)
-	-- 후면 보조 출입문 + 벽등
-	detailedDoor(B, 0.95, 0.16, 0.88, 1.98, {
-		frame = INK,
-		leaf = rgb(68, 66, 64),
-		leafMat = METAL,
-		transom = false,
-		steps = 1,
-		stepDepth = 0.42,
-		lampSide = 1,
-		mat = false,
-	})
-	-- 암갈색 벽돌 화단(전폭 하단 + 상부 흰 장식 자갈 채움 + 낮은 관목)
-	Dress.box(B, "PlanterWallF", -1.45, 0.30, 0.78, 3.60, 0.60, 0.16, brickBase, true)
-	Dress.box(B, "PlanterWallL", -3.17, 0.30, 0.42, 0.16, 0.60, 0.76, brickBase, true)
-	Dress.box(B, "PlanterWallR", 0.27, 0.30, 0.42, 0.16, 0.60, 0.76, brickBase, true)
-	Dress.box(B, "PlanterCap", -1.45, 0.63, 0.78, 3.70, 0.07, 0.22, waterTable)
-	Dress.box(B, "WhitePebbleFill", -1.45, 0.52, 0.40, 3.32, 0.14, 0.66, pebbleWhite)
-	bedShrub(B, -2.55, 0.56, 0.42, V(0.75, 0.52, 0.55), rgb(64, 108, 48), "boxwood")
-	bedShrub(B, -1.55, 0.56, 0.42, V(0.82, 0.58, 0.55), rgb(74, 118, 54), "pot_plant")
-	bedShrub(B, -0.55, 0.56, 0.42, V(0.72, 0.48, 0.52), rgb(58, 98, 44), "boxwood")
-	-- 후면 흑색 선홈통 + 북동 모서리 배기 덕트 & 우산캡 + 낮은 출입 처마 + 실외기
+	-- 암갈색 벽돌 화단(OiLsUH:255 실측: 동측 하단 깔끔 연장 + 관목 없는 순수 흰 자갈 채움)
+	local plU0, plU1 = -h + 0.06, 1.66
+	local plW = plU1 - plU0
+	local plMid = (plU0 + plU1) * 0.5
+	Dress.box(B, "PlanterWallF", plMid, 0.24, 0.78, plW, 0.48, 0.16, brickBase, true)
+	Dress.box(B, "PlanterWallL", plU0 + 0.08, 0.24, 0.40, 0.16, 0.48, 0.60, brickBase, true)
+	Dress.box(B, "PlanterWallR", plU1 - 0.08, 0.24, 0.40, 0.16, 0.48, 0.60, brickBase, true)
+	Dress.box(B, "PlanterCap", plMid, 0.51, 0.78, plW + 0.08, 0.06, 0.22, waterTable)
+	Dress.box(B, "WhitePebbleFill", plMid, 0.40, 0.40, plW - 0.32, 0.16, 0.60, pebbleWhite)
 	downspout(B, 1.78, 0.05, wallH, 0.05, CHARCOAL)
-	Dress.box(
-		B,
-		"RearExhaustDuct",
-		-h + 0.38,
-		2.85,
-		0.16,
-		0.14,
-		1.45,
-		0.14,
-		{ color = STAINLESS, material = METAL }
-	)
-	Dress.box(
-		B,
-		"RearExhaustHood",
-		-h + 0.38,
-		3.64,
-		0.22,
-		0.24,
-		0.18,
-		0.24,
-		{ color = STAINLESS, material = METAL }
-	)
-	local rearEave = Dress.box(B, "RearEntryEave", 1.10, 2.48, 0.44, 2.35, 0.09, 0.88, darkTrim)
-	rearEave.CFrame *= CFrame.Angles(math.rad(6), 0, 0)
-	acUnit(B, 2.55, 0.96, 0.05, 1.0, -1)
 
 	-- 측면(R=S, L=N: 창호 + 선홈통 + 환기후드 + 실외기 + 측면 관목)
 	for _, side in { R, L } do
@@ -1596,6 +1532,7 @@ Gangnam9["강남9길 27"] = function(model: Model)
 	Dress.box(F, "PlinthF", 0, 0.28, 0.045, b.W + 0.06, 0.56, 0.09, plinthLook)
 	Dress.box(F, "WaterTableF", 0, 0.58, 0.06, b.W + 0.10, 0.05, 0.12, waterTable)
 	Dress.box(F, "BrickFloorBandF", 0, 2.86, 0.035, b.W + 0.06, 0.14, 0.07, brickDark)
+	local brickDarkCol: Dress.Look = { color = brickDark.color }
 	weldedSeams(
 		F,
 		"BrickCoursesF",
@@ -1606,24 +1543,31 @@ Gangnam9["강남9길 27"] = function(model: Model)
 		0.68,
 		0.015,
 		0.022,
-		brickDark
+		brickDarkCol
 	)
-	-- 코너 벽돌 퀜(Quoins)
+	-- 코너 벽돌 퀜(Quoins, 12파트 -> 순수 Color3 1파트 용접)
+	local quoinPieces: { BasePart } = {}
 	for _, s in { -1, 1 } do
 		for k = 0, 5 do
-			Dress.box(
-				F,
-				"CornerQuoin",
-				s * (h - 0.14),
-				0.92 + k * 0.68,
-				0.035,
-				0.30,
-				0.26,
-				0.06,
-				brickDark
+			table.insert(
+				quoinPieces,
+				Dress.box(
+					F,
+					"CornerQuoin",
+					s * (h - 0.14),
+					0.92 + k * 0.68,
+					0.035,
+					0.30,
+					0.26,
+					0.06,
+					brickDarkCol
+				)
 			)
 		end
 	end
+	local quoins = Dress.weld(quoinPieces, "CornerQuoins", brickDarkCol)
+	quoins.CanCollide = false
+	quoins.Parent = F.parent
 	-- 본채 좌/우 측면 기단 & 층간 띠(본채 구간만)
 	local sideCenterR = -b.D / 2 + houseD / 2
 	local sideCenterL = b.D / 2 - houseD / 2
@@ -1674,11 +1618,33 @@ Gangnam9["강남9길 27"] = function(model: Model)
 		0.12,
 		darkTrim
 	)
-	-- 상업 주방 스텐 배기 연통(YKvbor:80 남측 지붕 모서리 실측)
+	-- 남측(R=S) 직교 교차 박공 삼각벽 + 교차 지붕 피치(NmWmnAfr:300 실측: 노란 간판·2층 선룸 상부 돌출 벽돌 박공!)
+	local cgSpan = houseD - 0.4
+	local cgRise = 2.08
+	local cgRun = h - 0.36
+	local southGableFace: Dress.Face = {
+		cf = R.cf * CFrame.new(V(sideCenterR, 0, 0) * SPM),
+		width = cgSpan,
+		parent = R.parent,
+	}
+	Dress.gable(southGableFace, "SouthCrossGable", wallH, cgSpan, cgRise, 0.24, brickMain)
+	Dress.pitched(southGableFace, cgSpan, cgRun, wallH, cgRise, 0.28, roofLook)
+	Dress.box(
+		southGableFace,
+		"SouthCrossRidge",
+		0,
+		wallH + cgRise + 0.13,
+		(-h + 0.28) * 0.5,
+		0.26,
+		0.16,
+		h + 0.28,
+		darkTrim
+	)
+	-- 상업 주방 스텐 배기 연통(YKvbor:80 남측 지붕 모서리 실측, reflect <= 0.04 엄수)
 	local flue = Dress.box(F, "KitchenFlue", -h + 0.68, wallH + 1.55, -2.15, 2.35, 0.30, 0.30, {
 		color = STAINLESS,
 		material = METAL,
-		reflect = 0.22,
+		reflect = 0.04,
 	})
 	flue.Shape = Enum.PartType.Cylinder
 	flue.CFrame = F.cf
@@ -1697,29 +1663,17 @@ Gangnam9["강남9길 27"] = function(model: Model)
 	)
 
 	-- ── 정면(F=W, 강남9길 방향: YKvbor:80, 2vkp8v:98 Level-L 크롭 실측) ──
-	-- [간판 1] 주 파사드 채널문자 간판 "별궁 등갈비" (두꺼운 프레임 + 야간 점등 + 투광등 3기)
-	Dress.box(
-		F,
-		"SignCase",
-		0.35,
-		3.06,
-		0.10,
-		5.48,
-		1.06,
-		0.16,
-		{ color = CHARCOAL, material = METAL }
-	)
-	Dress.sign(F, 0.35, 3.06, 0.20, 5.26, 0.90, rgb(248, 244, 232), {
+	-- [간판 1] 주 파사드 벽면 직부 무판 입체 채널문자 "별궁 등갈비" (board=nil, lit=true, 거위목 등 제거, 차양·CCTV 완전 이격)
+	Dress.sign(F, 1.25, 3.04, 0.09, 4.60, 0.68, nil, {
 		{
 			text = '<font color="#b02220"><b>별궁</b></font> <font color="#162e58"><b>등갈비</b></font>',
 			color = SIGN_NAVY,
 			sx = 0.94,
-			sy = 0.84,
+			sy = 0.88,
 			stroke = SIGN_GOLD,
-			thick = 0.02,
+			thick = 0.024,
 		},
 	}, { lit = true })
-	signLamps(F, { -1.65, 0.35, 2.35 }, 3.74, 0.12)
 
 	-- [간판 2] 좌측 끝 흰색 세로 현수막 "별궁 등갈비"(전화번호 없음!)
 	local banU = -h + 0.82
@@ -1890,7 +1844,6 @@ Gangnam9["강남9길 27"] = function(model: Model)
 		{ text = "별궁 등갈비", color = INK, x = 0.46, y = 0.54, sx = 0.82, sy = 0.72 },
 		{ text = "안동", color = CRIMSON, x = 0.88, y = 0.24, sx = 0.22, sy = 0.28 },
 	}, { lit = true })
-	signLamps(R, { rHouseU0 + 2.45, rHouseU0 + 4.85 }, 3.84, 0.10)
 
 	-- 2층 돌출 회색 미장 선룸/베란다(v=3.05..5.05, 돌출 0.98m) + 4칸 가로 유리 + 용접 안전난간(SunroomRail)
 	local srU = rHouseU0 + 6.45
@@ -2170,31 +2123,9 @@ Gangnam9["강남9길 27"] = function(model: Model)
 			)
 		)
 
-		-- 내부 목재 육묘 벤치 + 화분/실사 식생(반투명 비닐 너머 실물 원예 묘상 재현)
+		-- 내부 목재 육묘 벤치 + 화분/실사 식생(반투명 비닐 너머 실물 원예 묘상 재현, 비가시 다리 생략)
 		for _, bx in { gx - 1.35, gx + 1.35 } do
 			Dress.box(F, "PropBench", bx, 0.78, ghCenterZ, 1.25, 0.08, ghLen - 0.9, woodBench)
-			Dress.box(
-				F,
-				"PropBenchLegF",
-				bx,
-				0.38,
-				ghCenterZ + ghLen * 0.34,
-				1.12,
-				0.76,
-				0.08,
-				pipeGalv
-			)
-			Dress.box(
-				F,
-				"PropBenchLegB",
-				bx,
-				0.38,
-				ghCenterZ - ghLen * 0.34,
-				1.12,
-				0.76,
-				0.08,
-				pipeGalv
-			)
 			bedShrub(
 				F,
 				bx,

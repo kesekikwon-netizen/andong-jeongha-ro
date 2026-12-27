@@ -1,0 +1,2 @@
+local o={} for _,m in game:GetService("LogService"):GetLogHistory() do if m.messageType==Enum.MessageType.MessageError or m.messageType==Enum.MessageType.MessageWarning then local t=m.message if not t:find("Asset type does not match") and not t:find("Failed to load") then o[t]=(o[t] or 0)+1 end end end
+local r={} for t,n in o do r[#r+1]=n.."x "..string.sub(t,1,220) end return #r==0 and "no errors" or table.concat(r,"\n")

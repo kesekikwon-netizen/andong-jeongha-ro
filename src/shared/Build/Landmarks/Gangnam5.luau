@@ -249,13 +249,16 @@ local function safeWeld(
 	return pieces[1]
 end
 
--- SurfaceGui 캔버스 높이를 보정(TextScaled 100 px 상한으로 인해 메인 간판 글자가 작아지는 현상 방지)
+local FONT_LATIN_BOLD = "rbxasset://fonts/families/BuilderSans.json"
+
+-- SurfaceGui 캔버스 높이를 보정(TextScaled 100 px 상한 방지) + 영문 라벨 BuilderSans ExtraBold 전환
 local function fitSignCanvas(
 	p: BasePart,
 	su: number,
 	sv: number,
 	labels: { Dress.Label },
-	targetH: number?
+	targetH: number?,
+	noRichText: boolean?
 )
 	local idealH = targetH
 	if not idealH then
@@ -284,6 +287,31 @@ local function fitSignCanvas(
 				for _, desc in child:GetDescendants() do
 					if desc:IsA("UIStroke") then
 						desc.Thickness = math.max(1, desc.Thickness * ratio)
+					end
+				end
+			end
+			for _, desc in child:GetDescendants() do
+				if desc:IsA("TextLabel") then
+					if noRichText then
+						desc.RichText = false
+					end
+					local plain = string.gsub(desc.Text, "<[^>]+>", "")
+					local ascii, total = 0, 0
+					for idx = 1, #plain do
+						local byteVal = string.byte(plain, idx)
+						if byteVal > 32 then
+							total += 1
+							if byteVal < 128 then
+								ascii += 1
+							end
+						end
+					end
+					if total > 0 and ascii / total >= 0.65 then
+						desc.FontFace = Font.new(
+							FONT_LATIN_BOLD,
+							Enum.FontWeight.ExtraBold,
+							Enum.FontStyle.Normal
+						)
 					end
 				end
 			end
@@ -2311,27 +2339,27 @@ Gangnam5["강남5길 61"] = function(model: Model)
 		safeWeld(N, jmPieces, "JokbalMullions", jmLook, false, false)
 	end
 
-	-- 강남 王 족발 상단 입체 간판(요리사 캐릭터·전화번호 제외, 글자 높이 68%)
+	-- 강남 王 족발 상단 입체 간판(요리사 캐릭터·전화번호 제외, 글자 높이 76%, canvasH=108)
 	signBox(N, jm, 3.06, 0.19, jw, 0.96, rgb(94, 22, 26), redJokbal, {
 		{
 			text = "강남",
 			color = WHITE,
-			x = 0.23,
-			sx = 0.36,
-			sy = 0.68,
-			stroke = rgb(86, 16, 18),
-			thick = 0.025,
+			x = 0.22,
+			sx = 0.38,
+			sy = 0.76,
+			stroke = rgb(72, 12, 16),
+			thick = 0.03,
 		},
 		{
 			text = "족발",
 			color = WHITE,
-			x = 0.78,
-			sx = 0.36,
-			sy = 0.68,
-			stroke = rgb(86, 16, 18),
-			thick = 0.025,
+			x = 0.79,
+			sx = 0.38,
+			sy = 0.76,
+			stroke = rgb(72, 12, 16),
+			thick = 0.03,
 		},
-	}, { depth = 0.22, trim = 0.055, trimCol = rgb(108, 24, 28), lit = true })
+	}, { depth = 0.22, trim = 0.055, trimCol = rgb(108, 24, 28), lit = true, canvasH = 108 })
 	-- 중앙 흰 원형 메달 + 진홍 '王'
 	local kingDisc = Dress.box(
 		N,
@@ -2349,13 +2377,13 @@ Gangnam5["강남5길 61"] = function(model: Model)
 		* CFrame.new(Vector3.new(jm + 0.03, 3.06, 0.398) * SPM)
 		* CFrame.Angles(0, math.pi * 0.5, 0)
 	local kingSign = Dress.sign(N, jm + 0.03, 3.06, 0.416, 0.56, 0.56, nil, {
-		{ text = "王", color = rgb(152, 24, 28), sy = 0.78, thick = 0.03 },
+		{ text = "王", color = rgb(152, 24, 28), sy = 0.8, thick = 0.03 },
 	}, { lit = true })
 	fitSignCanvas(
 		kingSign,
 		0.56,
 		0.56,
-		{ { text = "王", color = rgb(152, 24, 28), sy = 0.78 } },
+		{ { text = "王", color = rgb(152, 24, 28), sy = 0.8 } },
 		104
 	)
 	-- 간판 하단 금빛 몰딩 띠(SignBezel 하단 2.525 바로 아래 밀착)
@@ -2364,7 +2392,7 @@ Gangnam5["강남5길 61"] = function(model: Model)
 		material = METAL,
 	})
 
-	-- 왼쪽 쇼윈도 할인 포스터(사진·전화번호 제외)
+	-- 왼쪽 쇼윈도 할인 포스터 + 음식 접시 기하 도형 포스터(사진·캐릭터·전화번호 제외)
 	windowSticker(N, -3.88, 1.56, 0.22, 2.08, 0.44, rgb(236, 198, 52), {
 		{
 			text = "방문포장시\n2,000원 할인",
@@ -2373,16 +2401,68 @@ Gangnam5["강남5길 61"] = function(model: Model)
 			thick = 0.02,
 		},
 	}, { lit = false, canvasH = 104, solidGlass = true })
-	windowSticker(N, -3.88, 0.8, 0.22, 2.08, 1.0, rgb(152, 28, 32), {
+	windowSticker(N, -3.88, 0.8, 0.22, 2.08, 1.0, rgb(142, 24, 28), {
 		{
-			text = "강남 王 족발",
+			text = "강남 王 족발 · 보쌈",
 			color = rgb(250, 228, 168),
-			y = 0.34,
-			sy = 0.34,
+			y = 0.86,
+			sy = 0.22,
 			thick = 0.02,
 		},
-		{ text = "보쌈 · 막국수", color = WHITE, y = 0.74, sy = 0.26 },
-	}, { lit = false, canvasH = 112, solidGlass = true })
+	}, { lit = false, canvasH = 104, solidGlass = true })
+	-- 기하학적 음식 접시·반찬·채소 도형(포스터 전면 0.2325 바깥 w=0.238~0.248, 4파트)
+	local platter = Dress.box(
+		N,
+		"FoodPlatterDisc",
+		-4.12,
+		0.92,
+		0.238,
+		0.012,
+		0.62,
+		0.62,
+		{ color = rgb(246, 242, 232) },
+		false
+	)
+	platter.Shape = Enum.PartType.Cylinder
+	platter.CastShadow = false
+	platter.CFrame = N.cf
+		* CFrame.new(Vector3.new(-4.12, 0.92, 0.238) * SPM)
+		* CFrame.Angles(0, math.pi * 0.5, 0)
+	local meatLook: Dress.Look = { color = rgb(142, 72, 42) }
+	safeWeld(N, {
+		Dress.box(N, "FoodSlice1", -4.12, 0.98, 0.246, 0.42, 0.14, 0.012, meatLook),
+		Dress.box(N, "FoodSlice2", -4.12, 0.84, 0.246, 0.36, 0.12, 0.012, meatLook),
+	}, "FoodMeatShapes", meatLook, false, false)
+	local sideBowl = Dress.box(
+		N,
+		"FoodSideBowl",
+		-3.36,
+		0.84,
+		0.238,
+		0.012,
+		0.28,
+		0.28,
+		{ color = rgb(242, 236, 224) },
+		false
+	)
+	sideBowl.Shape = Enum.PartType.Cylinder
+	sideBowl.CastShadow = false
+	sideBowl.CFrame = N.cf
+		* CFrame.new(Vector3.new(-3.36, 0.84, 0.238) * SPM)
+		* CFrame.Angles(0, math.pi * 0.5, 0)
+	local garnish = Dress.box(
+		N,
+		"FoodGarnish",
+		-3.68,
+		1.06,
+		0.246,
+		0.24,
+		0.16,
+		0.012,
+		{ color = rgb(74, 148, 62) },
+		false
+	)
+	garnish.CastShadow = false
 
 	-- 오른쪽 양개 유리문 디테일 + 하단 진홍 시트지(전화번호 제외, 중간바 1.00 아래·손잡이 뒤 깔끔 배치)
 	doorDetail(N, -1.48, {
@@ -2418,19 +2498,45 @@ Gangnam5["강남5길 61"] = function(model: Model)
 	}
 	safeWeld(N, pizzaFramePieces, "PizzaFrame", navyLook, false, true)
 
-	-- BIGSTAR PIZZA 밝은 빨강 전면 간판 + 하단 노란 금띠(별 엠블럼·전화번호 제외)
+	-- BIGSTAR PIZZA 밝은 빨강 전면 간판 + 좌측 기하 원형 배지 + 하단 노란 금띠(상표 별·전화 제외)
 	signBox(N, pm, 3.06, 0.19, pw - 0.1, 0.96, rgb(32, 40, 62), redPizza, {
-		{ text = "AMERICAN STYLE", color = rgb(248, 238, 212), y = 0.2, sx = 0.64, sy = 0.18 },
+		{
+			text = "AMERICAN STYLE",
+			color = rgb(248, 238, 212),
+			x = 0.56,
+			y = 0.2,
+			sx = 0.72,
+			sy = 0.22,
+		},
 		{
 			text = "BIGSTAR PIZZA",
 			color = WHITE,
-			y = 0.62,
-			sx = 0.92,
-			sy = 0.58,
-			stroke = rgb(124, 18, 22),
-			thick = 0.025,
+			x = 0.56,
+			y = 0.64,
+			sx = 0.84,
+			sy = 0.68,
+			stroke = rgb(104, 14, 18),
+			thick = 0.03,
 		},
-	}, { depth = 0.22, trim = 0.055, trimCol = rgb(36, 44, 66), lit = true })
+	}, { depth = 0.22, trim = 0.055, trimCol = rgb(36, 44, 66), lit = true, canvasH = 112 })
+	-- SignPart 전면(0.39) 바깥 좌측 중립 기하 동심원 배지(상표 별 도안 제외)
+	local badgeU = p0 + 0.58
+	for _, ring in
+		{
+			{ name = "PizzaBadgeOut", w = 0.402, d = 0.56, col = navyShop },
+			{ name = "PizzaBadgeMid", w = 0.41, d = 0.38, col = WHITE },
+			{ name = "PizzaBadgeIn", w = 0.418, d = 0.2, col = redPizza },
+		}
+	do
+		local disc = Dress.box(N, ring.name, badgeU, 3.06, ring.w, 0.012, ring.d, ring.d, {
+			color = ring.col,
+		}, false)
+		disc.Shape = Enum.PartType.Cylinder
+		disc.CastShadow = false
+		disc.CFrame = N.cf
+			* CFrame.new(Vector3.new(badgeU, 3.06, ring.w) * SPM)
+			* CFrame.Angles(0, math.pi * 0.5, 0)
+	end
 	Dress.box(N, "PizzaGoldBar", pm, 2.49, 0.29, pw + 0.04, 0.06, 0.24, {
 		color = rgb(232, 194, 46),
 		material = METAL,
@@ -2549,20 +2655,20 @@ Gangnam5["강남5길 61"] = function(model: Model)
 		cctv = { u = p0 + 0.55, v = 2.34, yaw = 16 },
 	})
 
-	-- 2층 Ellina 3구역 현수막(비중첩 3패널 밀착 프레임, 2층 창틀 상단 5.70 위 5.78..6.98 배치, 전화번호 제외)
+	-- 2층 Ellina 3구역 현수막(비중첩 3패널 밀착 프레임, w=0.145 돌출, 전화번호 제외)
 	Dress.box(N, "EllinaBack", 1.485, 6.38, 0.05, 7.75, 1.2, 0.1, {
 		color = rgb(148, 152, 160),
 		material = METAL,
 	})
-	local ellinaL = Dress.sign(N, -1.35, 6.38, 0.125, 2.0, 1.12, rgb(240, 242, 248), {
-		{ text = "Ellina", color = rgb(40, 54, 106), sy = 0.58, thick = 0.025 },
+	local ellinaL = Dress.sign(N, -1.35, 6.38, 0.145, 2.0, 1.12, rgb(240, 242, 248), {
+		{ text = "Ellina", color = rgb(40, 54, 106), sy = 0.72, thick = 0.028 },
 	}, { lit = true })
 	fitSignCanvas(
 		ellinaL,
 		2.0,
 		1.12,
-		{ { text = "Ellina", color = rgb(40, 54, 106), sy = 0.58 } },
-		104
+		{ { text = "Ellina", color = rgb(40, 54, 106), sy = 0.72 } },
+		108
 	)
 
 	local ellinaMidLabels: { Dress.Label } = {
@@ -2586,33 +2692,33 @@ Gangnam5["강남5길 61"] = function(model: Model)
 		N,
 		1.865,
 		6.38,
-		0.125,
+		0.145,
 		4.43,
 		1.12,
 		rgb(224, 234, 214),
 		ellinaMidLabels,
 		{ lit = true }
 	)
-	fitSignCanvas(ellinaM, 4.43, 1.12, ellinaMidLabels)
+	fitSignCanvas(ellinaM, 4.43, 1.12, ellinaMidLabels, 144)
 
 	local ellinaRLabels: { Dress.Label } = {
-		{ text = "모집", color = WHITE, y = 0.3, sy = 0.34, thick = 0.025 },
+		{ text = "모집", color = WHITE, y = 0.3, sy = 0.46, thick = 0.025 },
 		{ text = "각 교실\n소수반 운영", color = WHITE, y = 0.72, sy = 0.38 },
 	}
 	local ellinaR = Dress.sign(
 		N,
 		4.7,
 		6.38,
-		0.125,
+		0.145,
 		1.24,
 		1.12,
 		rgb(214, 98, 146),
 		ellinaRLabels,
 		{ lit = true }
 	)
-	fitSignCanvas(ellinaR, 1.24, 1.12, ellinaRLabels, 104)
+	fitSignCanvas(ellinaR, 1.24, 1.12, ellinaRLabels, 108)
 
-	-- 2층 왼쪽 4칸 창문(버건디 프레임 + 흰 시트지, 가려진 2번 칸은 무지 흰 판으로 정직 처리)
+	-- 2층 왼쪽 4칸 창문(버건디 프레임 + 흰 시트지 w=0.168 돌출, 가려진 2번 칸은 무지 흰 판)
 	local w2lU, w2lW = -2.87, 4.5
 	Dress.window(N, w2lU, 4.92, w2lW, 1.42, {
 		frame = maroonFrame,
@@ -2623,7 +2729,7 @@ Gangnam5["강남5길 61"] = function(model: Model)
 	sillStain(N, w2lU, 4.18, w2lW, stainCol, 0.015)
 	local leftPaneW = w2lW / 4 - 0.11
 	local leftPanels: { { text: string?, color: Color3, sy: number } } = {
-		{ text = "생각이", color = rgb(168, 36, 52), sy = 0.42 },
+		{ text = "생각이", color = rgb(168, 36, 52), sy = 0.52 },
 		{ text = nil, color = rgb(242, 244, 246), sy = 0.5 }, -- 전주·가로수 가림: 추측 금지, 무지 흰 시트
 		{ text = "아는 만큼\n세상이\n보여요...", color = rgb(36, 48, 78), sy = 0.72 },
 		{
@@ -2635,22 +2741,22 @@ Gangnam5["강남5길 61"] = function(model: Model)
 	for idx, panel in leftPanels do
 		local pu = w2lU - w2lW * 0.5 + w2lW * (idx - 0.5) / 4
 		if panel.text then
-			windowSticker(N, pu, 4.92, 0.14, leftPaneW, 1.24, rgb(242, 244, 246), {
+			windowSticker(N, pu, 4.92, 0.168, leftPaneW, 1.24, rgb(242, 244, 246), {
 				{
 					text = panel.text,
 					color = panel.color,
 					sy = panel.sy,
 					thick = if idx == 1 then 0.025 else nil,
 				},
-			}, { lit = false, canvasH = 104 })
+			}, { lit = false, canvasH = 108 })
 		else
-			Dress.box(N, "WindowVinylBlank", pu, 4.92, 0.135, leftPaneW, 1.24, 0.022, {
+			Dress.box(N, "WindowVinylBlank", pu, 4.92, 0.165, leftPaneW, 1.24, 0.022, {
 				color = rgb(242, 244, 246),
 			})
 		end
 	end
 
-	-- 2층 오른쪽 4칸 창문(버건디 프레임 + 파스텔 영어교실 카드 4장, 전화번호 제외)
+	-- 2층 오른쪽 4칸 창문(버건디 프레임 + 파스텔 영어교실 카드 4장 w=0.168, 전화번호 제외)
 	local w2rU, w2rW = 2.77, 4.7
 	Dress.window(N, w2rU, 4.92, w2rW, 1.42, {
 		frame = maroonFrame,
@@ -2664,22 +2770,22 @@ Gangnam5["강남5길 61"] = function(model: Model)
 		{
 			bg = rgb(236, 210, 224),
 			labels = {
-				{ text = "Phonics", color = rgb(84, 46, 74), y = 0.36, sy = 0.28, thick = 0.02 },
-				{ text = "Letter Land", color = rgb(98, 60, 88), y = 0.68, sy = 0.18 },
+				{ text = "Phonics", color = rgb(84, 46, 74), y = 0.36, sy = 0.32, thick = 0.02 },
+				{ text = "Letter Land", color = rgb(98, 60, 88), y = 0.68, sy = 0.2 },
 			},
 		},
 		{
 			bg = rgb(112, 162, 156),
 			labels = {
-				{ text = "Song", color = WHITE, y = 0.36, sy = 0.28, thick = 0.02 },
-				{ text = "Super Simple", color = rgb(236, 244, 242), y = 0.68, sy = 0.18 },
+				{ text = "Song", color = WHITE, y = 0.36, sy = 0.32, thick = 0.02 },
+				{ text = "Super Simple", color = rgb(236, 244, 242), y = 0.68, sy = 0.2 },
 			},
 		},
 		{
 			bg = rgb(166, 122, 108),
 			labels = {
-				{ text = "Story\ntelling", color = WHITE, y = 0.38, sy = 0.42, thick = 0.02 },
-				{ text = "Hello Reader", color = rgb(244, 232, 224), y = 0.76, sy = 0.18 },
+				{ text = "Story\ntelling", color = WHITE, y = 0.38, sy = 0.44, thick = 0.02 },
+				{ text = "Hello Reader", color = rgb(244, 232, 224), y = 0.76, sy = 0.2 },
 			},
 		},
 		{
@@ -2689,7 +2795,7 @@ Gangnam5["강남5길 61"] = function(model: Model)
 					text = "Classic\ntales",
 					color = rgb(34, 58, 112),
 					y = 0.48,
-					sy = 0.46,
+					sy = 0.48,
 					thick = 0.02,
 				},
 			},
@@ -2701,12 +2807,12 @@ Gangnam5["강남5길 61"] = function(model: Model)
 			N,
 			pu,
 			4.92,
-			0.14,
+			0.168,
 			rightPaneW,
 			1.24,
 			card.bg,
 			card.labels,
-			{ lit = false, canvasH = 104 }
+			{ lit = false, canvasH = 108 }
 		)
 	end
 
@@ -3045,7 +3151,7 @@ Gangnam5["강남5길 59"] = function(model: Model)
 		)
 	end
 
-	-- 2층 창문 2개 + 실제 확인된 시트지(가로살 v=5.18 위 상단 새시 5.22..6.08 내부 밀착, 전화번호 제외)
+	-- 2층 창문 2개 + 실제 확인된 시트지(w=0.168 창틀 바깥 돌출 가시성 확보, 전화번호 제외)
 	local w2l = -2.45
 	Dress.window(N, w2l, 5.18, 2.6, 1.88, {
 		frame = frame,
@@ -3055,9 +3161,9 @@ Gangnam5["강남5길 59"] = function(model: Model)
 		sill = sillCol,
 	})
 	sillStain(N, w2l, 4.2, 2.6, stainCol, 0.015)
-	windowSticker(N, w2l + 0.62, 5.65, 0.14, 1.18, 0.86, WHITE, {
-		{ text = "태양광", color = rgb(192, 34, 40), sy = 0.62, thick = 0.025 },
-	}, { lit = false, canvasH = 104 })
+	windowSticker(N, w2l + 0.62, 5.65, 0.168, 1.18, 0.86, WHITE, {
+		{ text = "태양광", color = rgb(196, 32, 38), sy = 0.72, thick = 0.028 },
+	}, { lit = false, canvasH = 108 })
 
 	local w2r = 0.85
 	Dress.window(N, w2r, 5.18, 2.65, 1.88, {
@@ -3068,23 +3174,23 @@ Gangnam5["강남5길 59"] = function(model: Model)
 		sill = sillCol,
 	})
 	sillStain(N, w2r, 4.2, 2.65, stainCol, 0.015)
-	windowSticker(N, w2r, 5.65, 0.14, 2.48, 0.86, WHITE, {
+	windowSticker(N, w2r, 5.65, 0.168, 2.48, 0.86, WHITE, {
 		{
 			text = "신재생에너지 전문기업",
 			color = rgb(30, 38, 62),
-			y = 0.3,
+			y = 0.28,
 			sx = 0.94,
 			sy = 0.28,
 		},
 		{
 			text = "(주)세이브 에너지",
-			color = rgb(24, 34, 68),
+			color = rgb(22, 34, 72),
 			y = 0.7,
 			sx = 0.92,
-			sy = 0.44,
-			thick = 0.025,
+			sy = 0.5,
+			thick = 0.028,
 		},
-	}, { lit = false, canvasH = 140 })
+	}, { lit = false, canvasH = 120 })
 
 	-- 오른쪽(서) 세로 계단실 통창
 	Dress.window(N, 3.65, 5.75, 1.05, 4.25, {
@@ -3898,24 +4004,30 @@ Gangnam5["강남5길 55"] = function(model: Model)
 		{ text = "CAFE · SET", color = WHITE, y = 0.72, sy = 0.24 },
 	}, { lit = false, solidGlass = true, canvasH = 112 })
 
-	-- 4) 1층 화강석 파사드 직접 부착 LOTTERIA + 빨간 사각 포인트(상표 L 제외) + 롯데리아 채널 문자
-	local lotteriaLeft = Dress.sign(N, -3.65, 3.4, 0.165, 4.95, 0.76, nil, {
+	-- 4) 1층 화강석 파사드 입체 백판 + 짙은 코발트 블루-화이트 LOTTERIA / 롯데리아(w=0.14..0.21 밀착 돌출)
+	local lotBlue = rgb(22, 62, 144)
+	local lotLeftLabels: { Dress.Label } = {
 		{
 			text = "LOTTERIA",
-			color = rgb(26, 32, 46),
-			sy = 0.74,
-			stroke = rgb(228, 230, 234),
-			thick = 0.015,
+			color = lotBlue,
+			sy = 0.8,
+			stroke = WHITE,
+			thick = 0.032,
 		},
-	}, { lit = true })
-	fitSignCanvas(lotteriaLeft, 4.95, 0.76, { { text = "LOTTERIA", color = INK, sy = 0.74 } }, 104)
+	}
+	local lotteriaLeft = Dress.sign(N, -3.65, 3.46, 0.175, 4.95, 0.84, WHITE, lotLeftLabels, {
+		lit = true,
+	})
+	lotteriaLeft.Size = Vector3.new(4.95, 0.84, 0.07) * SPM
+	lotteriaLeft.CFrame = N.cf * CFrame.new(Vector3.new(-3.65, 3.46, 0.175) * SPM)
+	fitSignCanvas(lotteriaLeft, 4.95, 0.84, lotLeftLabels, 112)
 
-	-- 중앙 빨간 정사각 포인트 패널(상표 L 도안 생략, 실물 색 분할만 유지)
+	-- 중앙 빨간 정사각 포인트 패널(상표 L 도안 제외, 중립 흰 대각 바 포인트)
 	Dress.box(
 		N,
 		"LotteriaAccent",
 		-0.68,
-		3.4,
+		3.46,
 		0.185,
 		0.62,
 		0.62,
@@ -3924,28 +4036,27 @@ Gangnam5["강남5길 55"] = function(model: Model)
 	)
 	local accentRimLook: Dress.Look = { color = rgb(146, 22, 28), material = METAL }
 	safeWeld(N, {
-		Dress.box(N, "LaT", -0.68, 3.72, 0.19, 0.66, 0.03, 0.1, accentRimLook),
-		Dress.box(N, "LaB", -0.68, 3.08, 0.19, 0.66, 0.03, 0.1, accentRimLook),
-		Dress.box(N, "LaL", -1.0, 3.4, 0.19, 0.03, 0.64, 0.1, accentRimLook),
-		Dress.box(N, "LaR", -0.36, 3.4, 0.19, 0.03, 0.64, 0.1, accentRimLook),
+		Dress.box(N, "LaT", -0.68, 3.78, 0.19, 0.66, 0.03, 0.1, accentRimLook),
+		Dress.box(N, "LaB", -0.68, 3.14, 0.19, 0.66, 0.03, 0.1, accentRimLook),
+		Dress.box(N, "LaL", -1.0, 3.46, 0.19, 0.03, 0.64, 0.1, accentRimLook),
+		Dress.box(N, "LaR", -0.36, 3.46, 0.19, 0.03, 0.64, 0.1, accentRimLook),
 	}, "LotteriaAccentRim", accentRimLook, false, false)
 
-	local lotteriaRight = Dress.sign(N, 1.72, 3.4, 0.165, 3.75, 0.76, nil, {
+	local lotRightLabels: { Dress.Label } = {
 		{
 			text = "롯데리아",
-			color = rgb(26, 32, 46),
-			sy = 0.76,
-			stroke = rgb(228, 230, 234),
-			thick = 0.015,
+			color = lotBlue,
+			sy = 0.8,
+			stroke = WHITE,
+			thick = 0.032,
 		},
-	}, { lit = true })
-	fitSignCanvas(
-		lotteriaRight,
-		3.75,
-		0.76,
-		{ { text = "롯데리아", color = INK, sy = 0.76 } },
-		104
-	)
+	}
+	local lotteriaRight = Dress.sign(N, 1.72, 3.46, 0.175, 3.75, 0.84, WHITE, lotRightLabels, {
+		lit = true,
+	})
+	lotteriaRight.Size = Vector3.new(3.75, 0.84, 0.07) * SPM
+	lotteriaRight.CFrame = N.cf * CFrame.new(Vector3.new(1.72, 3.46, 0.175) * SPM)
+	fitSignCanvas(lotteriaRight, 3.75, 0.84, lotRightLabels, 112)
 
 	-- LOTTERIA 좌측 하단 가로 파란 도로명 표지판('강남5길 55', 비점등, w=0.14 밀착)
 	local addrBarLabels: { Dress.Label } = {
@@ -4042,7 +4153,7 @@ Gangnam5["강남5길 55"] = function(model: Model)
 		)
 	end
 
-	-- 6) 2층 줌바댄스 8칸 창문 그리드(bays 1·2·7·8 깨끗한 백색 불투명, bays 3~6 '줌·바·댄·스', 전 칸 하단 크림슨 ZUMBA 띠)
+	-- 6) 2층 줌바댄스 8칸 흰색 포스터 창문 행(w=0.168 창틀 바깥 돌출: 연두 원형 마크 + '줌·바·댄·스' + 'ZUMBA' + 하단 크림슨 띠)
 	local z0, z1 = -h + 0.42, seam - 0.32
 	local zw = z1 - z0
 	Dress.window(N, (z0 + z1) * 0.5, 5.15, zw, 1.62, {
@@ -4053,62 +4164,149 @@ Gangnam5["강남5길 55"] = function(model: Model)
 	})
 	sillStain(N, (z0 + z1) * 0.5, 4.24, zw, rgb(116, 114, 110), 0.015)
 
-	local baySpecs: { { ch: string?, col: Color3?, bg: Color3 } } = {
-		{ ch = nil, col = nil, bg = rgb(238, 240, 238) },
-		{ ch = nil, col = nil, bg = rgb(238, 240, 238) },
-		{ ch = "줌", col = rgb(206, 42, 86), bg = rgb(138, 156, 108) },
-		{ ch = "바", col = rgb(204, 48, 54), bg = rgb(232, 224, 218) },
-		{ ch = "댄", col = rgb(34, 122, 114), bg = rgb(186, 208, 206) },
-		{ ch = "스", col = rgb(206, 42, 86), bg = rgb(236, 218, 226) },
-		{ ch = nil, col = nil, bg = rgb(238, 240, 238) },
-		{ ch = nil, col = nil, bg = rgb(238, 240, 238) },
+	local zumbaLime = rgb(162, 212, 48)
+	local baySpecs: { { ch: string?, col: Color3?, sy: number?, mark: boolean? } } = {
+		{ ch = nil, col = nil },
+		{ ch = nil, col = nil, mark = true },
+		{ ch = "줌", col = rgb(42, 138, 62), sy = 0.78 },
+		{ ch = "바", col = rgb(196, 44, 62), sy = 0.78 },
+		{ ch = "댄", col = rgb(176, 48, 128), sy = 0.78 },
+		{ ch = "스", col = rgb(214, 92, 42), sy = 0.78 },
+		{ ch = "ZUMBA", col = rgb(42, 138, 62), sy = 0.46 },
+		{ ch = nil, col = nil },
 	}
 	local bayW = zw / 8
 	for idx, spec in baySpecs do
 		local cu = z0 + bayW * (idx - 0.5)
 		local cardW = bayW - 0.12
 		if spec.ch and spec.col then
-			windowSticker(N, cu, 5.3, 0.14, cardW, 1.14, spec.bg, {
-				{ text = spec.ch, color = spec.col, sy = 0.78, stroke = WHITE, thick = 0.032 },
-			}, { lit = false, canvasH = 112 })
+			windowSticker(N, cu, 5.3, 0.168, cardW, 1.14, rgb(242, 244, 244), {
+				{
+					text = spec.ch,
+					color = spec.col,
+					sy = spec.sy or 0.76,
+					stroke = WHITE,
+					thick = 0.028,
+				},
+			}, { lit = false, canvasH = 108 })
 		else
 			Dress.box(
 				N,
 				"ZumbaFrostPanel",
 				cu,
 				5.3,
-				0.14,
+				0.168,
 				cardW,
 				1.14,
 				0.025,
-				{ color = spec.bg },
+				{ color = rgb(242, 244, 244) },
 				false
 			)
+			if spec.mark then
+				local ringOut = Dress.box(
+					N,
+					"ZumbaBayMarkOut",
+					cu,
+					5.3,
+					0.184,
+					0.01,
+					0.64,
+					0.64,
+					{ color = rgb(36, 40, 46) },
+					false
+				)
+				ringOut.Shape = Enum.PartType.Cylinder
+				ringOut.CastShadow = false
+				ringOut.CFrame = N.cf
+					* CFrame.new(Vector3.new(cu, 5.3, 0.184) * SPM)
+					* CFrame.Angles(0, math.pi * 0.5, 0)
+				local ringIn = Dress.box(
+					N,
+					"ZumbaBayMarkIn",
+					cu,
+					5.3,
+					0.19,
+					0.01,
+					0.56,
+					0.56,
+					{ color = zumbaLime },
+					false
+				)
+				ringIn.Shape = Enum.PartType.Cylinder
+				ringIn.CastShadow = false
+				ringIn.CFrame = N.cf
+					* CFrame.new(Vector3.new(cu, 5.3, 0.19) * SPM)
+					* CFrame.Angles(0, math.pi * 0.5, 0)
+			end
 		end
-		windowSticker(N, cu, 4.55, 0.14, cardW, 0.26, rgb(198, 38, 66), {
+		windowSticker(N, cu, 4.55, 0.168, cardW, 0.26, rgb(198, 38, 66), {
 			{ text = "ZUMBA", color = WHITE, sy = 0.72, thick = 0.018 },
-		}, { lit = false, canvasH = 96 })
+		}, { lit = false, canvasH = 104 })
 	end
 
-	-- 7) 3층 대형 흰색 ZUMBA / ZZIN fitness 간판(전화번호·무용수 도안 제외) + 흰색 틀 2짝 미서기창 4개
+	-- 7) 3층 대형 흰색 ZUMBA / ZZIN fitness 간판 + 좌측 입체 연두 원형 마크(SignPart 전면 0.31 바깥, 전화·실루엣 제외)
 	signBox(N, lm, 7.08, 0.14, 10.6, 1.24, rgb(186, 192, 194), rgb(242, 244, 244), {
-		{ text = "●", color = rgb(198, 212, 48), x = 0.11, sx = 0.1, sy = 0.74 },
-		{ text = "ZUMBA", color = INK, x = 0.44, sx = 0.48, sy = 0.78, thick = 0.032 },
+		{ text = "ZUMBA", color = INK, x = 0.46, sx = 0.46, sy = 0.82, thick = 0.032 },
 		{
 			text = "ZZIN fitness",
-			color = rgb(62, 68, 74),
-			x = 0.83,
-			sx = 0.26,
-			sy = 0.36,
-			thick = 0.014,
+			color = rgb(42, 92, 58),
+			x = 0.82,
+			sx = 0.28,
+			sy = 0.46,
+			thick = 0.018,
 		},
 	}, {
 		depth = 0.16,
 		trim = 0.045,
 		trimCol = rgb(146, 152, 156),
 		lit = true,
-		canvasH = 120,
+		canvasH = 112,
 	})
+	local markU = lm - 4.15
+	local zMarkOut = Dress.box(
+		N,
+		"ZumbaMarkRim",
+		markU,
+		7.08,
+		0.32,
+		0.016,
+		0.94,
+		0.94,
+		{ color = rgb(36, 40, 46) },
+		false
+	)
+	zMarkOut.Shape = Enum.PartType.Cylinder
+	zMarkOut.CastShadow = false
+	zMarkOut.CFrame = N.cf
+		* CFrame.new(Vector3.new(markU, 7.08, 0.32) * SPM)
+		* CFrame.Angles(0, math.pi * 0.5, 0)
+	local zMarkIn = Dress.box(
+		N,
+		"ZumbaMarkDisc",
+		markU,
+		7.08,
+		0.33,
+		0.016,
+		0.82,
+		0.82,
+		{ color = zumbaLime },
+		false
+	)
+	zMarkIn.Shape = Enum.PartType.Cylinder
+	zMarkIn.CastShadow = false
+	zMarkIn.CFrame = N.cf
+		* CFrame.new(Vector3.new(markU, 7.08, 0.33) * SPM)
+		* CFrame.Angles(0, math.pi * 0.5, 0)
+	local swirlLook: Dress.Look = { color = rgb(36, 40, 46) }
+	local sw1 = Dress.box(N, "ZSw1", markU - 0.04, 7.18, 0.342, 0.42, 0.08, 0.012, swirlLook)
+	sw1.CFrame = N.cf
+		* CFrame.new(Vector3.new(markU - 0.04, 7.18, 0.342) * SPM)
+		* CFrame.Angles(0, 0, math.rad(28))
+	local sw2 = Dress.box(N, "ZSw2", markU + 0.04, 6.96, 0.342, 0.42, 0.08, 0.012, swirlLook)
+	sw2.CFrame = N.cf
+		* CFrame.new(Vector3.new(markU + 0.04, 6.96, 0.342) * SPM)
+		* CFrame.Angles(0, 0, math.rad(-22))
+	safeWeld(N, { sw1, sw2 }, "ZumbaMarkSwirl", swirlLook, false, false)
 
 	for _, wu in { -5.5, -2.65, 0.2, 3.05 } do
 		sashWindow(N, wu, 8.85, 1.35, 1.15, 0.06, whiteFrame, rgb(78, 96, 102), {
@@ -4216,7 +4414,33 @@ Gangnam5["강남5길 55"] = function(model: Model)
 	})
 	acUnit(B, 2.8, 0.355, 0.06, { ground = true, scale = 0.95 })
 
-	-- 9) 전면 CCTV + 우측 기둥 구석 소형 빨간 라바콘(출입문 1.7 ±1.35m 완전 이격)
+	-- 9) 전면 좌측 낮은 자연석 옹벽 + 상단 난간(PAIRS2/55 좌측 도로변 실측, CanCollide=false) + CCTV + 라바콘
+	local swU = -h - 2.35
+	Dress.box(
+		N,
+		"LeftStoneRetainingWall",
+		swU,
+		0.39,
+		1.65,
+		3.2,
+		0.78,
+		0.28,
+		{ color = rgb(138, 134, 128), material = Enum.Material.Cobblestone },
+		false
+	)
+	Dress.box(
+		N,
+		"LeftStoneWallCap",
+		swU,
+		0.82,
+		1.65,
+		3.26,
+		0.08,
+		0.34,
+		{ color = rgb(166, 164, 160), material = Enum.Material.Slate },
+		false
+	)
+	weldRail(N, swU, 0.86, 3.12, 0.42, rgb(52, 56, 62), 1.65, "StoneWallRail", false)
 	wallUtils(N, {
 		wOff = 0.14,
 		cctv = { u = -1.65, v = 2.84, yaw = -16 },

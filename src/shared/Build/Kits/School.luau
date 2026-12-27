@@ -8,8 +8,10 @@ local Geometry = require(script.Parent.Parent.Geometry)
 local MeshTemplates = require(script.Parent.Parent.MeshTemplates)
 local KitCommon = require(script.Parent.KitCommon)
 local WindowKit = require(script.Parent.WindowKit)
+local Config = require(script.Parent.Parent.Parent.Config)
 
 local School = {}
+local SPM = Config.StudsPerMeter
 
 local COLORS = {
 	concrete = Color3.fromRGB(214, 210, 199),
@@ -97,6 +99,26 @@ local function buildBody(parent: Instance, b: Building, color: Color3, windowCol
 				material = Enum.Material.Concrete,
 			})
 			band:SetAttribute("Cladding", "painted_concrete")
+			-- 1층 띠는 사람이 다니는 방 안 1m 높이에 걸리므로, 북쪽으로 튀어나온 날개에서는 바깥 둘레에만 남긴다
+			-- (남쪽은 본관과 맞닿아 있어 보이지 않는다)
+			if f == 1 and string.find(b.name, "^NorthWing_") then
+				local at, size = band.CFrame, band.Size
+				local rim = 0.3 * SPM
+				local reach = if size.Z > 8 * SPM then size.Z - 7.5 * SPM else size.Z
+				for _, r in
+					{
+						{ 0, -size.Z / 2 + rim / 2, size.X, rim },
+						{ -size.X / 2 + rim / 2, -size.Z / 2 + reach / 2, rim, reach },
+						{ size.X / 2 - rim / 2, -size.Z / 2 + reach / 2, rim, reach },
+					}
+				do
+					local strip = band:Clone()
+					strip.Size = Vector3.new(r[3], size.Y, r[4])
+					strip.CFrame = at * CFrame.new(r[1], 0, r[2])
+					strip.Parent = band.Parent
+				end
+				band:Destroy()
+			end
 		end
 	end
 
@@ -168,6 +190,7 @@ local function buildBody(parent: Instance, b: Building, color: Color3, windowCol
 				else math.max(2.0, b.width - (b.columns + 1) * 1.1)
 			local faces = if isVert then { "west", "east" } else { "south", "north" }
 			local pitch = spanLen / math.max(1, b.columns)
+			local pierW = math.clamp(pitch * 0.36, 0.55, 1.5)
 			for _, facing in faces do
 				local sign = if facing == "south" or facing == "east" then 1 else -1
 				for f = 1, b.floors do
@@ -234,9 +257,47 @@ local function buildBody(parent: Instance, b: Building, color: Color3, windowCol
 						castShadow = false,
 						canCollide = false,
 					})
+					-- 창 아래쪽의 검은 난간대
+					Geometry.box({
+						name = string.format("%s_WinFrame_Rail_%s_F%d", b.name, facing, f),
+						size = transomSize,
+						position = basePos + norm * 0.128 + Vector3.new(0, -winH * 0.2, 0),
+						color = Color3.fromRGB(46, 46, 50),
+						parent = parent,
+						material = Enum.Material.SmoothPlastic,
+						castShadow = false,
+						canCollide = false,
+					})
+					-- 창마다 흰 테두리(기둥 뒤로 조금 나온 판)와 창살 둘
+					local function upright(name: string, along: number, w: number, out: number)
+						Geometry.box({
+							name = string.format("%s_WinFrame_%s_%s_F%d", b.name, name, facing, f),
+							size = if isVert
+								then Vector3.new(0.024, winH, w)
+								else Vector3.new(w, winH, 0.024),
+							position = basePos + norm * out + (if isVert
+								then Vector3.new(0, 0, along)
+								else Vector3.new(along, 0, 0)),
+							color = COLORS.trimWhite,
+							parent = parent,
+							material = Enum.Material.SmoothPlastic,
+							castShadow = false,
+							canCollide = false,
+						})
+					end
+					for c = 0, b.columns do
+						local along = -spanLen / 2 + pitch * c
+						upright("Edge" .. c, along, pierW + 0.16, 0.132)
+						if c < b.columns then
+							local half = (pitch - pierW) / 6
+							for _, e in { -1, 1 } do
+								local name = "Bar" .. c .. (if e < 0 then "a" else "b")
+								upright(name, along + pitch / 2 + e * half, 0.07, 0.12)
+							end
+						end
+					end
 				end
 				-- 전층 수직 적벽돌 기둥(전면 +0.150m: 트랜섬 +0.134m 보다 바깥, 백색 수평 띠 +0.170m 보다 안쪽)
-				local pierW = math.clamp(pitch * 0.24, 0.55, 1.15)
 				for c = 0, b.columns do
 					local offsetAlong = -spanLen / 2 + pitch * c
 					local pPos = if isVert
@@ -264,34 +325,6 @@ local function buildBody(parent: Instance, b: Building, color: Color3, windowCol
 						canCollide = false,
 					})
 					pier:SetAttribute("Cladding", "brick_red")
-					-- 각 교실 베이 중앙 백색 수직 멀리언 (+0.122m 중심, 두께 0.024m → 트랜섬과 정렬해 2×2 창격자 형성)
-					if c < b.columns then
-						local midAlong = -spanLen / 2 + pitch * (c + 0.5)
-						local mPos = if isVert
-							then Vector3.new(
-								b.offsetX + sign * (b.width / 2 + 0.122),
-								height / 2,
-								b.offsetZ + midAlong
-							)
-							else Vector3.new(
-								b.offsetX + midAlong,
-								height / 2,
-								b.offsetZ + sign * (b.depth / 2 + 0.122)
-							)
-						local mSize = if isVert
-							then Vector3.new(0.024, height - 0.2, 0.08)
-							else Vector3.new(0.08, height - 0.2, 0.024)
-						Geometry.box({
-							name = string.format("%s_WinMullion_%s_%d", b.name, facing, c),
-							size = mSize,
-							position = mPos,
-							color = COLORS.trimWhite,
-							parent = parent,
-							material = Enum.Material.SmoothPlastic,
-							castShadow = false,
-							canCollide = false,
-						})
-					end
 				end
 			end
 		end

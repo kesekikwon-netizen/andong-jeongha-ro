@@ -6,6 +6,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
+local Maps = require(ReplicatedStorage.Shared.Night.Maps)
 local Rules = require(ReplicatedStorage.Shared.Night.Rules)
 
 local SPM = Config.StudsPerMeter
@@ -33,6 +34,7 @@ local falling: { [number]: Meteor } = {}
 local damage: { { any } } = {}
 local nextId = 0
 local nextAt = 0
+local arenaAt: { [number]: number } = {} -- 다른 맵에 다음 운석이 떨어질 때
 local shower = 0
 local showerDone = false
 local town = 0
@@ -40,9 +42,11 @@ local random = Random.new()
 local params = RaycastParams.new()
 params.RespectCanCollide = true
 
-local function launch(center: Vector3)
+-- arena: 다른 맵의 운석. 사람과 좀비는 맞지만 부서진 자리는 남기지 않는다.
+local function launch(center: Vector3, arena: boolean?)
 	-- 하늘 한쪽에서 비스듬히 내려온다
-	local a, r = random:NextNumber(0, math.pi * 2), random:NextNumber(12, 95) * SPM
+	local a = random:NextNumber(0, math.pi * 2)
+	local r = random:NextNumber(12, if arena then 60 else 95) * SPM
 	local ground = center + Vector3.new(math.cos(a) * r, 0, math.sin(a) * r)
 	ground = Vector3.new(ground.X, 0, ground.Z)
 	local tilt = random:NextNumber(0, math.pi * 2)
@@ -119,6 +123,12 @@ local function launch(center: Vector3)
 			event:FireAllClients("impact", m.id, m.to, hit.Normal, size, "dome", 0)
 			return
 		end
+		if arena then
+			event:FireAllClients("impact", m.id, m.to, hit.Normal, size, "dome", 0)
+			hooks.hurtNear(m.to, (1.6 + size * 0.8) * SPM)
+			hooks.floatNear(m.to, (2.5 + size) * SPM)
+			return
+		end
 		local kind = if hit.Normal.Y > 0.7 and hit.Position.Y < 1.2 * SPM
 			then "road"
 			else "building"
@@ -168,6 +178,17 @@ function MeteorService.step(wave: number, centers: { Vector3 })
 		nextAt = now
 			+ random:NextNumber(0.7, 1.3)
 				* (if wave == 1 then 20 elseif wave == 2 then 14 else 10)
+	end
+end
+
+function MeteorService.stepArena(map: number)
+	local now = os.clock()
+	local every = Maps.LIST[map].rocks
+	if not arenaAt[map] or now - arenaAt[map] > every * 2 then
+		arenaAt[map] = now + every
+	elseif now >= arenaAt[map] then
+		arenaAt[map] = now + every * random:NextNumber(0.7, 1.3)
+		launch(Maps.LIST[map].center, true)
 	end
 end
 

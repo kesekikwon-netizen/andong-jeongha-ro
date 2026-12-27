@@ -26,8 +26,8 @@ local ApartmentSite = {}
 local SPM = Config.StudsPerMeter
 
 local COLORS = {
-	asphalt = Color3.fromRGB(128, 129, 132),
-	driveAsphalt = Color3.fromRGB(120, 121, 124),
+	asphalt = Color3.fromRGB(94, 95, 98),
+	driveAsphalt = Color3.fromRGB(86, 87, 90),
 	paving = Color3.fromRGB(174, 166, 156),
 	pavingPlaza = Color3.fromRGB(186, 178, 166),
 	concrete = Color3.fromRGB(168, 166, 160),
@@ -203,6 +203,53 @@ local function buildPads(
 	end
 end
 
+-- 연석이 다른 차로(또는 같은 차로의 다른 구간) 위에 놓이는 자리인가
+local function onDrive(site: Types.SiteSpec, x: number, z: number, way: any, seg: number): boolean
+	for _, other in site.ways do
+		if other.kind ~= "walkway" then
+			for i = 1, #other.points - 1 do
+				if other ~= way or i ~= seg then
+					local a, b = other.points[i], other.points[i + 1]
+					local dx, dz = b[1] - a[1], b[2] - a[2]
+					local len2 = dx * dx + dz * dz
+					if len2 > 0.04 then
+						local t = math.clamp(((x - a[1]) * dx + (z - a[2]) * dz) / len2, 0, 1)
+						local ex, ez = x - (a[1] + dx * t), z - (a[2] + dz * t)
+						local half = other.widthM * 0.5 - 0.02
+						if ex * ex + ez * ez < half * half then
+							return true
+						end
+					end
+				end
+			end
+		end
+	end
+	return false
+end
+
+-- 주차장 아스팔트와 맞닿은 자리(실제로는 한 장으로 이어진 마당이라 연석이 없다)
+local function besideLot(site: Types.SiteSpec, x: number, z: number, reach: number): boolean
+	for _, pad in site.pads do
+		if
+			pad.kind ~= "paving"
+			and pad.kind ~= "concrete"
+			and pad.kind ~= "grass"
+			and pad.kind ~= "soil"
+			and pad.kind ~= "rubber"
+		then
+			local q = Util.frameYaw(Vector3.new(pad.center[1], 0, pad.center[2]), pad.yawDeg)
+				:PointToObjectSpace(Vector3.new(x, 0, z))
+			if
+				math.abs(q.X) < pad.size[1] * 0.5 + reach
+				and math.abs(q.Z) < pad.size[2] * 0.5 + reach
+			then
+				return true
+			end
+		end
+	end
+	return false
+end
+
 -- 2) 공도 접속 내부 순환 차로 & 보행로
 local function buildWays(
 	ctx: Util.Ctx,
@@ -278,13 +325,32 @@ local function buildWays(
 				for _, side in { -1, 1 } do
 					local cp = mid + rv * (side * (way.widthM * 0.5 + 0.09))
 					if not insideAnyBuilding(site.buildings, cp.X, cp.Z, 0.2) then
-						Util.part(ctx, parent, "SiteCurb", {
-							size = Vector3.new(0.18, 0.16, len),
-							cf = Util.frame(Vector3.new(cp.X, topY + 0.04, cp.Z), dir),
-							color = COLORS.curb,
-							material = Enum.Material.Granite,
-							collide = true,
-						})
+						-- 갈림길에서는 연석을 끊어 차로를 가로막지 않는다
+						local steps = math.max(1, math.ceil(len / 0.5))
+						local open: number? = nil
+						for k = 0, steps do
+							local s = (k + 0.5) * len / steps
+							local at = cp + dir * (s - len * 0.5)
+							local free = k < steps
+								and not onDrive(site, at.X, at.Z, way, i)
+								and not besideLot(site, at.X, at.Z, if isWalk then 0.2 else 3.4)
+							if free and not open then
+								open = k * len / steps
+							elseif not free and open then
+								local from, to = open :: number, k * len / steps
+								open = nil
+								if to - from > 0.6 then
+									local c = cp + dir * ((from + to) * 0.5 - len * 0.5)
+									Util.part(ctx, parent, "SiteCurb", {
+										size = Vector3.new(0.18, 0.16, to - from),
+										cf = Util.frame(Vector3.new(c.X, topY + 0.04, c.Z), dir),
+										color = COLORS.curb,
+										material = Enum.Material.Granite,
+										collide = true,
+									})
+								end
+							end
+						end
 					end
 				end
 			end

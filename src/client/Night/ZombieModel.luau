@@ -1,5 +1,5 @@
 --!strict
--- 익살스러운 좀비의 몸. 종류(12가지)와 번호로 정해지는 몸매·얼굴·색·모자를 섞어 저마다 다르게 생긴다.
+-- 익살스러운 좀비의 몸. 종류(20가지)와 번호로 정해지는 몸매·얼굴·색·모자를 섞어 저마다 다르게 생긴다.
 -- 관절 묶음(group)마다 부품을 매달고, 움직임은 Zombies 가 묶음의 회전만 정한다. 단위는 stud, 앞은 -Z.
 
 local ZombieModel = {}
@@ -125,6 +125,24 @@ function ZombieModel.create(kind: number, seed: number, scale: number, parent: I
 		wide, tall = 0.85, 1.15
 	elseif kind == 12 then
 		shirt, pants, wide = rgb(212, 52, 60), rgb(36, 74, 160), 1.5
+	elseif kind == 13 then
+		shirt, pants = rgb(250, 160, 200), rgb(250, 236, 220)
+	elseif kind == 14 then
+		skin, shirt, pants, wide = rgb(246, 244, 250), rgb(94, 118, 206), rgb(246, 244, 250), 1.45
+	elseif kind == 15 then
+		shirt, pants = rgb(240, 236, 224), rgb(92, 132, 196)
+	elseif kind == 16 then
+		skin, shirt, pants = rgb(170, 108, 66), rgb(170, 108, 66), rgb(128, 78, 48)
+		wide, tall = 1.35, 1.3
+	elseif kind == 17 then
+		skin, shirt, pants = rgb(255, 214, 232), rgb(255, 170, 208), rgb(160, 214, 255)
+		wide = 1.4
+	elseif kind == 18 then
+		skin, shirt, pants, wide = rgb(204, 146, 98), rgb(204, 146, 98), rgb(204, 146, 98), 1.7
+	elseif kind == 19 then
+		skin, shirt, pants = rgb(160, 236, 170), rgb(226, 230, 244), rgb(200, 206, 226)
+	elseif kind == 20 then
+		skin, shirt, pants, wide = rgb(176, 120, 236), rgb(176, 120, 236), rgb(140, 92, 206), 1.5
 	end
 
 	local hip = 1.6 * tall
@@ -159,7 +177,7 @@ function ZombieModel.create(kind: number, seed: number, scale: number, parent: I
 	local mid = hh * 0.46
 	add("head", BALL, v(hw, hh, 2.3 * head), at(0, mid, 0), skin)
 	local front = -1.12 * head
-	if kind == 10 or kind == 12 then
+	if kind == 10 or kind == 12 or kind == 15 then
 		-- 하회탈처럼 크게 웃는 나무 얼굴(모양만 참고한 단순한 탈)
 		local wood = rgb(196, 122, 66)
 		add("head", BALL, v(hw * 1.04, hh * 1.08, 0.9), at(0, mid, front + 0.2), wood, WOOD)
@@ -280,7 +298,7 @@ function ZombieModel.create(kind: number, seed: number, scale: number, parent: I
 	local crown = mid + hh * 0.44
 	local held =
 		{ [2] = true, [3] = true, [9] = true, [10] = true, [11] = true, [12] = true, [1] = true }
-	if not held[kind] then
+	if not held[kind] and kind < 13 then
 		local hat = rng:NextInteger(1, 8)
 		if hat == 1 then -- 삐친 머리 세 가닥
 			for i = -1, 1 do
@@ -605,6 +623,282 @@ function ZombieModel.create(kind: number, seed: number, scale: number, parent: I
 		end
 		for _, side in { "armL", "armR" } do
 			add(side, BLOCK, v(1.0, 1.3, 0.9), at(0, -1.2, 0), WHITE)
+		end
+	elseif kind == 13 then -- 연등: 머리 위의 연꽃 등, 손에 든 초롱
+		local petal = pick({ rgb(255, 130, 180), rgb(255, 200, 90), rgb(150, 190, 255) })
+		add("head", BALL, v(1.5, 1.2, 1.5), at(0, crown + 0.55, 0), rgb(255, 236, 170), NEON)
+		for ring = 0, 1 do
+			for i = 0, 6 do
+				local a = (i + ring / 2) / 7 * math.pi * 2
+				local out = 0.95 - ring * 0.3
+				add(
+					"head",
+					BALL,
+					v(0.7, 1.25, 0.3),
+					at(math.sin(a) * out, crown + 0.35 + ring * 0.35, math.cos(a) * out)
+						* CFrame.Angles(0, a, 0)
+						* CFrame.Angles(0.5 - ring * 0.3, 0, 0),
+					petal:Lerp(WHITE, ring * 0.35)
+				)
+			end
+		end
+		add("armR", TUBE, v(1.7, 0.12, 0.12), at(0, -2.2, -0.8) * FACING, rgb(120, 86, 60))
+		add("armR", TUBE, v(1.1, 0.9, 0.9), at(0, -2.9, -1.6) * UPRIGHT, rgb(255, 110, 90), NEON)
+		add("armR", TUBE, v(0.14, 1.0, 1.0), at(0, -2.3, -1.6) * UPRIGHT, rgb(60, 50, 60))
+		add("armR", TUBE, v(0.14, 1.0, 1.0), at(0, -3.5, -1.6) * UPRIGHT, rgb(60, 50, 60))
+	elseif kind == 14 then -- 달토끼 대왕: 긴 귀, 초승달 관, 떡메
+		for s = -1, 1, 2 do
+			local lean = at(s * 0.62, crown + 1.5, 0.1) * CFrame.Angles(0, 0, -s * 0.18)
+			add("head", BALL, v(0.85, 3.6, 0.6), lean, skin)
+			add("head", BALL, v(0.45, 2.8, 0.3), lean * at(0, 0, -0.24), rgb(255, 170, 196))
+			add("head", BALL, v(0.9, 0.7, 0.5), at(s * 0.36, mid - 0.3, front - 0.1), WHITE)
+			add("head", BLOCK, v(0.24, 0.5, 0.14), at(s * 0.13, mid - 0.85, front - 0.12), WHITE)
+		end
+		add("head", BALL, v(0.4, 0.3, 0.3), at(0, mid - 0.08, front - 0.34), rgb(255, 130, 160))
+		for i = -3, 3 do
+			local a = i * 0.36
+			add(
+				"head",
+				BLOCK,
+				v(0.46, 0.5 - math.abs(i) * 0.1, 0.2),
+				at(math.sin(a) * 1.1, crown + 1.5 - math.cos(a) * 1.1, -0.75)
+					* CFrame.Angles(0, 0, a),
+				rgb(255, 224, 110),
+				NEON
+			)
+		end
+		add("root", BALL, v(1.1, 1.1, 1.1), at(0, 0.4, 1.2), WHITE)
+		add("root", TUBE, v(0.4, 2.42 * wide, 1.95), at(0, 0.6, 0) * UPRIGHT, rgb(255, 214, 110))
+		add("root", BALL, v(1.3, 1.3, 0.3), at(0, 1.5 * tall, -0.86), rgb(255, 236, 150), NEON)
+		add("armR", TUBE, v(4.4, 0.34, 0.34), at(0, -2.2, -1.2) * FACING, rgb(150, 104, 66))
+		add("armR", TUBE, v(2.8, 1.5, 1.5), at(0, -2.2, -3.2) * UPRIGHT, rgb(196, 146, 96))
+		for s = -1, 1, 2 do
+			add(
+				"armR",
+				TUBE,
+				v(0.2, 1.62, 1.62),
+				at(0, -2.2 + s * 1.15, -3.2) * UPRIGHT,
+				rgb(255, 214, 110)
+			)
+		end
+	elseif kind == 15 then -- 초랭이: 삐뚜름한 탈에 상모와 도는 긴 띠
+		add("head", BALL, v(hw * 1.02, 1.0, 2.3 * head), at(0, crown - 0.1, 0.3), BLACK)
+		add("head", TUBE, v(0.16, 3.0, 3.0), at(0, crown + 0.3, 0.1) * UPRIGHT, BLACK)
+		add("head", BALL, v(0.6, 0.6, 0.6), at(0, crown + 0.7, 0.1), RED)
+		for i = 1, 7 do
+			local a = i * 0.42
+			add(
+				"head",
+				BLOCK,
+				v(0.32, 0.08, 0.95),
+				at(math.sin(a) * i * 0.42, crown + 0.9 + math.sin(i) * 0.3, math.cos(a) * i * 0.42)
+					* CFrame.Angles(0, a + 1.2, 0),
+				if i % 2 == 0 then WHITE else rgb(255, 214, 70),
+				NEON
+			)
+		end
+		for i, c in { RED, rgb(255, 210, 70), rgb(70, 130, 230) } do
+			add(
+				"root",
+				BLOCK,
+				v(0.34, 2.9, 0.08),
+				at(0, 1.1, -0.95) * CFrame.Angles(0, 0, (i - 2) * 0.62),
+				c
+			)
+		end
+	elseif kind == 16 then -- 장승 대왕: 통나무 몸, 부리부리한 눈, 사모관대
+		add("root", TUBE, v(3.4 * tall, 2.8, 2.6), at(0, 0.95 * tall, 0) * UPRIGHT, skin)
+		for i = 0, 4 do
+			local a = i / 5 * math.pi * 2
+			add(
+				"root",
+				BLOCK,
+				v(0.12, 3.0, 0.12),
+				at(math.sin(a) * 1.4, 0.95 * tall, math.cos(a) * 1.3),
+				rgb(112, 66, 40)
+			)
+		end
+		add("root", BLOCK, v(1.0, 2.6, 0.16), at(0, 0.9 * tall, -1.36), rgb(244, 226, 184))
+		for i = 0, 3 do
+			add(
+				"root",
+				BLOCK,
+				v(0.55, 0.12, 0.08),
+				at((i % 2) * 0.1, 1.95 - i * 0.55, -1.46) * CFrame.Angles(0, 0, (i - 1) * 0.25),
+				BLACK
+			)
+		end
+		add("head", TUBE, v(0.3, 4.2, 3.0), at(0, crown + 0.1, 0) * UPRIGHT, BLACK)
+		add("head", TUBE, v(1.5, 2.3, 2.3), at(0, crown + 0.9, 0) * UPRIGHT, BLACK)
+		add("head", BALL, v(1.0, 1.0, 1.0), at(0, crown + 1.9, 0), rgb(255, 90, 70), NEON)
+		for s = -1, 1, 2 do
+			add("head", BALL, v(1.15, 1.15, 0.6), at(s * 0.68, mid + 0.3, front), WHITE, NEON)
+			add("head", BALL, v(0.5, 0.5, 0.4), at(s * 0.62, mid + 0.26, front - 0.24), BLACK)
+			add(
+				"head",
+				BLOCK,
+				v(1.2, 0.34, 0.4),
+				at(s * 0.7, mid + 1.05, front - 0.05) * CFrame.Angles(0, 0, s * 0.35),
+				rgb(70, 40, 28)
+			)
+			add("head", BALL, v(0.8, 2.0, 0.6), at(s * 0.5, mid - 1.6, front + 0.1), WHITE)
+		end
+		add("head", BALL, v(0.9, 1.3, 0.8), at(0, mid - 0.2, front - 0.3), rgb(150, 84, 52))
+		add("head", BLOCK, v(1.9, 0.6, 0.3), at(0, mid - 0.95, front - 0.06), rgb(110, 36, 40))
+		for i = -2, 2 do
+			add("head", BLOCK, v(0.3, 0.36, 0.2), at(i * 0.36, mid - 0.86, front - 0.2), WHITE)
+		end
+	elseif kind == 17 then -- 솜사탕: 뭉게뭉게 부푼 머리와 큰 막대
+		local a1, a2 = rgb(255, 176, 214), rgb(166, 216, 255)
+		for i = 1, 11 do
+			local a = i * 2.4
+			local r = 0.35 + (i % 4) * 0.28
+			add(
+				"head",
+				BALL,
+				Vector3.one * rng:NextNumber(1.3, 2.0),
+				at(math.cos(a) * r * 1.4, crown + 0.2 + i * 0.13, 0.25 + math.sin(a) * r),
+				a1:Lerp(a2, (i % 3) / 2)
+			)
+		end
+		add("armR", TUBE, v(3.2, 0.2, 0.2), at(0, -2.3, -1.3) * FACING, WHITE)
+		for i = 0, 3 do
+			add(
+				"armR",
+				BALL,
+				Vector3.one * (1.7 - i * 0.2),
+				at((i % 2) * 0.5 - 0.25, -2.2 + (i % 3) * 0.3, -2.4 - i * 0.35),
+				a1:Lerp(a2, i / 3)
+			)
+		end
+	elseif kind == 18 then -- 태엽 곰 대왕: 둥근 귀, 배의 심장, 등에 도는 태엽
+		local pale = rgb(248, 222, 184)
+		local gold = rgb(255, 204, 70)
+		add("root", BALL, v(2.2 * wide, 2.9, 2.6), at(0, 0.95 * tall, 0), skin)
+		add("root", BALL, v(2.6, 2.3, 0.7), at(0, 0.9 * tall, -1.12), pale)
+		for s = -1, 1, 2 do
+			add("head", BALL, v(1.3, 1.3, 0.8), at(s * 1.15, crown + 0.3, 0.1), skin)
+			add(
+				"head",
+				BALL,
+				v(0.8, 0.8, 0.4),
+				at(s * 1.15, crown + 0.3, -0.24),
+				rgb(255, 168, 190)
+			)
+			add(
+				"root",
+				BALL,
+				v(0.95, 0.75, 0.4),
+				at(s * 0.3, 1.35 * tall, -1.46) * CFrame.Angles(0, 0, s * 0.75),
+				rgb(255, 84, 120),
+				NEON
+			)
+		end
+		add("head", BALL, v(1.3, 1.0, 0.8), at(0, mid - 0.35, front), pale)
+		add("head", BALL, v(0.5, 0.4, 0.4), at(0, mid - 0.1, front - 0.4), BLACK)
+		add(
+			"root",
+			TUBE,
+			v(1.6, 0.4, 0.4),
+			at(0, 1.2 * tall, 1.9) * FACING,
+			gold,
+			Enum.Material.Metal
+		)
+		for s = -1, 1, 2 do
+			add(
+				"root",
+				BALL,
+				v(1.7, 1.2, 0.36),
+				at(s * 0.85, 1.2 * tall, 2.7),
+				gold,
+				Enum.Material.Metal
+			)
+		end
+		add("head", TUBE, v(0.9, 1.5, 1.5), at(0, crown + 0.6, 0) * UPRIGHT, rgb(90, 110, 220))
+		add("head", TUBE, v(0.16, 2.3, 2.3), at(0, crown + 0.2, 0) * UPRIGHT, rgb(90, 110, 220))
+		add("head", BALL, v(0.5, 0.5, 0.5), at(0, crown + 1.2, 0), gold, NEON)
+	elseif kind == 19 then -- 우주인: 유리 헬멧, 더듬이, 산소통, 광선 막대
+		local bowl =
+			add("head", BALL, Vector3.one * 3.5 * head, at(0, mid + 0.1, 0), rgb(190, 236, 255))
+		bowl.Material, bowl.Transparency = Enum.Material.Glass, 0.7
+		for s = -1, 1, 2 do
+			add(
+				"head",
+				TUBE,
+				v(1.5, 0.12, 0.12),
+				at(s * 0.7, crown + 1.1, 0) * CFrame.Angles(0, 0, math.rad(90 - s * 22)),
+				rgb(120, 126, 160)
+			)
+			add(
+				"head",
+				BALL,
+				v(0.5, 0.5, 0.5),
+				at(s * 1.0, crown + 1.8, 0),
+				rgb(120, 255, 200),
+				NEON
+			)
+			add("root", TUBE, v(2.1, 0.8, 0.8), at(s * 0.5, 1.2, 1.2) * UPRIGHT, rgb(255, 150, 70))
+		end
+		add("root", TUBE, v(0.34, 2.36 * wide, 1.9), at(0, 0.3, 0) * UPRIGHT, rgb(110, 90, 210))
+		add("root", BLOCK, v(0.9, 0.6, 0.16), at(0, 1.35, -0.92), rgb(70, 60, 120))
+		for i = -1, 1 do
+			add(
+				"root",
+				BALL,
+				v(0.2, 0.2, 0.2),
+				at(i * 0.26, 1.4, -1.02),
+				Color3.fromHSV((i + 1) / 3, 0.7, 1),
+				NEON
+			)
+		end
+		add("armR", TUBE, v(2.0, 0.3, 0.3), at(0, -2.2, -1.1) * FACING, rgb(120, 255, 200), NEON)
+	elseif kind == 20 then -- 우주 문어 대왕: 큰 머리, 여덟 다리, 별 왕관
+		add("head", BALL, v(4.4, 4.2, 3.9), at(0, crown + 0.4, 0.7), skin)
+		for i = 1, 8 do
+			local a = i * 1.7
+			add(
+				"head",
+				BALL,
+				Vector3.one * (0.4 + (i % 3) * 0.16),
+				at(math.cos(a) * 1.9, crown + 0.9 + math.sin(i) * 0.9, 0.6 + math.sin(a) * 1.7),
+				rgb(214, 176, 255)
+			)
+		end
+		for i = 0, 7 do
+			local a = (i + 0.5) / 8 * math.pi * 2
+			for j = 0, 3 do
+				local out = 1.0 + j * 0.72
+				add(
+					"root",
+					BALL,
+					Vector3.one * (1.2 - j * 0.2),
+					at(
+						math.sin(a) * out,
+						0.1 - j * 0.42 + (if j == 3 then 0.4 else 0),
+						math.cos(a) * out
+					),
+					if j % 2 == 0 then skin else rgb(200, 156, 250)
+				)
+			end
+		end
+		for i = 0, 6 do
+			local a = i / 7 * math.pi * 2
+			add(
+				"head",
+				BLOCK,
+				v(0.3, 1.2, 0.3),
+				at(math.sin(a) * 1.3, crown + 2.7, 0.7 + math.cos(a) * 1.3),
+				rgb(255, 220, 110),
+				NEON
+			)
+			add(
+				"head",
+				BALL,
+				v(0.46, 0.46, 0.46),
+				at(math.sin(a) * 1.3, crown + 3.5, 0.7 + math.cos(a) * 1.3),
+				Color3.fromHSV(i / 7, 0.6, 1),
+				NEON
+			)
 		end
 	end
 

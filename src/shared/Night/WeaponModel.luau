@@ -1,5 +1,5 @@
 --!strict
--- 방울총 다섯 자루의 모양. 손잡이(handle)에 부품을 붙인다. 앞은 -Z, 위는 +Y.
+-- 방울총 열 자루의 모양. 손잡이(handle)에 부품을 붙인다. 앞은 -Z, 위는 +Y.
 -- 도는 부품의 용접에는 SPIN 꼬리표를 달고, 각 화면(client/Night/Spinner)이 돌린다.
 
 local CollectionService = game:GetService("CollectionService")
@@ -266,7 +266,7 @@ function WeaponModel.build(parent: Instance, handle: BasePart, id: number)
 			tube(1.98, 1.9, 0.34, rgb(255, 150, 60), NEON, s * 0.72, HEIGHT + 0.42)
 			tank(Vector3.new(s * 0.95, HEIGHT - 0.2, 0.5), 0.6, 1.1, rgb(255, 180, 70))
 		end
-	else
+	elseif id == 5 then
 		local ice = rgb(236, 240, 255)
 		grip(ice, rgb(255, 150, 210))
 		tube(0.8, -1.0, 0.86, ice)
@@ -307,6 +307,220 @@ function WeaponModel.build(parent: Instance, handle: BasePart, id: number)
 		hoop(-0.5, 1.35, 0.26, 6, 1.4, function(k)
 			return rainbow(k + 0.1)
 		end)
+	elseif id == 6 then
+		-- 회오리: 꽈배기로 감긴 총열과 갈수록 좁아지는 도는 고리
+		local white = rgb(240, 252, 250)
+		grip(rgb(30, 96, 104), main)
+		tube(0.6, -0.6, 1.1, white)
+		ball(1.1, Vector3.new(0, HEIGHT, 0.6), white)
+		tube(-0.1, -0.3, 1.2, main, NEON)
+		tube(-0.6, -2.9, 0.4, rgb(30, 96, 104), METAL)
+		for strand = 0, 1 do
+			for i = 0, 17 do
+				local a = i / 17 * math.pi * 5 + strand * math.pi
+				ball(
+					0.3,
+					Vector3.new(math.cos(a) * 0.42, HEIGHT + math.sin(a) * 0.42, -0.7 - i * 0.13),
+					if strand == 0 then main else rgb(150, 190, 255),
+					NEON
+				)
+			end
+		end
+		tank(Vector3.new(0, HEIGHT + 0.95, 0.1), 0.66, 1.0, main)
+		for i = 0, 2 do
+			hoop(-2.5 - i * 0.42, 0.95 - i * 0.2, 0.13, 14, 5 + i * 2, function(k)
+				return rainbow(0.42 + k * 0.25)
+			end)
+		end
+	elseif id == 7 then
+		-- 번개: 전기 코일과 두 갈래 집게, 그 사이의 번개
+		local dark = rgb(44, 48, 74)
+		local spark = rgb(150, 236, 255)
+		grip(dark, main)
+		tube(0.8, -1.1, 0.9, dark)
+		for i = 0, 4 do
+			tube(0.55 - i * 0.34, 0.38 - i * 0.34, 1.14 - i * 0.05, rgb(214, 130, 70), METAL)
+		end
+		ball(0.8, Vector3.new(0, HEIGHT + 0.95, 0.2), spark, NEON, 0.1)
+		piece(
+			Enum.PartType.Cylinder,
+			Vector3.new(0.8, 0.2, 0.2),
+			CFrame.new(0, HEIGHT + 0.5, 0.2) * UPRIGHT,
+			rgb(214, 220, 234),
+			METAL
+		)
+		for _, side in { -1, 1 } do
+			box(
+				Vector3.new(0.24, 0.5, 2.3),
+				CFrame.new(side * 0.52, HEIGHT, -2.1) * CFrame.Angles(0, math.rad(side * 7), 0),
+				main
+			)
+			box(
+				Vector3.new(0.3, 0.12, 2.3),
+				CFrame.new(side * 0.52, HEIGHT, -2.1) * CFrame.Angles(0, math.rad(side * 7), 0),
+				spark,
+				NEON
+			)
+			ball(0.42, Vector3.new(side * 0.4, HEIGHT, -3.3), spark, NEON)
+			-- 옆구리의 번개 무늬
+			for i = 0, 2 do
+				box(
+					Vector3.new(0.08, 0.5, 0.16),
+					CFrame.new(side * 0.5, HEIGHT + 0.28 - i * 0.28, -0.4 - i * 0.16)
+						* CFrame.Angles(math.rad(if i % 2 == 0 then 35 else -35), 0, 0),
+					main,
+					NEON
+				)
+			end
+		end
+		for i = 0, 6 do
+			box(
+				Vector3.new(0.1, 0.1, 0.42),
+				CFrame.new(if i % 2 == 0 then 0.12 else -0.12, HEIGHT, -1.3 - i * 0.3)
+					* CFrame.Angles(0, math.rad(if i % 2 == 0 then 50 else -50), 0),
+				rgb(255, 250, 200),
+				NEON
+			)
+		end
+		hoop(-3.45, 0.62, 0.12, 12, 7, function(k)
+			return if k * 12 % 2 < 1 then main else spark
+		end)
+	elseif id == 8 then
+		-- 폭죽: 여섯 개의 폭죽 통이 도는 발사기
+		local blue, cream = rgb(66, 96, 210), rgb(255, 244, 222)
+		grip(blue, main)
+		tube(0.9, -0.7, 1.2, main)
+		ball(1.2, Vector3.new(0, HEIGHT, 0.9), main)
+		tube(0.5, 0.3, 1.34, rgb(255, 214, 90), METAL)
+		tube(-0.5, -0.7, 1.34, rgb(255, 214, 90), METAL)
+		for i = 0, 5 do
+			local a = i / 6 * math.pi * 2
+			local x, y = math.cos(a) * 0.56, HEIGHT + math.sin(a) * 0.56
+			local c = rainbow(i / 6)
+			tube(-0.7, -2.7, 0.5, if i % 2 == 0 then main else cream, nil, x, y)
+			tube(-1.3, -1.5, 0.54, c, nil, x, y)
+			tube(-2.7, -2.86, 0.6, c, NEON, x, y)
+		end
+		-- 위에 꽂힌 별 폭죽 셋
+		for i = -1, 1 do
+			piece(
+				Enum.PartType.Cylinder,
+				Vector3.new(1.1, 0.12, 0.12),
+				CFrame.new(i * 0.34, HEIGHT + 1.0, 0.1) * CFrame.Angles(0, 0, math.rad(90 - i * 18)),
+				cream
+			)
+			for j = 0, 1 do
+				box(
+					Vector3.new(0.4, 0.4, 0.12),
+					CFrame.new(i * 0.52, HEIGHT + 1.6, 0.1) * CFrame.Angles(0, 0, j * math.pi / 4),
+					rainbow(0.1 + i * 0.3),
+					NEON
+				)
+			end
+		end
+		hoop(-3.1, 0.95, 0.16, 16, -2.4)
+	elseif id == 9 then
+		-- 소용돌이: 검보랏빛 구슬을 도는 고리 셋이 감싼다
+		local deep = rgb(36, 26, 78)
+		grip(deep, main)
+		tube(1.0, -1.6, 1.0, deep)
+		ball(1.0, Vector3.new(0, HEIGHT, 1.0), deep)
+		for i = 0, 5 do
+			tube(0.7 - i * 0.4, 0.62 - i * 0.4, 1.1, rainbow(0.6 + i * 0.05), NEON)
+		end
+		for i = 0, 2 do -- 구슬을 받치는 발톱
+			local a = i / 3 * math.pi * 2 + math.pi / 2
+			local out = CFrame.new(0, HEIGHT, -1.6) * CFrame.Angles(0, 0, a)
+			box(
+				Vector3.new(0.24, 0.24, 1.3),
+				out * CFrame.new(1.0, 0, -0.4) * CFrame.Angles(0, math.rad(-26), 0),
+				rgb(196, 190, 226),
+				METAL
+			)
+			box(
+				Vector3.new(0.18, 0.18, 1.1),
+				out * CFrame.new(1.16, 0, -1.5) * CFrame.Angles(0, math.rad(20), 0),
+				rgb(196, 190, 226),
+				METAL
+			)
+		end
+		ball(1.5, Vector3.new(0, HEIGHT, -2.9), deep, GLASS, 0.1)
+		ball(1.0, Vector3.new(0, HEIGHT, -2.9), rgb(214, 170, 255), NEON, 0.05)
+		for i = 0, 2 do
+			hoop(-2.9, 1.15 + i * 0.16, 0.1, 18, 4 - i * 3.4, function(k)
+				return rainbow(0.62 + k * 0.28)
+			end, 0, CFrame.Angles(math.rad(70 * i), math.rad(40 * i), 0))
+		end
+		for _, side in { -1, 1 } do
+			tank(Vector3.new(side * 0.82, HEIGHT, 0.4), 0.5, 1.1, main)
+		end
+	else
+		-- 무지개 용: 비늘 몸통, 뿔, 수염, 벌린 입에서 방울이 나온다
+		local jade, gold = rgb(54, 176, 116), rgb(255, 208, 90)
+		grip(gold, jade)
+		for i = 0, 8 do -- 굽이치는 몸
+			local z = 1.7 - i * 0.36
+			local y = HEIGHT + math.sin(i * 0.9) * 0.14 + (if i < 3 then (3 - i) * 0.16 else 0)
+			ball(0.62 + i * 0.07, Vector3.new(0, y, z), if i % 2 == 0 then jade else main)
+			box(
+				Vector3.new(0.1, 0.5, 0.34),
+				CFrame.new(0, y + 0.42 + i * 0.03, z) * CFrame.Angles(math.rad(28), 0, 0),
+				rainbow(i / 9),
+				NEON
+			)
+		end
+		ball(1.5, Vector3.new(0, HEIGHT + 0.1, -1.7), jade)
+		box(Vector3.new(1.05, 0.42, 1.7), CFrame.new(0, HEIGHT + 0.42, -2.8), jade)
+		box(
+			Vector3.new(0.95, 0.3, 1.5),
+			CFrame.new(0, HEIGHT - 0.52, -2.6) * CFrame.Angles(math.rad(14), 0, 0),
+			jade
+		)
+		box(
+			Vector3.new(0.7, 0.1, 1.3),
+			CFrame.new(0, HEIGHT - 0.34, -2.6) * CFrame.Angles(math.rad(14), 0, 0),
+			rgb(255, 110, 130)
+		)
+		for _, side in { -1, 1 } do
+			ball(0.46, Vector3.new(side * 0.5, HEIGHT + 0.74, -2.15), rgb(255, 246, 190), NEON)
+			ball(0.2, Vector3.new(side * 0.58, HEIGHT + 0.76, -2.34), INK)
+			ball(0.3, Vector3.new(side * 0.3, HEIGHT + 0.66, -3.6), jade)
+			-- 뿔
+			for i = 0, 2 do
+				box(
+					Vector3.new(0.22 - i * 0.05, 0.22 - i * 0.05, 0.62),
+					CFrame.new(side * (0.42 + i * 0.12), HEIGHT + 1.0 + i * 0.26, -1.5 + i * 0.44)
+						* CFrame.Angles(math.rad(34), math.rad(side * 14), 0),
+					gold,
+					METAL
+				)
+			end
+			-- 긴 수염
+			for i = 0, 3 do
+				box(
+					Vector3.new(0.09, 0.09, 0.6),
+					CFrame.new(
+						side * (0.66 + i * 0.16),
+						HEIGHT + 0.3 + math.sin(i) * 0.2,
+						-3.2 + i * 0.5
+					) * CFrame.Angles(0, math.rad(side * 18), 0),
+					gold,
+					NEON
+				)
+			end
+			for i = 0, 2 do -- 이
+				box(
+					Vector3.new(0.13, 0.26, 0.13),
+					CFrame.new(side * 0.42, HEIGHT + 0.12, -2.5 - i * 0.4),
+					rgb(255, 252, 240)
+				)
+			end
+		end
+		ball(1.0, Vector3.new(0, HEIGHT, -3.5), rgb(255, 230, 140), NEON, 0.2)
+		hoop(-3.9, 0.95, 0.15, 18, 3.6)
+		hoop(-0.9, 1.15, 0.12, 14, -2.2, function(k)
+			return rainbow(k * 0.5)
+		end)
 	end
 
 	local muzzle = Instance.new("Attachment")
@@ -318,8 +532,8 @@ function WeaponModel.build(parent: Instance, handle: BasePart, id: number)
 	if id >= 2 then
 		local light = Instance.new("PointLight")
 		light.Color = main
-		light.Range = 6 + id * 1.6
-		light.Brightness = 0.3 + id * 0.12
+		light.Range = 6 + math.min(id, 6) * 1.6
+		light.Brightness = 0.3 + math.min(id, 6) * 0.12
 		light.Shadows = false
 		light.Parent = handle
 	end
@@ -327,7 +541,7 @@ function WeaponModel.build(parent: Instance, handle: BasePart, id: number)
 		local glow = Instance.new("ParticleEmitter")
 		glow.Name = "Aura"
 		glow.Texture = "rbxasset://textures/particles/sparkles_main.dds"
-		glow.Color = if id == 5
+		glow.Color = if id == 5 or id == 10
 			then ColorSequence.new({
 				ColorSequenceKeypoint.new(0, rgb(255, 120, 200)),
 				ColorSequenceKeypoint.new(0.35, rgb(255, 224, 110)),
@@ -335,12 +549,12 @@ function WeaponModel.build(parent: Instance, handle: BasePart, id: number)
 				ColorSequenceKeypoint.new(1, rgb(150, 130, 255)),
 			})
 			else ColorSequence.new(main, rgb(255, 255, 255))
-		glow.Rate = ({ [3] = 8, [4] = 18, [5] = 42 })[id]
+		glow.Rate = ({ [3] = 8, [4] = 18, [5] = 42 })[id] or (12 + id * 3)
 		glow.Lifetime = NumberRange.new(0.5, 1.1)
 		glow.Speed = NumberRange.new(0.6, 2.4)
 		glow.SpreadAngle = Vector2.new(180, 180)
 		glow.LightEmission = 1
-		glow.Size = NumberSequence.new(0.18 + id * 0.05, 0)
+		glow.Size = NumberSequence.new(0.18 + math.min(id, 6) * 0.05, 0)
 		glow.Parent = muzzle
 		if id >= 4 then
 			local body = glow:Clone()

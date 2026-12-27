@@ -13,6 +13,14 @@ export type Step = {
 	take: string?,
 	drop: boolean?,
 	hold: number?,
+	-- 학교 미션
+	room: string?, -- to = "room": 이 종류의 다른 방
+	quiz: string?, -- 문제를 맞혀야 넘어간다
+	gauge: boolean?, -- 움직이는 표시가 가운데 올 때 눌러야 넘어간다
+	touch: boolean?, -- 가까이 가기만 하면 된다
+	time: number?, -- 이 단계부터 남은 시간(초)
+	keep: boolean?, -- 앞 단계의 남은 시간을 이어 간다
+	effect: string?, -- 끝낸 자리에서 보이는 효과(client/Hud/MissionFx)
 }
 
 export type Job = {
@@ -23,6 +31,8 @@ export type Job = {
 	kinds: { string },
 	steps: { Step },
 }
+
+local SchoolJobs = require(script.Parent.SchoolJobs)
 
 local Jobs = {}
 
@@ -410,6 +420,9 @@ Jobs.LIST = {
 		},
 	},
 } :: { Job }
+for _, job in SchoolJobs :: { any } do
+	table.insert(Jobs.LIST, job)
+end
 
 function Jobs.forKind(kind: string): { Job }
 	local out: { Job } = {}

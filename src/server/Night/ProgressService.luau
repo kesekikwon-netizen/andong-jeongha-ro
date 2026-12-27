@@ -34,7 +34,11 @@ local function progress(player: Player, amount: number, found: number?)
 	local stamped, leveled = Progress.add(p, amount, Progress.today(os.time()))
 	if event then
 		if leveled then
-			event:FireClient(player, "level", Progress.level(p.nightStamps))
+			local level = Progress.level(p.nightStamps)
+			event:FireClient(player, "level", level)
+			if level % Progress.STAR_EVERY == 0 then
+				event:FireAllClients("star", player.DisplayName, level)
+			end
 		elseif stamped then
 			event:FireClient(player, "stamp", p.nightStamps % Progress.STAMPS)
 		end
@@ -46,23 +50,26 @@ local function progress(player: Player, amount: number, found: number?)
 	show(player, p)
 end
 
-function ProgressService.zombie(player: Player, boss: boolean)
+-- luck: 맵의 운(Maps)
+function ProgressService.zombie(player: Player, boss: boolean, luck: number)
+	local p = PlayerStore.get(player) :: any
+	local all = if p then Progress.luck(p, luck) else luck
 	local hit = Progress.wheel(workspace:GetServerTimeNow()) == lucky
 	progress(
 		player,
 		if boss then Progress.PER_BOSS else Progress.PER_ZOMBIE,
-		Progress.drop("zombie", boss, hit, roll)
+		Progress.drop("zombie", boss, hit, roll, nil, all)
 	)
 	if hit then
 		OutfitService.give(player, 5) -- 신화 무기와 신화 외형이 함께 나온다
 	else
-		OutfitService.roll(player, "zombie", boss)
+		OutfitService.roll(player, "zombie", boss, all)
 	end
 end
 
 function ProgressService.mission(player: Player)
 	progress(player, Progress.PER_MISSION, Progress.drop("mission", false, false, roll))
-	OutfitService.roll(player, "mission", false)
+	OutfitService.roll(player, "mission", false, 1)
 end
 
 function ProgressService.addPlayer(player: Player)
@@ -80,7 +87,13 @@ end
 
 function ProgressService.owns(player: Player, id: number): boolean
 	local p = PlayerStore.get(player) :: any
-	return id == 1 or (p ~= nil and Weapons.LIST[id] ~= nil and Progress.owns(p, id))
+	local w = Weapons.LIST[id]
+	if not p or not w then
+		return id == 1
+	elseif w.level then
+		return Progress.level(p.nightStamps) >= w.level
+	end
+	return id == 1 or Progress.owns(p, id)
 end
 
 function ProgressService.start(e: RemoteEvent)

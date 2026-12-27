@@ -17,6 +17,7 @@ local WHITE = rgb(246, 246, 246)
 local INK = rgb(28, 30, 34)
 local METAL = Enum.Material.Metal
 local WOOD = Enum.Material.WoodPlanks
+local FONT_LATIN_BOLD = "rbxasset://fonts/families/BuilderSans.json"
 
 local Gangnam2 = {}
 
@@ -609,7 +610,8 @@ local function fitSignCanvas(
 	su: number,
 	sv: number,
 	labels: { Dress.Label },
-	targetH: number?
+	targetH: number?,
+	noRichText: boolean?
 )
 	local idealH = targetH
 	if not idealH then
@@ -638,6 +640,21 @@ local function fitSignCanvas(
 				for _, desc in child:GetDescendants() do
 					if desc:IsA("UIStroke") then
 						desc.Thickness = math.max(1, desc.Thickness * ratio)
+					end
+				end
+			end
+			for _, desc in child:GetDescendants() do
+				if desc:IsA("TextLabel") then
+					if noRichText then
+						desc.RichText = false
+					end
+					local plain = string.gsub(desc.Text, "<[^>]+>", "")
+					if #plain > 0 and not string.find(plain, "[\128-\255]") then
+						desc.FontFace = Font.new(
+							FONT_LATIN_BOLD,
+							Enum.FontWeight.ExtraBold,
+							Enum.FontStyle.Normal
+						)
 					end
 				end
 			end
@@ -914,6 +931,7 @@ local function windowSticker(
 		lit: boolean?,
 		canvasH: number?,
 		solidGlass: boolean?,
+		noRichText: boolean?,
 	}?
 ): Part
 	local minW = if opts and opts.solidGlass then 0.22 else 0.14
@@ -925,7 +943,7 @@ local function windowSticker(
 		p.CFrame = f.cf * CFrame.new(Vector3.new(u, v, safeW) * SPM)
 		p.CastShadow = false
 	end
-	fitSignCanvas(p, su, sv, labels, opts and opts.canvasH)
+	fitSignCanvas(p, su, sv, labels, opts and opts.canvasH, opts and opts.noRichText)
 	return p
 end
 
@@ -3409,7 +3427,7 @@ Gangnam2["강남2길 26"] = function(model: Model)
 	-- 우측 유리 핑크-크림 배너('화기애애') + 녹색 현관 매트 + 북서 기둥 번호판 26 + 'COFFEE' 세로 입간판!
 	windowSticker(F, 1.35, 1.92, 0.19, 1.05, 0.78, rgb(234, 206, 206), {
 		{ text = "화기애애\ncafe & class", color = rgb(72, 54, 58), sy = 0.68 },
-	}, { lit = false, canvasH = 120 })
+	}, { lit = false, canvasH = 120, noRichText = true })
 	Dress.box(
 		F,
 		"GreenMat26",

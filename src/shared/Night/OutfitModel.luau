@@ -1602,10 +1602,11 @@ function OutfitModel.wear(char: Model, id: number)
 			[3] = rgb(200, 150, 255),
 			[4] = rgb(255, 214, 110),
 			[5] = rgb(255, 150, 214),
+			[6] = rgb(130, 244, 224),
 		})[g]
 		local spark = Instance.new("ParticleEmitter")
 		spark.Texture = "rbxasset://textures/particles/sparkles_main.dds"
-		spark.Rate = ({ [2] = 2, [3] = 7, [4] = 16, [5] = 30 })[g]
+		spark.Rate = ({ [2] = 2, [3] = 7, [4] = 16, [5] = 30, [6] = 22 })[g]
 		spark.Lifetime = NumberRange.new(0.7, 1.5)
 		spark.Speed = NumberRange.new(0.5, 2)
 		spark.SpreadAngle = Vector2.new(180, 180)
@@ -1635,9 +1636,9 @@ function OutfitModel.wear(char: Model, id: number)
 				else -2
 			-- 발밑의 도는 무늬
 			hoop(hips, on(floor) * CFrame.Angles(math.rad(90), 0, 0), 2.0, 0.1, 16, 0.9, function(k)
-				return if g == 5 then hue(k) else tint:Lerp(WHITE, 0.5 * math.abs(k * 2 - 1))
+				return if g >= 5 then hue(k) else tint:Lerp(WHITE, 0.5 * math.abs(k * 2 - 1))
 			end)
-			if g == 5 then
+			if g >= 5 then
 				hoop(
 					hips,
 					on(floor + 0.1) * CFrame.Angles(math.rad(90), 0, 0),

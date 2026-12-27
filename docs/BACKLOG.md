@@ -17,8 +17,8 @@ not build the work. After each finished street start the next one with `/swarm` 
 
 ## H. Faults the owner found on 2026-12-27
 - [x] (2026-12-27, seen in play: field clear) H1 Walls on the school field in play (SchoolInterior.wallWithOpenings along X only)
-- [ ] H2 Stone wall across 강남5길 (SeokmiHanareum fences); check all fences against roads
-- [ ] H3 Playground under parked cars in front of Seokmi 103; cars on play areas, beds, pavements elsewhere
+- [x] (2026-12-27, no wall or fence stands on any of the 143 road slabs) H2 Stone wall across 강남5길 (SeokmiHanareum fences); check all fences against roads
+- [x] (2026-12-27, no car on any play surface, 731 cars checked) H3 Playground under parked cars in front of Seokmi 103; cars on play areas, beds, pavements elsewhere
 - [ ] H4 Seokmi 103 north side is an open corridor with light blue parapets
 - [x] (2026-12-27, SeokmiWest merged) H5 West of 103: wooded hill, retaining wall, forsythia, rockery slope with iron fence, the large yellow-framed building; no guessed striped fields
 - [ ] H6 Outer 295 buildings far below the inner 42 (parts 47 to 201, signs 2.6 to 8.5)
@@ -132,3 +132,11 @@ Seen side by side with the road view. Apply to every file still to come, and to 
 - [ ] Raised red crosswalk with white triangles on Chunghyo-ro x Gangnam 1.
 - [ ] Night game "방울의 밤": the owner's rules and the proposal are written; waiting for four answers.
 - All 1,194 road view points of the area with map positions: `.worktrees/PANOS.json` (local only). Use it for the 109 buildings that had no road view pair.
+
+## K. Next (2026-12-27, 17:30, from walking the map beside the road view)
+- [ ] K1 Buildings still of the plain kind (no Landmark): 강남2길 60-16 (378,-178; the brown brick bakery cafe on the photo from (398,-157) looking west), 강남3길 39 (302,-221), 힐스타 (415,-5)
+- [ ] K2 The mart shop behind the Everville 3 gate: road view (8,125) looking east shows a gabled shop with a green awning; the map has a brick box there
+- [ ] K3 Weed and rubble lot at (269,-148) looking south: the map has a paved yard
+- [ ] K4 Two "30" circles and the zone text on the red lane at (122,-78) looking east
+- [ ] K5 Cars parked along the alleys (almost none in the map; budget about 5,000 parts)
+- [ ] K6 Pines and shrubs along the feet of the Dream Park and Everville blocks
