@@ -143,6 +143,7 @@ local function resolveDoorAndBackSign(model: Model, floor: BasePart): (Vector3?,
 
 	return Vector3.new(0, 0, halfD), -1
 end
+ShopPlan.resolveDoor = resolveDoorAndBackSign
 
 local function insideDoorClearance(
 	lx: number,
@@ -225,7 +226,8 @@ function ShopPlan.enrich(model: Model, interiorKind: string?): boolean
 	end
 
 	local seatIdx = 0
-	for _, sx in { -0.8, 0.8 } do
+	-- ShopFit 이 꾸민 가게는 뒷벽이 냉장고·주방이라 좌석을 덧대지 않는다
+	for _, sx in if model:FindFirstChild("ShopFit") then {} else { -0.8, 0.8 } do
 		local chosenX = pickSeatX(sx * spm)
 		if chosenX == nil then
 			continue

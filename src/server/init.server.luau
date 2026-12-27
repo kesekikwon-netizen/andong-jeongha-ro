@@ -14,6 +14,7 @@ local Rims = require(ReplicatedStorage.Shared.Drive.Rims)
 local CommerceService = require(script.Economy.CommerceService)
 local PlayerStore = require(script.Economy.PlayerStore)
 local RequestGate = require(script.Economy.RequestGate)
+local MissionService = require(script.Missions.MissionService)
 local InteractionServer = require(script.Interaction.InteractionServer)
 local DriveService = require(script.World.DriveService)
 local ElevatorService = require(script.World.ElevatorService)
@@ -92,6 +93,13 @@ if Config.BuildOnStart then
 	local okInter, interErr = pcall(InteractionServer.start, remotes, folder)
 	if not okInter then
 		warn("[ro] InteractionServer.start failed:", interErr)
+	end
+
+	local okMission, missionResult = pcall(MissionService.start, remotes, folder)
+	if okMission then
+		Util.log(string.format("mission shops: %d", missionResult))
+	else
+		warn("[ro] MissionService.start failed:", missionResult)
 	end
 
 	local okDrive, driveResult = pcall(DriveService.start, folder)

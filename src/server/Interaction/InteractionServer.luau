@@ -283,7 +283,7 @@ local function attachAll(ctx: Ctx): (number, number)
 	end
 
 	-- 4) 착석(벤치·의자) — 실내 가구 우선, 파트 예산상 첫 N개
-	local SEAT_CAP = 24
+	local SEAT_CAP = 160
 	for i, part in scan.seats do
 		if i > SEAT_CAP then
 			break

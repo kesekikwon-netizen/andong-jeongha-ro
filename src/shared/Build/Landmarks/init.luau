@@ -45,7 +45,13 @@ local STREETS = {
 	require(script.DreamParkGate),
 	require(script.SeokmiGate),
 	require(script.SouthRoadEastStreet),
+	require(script.Gangnam9Street),
+	require(script.Gangnam8Street),
+	require(script.Gangnam10Street),
+	require(script.Gangnam11Street),
 	require(script.ForestAndParkFill),
+	require(script.SeokmiWest),
+	require(script.NamkwangBuilding),
 }
 
 function Landmarks.apply(district: Instance): (number, { string })
@@ -55,7 +61,10 @@ function Landmarks.apply(district: Instance): (number, { string })
 		for name, build in set :: any do
 			local model = district:FindFirstChild(name)
 			if model and model:IsA("Model") and not model:FindFirstChild("Landmark") then
-				local ok, err = pcall(build, model)
+				-- 실패하면 어느 줄인지 함께 남긴다
+				local ok, err = xpcall(build, function(e)
+					return tostring(e) .. " @ " .. string.gsub(debug.traceback("", 2), "%s+", " ")
+				end, model)
 				if ok and model:FindFirstChild("Landmark") then
 					done += 1
 				else

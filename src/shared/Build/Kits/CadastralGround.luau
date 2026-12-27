@@ -10,10 +10,11 @@
 --   park (공/어린이·근린공원)   : 윗면 0.05
 --   buffer_green (완충녹지)     : 윗면 0.055
 --   water (천/구)               : 윗면 0.06
---   road (도 지적도로 면)       : 윗면 0.14  (RoadNetwork 0.18, Street 0.20 아래)
+--   road (도 지적도로 면)       : 윗면 0.17  (RoadNetwork 0.18, Street 0.20 아래)
 
 local Config = require(script.Parent.Parent.Parent.Config)
 local CadastralGroundData = require(script.Parent.Parent.Parent.Data.CadastralGroundData)
+local Street = require(script.Parent.Street)
 local DistrictBounds = require(script.Parent.Parent.Parent.Data.DistrictBounds)
 
 local CadastralGround = {}
@@ -24,6 +25,7 @@ type LayerStyle = {
 	thick: number,
 	color: Color3,
 	material: Enum.Material,
+	variant: string?,
 }
 
 local STYLES: { [string]: LayerStyle } = {
@@ -64,10 +66,11 @@ local STYLES: { [string]: LayerStyle } = {
 	},
 	road = {
 		name = "CadastralAsphalt",
-		yTop = 0.14,
-		thick = 0.14,
-		color = Color3.fromRGB(76, 78, 82),
+		yTop = 0.17,
+		thick = 0.17,
+		color = Color3.fromRGB(58, 60, 65), -- RoadNet 아스팔트와 같은 색·재질: 도로 끝의 이음이 보이지 않게
 		material = Enum.Material.Asphalt,
+		variant = Street.MATS.asphalt,
 	},
 }
 
@@ -107,6 +110,10 @@ local function makeRightWedge(
 	w.BottomSurface = Enum.SurfaceType.Smooth
 	w.Material = style.material
 	w.Color = style.color
+	if style.variant then
+		w.MaterialVariant = style.variant
+		w:SetAttribute("Role", "StreetAsphalt") -- 재질 후처리가 다른 아스팔트로 바꾸지 않게
+	end
 	w.Size = Vector3.new(style.thick * spm, hLen * spm, legLen * spm)
 	w.CFrame = CFrame.fromMatrix(Vector3.new(mid.X * spm, posY, mid.Z * spm), right, up, back)
 	w.Parent = parent
@@ -114,6 +121,7 @@ local function makeRightWedge(
 end
 
 function CadastralGround.build(): (Model, number)
+	Street.ensureMaterials()
 	local model = Instance.new("Model")
 	model.Name = "CadastralGround"
 	local spm = Config.StudsPerMeter

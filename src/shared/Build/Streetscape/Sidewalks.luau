@@ -29,16 +29,56 @@ end
 
 export type Run = { s0: number, s1: number, width: number }
 
-local function inRamp(ctx: Util.Ctx, roadId: number, _side: number, s0: number, s1: number): boolean
+-- 조각 목록에서 횡단보도 경사로 자리만 도려낸다(조각째 버리면 경사로 옆에 검은 틈이 남는다)
+local function cutRamps(ctx: Util.Ctx, roadId: number, pieces: { { number } }): { { number } }
 	for _, x in ctx.shared.crossings or {} do
 		if x.roadId == roadId and x.ramps then
-			local half = x.depth / 2 + 1.0
-			if s1 > x.s - half and s0 < x.s + half then
-				return true
+			local r0, r1 = x.s - x.depth / 2 - 1, x.s + x.depth / 2 + 1
+			local out: { { number } } = {}
+			for _, p in pieces do
+				if p[2] <= r0 or p[1] >= r1 then
+					table.insert(out, p)
+				else
+					if r0 - p[1] > 0.2 then
+						table.insert(out, { p[1], r0 })
+					end
+					if p[2] - r1 > 0.2 then
+						table.insert(out, { r1, p[2] })
+					end
+				end
 			end
+			pieces = out
 		end
 	end
-	return false
+	return pieces
+end
+
+-- 보도 바깥에 도로 부지(지적 도로 면)가 검게 남은 폭(m, 최대 3)
+local function bareVerge(
+	ctx: Util.Ctx,
+	from: Vector3,
+	dir: Vector3,
+	rv: Vector3,
+	step: number
+): number
+	local params = RaycastParams.new()
+	params.FilterDescendantsInstances = { ctx.root }
+	local w = 0
+	while w < 3 do
+		for _, t in { -0.45, 0, 0.45 } do
+			local p = from + dir * (step * t) + rv * (w + 0.2)
+			local hit = workspace:Raycast(
+				Vector3.new(p.X, 2, p.Z) * Util.SPM,
+				Vector3.new(0, -3 * Util.SPM, 0),
+				params
+			)
+			if not hit or hit.Instance.Name ~= "CadastralAsphalt" then
+				return w
+			end
+		end
+		w += 0.25
+	end
+	return w
 end
 
 local function addRun(list: { Run }, s0: number, s1: number, width: number)
@@ -195,15 +235,15 @@ local function buildWalks(ctx: Util.Ctx, r: RoadIndex.Road, parent: Instance)
 			local rv = Util.right(dir) * side
 			local n = math.max(1, math.floor(segLen / L.chunk + 0.5))
 			for _, piece in
-				cornerPieces(ctx, r, i, a, dir, segLen, n, rv, r.half + 0.1, r.half + sw)
+				cutRamps(
+					ctx,
+					r.id,
+					cornerPieces(ctx, r, i, a, dir, segLen, n, rv, r.half + 0.1, r.half + sw)
+				)
 			do
 				local s0, s1 = piece[1], piece[2]
 				local step = s1 - s0
-				if
-					s0 >= clearA
-					and s1 <= r.length - clearB
-					and not inRamp(ctx, r.id, side, s0, s1)
-				then
+				if s0 >= clearA and s1 <= r.length - clearB then
 					local cLine = a + dir * ((s0 + s1) / 2 - r.cum[i])
 					local ok = true
 					for _, t in { -0.5, 0, 0.5 } do
@@ -257,6 +297,28 @@ local function buildWalks(ctx: Util.Ctx, r: RoadIndex.Road, parent: Instance)
 								Enum.Material.Pavement,
 								Street.MATS.interlock
 							)
+							local verge =
+								bareVerge(ctx, cLine + rv * (r.half + width), dir, rv, step)
+							if verge >= 0.25 then
+								local vc = cLine + rv * (r.half + width + verge / 2)
+								local vp = Util.part(ctx, parent, "SidewalkPaving", {
+									name = "Sidewalk",
+									size = Vector3.new(verge, Util.WALK_TOP, step),
+									cf = Util.frame(
+										Vector3.new(vc.X, Util.WALK_TOP / 2, vc.Z),
+										dir
+									),
+									color = slabCol,
+									material = Enum.Material.Pavement,
+									collide = true,
+								})
+								applyWalkMat(
+									vp,
+									"StreetSidewalk200",
+									Enum.Material.Pavement,
+									Street.MATS.interlock
+								)
+							end
 							if banded and L.rank >= 3 then
 								-- 3m 마다 가로 장식 띠(진한 블록 한 줄)
 								local bc = cLine

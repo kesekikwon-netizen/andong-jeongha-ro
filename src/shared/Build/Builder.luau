@@ -15,6 +15,9 @@ local PerimeterBarrier = require(script.Parent.Kits.PerimeterBarrier)
 local ApartmentSite = require(script.Parent.Kits.ApartmentSite)
 local Sites = require(script.Parent.Parent.Data.Sites)
 local StreetscapeUtil = require(script.Parent.Streetscape.Util)
+local Corners = require(script.Parent.Streetscape.Corners)
+local Garages = require(script.Parent.Interior.Garages)
+local ShopFit = require(script.Parent.Interior.ShopFit)
 local RunService = game:GetService("RunService")
 local DistrictBounds = require(script.Parent.Parent.Data.DistrictBounds)
 local Interior = require(script.Parent.Kits.Interior)
@@ -932,6 +935,21 @@ local function buildInto(folder: Folder)
 	end
 
 	breathe()
+	-- 가게 안 시설(외관이 정한 출입문·방 크기에 맞춘다)
+	local nGarage, garageErrors = Garages.build(folder)
+	folder:SetAttribute("garages", nGarage)
+	if #garageErrors > 0 then
+		warn("[Builder] Garages:", table.concat(garageErrors, " | "))
+	end
+	local okFit, nFit, fitErrors = pcall(ShopFit.build, folder)
+	folder:SetAttribute("shopFits", if okFit then nFit else -1)
+	if not okFit then
+		warn("[Builder] ShopFit failed:", nFit)
+	elseif #fitErrors > 0 then
+		warn("[Builder] ShopFit:", table.concat(fitErrors, " | "))
+	end
+
+	breathe()
 	-- Stage 1 게이트: 차도 위 기둥·표지 제거 후 기하 감사(숫자는 District 속성 audit_* 와 출력 로그)
 	do
 		local okW, nTrim, mTrim = pcall(GeometryAudit.trimWalks, folder)
@@ -942,6 +960,13 @@ local function buildInto(folder: Folder)
 		)
 		if not okW then
 			warn("[Builder] trimWalks failed:", nTrim)
+		end
+		-- 보도 끝이 정해진 뒤 교차로 모서리를 잇는다
+		local okCo, nCorners, cornerParts = pcall(Corners.build, folder, lastResolvedStreets or {})
+		folder:SetAttribute("roadCorners", if okCo then nCorners else -1)
+		folder:SetAttribute("roadCornerParts", if okCo then cornerParts else -1)
+		if not okCo then
+			warn("[Builder] Corners.build failed:", nCorners)
 		end
 		breathe()
 		local okL, nLines, mLines = pcall(GeometryAudit.trimLines, folder)

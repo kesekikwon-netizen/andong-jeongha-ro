@@ -219,8 +219,16 @@ end
 
 export type Look = { color: Color3, family: string?, material: Enum.Material?, reflect: number? }
 
+-- 유리는 실제 창처럼 어두운 회색에 가깝게: 하늘을 되비추면 파랗게 뜨므로 채도와 반사를 낮춘다
+local GLASS_REFLECT = 0.4
+local function glassTone(c: Color3): Color3
+	local grey = c.R * 0.3 + c.G * 0.59 + c.B * 0.11
+	return c:Lerp(Color3.new(grey, grey, grey), 0.55):Lerp(Color3.new(0.04, 0.045, 0.05), 0.4)
+end
+
 local function paint(p: BasePart, look: Look)
-	p.Color = look.color
+	local reflect = look.reflect or 0
+	p.Color = if reflect > 0.05 then glassTone(look.color) else look.color
 	local spec = if look.family then SPEC_BY_NAME[look.family] else nil
 	if spec then
 		p.Material = spec.BaseMaterial
@@ -228,7 +236,7 @@ local function paint(p: BasePart, look: Look)
 	else
 		p.Material = look.material or Enum.Material.SmoothPlastic
 	end
-	p.Reflectance = look.reflect or 0
+	p.Reflectance = reflect * GLASS_REFLECT
 end
 
 -- 상자 하나. (u, v, w) = 중심

@@ -128,7 +128,7 @@ MaterialLibrary.ENTRIES = {
 		studsPerTile = 2.2,
 		pattern = Enum.MaterialPattern.Regular,
 	},
-	-- 대형 외벽 타일 (300x600mm 건축 타일 → 5.4 studs/tile)
+	-- 대형 외벽 타일 (맵 한 장에 15칸 → 300mm 타일은 16 studs/tile)
 	{
 		name = "RoTileLarge",
 		base = Enum.Material.CeramicTiles,
@@ -136,7 +136,7 @@ MaterialLibrary.ENTRIES = {
 		normal = RBX_CERAMIC.n,
 		roughness = RBX_CERAMIC.r,
 		metalness = "",
-		studsPerTile = 5.4,
+		studsPerTile = 16,
 		pattern = Enum.MaterialPattern.Regular,
 	},
 	-- 호환 별칭 (기존 CeramicTiles 참조용)
@@ -172,16 +172,16 @@ MaterialLibrary.ENTRIES = {
 		studsPerTile = 3.6,
 		pattern = Enum.MaterialPattern.Organic,
 	},
-	-- 화강석·라임스톤 대형 판석 (600x600mm 평활 가공 외장석: 울퉁불퉁한 RBX_LIMESTONE 노멀 대신
-	-- 평탄한 RBX_GRANITE 맵을 사용해 야간 가로등 아래서도 매끈한 석재 판석으로 보이게 한다)
+	-- 화강석·라임스톤 판석: 거리뷰의 회색 외벽은 줄눈이 보이는 600mm 판이다. 화강암 맵은 줄눈 없이
+	-- 울퉁불퉁한 바위처럼 보여서, 격자 줄눈이 있는 타일 맵을 0.6m 판 크기로 늘려 쓴다.
 	{
 		name = "RoGranitePanel",
 		base = Enum.Material.Limestone,
-		color = RBX_GRANITE.c,
-		normal = RBX_GRANITE.n,
-		roughness = RBX_GRANITE.r,
+		color = RBX_CERAMIC.c,
+		normal = RBX_CERAMIC.n,
+		roughness = RBX_CERAMIC.r,
 		metalness = "",
-		studsPerTile = 5.0,
+		studsPerTile = 34,
 		pattern = Enum.MaterialPattern.Regular,
 	},
 	-- 화강암 석재 (포천석·고흥석·연석, 갈색 얼룩 제거)

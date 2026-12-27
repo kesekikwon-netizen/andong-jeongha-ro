@@ -373,6 +373,40 @@ local function handleWorkShift(player: Player, args: GateArgs): CommerceResponse
 	return okResponse(profile, receipt)
 end
 
+-- 미션 급여. 금액은 서버의 MissionService 만 정한다.
+function CommerceService.payMission(
+	player: Player,
+	title: string,
+	wage: number,
+	shopKey: string,
+	requestId: string
+): boolean
+	local profile = PlayerStore.load(player)
+	if player.Parent ~= Players then
+		return false
+	end
+	local product: EconomyTypes.ShopProduct = {
+		productId = "mission",
+		name = title,
+		priceKrw = 0,
+		stock = 1,
+		unit = "회",
+		category = "알바",
+		kind = "job",
+		priceSource = "estimate",
+		priceVerified = false,
+		wageKrw = wage,
+		shiftSeconds = MIN_SHIFT_SECONDS,
+	}
+	local outcome = Ledger.workShift(profile, product, shopKey, requestId, 1, os.time())
+	if not outcome.ok then
+		return false
+	end
+	PlayerStore.markDirty(player)
+	notifyWallet(player, profile)
+	return true
+end
+
 -- ── RemoteFunction 바인딩 ──────────────────────────────────────────────────
 
 local function onInvoke(player: Player, action: unknown, args: unknown): CommerceResponse

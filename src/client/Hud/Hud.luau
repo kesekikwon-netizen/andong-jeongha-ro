@@ -53,7 +53,8 @@ local function cornerCard(
 	local label = Instance.new("TextLabel")
 	label.Name = "Text"
 	label.BackgroundTransparency = 1
-	label.Size = UDim2.fromScale(1, 1)
+	label.AutomaticSize = Enum.AutomaticSize.XY
+	label.Size = UDim2.fromOffset(20, 18)
 	label.FontFace = Theme.FONT
 	label.TextSize = Theme.SIZE_BODY
 	label.TextColor3 = Theme.TEXT
@@ -100,25 +101,17 @@ function Hud.start(gameEvent: RemoteEvent)
 	hintText.Text = Strings.hudHint
 
 	-- 지갑: leaderstats.Coins 따르기
-	local function watchCoins()
-		local stats = player:FindFirstChild("leaderstats")
-		local coins = if stats then stats:FindFirstChild("Coins") else nil
+	-- (폴더가 먼저, 값이 나중에 도착할 수 있어 둘 다 기다린다)
+	task.spawn(function()
+		local stats = player:WaitForChild("leaderstats", 120)
+		local coins = stats and stats:WaitForChild("Coins", 120)
 		if coins and coins:IsA("IntValue") then
 			walletText.Text = Theme.won(coins.Value)
 			coins.Changed:Connect(function(v: number)
 				walletText.Text = Theme.won(v)
 			end)
 		end
-	end
-	if player:FindFirstChild("leaderstats") then
-		watchCoins()
-	else
-		player.ChildAdded:Connect(function(child)
-			if child.Name == "leaderstats" then
-				watchCoins()
-			end
-		end)
-	end
+	end)
 
 	-- 구역·시각: Lighting.ClockTime 및 ClockOverride/TimePreset 변경 시 즉시 동기화(지연 0프레임, 변경 시에만 갱신)
 	local lastClockText = ""

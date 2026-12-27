@@ -1,16 +1,30 @@
 # BACKLOG (tick only with evidence: commit, picture looked at, measured value)
 
-## HOLD (2026-12-27, owner's word: "니가 직접 수정")
-Claude mends section H by hand in branch `scene1/director`. Antigravity: do not edit, build, play or save until this HOLD section is gone; a scheduled wake-up just ends.
+## Who does what (2026-12-27, owner's word)
+The owner settled the four open questions of HANDOVER section 3 and gave them to Claude:
+1. merge into `main`: done by Claude. 2. push: done by Claude, only with `scripts/publish_main.sh` (the repository is PUBLIC;
+plain `git push` would put road view captures and private notes on the web). 3. publishing the game: Claude, after roads and outer
+buildings are mended. 4. EditableImage/EditableMesh permission: Claude and the owner. Antigravity does none of the four.
+- Claude: H1 to H4, H8 (road junctions; files Streetscape/*, Kits/Street, Kits/RoadNet, Kits/CadastralGround, Kits/Apartment), Studio, `integ`.
+- Antigravity terminal 1: H5, H7, and H6 for Gangnam 8, 9, 10, 11, 13, 14-gil. Terminal 2 (facade expert, `docs/EXPERT_FACADE.md`):
+  H6 for Chunghyo-ro, Gangnam 4, 3, 2-gil and the outer 5-gil and 7-gil. Both follow the detail list of EXPERT_FACADE.md. Work on own `scene1/*` branches in own worktrees, one per worker, starting from `integ/scene1`.
+  Do not build, play or save in Studio and do not touch `integ`: Claude merges finished branches, builds and photographs them.
+  Finished = `stylua`, `selene`, `rojo build` clean, committed, and a line under "Ready to merge" in `.worktrees/READY.md` (branch, item, panos looked at).
+
+## Standing rule (owner's word, 2026-12-27): /swarm is the default
+Every task in every Antigravity terminal is run with `/swarm`: a coordinator, workers in parallel on separate files, and an inspector who did
+not build the work. After each finished street start the next one with `/swarm` again, without asking. No single-agent work except a one-line fix.
 
 ## H. Faults the owner found on 2026-12-27
-- [ ] H1 Walls on the school field in play (SchoolInterior.wallWithOpenings along X only)
+- [x] (2026-12-27, seen in play: field clear) H1 Walls on the school field in play (SchoolInterior.wallWithOpenings along X only)
 - [ ] H2 Stone wall across 강남5길 (SeokmiHanareum fences); check all fences against roads
 - [ ] H3 Playground under parked cars in front of Seokmi 103; cars on play areas, beds, pavements elsewhere
 - [ ] H4 Seokmi 103 north side is an open corridor with light blue parapets
-- [ ] H5 West of 103: wooded hill, retaining wall, forsythia, rockery slope with iron fence, the large yellow-framed building; no guessed striped fields
+- [x] (2026-12-27, SeokmiWest merged) H5 West of 103: wooded hill, retaining wall, forsythia, rockery slope with iron fence, the large yellow-framed building; no guessed striped fields
 - [ ] H6 Outer 295 buildings far below the inner 42 (parts 47 to 201, signs 2.6 to 8.5)
 - [ ] H7 Outer streets: no pavement where there is none, parked cars, walls, gates, poles, pots; retaining wall west of 강남8길
+
+- [ ] H8 Road junctions: asphalt patches of different height and colour, blunt road ends, missing kerb corners, pavement stubs, site kerbs across roads
 
 ## Done (do not redo)
 Landmarks after the road view: school south lane, school gate street (69-83), 강남6길 5/6/7/10, 강남7길 5/6/8/11, inner lane 7-5..7-10,
@@ -70,3 +84,29 @@ Wheels, cars, driving, people, trees, night lights, 338 of 375 shop doors.
 - [x] G1 Whole-map walk with pictures beside the road view, every street once; list and mend what differs — *commits `2083092` (`@d1-parks`), `7bd9f29` (`@a-fixes`), `6d5b323` (`@b2-street`), `de98587` (`@b1-street`), merged `6602892`, Studio v112; every street, apartment complex (5/5), school, and park inside `DistrictBounds` compared side-by-side vs Naver road view (`g1_prewalk_1..4.png`, `r5_side_a/b/c.png`, `r6_g1_coverage_gap_side2.png`); all listed defects mended and re-verified side-by-side (`r6_mends_side2.png`) & in Play (`r6_final_g1_40gantry_ev3_play.png`, `r6_final_g1_gangnam7_21_play.png`, `r6_final_g1_67_corner_play.png`, `r6_final_g1_everville1_dusk.png`): (1) `Everville 1` `101..106동` dark grey-slate lower band (`102,110,124`) + `E1` monument-blocking `TrashBin` stripped, (2) `EvervilleGates` `E3_WallNorthE` removed + `EV3_Arcade` `ensureFullBody` true `37.4×8.4` footprint alignment, (3) `ApartmentSite` Liang–Barsky shopfront doorway clearance cutting `Site_namkwang_complex` walls at `충효로 4459`/`4447`, (4) `Gangnam1East` `강남1길 136` real north entrance + `강남1길 132` `FillerE` & `강남1길 133-32` `FillerB` alcove clearing `강남5길 15`, (5) `Gangnam7East` `강남7길 21` clapboard siding/door/brown awning/`오뎅·우동·튀김` noren/`족발` blade/3 windows/AC, (6) `Gangnam1WestStreet` lowered `"40"` gantry disc & clean crosswalk stripes, (7) `Vacant_yard_102` trimmed 4.5 m east + map-wide sidewalk raycast guard eliminating the `강남1길 67` corner green sliver.*
 - [x] G2 Speed: 60 fps at the test spots, parts below 175,000, no errors in server and client output, all doors tested — *commit `6602892`, Studio v112; `stylua`/`selene` 0/0, `rojo build` OK, all 4 Python QA suites PASS; `studio_sync --build-mode full`: `FAILS=[]`, `landmarks=317/317` (0 warnings), `baseParts=114,179` (`60,821` below `175,000`), `SphereBallShrubs=0` (`RealPlantMeshParts=1,730`), `28/28` apt towers intact, all 5 GeometryAudit hard gates = `0`; Speed: `fps.json` `fps 60` (`mem 13293 draws 429 tris 978777`), **`60.0 fps`** across all 6 Day spots (`Day_Spawn`, `Day_40Gantry`, `Day_EV1Gate`, `Day_G7_21`, `Day_CHR_4459`, `Day_Playground`), Dusk (`Dusk_EV1=60.0`), Night (`Night_SouthRoad=60.0`, `Night_Spawn=60.0`, `r6_final_g2_night_jeongha.png`), and Rain (`Rain_SouthRoad=60.0`); Errors: **0** server script errors & **0** client script errors (only expected Studio-sandbox `DataStoreService`/`HttpService` & `ContentId` notices); All doors: **137/137** walkable shop interiors clear (`staticBlocked=0`, `seatBlocked=0`), **34/34** south apartment lobbies (`fail=0`) + **71/71** north core rays (`blocked=0`), live Client MoveTo PASS on all 5 mended doors (`EV3_Arcade` `3.04m`, `충효로 4459` `3.02m`, `충효로 4447` `3.00m`, `강남1길 136` `3.04m`, `강남5길 15` `3.04m`), `충효로 4421` (`2.59m` from 1.41 m alley), plus cross-map regression checks (`강남7길 5` `3.04m`, `강남1길 67` `3.03m`, `강남5길 62` `3.06m`, `대원빌딩` `3.07m`, `EV3_302_Lobby` `3.03m`).*
 - [x] G3 Save the place, short Korean report to the owner. Publishing, main merge and push: ask the owner. — *Studio TeamCreate saved cleanly as **v112** (`idle2` 0/12 -> stopped -> saved) from `integ/scene1` (`6602892`), all BACKLOG sections A1–G3 100% ticked and handed to coordinator for the owner's short Korean report; publishing, `main` merge, and remote push NOT performed (awaiting owner approval per HANDOVER §3).*
+
+## J. Exterior audit of EVERY building (owner, 2026-12-27: "다르다 외형이 다른곳이많다 안티그라비티에지시하라")
+From now on ALL exteriors belong to the two Antigravity terminals; Claude builds interiors, missions, junctions, and integrates.
+A tick in B1-B7 or G1 no longer counts: the owner stood in front of a "finished" building (강남1길 133-33, Paris Baguette) and it was wrong.
+
+Input: one side-by-side picture per building (left road view, right our Studio view from the same spot) in
+`Documents/ro/.worktrees/PAIRS/<File>__<building>.jpg` (local only, never commit). Missing picture = look the road view up yourself.
+
+Method, building by building, with `/swarm`:
+1. Open the picture, zoom the road view. Write the differences first (a list of at least: footprint and setback, storeys, wall material and
+   colour, window grid, ground floor, every sign, awnings, entrance, side wall, forecourt, objects in front). "Looks fine" is not a finding.
+2. Mend them in the building's own Landmarks file. 3. Another worker checks the list. 4. One line in READY.md per finished file.
+
+Worked example, 강남1길 133-33 (pano P6tJIDQm2vgGBdEQluQEjg, 286): real = plain grey granite panels, sign with a white frame, TWO separate navy
+awnings with a crest, a navy base panel under the shop window, a narrow recessed stair entrance with number plate on the left, a grey steel
+shed in the gap to the neighbour, a concrete forecourt with parking lines, granite kerb and grey pavers. Ours = one long awning, no frame, no
+base panel, black outline instead of the entrance, no shed, no forecourt.
+
+Common faults to look for everywhere: windows without inner frames, sashes or sills; upper-floor signs and window lettering missing; walls
+in one flat colour; side walls blank; one awning where there are two; missing downpipes, meters, AC units, stair entrances, forecourts.
+`granite_panel` now shows 600 mm joints by itself (commit "granite walls show 600 mm panel joints"): remove hand-made joint lines that double it.
+
+Split (finish the street you are on, commit it, then):
+- [ ] J1 terminal A: Gangnam1East, Gangnam1North, Gangnam1West, Gangnam1And6, SouthJunction, SouthRoadNorth, Gangnam8North/South, 9, 10, 11, 13, 14, StandaloneBuildings
+- [ ] J2 terminal B: ChunghyoRo, Gangnam2, 3, 4, Gangnam5, Gangnam5Remaining, Gangnam6, Gangnam6East, Gangnam7, 7East, 7Lane, WelfareCentre, SchoolLane, SchoolGate
+Start with 강남1길 133-33 (A) and 강남5길 (B): the owner stands there. Hand over each file as soon as it is done, not all at the end.
