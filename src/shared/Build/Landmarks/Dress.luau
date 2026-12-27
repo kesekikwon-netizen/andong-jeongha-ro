@@ -411,7 +411,8 @@ local function gui(
 	g.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize
 	g.CanvasSize = Vector2.new(math.floor(wM * k), math.floor(hM * k))
 	g.LightInfluence = 0.75
-	g.MaxDistance = 420
+	-- 큰 간판은 먼 거리(약 224m)에서도 글자가 보인다
+	g.MaxDistance = if math.max(wM, hM) >= 2 then 800 else 300
 	g.ZOffset = 0.05
 	local root = Instance.new("Frame")
 	root.Name = if board then "NightBoard" else "Root"

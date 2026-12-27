@@ -8,6 +8,7 @@ local UserInputService = game:GetService("UserInputService")
 local GuiService = game:GetService("GuiService")
 
 local Tuning = require(ReplicatedStorage.Shared.Locomotion.Tuning)
+local Booster = require(script.Parent.Parent.Night.Booster)
 
 local MobileButtons = {}
 
@@ -89,6 +90,7 @@ function MobileButtons.start()
 		local h = humanoid()
 		if h and h.Health > 0 then
 			h.Jump = true
+			Booster.jump()
 		end
 	end)
 

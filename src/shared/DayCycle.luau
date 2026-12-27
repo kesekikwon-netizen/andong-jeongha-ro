@@ -1,6 +1,6 @@
 --!strict
 -- 낮·밤 순환. 서버가 서버 시각(workspace:GetServerTimeNow)으로 Lighting.ClockTime 을 정한다.
--- Lighting 은 서버에서 복제되므로 모든 플레이어가 같은 시각을 본다. 하루 길이는 Config.DayLengthMinutes.
+-- Lighting 은 서버에서 복제되므로 모든 플레이어가 같은 시각을 본다. 낮과 밤의 길이는 Config.DayMinutes, NightMinutes.
 --
 -- 오버라이드(캡처·QA 용):
 --   - workspace 속성 ClockOverride (숫자, 0..24) → 그 시각에 고정
@@ -72,9 +72,32 @@ function DayCycle.schoolPhase(
 	return "closed"
 end
 
+-- 낮과 밤이 다른 빠르기로 흐른다. 아침 NightToHour 시부터 잰 실제 초 ↔ 시각.
+local DAY_SECONDS = Config.DayMinutes * 60
+local NIGHT_SECONDS = Config.NightMinutes * 60
+local DAY_HOURS = (Config.NightFromHour - Config.NightToHour) % 24
+local NIGHT_HOURS = 24 - DAY_HOURS
+DayCycle.LENGTH = DAY_SECONDS + NIGHT_SECONDS
+
+local function secondsAt(clock: number): number
+	local h = (clock - Config.NightToHour) % 24
+	if h < DAY_HOURS then
+		return h / DAY_HOURS * DAY_SECONDS
+	end
+	return DAY_SECONDS + (h - DAY_HOURS) / NIGHT_HOURS * NIGHT_SECONDS
+end
+
 function DayCycle.clockAt(serverTime: number): number
-	local day = Config.DayLengthMinutes * 60
-	return (Config.DayStartHour + (serverTime % day) / day * 24) % 24
+	local s = (serverTime + secondsAt(Config.DayStartHour)) % DayCycle.LENGTH
+	local h = if s < DAY_SECONDS
+		then s / DAY_SECONDS * DAY_HOURS
+		else DAY_HOURS + (s - DAY_SECONDS) / NIGHT_SECONDS * NIGHT_HOURS
+	return (Config.NightToHour + h) % 24
+end
+
+-- 지금 시각에서 다음 hour 시까지 남은 실제 초
+function DayCycle.secondsUntil(clock: number, hour: number): number
+	return (secondsAt(hour) - secondsAt(clock)) % DayCycle.LENGTH
 end
 
 function DayCycle.resolveClock(serverTime: number): number
@@ -89,7 +112,9 @@ function DayCycle.resolveClock(serverTime: number): number
 			return h
 		end
 	end
-	return DayCycle.clockAt(serverTime)
+	-- ClockShift: 스튜디오에서 밤을 바로 보려고 앞으로 돌린 실제 초
+	local shift = workspace:GetAttribute("ClockShift")
+	return DayCycle.clockAt(serverTime + (if type(shift) == "number" then shift else 0))
 end
 
 local DAY_AMBIENT = Color3.fromRGB(118, 122, 130)

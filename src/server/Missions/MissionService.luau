@@ -9,6 +9,7 @@ local Config = require(ReplicatedStorage.Shared.Config)
 local Jobs = require(ReplicatedStorage.Shared.Missions.Jobs)
 local CommerceService = require(script.Parent.Parent.Economy.CommerceService)
 local Carry = require(script.Parent.Carry)
+local ProgressService = require(script.Parent.Parent.Night.ProgressService)
 
 local MissionService = {}
 
@@ -217,6 +218,9 @@ local function finish(player: Player, a: Active, late: boolean, early: boolean)
 		a.shop.Name,
 		HttpService:GenerateGUID(false)
 	)
+	if not late then
+		ProgressService.mission(player)
+	end
 	remote:FireClient(player, {
 		type = "done",
 		title = a.job.title,

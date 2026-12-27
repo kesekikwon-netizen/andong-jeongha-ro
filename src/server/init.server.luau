@@ -3,6 +3,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local Util = require(ReplicatedStorage.Shared.Util)
@@ -20,6 +21,8 @@ local DriveService = require(script.World.DriveService)
 local ElevatorService = require(script.World.ElevatorService)
 local CoasterService = require(script.World.CoasterService)
 local SkyLaunch = require(script.World.SkyLaunch)
+local NightService = require(script.Night.NightService)
+local Rules = require(ReplicatedStorage.Shared.Night.Rules)
 
 local MAX_SAFE_COINS = 1e12
 
@@ -41,6 +44,14 @@ PlayerStore.bind()
 PeopleModels.buildAll()
 -- 도는 휠의 본보기
 Rims.build()
+
+-- 스튜디오에서 지도를 짓는 도중에 실행하면 반쪽 지도가 복사된다. 조용히 넘어가지 않고 화면에 알린다.
+if RunService:IsStudio() then
+	local half = workspace:FindFirstChild(Config.DistrictFolderName)
+	if half and half:GetAttribute("stage") ~= "full" then
+		workspace:SetAttribute("HalfBuilt", true)
+	end
+end
 
 -- 플레이어 캐릭터 스폰 전에 먼저 지구를 준비해 GateSpawn·실내·서비스가 준비되도록 한다.
 -- 이미 편집 모드에서 완성된 District(stage="full" + buildStamp)가 있으면 파괴·재빌드하지 않고 그대로 재사용한다.
@@ -145,6 +156,18 @@ end
 -- 낮·밤 순환(Lighting.ClockTime 및 시간대 프리셋을 서버 시각으로 돌린다)
 DayCycle.startServer()
 
+-- 태어나는 자리를 학교 운동장으로 옮긴다(로블록스가 늦게 자리를 잡아도 운동장에서 시작한다)
+local gateSpawn = workspace:FindFirstChild("GateSpawn", true)
+if gateSpawn and gateSpawn:IsA("SpawnLocation") then
+	gateSpawn.CanCollide = false
+	gateSpawn.CFrame = Rules.FIELD * CFrame.Angles(0, math.rad(-90), 0)
+end
+
+local okNight, nightErr = pcall(NightService.start, remotes)
+if not okNight then
+	warn("[ro] NightService.start failed:", nightErr)
+end
+
 local joinedPlayers: { [Player]: boolean } = {}
 local charAddedConns: { [Player]: RBXScriptConnection } = {}
 
@@ -173,7 +196,7 @@ local function onCharacterAdded(player: Player, character: Model)
 	humanoid.UseJumpPower = true
 	humanoid.JumpPower = Config.JumpPower
 
-	-- 동측 강남1길 정문 앞(GateSpawn)에서 정문을 바라보며 시작하도록 위치 정렬
+	-- 학교 운동장(밤에도 안전한 대기실)에서 시작한다
 	task.defer(function()
 		if
 			player.Parent ~= Players
@@ -183,13 +206,8 @@ local function onCharacterAdded(player: Player, character: Model)
 		then
 			return
 		end
-		local spm = Config.StudsPerMeter
-		character:PivotTo(
-			CFrame.lookAt(
-				Vector3.new(109.8 * spm, 3, 4.0 * spm),
-				Vector3.new(95.0 * spm, 3, 8.5 * spm)
-			)
-		)
+		character:PivotTo(Rules.startCFrame())
+		NightService.onCharacter(player)
 	end)
 end
 
@@ -222,6 +240,7 @@ local function onPlayerAdded(player: Player)
 	coins.Value = startingCoins
 	coins.Parent = leaderstats
 
+	NightService.addPlayer(player, leaderstats)
 	leaderstats.Parent = player
 
 	if charAddedConns[player] then
@@ -245,6 +264,7 @@ local function onPlayerRemoving(player: Player)
 		charAddedConns[player] = nil
 	end
 	RequestGate.resetForPlayer(player)
+	NightService.removePlayer(player)
 end
 
 -- 클라이언트 -> 서버 요청은 레이트 리밋·타입 검증 후에만 처리한다(Ping 반사 DoS·로그 스팸 차단).

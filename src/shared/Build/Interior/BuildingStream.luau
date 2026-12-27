@@ -140,7 +140,8 @@ local function applyShop(model: Model, byId: { [string]: any }): string
 			end
 		end
 		return "done"
-	elseif not hasFloor then
+	elseif not hasFloor and not model:FindFirstChild("Landmark") then
+		-- 로드뷰대로 꾸민 건물(Landmark)은 건드리지 않는다. 몸통을 줄이면 외벽이 사라지고 창만 뜬다.
 		-- 봉인 상가: 중공 껍데기 전환(RoomShell.hollowizeShop이 내부에서 Opening/DoorSet을 쓴다)
 		local rec = {
 			model = model,

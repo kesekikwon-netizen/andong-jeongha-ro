@@ -130,7 +130,14 @@ local function makeRig(car: Model): VehicleSeat?
 	local seat = Instance.new("VehicleSeat")
 	seat.Name = "DriverSeat"
 	seat.Size = Vector3.new(1.6, 0.4, 1.6)
-	seat.CFrame = base * CFrame.new(-width * 0.17, 0.06 * SPM, 0.15 * SPM)
+	-- 탈것(대기실)은 좌석 자리를 따로 정한다(stud, 앞이 +Z)
+	local at = car:GetAttribute("SeatAt")
+	seat.CFrame = base
+		* (
+			if typeof(at) == "Vector3"
+				then CFrame.new(-at.X, at.Y, -at.Z)
+				else CFrame.new(-width * 0.17, 0.06 * SPM, 0.15 * SPM)
+		)
 	seat.Transparency = 1
 	seat.CanCollide = false
 	seat.CanTouch = false
@@ -298,6 +305,26 @@ local function bindHornRemote()
 	end)
 end
 
+-- 차 몸체(Role = ParkedCarMesh)에 "운전하기"를 단다
+function DriveService.addCar(d: BasePart): boolean
+	local car = carOf(d)
+	if not car or d:FindFirstChild(PROMPT_NAME) then
+		return false
+	end
+	local kindAttr = car:GetAttribute("carType")
+	local kindStr = if type(kindAttr) == "string" then kindAttr else nil
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = PROMPT_NAME
+	prompt.ObjectText = Tuning.labelFor(kindStr)
+	prompt.ActionText = "운전하기"
+	prompt.KeyboardKeyCode = Enum.KeyCode.F
+	prompt.MaxActivationDistance = Tuning.ENTER_DISTANCE_M * SPM
+	prompt.RequiresLineOfSight = false
+	prompt.Exclusivity = Enum.ProximityPromptExclusivity.OnePerButton
+	prompt.Parent = d
+	return true
+end
+
 function DriveService.start(district: Instance): number
 	-- 연석 평행주차 차량(택시·학원차·탑차·트럭·승합·경차 등)을 서버에 먼저 배치해 모두 운전 가능하게 한다.
 	pcall(Vehicles.ensureCurbParked, district)
@@ -307,18 +334,7 @@ function DriveService.start(district: Instance): number
 	for _, d in district:GetDescendants() do
 		if d:IsA("BasePart") and d:GetAttribute("Role") == "ParkedCarMesh" then
 			local car = carOf(d)
-			if car and not d:FindFirstChild(PROMPT_NAME) then
-				local kindAttr = car:GetAttribute("carType")
-				local kindStr = if type(kindAttr) == "string" then kindAttr else nil
-				local prompt = Instance.new("ProximityPrompt")
-				prompt.Name = PROMPT_NAME
-				prompt.ObjectText = Tuning.labelFor(kindStr)
-				prompt.ActionText = "운전하기"
-				prompt.KeyboardKeyCode = Enum.KeyCode.F
-				prompt.MaxActivationDistance = Tuning.ENTER_DISTANCE_M * SPM
-				prompt.RequiresLineOfSight = false
-				prompt.Exclusivity = Enum.ProximityPromptExclusivity.OnePerButton
-				prompt.Parent = d
+			if car and DriveService.addCar(d) then
 				count += 1
 			end
 		end

@@ -48,7 +48,6 @@ local LAMP_GLOW = rgb(255, 236, 200)
 local SIGN_BLUE = rgb(24, 72, 138)
 local SIGN_RED = rgb(196, 44, 42)
 local CONE_ORANGE = rgb(228, 76, 32)
-local BEAR_YELLOW = rgb(236, 190, 38)
 local WHITE = rgb(244, 244, 240)
 local INK = rgb(30, 32, 36)
 local SOIL_DARK = rgb(86, 72, 56)
@@ -1459,70 +1458,6 @@ return function(district: Instance): number
 	addTrafficCone(NORTH_LEG, 90.8, NORTH_LEG.half + 0.60) -- 28 입구 북측
 	addTrafficCone(SW_LEG_N, 15.2, SW_LEG_N.half + 0.60) -- 56 입구 남측
 	addTrafficCone(SW_LEG_S, 51.5, SW_LEG_S.half + 0.60) -- 76 진입 전 북측(Row 5 Right 실측)
-
-	-- 76(H MOTEL) 남측 연석 노란 곰돌이 볼라드 3기 (g14_s4_street Row 6 Left 실측, 구형 0건, 강남13길 >= 10.7m 이격)
-	local function addBearBollard(seg: Seg, s: number, across: number)
-		local p = segPoint(seg, s, across)
-		local faceDir = -seg.right -- 차도 쪽을 바라봄
-		local yaw = math.atan2(faceDir.X, faceDir.Z)
-		local bf = CFrame.new(V(p.X, WALK_TOP, p.Z) * SPM) * CFrame.Angles(0, yaw, 0)
-		boxAt(
-			"BearBase",
-			bf * CFrame.new(0, 0.04 * SPM, 0),
-			V(0.36, 0.08, 0.36),
-			INK,
-			METAL,
-			nil,
-			false,
-			"CurbBollard"
-		)
-		cylAt("BearBody", p, WALK_TOP + 0.08, 0.44, 0.28, BEAR_YELLOW, SMOOTH, false, "CurbBollard")
-		boxAt(
-			"BearHead",
-			bf * CFrame.new(0, 0.64 * SPM, 0),
-			V(0.28, 0.24, 0.26),
-			BEAR_YELLOW,
-			SMOOTH,
-			nil,
-			false,
-			"CurbBollard"
-		)
-		for _, sx in { -0.10, 0.10 } do
-			boxAt(
-				"BearEar",
-				bf * CFrame.new(V(sx, 0.79, 0) * SPM),
-				V(0.08, 0.08, 0.08),
-				BEAR_YELLOW,
-				SMOOTH,
-				nil,
-				false,
-				"CurbBollard"
-			)
-			boxAt(
-				"BearEye",
-				bf * CFrame.new(V(sx * 0.55, 0.66, 0.135) * SPM),
-				V(0.035, 0.035, 0.02),
-				INK,
-				SMOOTH,
-				nil,
-				false,
-				"CurbBollard"
-			)
-		end
-		boxAt(
-			"BearSnout",
-			bf * CFrame.new(0, 0.60 * SPM, 0.14 * SPM),
-			V(0.08, 0.06, 0.04),
-			rgb(248, 232, 164),
-			SMOOTH,
-			nil,
-			false,
-			"CurbBollard"
-		)
-	end
-	for _, bs in { 72.6, 74.2, 75.8 } do
-		addBearBollard(SW_LEG_S, bs, SW_LEG_S.half + 0.62)
-	end
 
 	-- 56 · 66 보도 적백 '주차장 입구' 입간판 2기 (g14_s4_street Row 4 Right 실측, 전화번호·로고 0건)
 	local function addParkingCurbSign(seg: Seg, s: number, across: number)

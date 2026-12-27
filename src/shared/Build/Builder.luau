@@ -36,6 +36,7 @@ local FacadeDetail = require(script.Parent.Details.FacadeDetail)
 local SignDetail = require(script.Parent.Details.SignDetail)
 local KitFacade = require(script.Parent.Details.KitFacade)
 local Landmarks = require(script.Parent.Landmarks)
+local FakeWalls = require(script.Parent.Landmarks.FakeWalls)
 local CoasterBuild = require(script.Parent.Playground.CoasterBuild)
 local DetailProps = require(script.Parent.DetailProps)
 local SchoolWindows = require(script.Parent.Details.SchoolWindows)
@@ -935,6 +936,8 @@ local function buildInto(folder: Folder)
 	if #landErrors > 0 then
 		warn("[Builder] landmarks:", table.concat(landErrors, " | "))
 	end
+	local okFake, nWalls = pcall(FakeWalls.clear, folder)
+	folder:SetAttribute("fakeWallsCleared", if okFake then nWalls else -1)
 
 	breathe()
 	-- 가게 안 시설(외관이 정한 출입문·방 크기에 맞춘다)

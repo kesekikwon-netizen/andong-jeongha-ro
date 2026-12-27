@@ -1,5 +1,5 @@
 --!strict
--- 충효로 중앙분리대: 두 개씩 붙은 검은 기둥(노란 띠), 갈색 가로대 네 줄, 양쪽 황색 실선.
+-- 충효로와 학교 앞길의 중앙분리대: 두 개씩 붙은 검은 기둥(노란 띠), 갈색 가로대 네 줄, 양쪽 황색 실선.
 
 local Config = require(script.Parent.Parent.Parent.Config)
 local Median = require(script.Parent.Parent.Parent.Median)

@@ -486,11 +486,14 @@ end
 function DriveClient.start()
 	-- 첫 경적·엔진 재생 시 다운로드 지연을 막기 위해 비동기 프리로드
 	task.spawn(function()
-		pcall(
-			ContentProvider.PreloadAsync,
-			ContentProvider,
-			{ SOUNDS.engine, SOUNDS.horn, SOUNDS.skid, SOUNDS.door }
-		)
+		-- 주소 글자만 넘기면 그림으로 읽혀 경고가 나므로 Sound 로 넘긴다
+		local list = {}
+		for _, id in SOUNDS do
+			local s = Instance.new("Sound")
+			s.SoundId = id
+			table.insert(list, s)
+		end
+		pcall(ContentProvider.PreloadAsync, ContentProvider, list)
 	end)
 	bindHornRemoteAsync()
 

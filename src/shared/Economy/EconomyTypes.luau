@@ -68,6 +68,14 @@ export type PlayerProfile = {
 	inventory: { InventoryItem },
 	usedRequestIds: { string }, -- 지급 방지용 멱등 키 최근 기록
 	requestCount: number, -- 사용자 지정 요청 수(통계)
+	nightPoints: number, -- 밤 사냥으로 모은 방울 점수(누적)
+	nightFloated: number, -- 하늘로 띄운 좀비 수(누적)
+	nightDay: number, -- 하루 몫을 세고 있는 날(한국 날짜 번호)
+	nightDaily: number, -- 그날 채운 몫
+	nightStamps: number, -- 받은 도장(열 개에 한 레벨)
+	nightWeapons: number, -- 가진 방울총(비트)
+	nightLook: number, -- 입은 외형(0 아직 안 고름, -1 원래 모습)
+	nightLooks: { number }, -- 얻은 외형 번호(희귀 이상)
 	createdAt: number,
 	updatedAt: number,
 }

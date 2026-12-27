@@ -6,8 +6,8 @@ local Config = {
 
 	-- 플레이어 기본 능력치 (PlayerSchema.DEFAULT_COINS / Locomotion/Tuning 기준)
 	StartingCoins = 15000,
-	WalkSpeed = 4.82,
-	RunSpeed = 12.86,
+	WalkSpeed = 9.64,
+	RunSpeed = 25.72,
 	JumpPower = 25.1,
 
 	-- 세션 규칙
@@ -36,9 +36,13 @@ local Config = {
 	-- 생성된 지구를 담을 Workspace 하위 폴더 이름
 	DistrictFolderName = "District",
 
-	-- 낮·밤 순환: 실제 24분 = 하루(게임 1시간 = 실제 1분). 서버 시각으로 정해 모든 서버·플레이어가 같은 시각.
+	-- 낮·밤 순환. 서버 시각으로 정해 모든 서버·플레이어가 같은 시각을 본다.
+	-- 낮과 노을(06~20시)은 실제 14분, 밤(20~06시)은 실제 30분(소유자 지시: 밤을 3배로) → 하루 44분.
 	-- 테스트용으로 workspace 속성 ClockOverride(숫자, 시)를 넣으면 그 시각에 멈춘다.
-	DayLengthMinutes = 24,
+	DayMinutes = 14,
+	NightMinutes = 30,
+	NightFromHour = 20,
+	NightToHour = 6,
 	DayStartHour = 9,
 }
 

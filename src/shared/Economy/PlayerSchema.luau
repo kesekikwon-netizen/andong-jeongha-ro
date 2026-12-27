@@ -5,6 +5,9 @@
 --   inventory   소지품 목록(InventoryItem)
 --   usedRequestIds  최근 지급 방지 멱등 키(최대 USED_REQUEST_LIMIT 개)
 --   requestCount    총 요청 수(통계)
+--   nightPoints     밤 사냥으로 모은 방울 점수(누적), nightFloated 띄운 좀비 수(누적)
+--   nightLook 입은 외형, nightLooks 얻은 외형 번호 목록(shared/Night/Outfits)
+--   nightDay·nightDaily·nightStamps·nightWeapons  하루 몫, 도장, 가진 방울총(shared/Night/Progress)
 -- 마이그레이션 규칙: 각 버전 함수는 "그 버전에서 다음 버전으로"만 바꾼다.
 -- 오염된 데이터(타입이 다른 필드)는 버리고 기본값으로 되돌린다(부분 저장 방지).
 
@@ -30,6 +33,14 @@ function PlayerSchema.default(): PlayerProfile
 		inventory = {},
 		usedRequestIds = {},
 		requestCount = 0,
+		nightPoints = 0,
+		nightFloated = 0,
+		nightDay = 0,
+		nightDaily = 0,
+		nightStamps = 0,
+		nightWeapons = 1,
+		nightLook = 0,
+		nightLooks = {},
 		createdAt = os.time(),
 		updatedAt = os.time(),
 	}
@@ -89,6 +100,34 @@ function PlayerSchema.sanitize(raw: any): PlayerProfile
 	if typeof(raw.requestCount) == "number" and raw.requestCount >= 0 then
 		profile.requestCount = math.floor(raw.requestCount)
 	end
+	if typeof(raw.nightPoints) == "number" and raw.nightPoints >= 0 then
+		profile.nightPoints = math.floor(raw.nightPoints)
+	end
+	if typeof(raw.nightFloated) == "number" and raw.nightFloated >= 0 then
+		profile.nightFloated = math.floor(raw.nightFloated)
+	end
+	for _, key in { "nightDay", "nightDaily", "nightStamps", "nightWeapons" } do
+		local v = raw[key]
+		if typeof(v) == "number" and v >= 0 and v < 2 ^ 31 then
+			(profile :: any)[key] = math.floor(v)
+		end
+	end
+	if typeof(raw.nightLook) == "number" and raw.nightLook >= -1 and raw.nightLook <= 1000 then
+		profile.nightLook = math.floor(raw.nightLook)
+	end
+	if typeof(raw.nightLooks) == "table" then
+		for _, id in raw.nightLooks do
+			if
+				typeof(id) == "number"
+				and id == math.floor(id)
+				and id >= 1
+				and id <= 1000
+				and not table.find(profile.nightLooks, id)
+			then
+				table.insert(profile.nightLooks, id)
+			end
+		end
+	end
 	if typeof(raw.createdAt) == "number" and raw.createdAt > 0 then
 		profile.createdAt = math.floor(raw.createdAt)
 	end
@@ -138,6 +177,14 @@ function PlayerSchema.toData(profile: PlayerProfile): { [string]: any }
 		inventory = table.clone(profile.inventory),
 		usedRequestIds = table.clone(profile.usedRequestIds),
 		requestCount = profile.requestCount,
+		nightPoints = profile.nightPoints,
+		nightFloated = profile.nightFloated,
+		nightDay = profile.nightDay,
+		nightDaily = profile.nightDaily,
+		nightStamps = profile.nightStamps,
+		nightWeapons = profile.nightWeapons,
+		nightLook = profile.nightLook,
+		nightLooks = table.clone(profile.nightLooks),
 		createdAt = profile.createdAt,
 		updatedAt = profile.updatedAt,
 	}

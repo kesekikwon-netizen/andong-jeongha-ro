@@ -12,9 +12,10 @@ local Tuning = {}
 local SPM: number = Config.StudsPerMeter
 
 -- 실측 보행: 성인 시속 4.9km ≈ 1.36 m/s → 4.86 studs/s. 작업 지시 기준값 4.82에 맞춘다.
-Tuning.WALK = 4.82
+-- 소유자 지시(2026-12-27): 실측의 두 배로 움직인다.
+Tuning.WALK = 9.64
 -- 실측 달리기: 시속 13km ≈ 3.61 m/s → 12.86 studs/s
-Tuning.RUN = 12.86
+Tuning.RUN = 25.72
 -- 점프: 실측 수직 도약 높이 ~1.25m → 4.46 studs. Roblox 점프 파워는 스터드이므로 그대로.
 Tuning.JUMP = 25.1
 -- 눈높이: 실측 평균 신장 1.62m → 5.79 studs

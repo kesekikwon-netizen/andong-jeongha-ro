@@ -26,6 +26,7 @@ local PeopleModels = require(ReplicatedStorage.Shared.People.PeopleModels)
 local Planner = require(ReplicatedStorage.Shared.People.Planner)
 local CrossingState = require(ReplicatedStorage.Shared.People.CrossingState)
 local Signals = require(ReplicatedStorage.Shared.Signals)
+local Theme = require(ReplicatedStorage.Shared.Ui.Theme)
 
 local Crowd = {}
 
@@ -130,6 +131,14 @@ type Agent = {
 	animating: boolean,
 	shadowEnabled: boolean,
 }
+
+-- 밤의 좀비: 가까이 오면 반대쪽으로 뛰어 달아난다(client/Night 가 알려 준다)
+local PANIC_RANGE = 15 * SPM
+local PANIC_SPEED = 3.6 -- m/s
+local PANIC_WORDS = { "으악!", "좀비다!", "도망쳐!", "엄마야!", "살려 줘요!" }
+local panicSource: ((Vector3, number) -> Vector3?)? = nil
+local panicUntil: { [number]: number } = {}
+local panicCheck: { [number]: number } = {}
 
 local started = false
 local rootFolder: Folder? = nil
@@ -985,6 +994,70 @@ local function enterYieldCar(
 	end
 end
 
+local function shout(root: BasePart, words: string)
+	local board = Instance.new("BillboardGui")
+	board.Size = UDim2.fromOffset(150, 40)
+	board.StudsOffset = Vector3.new(0, 4.4, 0)
+	board.MaxDistance = 130
+	board.LightInfluence = 0
+	local l = Instance.new("TextLabel")
+	l.BackgroundTransparency = 1
+	l.Size = UDim2.fromScale(1, 1)
+	l.FontFace = Theme.FONT
+	l.TextSize = 24
+	l.TextColor3 = Color3.fromRGB(255, 240, 170)
+	l.TextStrokeTransparency = 0.2
+	l.Text = words
+	l.Parent = board
+	board.Parent = root
+	task.delay(1.6, function()
+		board:Destroy()
+	end)
+end
+
+-- 좀비가 가까우면 놀라서 뛰기 시작한다
+local function feelPanic(
+	a: Agent,
+	agentIdx: number,
+	world: Planner.WorldPlan,
+	x: number,
+	z: number,
+	now: number
+)
+	local source = panicSource
+	if not source or now < (panicCheck[agentIdx] or 0) then
+		return
+	end
+	panicCheck[agentIdx] = now + 0.3
+	local from = source(Vector3.new(x * SPM, a.y * SPM, z * SPM), PANIC_RANGE)
+	if not from then
+		return
+	end
+	if now > (panicUntil[agentIdx] or 0) then
+		shout(rootParts[agentIdx], PANIC_WORDS[a.id % #PANIC_WORDS + 1])
+	end
+	panicUntil[agentIdx] = now + 3
+	if a.state == "cross" or a.state == "wait_cross" then
+		a.yieldHurry = true
+		return
+	end
+	if a.state ~= "walk" then
+		if a.state == "talk" or a.state == "shop_idle" or a.returnState ~= "walk" then
+			a.trackIdx, a.dist = findNearestTrack(world, x, z, a.trackIdx)
+		end
+		a.state = "walk"
+		a.returnState = "walk"
+	end
+	local tr = world.tracks[a.trackIdx]
+	if tr then
+		local _, _, dx, dz = sampleTrackScalars(tr, a.dist)
+		local away = dx * (x - from.X / SPM) + dz * (z - from.Z / SPM)
+		a.dirSign = if away >= 0 then 1 else -1
+	end
+	a.nextLookCooldown = math.max(a.nextLookCooldown, 5)
+	a.nextWaveCooldown = math.max(a.nextWaveCooldown, 8)
+end
+
 local function updateAgent(agentIdx: number, world: Planner.WorldPlan, dt: number, now: number)
 	local a = agents[agentIdx]
 	a.nextCrossCooldown = math.max(0, a.nextCrossCooldown - dt)
@@ -994,6 +1067,9 @@ local function updateAgent(agentIdx: number, world: Planner.WorldPlan, dt: numbe
 
 	local prevWorldX = a.posX + a.rightX * a.lateralOffset
 	local prevWorldZ = a.posZ + a.rightZ * a.lateralOffset
+
+	feelPanic(a, agentIdx, world, prevWorldX, prevWorldZ, now)
+	local panic = now < (panicUntil[agentIdx] or 0)
 
 	-- 0) 경적(H) 및 접근 차량 감지(할당 0건)
 	local threat, hazCarX, hazCarZ, escX, escZ = evaluateVehicleHazard(prevWorldX, prevWorldZ)
@@ -1261,6 +1337,10 @@ local function updateAgent(agentIdx: number, world: Planner.WorldPlan, dt: numbe
 		local tr = world.tracks[a.trackIdx]
 		if tr then
 			local lateralTarget, speedFactor, waveNeighborIdx = evaluateNeighbors(agentIdx, now)
+			if panic then
+				speedFactor = PANIC_SPEED / math.max(a.speed, 0.4)
+				waveNeighborIdx = 0
+			end
 
 			if waveNeighborIdx ~= 0 then
 				local nb = agents[waveNeighborIdx]
@@ -1313,7 +1393,9 @@ local function updateAgent(agentIdx: number, world: Planner.WorldPlan, dt: numbe
 				local latAlpha = 1 - math.exp(-LATERAL_STIFFNESS * dt)
 				a.lateralOffset += (lateralTarget - a.lateralOffset) * latAlpha
 
-				startCrossingIfNear(a, world)
+				if not panic then
+					startCrossingIfNear(a, world)
+				end
 			end
 		end
 	end
@@ -1385,9 +1467,13 @@ local function step(dt: number)
 	-- 1단계: 활성 에이전트 판정, 차량 위험 수집 및 재사용 공간 해시 채우기 (할당 0건)
 	collectVehicleHazards()
 	clearSpatialHash()
+	local night = workspace:GetAttribute("NightPhase") == "night"
 	for i = 1, #agents do
 		local a = agents[i]
 		local activity = Planner.roleActivity(a.role, clock)
+		if night then
+			activity = math.max(activity, 0.6)
+		end
 		local activeBySchedule = ((a.id * 29) % 100) / 100 < activity
 		local withinCap = i <= maxCount and activeBySchedule
 		a.activeThisFrame = withinCap
@@ -1455,6 +1541,20 @@ local function step(dt: number)
 	else
 		avgStepMs = avgStepMs * 0.9 + stepMs * 0.1
 	end
+end
+
+function Crowd.setPanicSource(source: (Vector3, number) -> Vector3?)
+	panicSource = source
+end
+
+function Crowd.panicking(): number
+	local n, now = 0, os.clock()
+	for _, t in panicUntil do
+		if now < t then
+			n += 1
+		end
+	end
+	return n
 end
 
 function Crowd.triggerHornAt(posStuds: Vector3)

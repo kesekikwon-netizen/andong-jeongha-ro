@@ -227,3 +227,26 @@ All 208 buildings that have a road view have now been compared once. Common rule
 - 강남4길 12: white board 1.4 m with blue 3D letters and rings, turquoise door frames, recessed entrance and motor bike at the right. 34: paired bronze window frames, stone panels in two tones, board with brush letters, red block parking, white-yellow inflatable column sign.
 
 Claude has done: the median fence of Chunghyo-ro from crossing to crossing (`Landmarks/ChunghyoMedian.luau`, axis in `src/shared/Median.luau`), curtains, brick tone. Do not add another fence.
+
+# Part four (2026-12-27, owner's picture): the junction 충효로 x 강남1길. TOP PRIORITY, before every other item
+
+The owner looked down from the coaster at x 405, z 95 and said: "이쪽으로 간판이 안보인다 더 추가하라". From 15 m above and 60 m away every shop of this list must be recognised by its sign.
+Common faults here: the letters fill only 30-45 % of the board (the label box fills it, the glyphs do not: set `sy` so that the GLYPH is 60-75 %), the side walls that face the junction carry nothing, upper floors have no window lettering.
+Never invent a shop: only what the road view shows. No phone numbers. Road view spots: (366,79) (347,76) (318,75) (289,74) (378,84) (395,58) (413,78) (420,59) (425,102) (406,96).
+
+## Terminal A: Gangnam1East.luau
+- 1길 150 (corner): the end wall and street wall to the junction are BLACK ribbed steel (ribs 0.4 m, rgb 34,34,40), flat roof line falling to the back, one tall window film 4 x 5 m in two parts (pale blue sky with a cloud and a brown field; green with yellow flowers), base strip of grey block. Only the long side to 8길 is cream panel with two white windows and a brown awning. Ours is white all round.
+- 1길 143 GS25: name in the middle of the band, letters 0.75 of the band height, cyan stripe left and right of it, a second lit sign on the side that faces 충효로; black grid windows on 2F in two groups with a white pier between, white railings on 3F, white plastic chairs, two round planters, green mat in front.
+- 1길 144 church: name board 7 m wide over the recess, letters 0.45 m evenly spaced in silver over the WHOLE board, small cross mark at the left; curved black glass front above it, exposed concrete with tie holes, pink poster 2 x 1.6 m at the lower left, hedge balls, blue street arrow sign at the corner. The wall to the junction has one narrow window strip and a grey banner at the foot.
+- 1길 136 들풀 주막: brush letters 1.0 m high across the board, "주막" small at the right; under it a green strip, then three large food pictures as coloured shapes (bowl, green bottles), blade sign on the right edge. The white box in front of the door is not there.
+- 1길 130 황해수육: white board on the parapet with brush letters 0.6 m, a black square with white letters right of it, two lines of small text left and right; black awning over two glass doors. Ours shows an empty board, a red square and an empty black box.
+- 1길 133-4: "바바복싱" is a row of single blue letters (last one red) standing on the wall, no blue board; "CHICKEN & BEER" 0.55 m white letters over 8 m, red bb.q block left of it, both also on the side to the crossing.
+- 1길 140: LOGIN plate 1.6 x 0.6 m grey with white letters, yellow louvre block between two blue windows, dark granite portal with silver letters.
+
+## Terminal B: ChunghyoRo.luau
+- 4433 corner yard: the open corner is a goods yard, not a lawn: gravel, stacked brown sacks, blue barrels, pallets, red rack, low roofs behind. Two-storey pale block: board "대흥종합자재" in red and blue on pale blue over the full width of 2F, below it a green board "영남농자재" with white letters, a yellow-green board "안전 · 철물 · 공구" on the low hut at the left. All three readable from the crossing.
+- next to it (1길 145-10 / 145-12, tell Terminal A by the board if it is in its file): black panel front, 8 m band "버디버디 GOLFZON PARK" with red and white letters, six light green window signs on 2F and four on 3F, white shop with blue-white striped awning, right part with a violet LED board.
+- 4430 car shop: blue-white fascia with letters over the whole width, open black bay, tyres in a row along the kerb, two-storey white annex left with a pale sign.
+- 4429 cafe: name also on the blue glass tower and on the wall to 충효로; green awning on two sides.
+- 4425 and the two houses behind the cafe: walls to 충효로 are blank: add the windows, pipes, AC units and name plates of the photo.
+

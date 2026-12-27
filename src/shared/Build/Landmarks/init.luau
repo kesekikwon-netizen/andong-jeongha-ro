@@ -54,6 +54,7 @@ local STREETS = {
 	require(script.ChunghyoRoStreet),
 	require(script.ChunghyoMedian),
 	require(script.SignalMasts),
+	require(script.SchoolStreetRed),
 	require(script.Gangnam4Street),
 	require(script.Gangnam3Street),
 	require(script.Gangnam2Street),
