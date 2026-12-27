@@ -3,6 +3,9 @@
 
 local Landmarks = {}
 
+local RoofSettle = require(script.RoofSettle)
+local StreetLook = require(script.StreetLook)
+
 local SETS = {
 	require(script.SchoolLane),
 	require(script.SchoolGate),
@@ -46,6 +49,14 @@ local STREETS = {
 	require(script.SeokmiGate),
 	require(script.SouthRoadEastStreet),
 	require(script.Gangnam9Street),
+	require(script.Gangnam13Street),
+	require(script.Gangnam14Street),
+	require(script.ChunghyoRoStreet),
+	require(script.ChunghyoMedian),
+	require(script.SignalMasts),
+	require(script.Gangnam4Street),
+	require(script.Gangnam3Street),
+	require(script.Gangnam2Street),
 	require(script.Gangnam8Street),
 	require(script.Gangnam10Street),
 	require(script.Gangnam11Street),
@@ -80,6 +91,14 @@ function Landmarks.apply(district: Instance): (number, { string })
 		if not ok or err == 0 then
 			table.insert(errors, "street: " .. tostring(err))
 		end
+	end
+	local ok, err = pcall(RoofSettle, district)
+	if not ok then
+		table.insert(errors, "roofs: " .. tostring(err))
+	end
+	local okLook, errLook = pcall(StreetLook, district)
+	if not okLook then
+		table.insert(errors, "look: " .. tostring(errLook))
 	end
 	return done, errors
 end

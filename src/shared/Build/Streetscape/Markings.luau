@@ -323,7 +323,26 @@ local function alleyLines(ctx: Util.Ctx, r: RoadIndex.Road, parent: Instance)
 			local mid = a + dir * ((s0 + s1) / 2)
 			local len = s1 - s0
 			local wear = wearOf(ctx, rank, "aline", r.id, i)
-			if roll < 0.35 then
+			if
+				string.find(r.name, "강남1길", 1, true)
+				or string.find(r.name, "강남5길", 1, true)
+			then
+				-- 두 큰길은 양쪽 가장자리가 모두 황색이다(로드뷰)
+				for _, sd in { -1, 1 } do
+					local lp = Util.paint(
+						ctx,
+						parent,
+						"EdgeLineYellow",
+						mid + rv * (sd * (r.half - 0.35)),
+						dir,
+						M.line,
+						len,
+						PAINT_YELLOW,
+						wear
+					)
+					stylePaint(lp, wear)
+				end
+			elseif roll < 0.35 then
 				local lp = Util.paint(
 					ctx,
 					parent,

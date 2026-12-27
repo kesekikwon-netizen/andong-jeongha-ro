@@ -15,6 +15,7 @@ local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui") :: PlayerGui
 
 local host: Frame? = nil
+local backdrop: TextButton? = nil -- 뒤에 까는 반투명 막, 창과 함께 켜고 끈다
 local titleLabel: TextLabel? = nil
 local content: Frame? = nil
 local openedFor: string? = nil
@@ -53,6 +54,7 @@ local function ensure()
 	dim.Text = ""
 	dim.TextTransparency = 1
 	dim.Parent = gui
+	backdrop = dim
 
 	local card, _ = Theme.glassCard(dim)
 	card.Name = "Host"
@@ -121,6 +123,9 @@ function InteractionPanel.open(
 	if host then
 		host.Visible = true
 	end
+	if backdrop then
+		backdrop.Visible = true
+	end
 	local titleText = if payload and type(payload.label) == "string"
 		then payload.label :: string
 		else Strings.shopTitle
@@ -141,6 +146,9 @@ function InteractionPanel.close()
 	openedFor = nil
 	if host then
 		host.Visible = false
+	end
+	if backdrop then
+		backdrop.Visible = false
 	end
 end
 

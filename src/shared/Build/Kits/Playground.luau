@@ -16,6 +16,7 @@ local PlaygroundTypes = require(script.Parent.Parent.Playground.PlaygroundTypes)
 local ParkParcel = require(script.Parent.Parent.Playground.ParkParcel)
 local ParkGround = require(script.Parent.Parent.Playground.ParkGround)
 local CastleSlides = require(script.Parent.Parent.Playground.CastleSlides)
+local SkyCastle = require(script.Parent.Parent.Playground.SkyCastle)
 local SwingsAndRides = require(script.Parent.Parent.Playground.SwingsAndRides)
 local NeighborhoodParks = require(script.Parent.Parent.Playground.NeighborhoodParks)
 local NeighborhoodRides = require(script.Parent.Parent.Playground.NeighborhoodRides)
@@ -353,8 +354,17 @@ local function buildJeonghaParkPlayground(parent: Instance): number
 	local swingsRes = SwingsAndRides.buildCommit1(parkModel, layout)
 	local ridesRes = SwingsAndRides.buildCommit2(parkModel, layout)
 
-	local totalParts = groundParts + castleRes.parts + swingsRes.parts + ridesRes.parts
-	local equipCount = #castleRes.equipmentIds + #swingsRes.equipmentIds + #ridesRes.equipmentIds
+	local skyRes = SkyCastle.build(parkModel, layout, ParkParcel.localToWorld)
+
+	local totalParts = groundParts
+		+ castleRes.parts
+		+ swingsRes.parts
+		+ ridesRes.parts
+		+ skyRes.parts
+	local equipCount = #castleRes.equipmentIds
+		+ #swingsRes.equipmentIds
+		+ #ridesRes.equipmentIds
+		+ #skyRes.equipmentIds
 
 	parkModel:SetAttribute(PlaygroundTypes.ATTR.PLAYGROUND_ID, PlaygroundTypes.PLAYGROUND_ID)
 	parkModel:SetAttribute("PartCount", totalParts)

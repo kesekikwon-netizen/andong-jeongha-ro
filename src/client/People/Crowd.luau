@@ -25,6 +25,7 @@ local AnimGraph = require(ReplicatedStorage.Shared.People.AnimGraph)
 local PeopleModels = require(ReplicatedStorage.Shared.People.PeopleModels)
 local Planner = require(ReplicatedStorage.Shared.People.Planner)
 local CrossingState = require(ReplicatedStorage.Shared.People.CrossingState)
+local Signals = require(ReplicatedStorage.Shared.Signals)
 
 local Crowd = {}
 
@@ -867,7 +868,7 @@ local function createCrowd(folder: Instance)
 	)
 end
 
-local function startCrossingIfNear(a: Agent, world: Planner.WorldPlan, now: number): boolean
+local function startCrossingIfNear(a: Agent, world: Planner.WorldPlan): boolean
 	if a.nextCrossCooldown > 0 then
 		return false
 	end
@@ -898,7 +899,6 @@ local function startCrossingIfNear(a: Agent, world: Planner.WorldPlan, now: numb
 			a.crossStartZ = curZ
 			local endPt = if a.crossForward then cw.toM else cw.fromM
 			a.targetYaw = dirToYaw(endPt.X - curX, endPt.Z - curZ)
-			CrossingState.mark(a.id, cw.centerM.X, cw.centerM.Z, now, 1.0)
 			return true
 		end
 	end
@@ -1192,8 +1192,12 @@ local function updateAgent(agentIdx: number, world: Planner.WorldPlan, dt: numbe
 				-- 횡단보도 연석에서 좌우 차량 살피기
 				a.targetLookYaw = math.sin(a.phase * 1.45) * 0.68
 			end
-			CrossingState.mark(a.id, cw.centerM.X, cw.centerM.Z, now, 0.9)
-			if a.stateTimer <= 0 and threat < 2 and a.crossT <= 0.01 then
+			-- 보행 신호가 녹색일 때만 발을 내디디고, 기다리는 동안에는 차를 세우지 않는다
+			local go = Signals.mayWalk(cw.centerM, cw.toM - cw.fromM, Signals.now())
+			if go or a.crossT > 0.01 then
+				CrossingState.mark(a.id, cw.centerM.X, cw.centerM.Z, now, 0.9)
+			end
+			if go and a.stateTimer <= 0 and threat < 2 and a.crossT <= 0.01 then
 				a.state = "cross"
 				a.crossT = 0
 				a.yieldHurry = false
@@ -1309,7 +1313,7 @@ local function updateAgent(agentIdx: number, world: Planner.WorldPlan, dt: numbe
 				local latAlpha = 1 - math.exp(-LATERAL_STIFFNESS * dt)
 				a.lateralOffset += (lateralTarget - a.lateralOffset) * latAlpha
 
-				startCrossingIfNear(a, world, now)
+				startCrossingIfNear(a, world)
 			end
 		end
 	end

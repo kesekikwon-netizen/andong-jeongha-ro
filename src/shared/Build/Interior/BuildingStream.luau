@@ -47,11 +47,9 @@ local function applySchool(model: Model, byId: { [string]: any }): boolean
 	if not record then
 		return false
 	end
-	if SchoolInterior.build(model, record) then
-		Opening.openSchoolGate(model)
-		return true
-	end
-	return false
+	-- 실내는 편집 모드에서 이미 지어져 있을 수 있다. 정문은 실행할 때 연다.
+	local built = SchoolInterior.build(model, record)
+	return Opening.openSchoolGate(model) or built
 end
 
 local function applyApartment(model: Model, byId: { [string]: any }): (boolean, BasePart?)

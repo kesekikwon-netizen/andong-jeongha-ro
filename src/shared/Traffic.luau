@@ -26,6 +26,8 @@ local MeshTemplates = require(script.Parent.Build.MeshTemplates)
 local Vehicles = require(script.Parent.Build.Streetscape.Vehicles)
 local Quality = require(script.Parent.Lighting.Quality)
 local Rims = require(script.Parent.Drive.Rims)
+local Median = require(script.Parent.Median)
+local Signals = require(script.Parent.Signals)
 local CrossingState = require(script.Parent.People.CrossingState)
 
 local Traffic = {}
@@ -41,6 +43,7 @@ local LANE_MAX = 2.1
 local BLOCK_AHEAD = 8.5
 local BLOCK_LATERAL = 1.85
 local FOLLOW_GAP = 7.6
+local NEAR_CARS = 30 -- 플레이어 둘레에 늘 두려는 차의 수
 local FOLLOW_LATERAL = 1.45
 local CROSS_STOP_MIN = 2.6
 local CROSS_STOP_MAX = 11.2
@@ -55,7 +58,13 @@ local SIGNAL_ON = Color3.fromRGB(255, 168, 24)
 local GLASS_DARK = Color3.fromRGB(28, 36, 44)
 local TIRE_COLOR = Color3.fromRGB(24, 24, 26)
 
-export type DriveState = "cruise" | "school_slow" | "yield_cross" | "yield_car" | "yield_player"
+export type DriveState =
+	"cruise"
+	| "school_slow"
+	| "yield_cross"
+	| "yield_car"
+	| "yield_player"
+	| "red_light"
 type WheelRole = "none" | "front" | "rear"
 type Piece = { part: BasePart, offset: CFrame, wheel: WheelRole }
 type Track = { pts: { Vector3 }, cum: { number }, total: number, schoolMask: { boolean } }
@@ -513,56 +522,78 @@ local function buildGraph()
 	end
 end
 
-local function shortestPath(from: number, to: number): { { any } }
-	local dist: { number } = {}
-	local prev: { { any }? } = {}
-	local done: { boolean } = {}
-	for i = 1, #gNodes do
-		dist[i] = math.huge
-		done[i] = false
-	end
-	dist[from] = 0
+-- 간선 ei 를 fwd 방향으로 지날 때 시작(또는 끝)에서의 진행 방향
+local function heading(ei: number, fwd: boolean, atEnd: boolean): Vector3
+	local p = gEdges[ei].pts
+	local n = #p
+	local d = if fwd
+		then (if atEnd then p[n] - p[n - 1] else p[2] - p[1])
+		else (if atEnd then p[1] - p[2] else p[n - 1] - p[n])
+	return flat(d).Unit
+end
+
+local function mayTurn(node: number, inE: number, inFwd: boolean, outE: number): boolean
+	return not Median.blocks(
+		gNodes[node].pos,
+		heading(inE, inFwd, true),
+		heading(outE, gEdges[outE].a == node, false)
+	)
+end
+
+-- 마지막으로 지난 간선(inE, inFwd)에서 to 까지. 상태는 (간선, 방향)이라 회전 금지를 지킨다.
+local function shortestPath(inE: number, inFwd: boolean, to: number, strict: boolean): { { any } }
+	local first = inE * 2 + (if inFwd then 1 else 0)
+	local dist: { [number]: number } = { [first] = 0 }
+	local prev: { [number]: number } = {}
+	local open: { [number]: boolean } = { [first] = true }
 	while true do
 		local u, best = 0, math.huge
-		for i = 1, #gNodes do
-			if not done[i] and dist[i] < best then
-				u, best = i, dist[i]
+		for k in open do
+			if dist[k] < best then
+				u, best = k, dist[k]
 			end
 		end
-		if u == 0 or u == to then
-			break
-		end
-		done[u] = true
-		for _, ei in gNodes[u].edges do
-			local e = gEdges[ei]
-			local v = if e.a == u then e.b else e.a
-			if dist[u] + e.length < dist[v] then
-				dist[v] = dist[u] + e.length
-				prev[v] = { ei, e.a == u, u }
-			end
-		end
-	end
-	local out: { { any } } = {}
-	local cur = to
-	while cur ~= from do
-		local p = prev[cur]
-		if not p then
+		if u == 0 then
 			return {}
 		end
-		table.insert(out, 1, { p[1], p[2] })
-		cur = p[3]
+		open[u] = nil
+		local ei, fwd = u // 2, u % 2 == 1
+		local node = if fwd then gEdges[ei].b else gEdges[ei].a
+		if node == to then
+			local out: { { any } } = {}
+			while u ~= first do
+				table.insert(out, 1, { u // 2, u % 2 == 1 })
+				u = prev[u]
+			end
+			return out
+		end
+		for _, nx in gNodes[node].edges do
+			if not strict or (nx ~= ei and mayTurn(node, ei, fwd, nx)) then
+				local e = gEdges[nx]
+				local v = nx * 2 + (if e.a == node then 1 else 0)
+				local d = best + e.length
+				if d < (dist[v] or math.huge) then
+					dist[v] = d
+					prev[v] = u
+					open[v] = true
+				end
+			end
+		end
 	end
-	return out
 end
 
 local function buildCarTrack(rng: Random, start: number): Track?
 	local seq: { { any } } = {}
 	local cur, cameFrom, len = start, 0, 0
+	local cameFwd = true
 	while len < ROUTE_OUT do
 		local opts: { number } = {}
 		for _, ei in gNodes[cur].edges do
-			if ei ~= cameFrom then
-				table.insert(opts, ei)
+			if ei ~= cameFrom and (cameFrom == 0 or mayTurn(cur, cameFrom, cameFwd, ei)) then
+				-- 큰길일수록 차가 많다
+				for _ = 1, if gEdges[ei].width >= 13 then 4 elseif gEdges[ei].width >= 9 then 2 else 1 do
+					table.insert(opts, ei)
+				end
 			end
 		end
 		if #opts == 0 then
@@ -577,9 +608,13 @@ local function buildCarTrack(rng: Random, start: number): Track?
 		table.insert(seq, { ei, fwd })
 		len += e.length
 		cur = if fwd then e.b else e.a
-		cameFrom = ei
+		cameFrom, cameFwd = ei, fwd
 	end
-	for _, step in shortestPath(cur, start) do
+	local back = if cur == start then {} else shortestPath(cameFrom, cameFwd, start, true)
+	if #back == 0 and cur ~= start then
+		back = shortestPath(cameFrom, cameFwd, start, false)
+	end
+	for _, step in back do
 		table.insert(seq, step)
 	end
 	local center: { Vector3 } = {}
@@ -1085,6 +1120,13 @@ end
 
 local function setup(folder: Instance)
 	buildGraph()
+	local meets: { Vector3 } = {}
+	for _, n in gNodes do
+		if #n.edges >= 3 then
+			table.insert(meets, n.pos)
+		end
+	end
+	Signals.start(meets)
 	table.clear(cars)
 	table.clear(allParts)
 	table.clear(frameCFrames)
@@ -1270,6 +1312,48 @@ local function updateLamps(
 	end
 end
 
+-- 멀리 숨은 차를 플레이어 둘레의 길로 옮겨 온다. 눈앞에서 나타나지 않게 먼 고리 안,
+-- 또는 카메라 등 뒤에만 놓고, 다른 차와 간격이 없으면 다음 차례로 미룬다.
+local rehomeAt = 0
+local function rehome(camM: Vector3, reach: number, activeCap: number)
+	rehomeAt = rehomeAt % activeCap + 1
+	local pos = carPos[rehomeAt]
+	if not pos or (flat(pos - camM)).Magnitude < reach + 15 then
+		return
+	end
+	local near = 0
+	for i = 1, activeCap do
+		if carPos[i] and (flat(carPos[i] - camM)).Magnitude < reach then
+			near += 1
+		end
+	end
+	if near >= NEAR_CARS then
+		return
+	end
+	local camera = workspace.CurrentCamera
+	local look = if camera then flat(camera.CFrame.LookVector) else Vector3.zero
+	local car = cars[rehomeAt]
+	for _ = 1, 5 do
+		local t = math.random() * car.track.total
+		local at = sample(car.track, t)
+		local rel = flat(at - camM)
+		local far = rel.Magnitude
+		if far < reach - 5 and (far > reach * 0.72 or (far > 45 and rel:Dot(look) < 0)) then
+			local free = true
+			for i = 1, activeCap do
+				if i ~= rehomeAt and carPos[i] and (carPos[i] - at).Magnitude < 14 then
+					free = false
+					break
+				end
+			end
+			if free then
+				car.t = t
+				return
+			end
+		end
+	end
+end
+
 local function step(dt: number)
 	if #cars == 0 then
 		return
@@ -1282,9 +1366,13 @@ local function step(dt: number)
 	local camM = cameraPositionM() or me
 	local lim = Quality.limits()
 	local activeCap = math.min(#cars, lim.maxCars)
+	local signalNow = Signals.now()
 	local animDist2 = lim.carAnimDistM * lim.carAnimDistM
 	local idx = 0
 
+	if camM and activeCap > 0 then
+		rehome(camM, lim.carAnimDistM, activeCap)
+	end
 	clearGrid()
 	for i = 1, activeCap do
 		local car = cars[i]
@@ -1312,6 +1400,10 @@ local function step(dt: number)
 			if fwd > 0 and fwd < BLOCK_AHEAD and math.abs(rel:Dot(side)) < BLOCK_LATERAL then
 				blockedBy[i] = -1
 			end
+		end
+
+		if blockedBy[i] == 0 and Signals.mustStop(pos, dir, signalNow) then
+			blockedBy[i] = -3
 		end
 
 		if blockedBy[i] == 0 then
@@ -1382,6 +1474,9 @@ local function step(dt: number)
 			targetScale = 0
 		elseif j == -2 then
 			car.state = "yield_cross"
+			targetScale = 0
+		elseif j == -3 then
+			car.state = "red_light"
 			targetScale = 0
 		elseif j > 0 then
 			car.state = "yield_car"

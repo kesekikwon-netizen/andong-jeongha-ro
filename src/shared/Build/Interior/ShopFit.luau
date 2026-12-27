@@ -9,6 +9,7 @@ local Config = require(script.Parent.Parent.Parent.Config)
 local Geometry = require(script.Parent.Parent.Geometry)
 local Vehicles = require(script.Parent.Parent.Streetscape.Vehicles)
 local ShopPlan = require(script.Parent.ShopPlan)
+local SchoolRooms = require(script.Parent.SchoolRooms)
 local ShopProps = require(script.Parent.ShopProps)
 
 local ShopFit = {}
@@ -32,6 +33,9 @@ type Room = {
 	put: (string, number, number, number?) -> (),
 	car: (Vehicles.VehicleKind, number, number, number) -> (),
 	board: (number, number, number, number, number, number, Color3, { Line }) -> Part,
+	hang: (number, number, number) -> (),
+	part: (string, Vector3, number, number, number, number, Color3) -> Part,
+	putAt: (string, number, number, number, number?) -> (),
 	wall: (number, number, number, number, number, Color3) -> Part,
 	station: (string, number, number, number, string?) -> Part,
 	-- 사람이 설(clerk·stand) 또는 앉을(sit) 자리. 손님·점원은 클라이언트가 가까운 가게에만 세운다
@@ -195,8 +199,8 @@ local function menuBoard(
 		{
 			text = title,
 			color = if dark then rgb(240, 200, 110) else rgb(176, 40, 32),
-			y = 0.12,
-			h = 0.16,
+			y = 0.13,
+			h = 0.2,
 		},
 	}
 	for i, t in items do
@@ -204,8 +208,8 @@ local function menuBoard(
 		table.insert(lines, {
 			text = t,
 			color = ink,
-			y = 0.35 + row * 0.18,
-			h = 0.12,
+			y = 0.36 + row * 0.175,
+			h = 0.165,
 			x = 0.27 + col * 0.46,
 			w = 0.42,
 		})
@@ -214,6 +218,14 @@ local function menuBoard(
 end
 
 -- ── 업종별 배치 ────────────────────────────────────────────
+
+local AISLES = {
+	"과자 · 라면",
+	"음료 · 커피",
+	"생활용품",
+	"조미료 · 통조림",
+	"빵 · 간식",
+}
 
 local function mart(c: Room)
 	local n = math.floor((c.W - 0.2) / 0.82)
@@ -255,7 +267,10 @@ local function mart(c: Room)
 		c.put("wallShelf", c.far - c.s * 0.24, v, faceU(-c.s))
 		v += 1.22
 	end
-	if nearGap > 1.3 then
+	if nearGap > 2 and c.D > 6 then
+		c.put("produce", c.near + c.s * 0.48, 1.6, faceU(c.s))
+		c.put("basketStack", c.near + c.s * 0.35, 0.4, faceU(c.s))
+	elseif nearGap > 1.3 then
 		c.put("basketStack", c.near + c.s * 0.35, 0.8, faceU(c.s))
 	end
 	-- 가운데 진열대: 앞뒤로 긴 줄
@@ -269,6 +284,24 @@ local function mart(c: Room)
 			local u = if rows == 1 then (a + b) / 2 else a + (b - a) * r / (rows - 1)
 			for i = 0, per - 1 do
 				c.put("gondola" .. ((r + i) % 3 + 1), u, v0 + 0.6 + i * 1.2, faceU(1))
+			end
+			c.put("endCap" .. (r % 3 + 1), u, v0 - 0.2)
+			if per >= 2 then
+				local sign = AISLES[r % #AISLES + 1]
+				c.board(u, c.H - 0.75, v0 + 0.9, 0, 1.1, 0.36, rgb(36, 96, 66), {
+					{
+						text = tostring(r + 1),
+						color = rgb(248, 214, 92),
+						x = 0.13,
+						w = 0.2,
+						y = 0.5,
+						h = 0.8,
+					},
+					{ text = sign, color = WHITE, x = 0.6, w = 0.7, y = 0.5, h = 0.6 },
+				})
+				for _, du in { -0.45, 0.45 } do
+					c.hang(u + du, v0 + 0.9, c.H - 0.4)
+				end
 			end
 			id += 1
 			if id <= 4 then
@@ -794,7 +827,13 @@ local LAYOUTS: { [string]: (Room) -> () } = {
 }
 
 -- 벽 아랫단·몰딩·등 빛깔
-type Trim = { panel: Color3?, material: Enum.Material?, base: Color3, light: Color3 }
+type Trim = {
+	panel: Color3?,
+	material: Enum.Material?,
+	base: Color3,
+	light: Color3,
+	floor: { any }?,
+}
 local WARM, COOL = rgb(255, 238, 208), rgb(248, 250, 255)
 local TRIM: { [string]: Trim } = {
 	restaurant = {
@@ -803,7 +842,12 @@ local TRIM: { [string]: Trim } = {
 		base = rgb(84, 58, 40),
 		light = WARM,
 	},
-	snack = { panel = rgb(222, 88, 70), base = rgb(150, 44, 36), light = COOL },
+	snack = {
+		panel = rgb(222, 88, 70),
+		base = rgb(150, 44, 36),
+		light = COOL,
+		floor = { Enum.Material.CeramicTiles, "RoTileSmall", rgb(196, 188, 176) },
+	},
 	cafe = {
 		panel = rgb(150, 84, 66),
 		material = Enum.Material.Brick,
@@ -812,7 +856,11 @@ local TRIM: { [string]: Trim } = {
 	},
 	clinic = { panel = rgb(176, 212, 220), base = rgb(120, 160, 172), light = COOL },
 	pharmacy = { base = rgb(110, 160, 140), light = COOL },
-	mart = { base = rgb(90, 96, 104), light = COOL },
+	mart = {
+		base = rgb(90, 96, 104),
+		light = COOL,
+		floor = { Enum.Material.CeramicTiles, "RoTileSmall", rgb(214, 211, 206) },
+	},
 	office = { base = rgb(90, 90, 92), light = COOL },
 	academy = { panel = rgb(196, 212, 176), base = rgb(120, 140, 100), light = COOL },
 	music = {
@@ -821,14 +869,31 @@ local TRIM: { [string]: Trim } = {
 		base = rgb(110, 80, 56),
 		light = WARM,
 	},
-	salon = { panel = rgb(214, 190, 184), base = rgb(120, 96, 92), light = WARM },
-	laundry = { panel = rgb(176, 204, 224), base = rgb(100, 130, 156), light = COOL },
+	salon = {
+		panel = rgb(214, 190, 184),
+		base = rgb(120, 96, 92),
+		light = WARM,
+		floor = { Enum.Material.WoodPlanks, "", rgb(186, 166, 142) },
+	},
+	laundry = {
+		panel = rgb(176, 204, 224),
+		base = rgb(100, 130, 156),
+		light = COOL,
+		floor = { Enum.Material.CeramicTiles, "RoTileSmall", rgb(196, 200, 202) },
+	},
 	boutique = { base = rgb(140, 116, 92), light = WARM },
 	gym = { panel = rgb(206, 60, 52), base = rgb(40, 60, 110), light = COOL },
 	garage = { panel = rgb(70, 104, 140), base = rgb(50, 54, 58), light = COOL },
 }
 
 -- ── 방 하나 ────────────────────────────────────────────────
+
+for kind, layout in SchoolRooms.layouts do
+	LAYOUTS[kind] = layout
+end
+for kind, trim in SchoolRooms.trims do
+	TRIM[kind] = trim
+end
 
 local function fit(model: Model, kind: string): number
 	local floor = model:FindFirstChild("ShopFloor", true)
@@ -905,6 +970,14 @@ local function fit(model: Model, kind: string): number
 		near = -s * W / 2,
 		words = table.concat(words, " "),
 		folder = folder,
+		part = plain,
+		putAt = function(key, u, y, v, yaw)
+			count += #ShopProps.place(
+				folder,
+				key,
+				frame * CFrame.new(V(u, y, v) * SPM) * CFrame.Angles(0, yaw or 0, 0)
+			)
+		end,
 		put = function(key, u, v, yaw)
 			count += #ShopProps.place(
 				folder,
@@ -944,6 +1017,10 @@ local function fit(model: Model, kind: string): number
 			end
 			return p
 		end,
+		hang = function(u, v, y)
+			plain("ShopWire", V(0.012, H - y, 0.012), u, (H + y) / 2, v, 0, WHITE).CanCollide =
+				false
+		end,
 		wall = function(u0, u1, v, y0, y1, color)
 			return plain(
 				"ShopPartition",
@@ -974,6 +1051,10 @@ local function fit(model: Model, kind: string): number
 	})
 	-- 걸레받이·허리 몰딩·벽 아랫단, 천장 등과 에어컨
 	local trim = TRIM[kind] or TRIM.office
+	if trim.floor then
+		floor.Material, floor.MaterialVariant, floor.Color =
+			trim.floor[1], trim.floor[2], trim.floor[3]
+	end
 	for _, w in
 		{
 			{ 0, D - 0.03, 0, W },

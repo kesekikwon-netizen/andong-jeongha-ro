@@ -110,3 +110,25 @@ Split (finish the street you are on, commit it, then):
 - [ ] J1 terminal A: Gangnam1East, Gangnam1North, Gangnam1West, Gangnam1And6, SouthJunction, SouthRoadNorth, Gangnam8North/South, 9, 10, 11, 13, 14, StandaloneBuildings
 - [ ] J2 terminal B: ChunghyoRo, Gangnam2, 3, 4, Gangnam5, Gangnam5Remaining, Gangnam6, Gangnam6East, Gangnam7, 7East, 7Lane, WelfareCentre, SchoolLane, SchoolGate
 Start with 강남1길 133-33 (A) and 강남5길 (B): the owner stands there. Hand over each file as soon as it is done, not all at the end.
+
+### J, review after the first merges (Claude, 2026-12-27; Gangnam 8, 9, 10, 11 and 1 East are merged and look much closer)
+
+Seen side by side with the road view. Apply to every file still to come, and to the merged ones when you touch them again:
+- Stone is too light. Real granite fronts read as mid grey, about rgb(150,146,142) to (172,168,162), base courses about rgb(70,70,74). Pick the colour from the road view in shade, not from the sunlit part.
+- Shop sign letters are too small. Measure letter height against the board: real boards fill 55 to 75 percent of their height (Mimi Foods, bb.q, Geumgangok).
+- Do not draw closed glass where the photo shows an open deck, stairs or a raised terrace (cafe Aneuk: wooden deck 0.8 m up with six steps and a parasol).
+- `Dress.window` and every look with `reflect` now darken the glass themselves: pass the colour you see, do not compensate.
+- `Dress.weld(..., look)` needs `look.color` to be a Color3. Passing a whole Look as colour stopped two buildings. A failing building now names its line in the Studio log.
+- Repair shop bays (`ServiceBay`, `TireBay`) are cut open and furnished by `Interior/Garages.luau`: keep these part names and keep the bay clear.
+- Interiors (`Build/Interior/*`), missions and `Landmarks/init.luau` stay with Claude.
+
+## K. Done and found on 2026-12-27, evening (Claude)
+- [x] Mast-arm signals at the seven junctions that have them in reality (`Landmarks/SignalMasts.luau`); the four junctions without signals lost theirs. Seen in play: 11 cars in on green, 0 on red, 17 waits, nobody crosses the median.
+- [x] Chunghyo-ro median fence without gaps; cars make no left turn across it (`src/shared/Median.luau`).
+- [x] Hidden cars move to the streets around the player: 4 cars in view became about 27.
+- [x] The dark layer of the shop window stayed on the screen for good after closing. Mended, to be seen in play.
+- [x] Tried in play: sky launcher (16 m), dragon slide to the ground, trampoline 9 m, a whole coaster lap (0 odd frames, 152 deg/s hands off), seated guests.
+- [ ] School streets: red asphalt inside the west junction, black median bollards with rails between the west and north-east junctions, fence with green and yellow balls along the school, red lane letters.
+- [ ] Raised red crosswalk with white triangles on Chunghyo-ro x Gangnam 1.
+- [ ] Night game "방울의 밤": the owner's rules and the proposal are written; waiting for four answers.
+- All 1,194 road view points of the area with map positions: `.worktrees/PANOS.json` (local only). Use it for the 109 buildings that had no road view pair.

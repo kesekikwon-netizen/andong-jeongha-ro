@@ -18,6 +18,8 @@ local MissionService = require(script.Missions.MissionService)
 local InteractionServer = require(script.Interaction.InteractionServer)
 local DriveService = require(script.World.DriveService)
 local ElevatorService = require(script.World.ElevatorService)
+local CoasterService = require(script.World.CoasterService)
+local SkyLaunch = require(script.World.SkyLaunch)
 
 local MAX_SAFE_COINS = 1e12
 
@@ -107,6 +109,17 @@ if Config.BuildOnStart then
 		Util.log(string.format("drivable cars: %d", driveResult))
 	else
 		warn("[ro] DriveService.start failed:", driveResult)
+	end
+
+	local okCoaster, coasterResult = pcall(CoasterService.start, folder)
+	if okCoaster then
+		Util.log(string.format("coaster seats: %d", coasterResult))
+	else
+		warn("[ro] CoasterService.start failed:", coasterResult)
+	end
+	local okSky, skyResult = pcall(SkyLaunch.start, folder)
+	if not okSky or not skyResult then
+		warn("[ro] SkyLaunch.start failed:", skyResult)
 	end
 
 	local stats = Builder.stats()

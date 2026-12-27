@@ -167,8 +167,9 @@ function Corners.build(district: Instance, resolvedStreets: any): (number, numbe
 		parts += 1
 	end
 
-	-- 갈래의 한쪽 보도가 교차점 쪽에서 처음 시작하는 자리
-	local function findEdge(arm: Arm, left: boolean): Edge?
+	-- 갈래의 한쪽 보도가 교차점 쪽에서 처음 시작하는 자리.
+	-- along: 가로지르는 길의 보도(폭 3 m 안팎)를 제 보도로 잡지 않게 4 m 뒤에도 보도가 이어지는지 본다.
+	local function findEdge(arm: Arm, left: boolean, along: boolean): Edge?
 		local r = arm.road
 		local function frame(d: number): (Vector3, Vector3, Vector3)
 			local c, dir = RoadIndex.sample(r, arm.s + arm.sgn * d)
@@ -189,7 +190,11 @@ function Corners.build(district: Instance, resolvedStreets: any): (number, numbe
 		end
 		local d = 0.4
 		while d < math.min(SCAN, limit) do
-			if firstLat(d, 0.3) and firstLat(d + 0.6, 0.3) then
+			if
+				firstLat(d, 0.3)
+				and firstLat(d + 0.6, 0.3)
+				and (not along or (firstLat(d + 2, 0.3) and firstLat(d + 4, 0.3)))
+			then
 				while d > 0.1 and firstLat(d - 0.1, 0.3) do
 					d -= 0.1
 				end
@@ -411,8 +416,8 @@ function Corners.build(district: Instance, resolvedStreets: any): (number, numbe
 				local nxt = arms[i % #arms + 1]
 				local span = (nxt.angle - arm.angle) % (2 * math.pi)
 				if span > math.rad(20) and span < math.rad(205) then
-					local a = findEdge(arm, false)
-					local b = findEdge(nxt, true)
+					local a = findEdge(arm, false, true) or findEdge(arm, false, false)
+					local b = findEdge(nxt, true, true) or findEdge(nxt, true, false)
 					if a and b then
 						local before = parts
 						join(a, b)
@@ -488,7 +493,7 @@ function Corners.build(district: Instance, resolvedStreets: any): (number, numbe
 				local key = cell(d.Position / SPM)
 				bars[key] = bars[key] or {}
 				table.insert(bars[key], d)
-			elseif d.Name == "RoadLine" then
+			elseif d.Name == "RoadLine" or d.Name == "LaneDash" or d.Name == "CenterLine" then
 				table.insert(lines, d)
 			elseif d.Name == "Bollard" or d.Name == "FlexBollard" then
 				table.insert(posts, d)
@@ -536,6 +541,10 @@ function Corners.build(district: Instance, resolvedStreets: any): (number, numbe
 					table.insert(runs, { (i - 1) / n, i / n })
 				end
 			end
+		end
+		if d.Name == "CenterLine" and len < 2 then
+			-- 횡단보도와 교차로 사이에 남은 중앙선 토막
+			cut, runs = true, {}
 		end
 		if cut then
 			cutLines += 1

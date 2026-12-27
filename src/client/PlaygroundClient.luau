@@ -748,7 +748,7 @@ local function applyClientTrampolineBounce(bounceVy: number, maxHoriz: number)
 	if not hum or not root or hum.Health <= 0 then
 		return
 	end
-	local vY = math.clamp(bounceVy, 20, 72)
+	local vY = math.clamp(bounceVy, 20, 122)
 	local capH = math.clamp(maxHoriz, 6, 24)
 	local cur = root.AssemblyLinearVelocity
 	local horiz = Vector3.new(cur.X, 0, cur.Z)

@@ -66,7 +66,18 @@ export type Stats = {
 	ms: number,
 }
 
-local FEATURES = { "sidewalks", "markings", "utility", "trees", "props", "korean", "walls", "ground", "wear", "overlay" }
+local FEATURES = {
+	"sidewalks",
+	"markings",
+	"utility",
+	"trees",
+	"props",
+	"korean",
+	"walls",
+	"ground",
+	"wear",
+	"overlay",
+}
 Streetscape.FEATURES = FEATURES
 
 local function countLod(root: Instance): { [string]: number }
@@ -183,13 +194,15 @@ function Streetscape.build(folder: Instance?, options: Options?): (Model, Stats)
 		if okA then
 			audit = res
 			if res.inRoad + res.inCrossing > 0 then
-				warn(string.format(
-					"[Streetscape] audit: %d standing parts in road, %d in crosswalk (removed %d parts) e.g. %s",
-					res.inRoad,
-					res.inCrossing,
-					res.removed,
-					table.concat(res.samples, ", ")
-				))
+				warn(
+					string.format(
+						"[Streetscape] audit: %d standing parts in road, %d in crosswalk (removed %d parts) e.g. %s",
+						res.inRoad,
+						res.inCrossing,
+						res.removed,
+						table.concat(res.samples, ", ")
+					)
+				)
 				ctx.total -= res.removed
 			end
 		else
@@ -225,7 +238,9 @@ function Streetscape.build(folder: Instance?, options: Options?): (Model, Stats)
 		overlayRoads = overlayRoads,
 		skipped = skipped,
 		audit = audit,
-		auditOk = audit == nil or (opts.auditFix ~= false) or (audit.inRoad + audit.inCrossing == 0),
+		auditOk = audit == nil
+			or (opts.auditFix ~= false)
+			or (audit.inRoad + audit.inCrossing == 0),
 		ms = math.floor((os.clock() - t0) * 1000),
 	}
 	root:SetAttribute("parts", stats.parts)
@@ -280,7 +295,13 @@ function Streetscape.summary(stats: Stats): string
 	table.sort(skips)
 	local a = stats.audit
 	local auditStr = if a
-		then string.format("audit checked=%d inRoad=%d inCrossing=%d removed=%d", a.checked, a.inRoad, a.inCrossing, a.removed)
+		then string.format(
+			"audit checked=%d inRoad=%d inCrossing=%d removed=%d",
+			a.checked,
+			a.inRoad,
+			a.inCrossing,
+			a.removed
+		)
 		else "audit off"
 	return string.format(
 		"[Streetscape] parts=%d beams=%d roads=%d overlay=%d lod(near/mid/far)=%d/%d/%d %dms | %s | %s | skipped: %s",

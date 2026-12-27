@@ -17,6 +17,7 @@ local Sites = require(script.Parent.Parent.Data.Sites)
 local StreetscapeUtil = require(script.Parent.Streetscape.Util)
 local Corners = require(script.Parent.Streetscape.Corners)
 local Garages = require(script.Parent.Interior.Garages)
+local SchoolInterior = require(script.Parent.Interior.SchoolInterior)
 local ShopFit = require(script.Parent.Interior.ShopFit)
 local RunService = game:GetService("RunService")
 local DistrictBounds = require(script.Parent.Parent.Data.DistrictBounds)
@@ -35,6 +36,7 @@ local FacadeDetail = require(script.Parent.Details.FacadeDetail)
 local SignDetail = require(script.Parent.Details.SignDetail)
 local KitFacade = require(script.Parent.Details.KitFacade)
 local Landmarks = require(script.Parent.Landmarks)
+local CoasterBuild = require(script.Parent.Playground.CoasterBuild)
 local DetailProps = require(script.Parent.DetailProps)
 local SchoolWindows = require(script.Parent.Details.SchoolWindows)
 local StreetscapeDetail = require(script.Parent.Details.StreetscapeDetail)
@@ -941,6 +943,18 @@ local function buildInto(folder: Folder)
 	if #garageErrors > 0 then
 		warn("[Builder] Garages:", table.concat(garageErrors, " | "))
 	end
+	for _, model in folder:GetChildren() do
+		if model:GetAttribute("blockId") == "school-main" and model:IsA("Model") then
+			for _, record in Blocks do
+				if (record :: any).id == "school-main" then
+					local okS, errS = pcall(SchoolInterior.build, model, record)
+					if not okS then
+						warn("[Builder] SchoolInterior:", errS)
+					end
+				end
+			end
+		end
+	end
 	local okFit, nFit, fitErrors = pcall(ShopFit.build, folder)
 	folder:SetAttribute("shopFits", if okFit then nFit else -1)
 	if not okFit then
@@ -1000,6 +1014,15 @@ local function buildInto(folder: Folder)
 
 	breathe()
 	-- 외곽 대형 방벽(18m 강화 콘크리트 + 투명 50m 이탈 방지 + 도로 차단 바리케이드)
+	-- 놀이터 롤러코스터. 기둥이 진짜 땅과 지붕을 찾아 서도록 모든 건물이 끝난 뒤에 짓는다
+	local okCoaster, coasterParts, coasterInfo = pcall(CoasterBuild.build, folder)
+	if okCoaster then
+		print(string.format("[Builder] coaster: %d parts, %s", coasterParts, coasterInfo))
+	else
+		warn("[Builder] CoasterBuild.build failed:", coasterParts)
+	end
+
+	breathe()
 	local okBar, barParts, barGates, barModel = pcall(PerimeterBarrier.build, folder)
 	if okBar then
 		folder:SetAttribute("barrierParts", barParts)

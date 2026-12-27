@@ -8,6 +8,7 @@
 local ServerStorage = game:GetService("ServerStorage")
 
 local Config = require(script.Parent.Parent.Parent.Config)
+local SchoolProps = require(script.Parent.SchoolProps)
 
 local ShopProps = {}
 
@@ -230,6 +231,67 @@ end
 DEFS.gondola1 = gondola("snack")
 DEFS.gondola2 = gondola("cup")
 DEFS.gondola3 = gondola("home")
+
+-- 진열대 끝 행사 매대: 한 층에 한 가지 상품만 쌓는다
+local function endCap(k: Kit)
+	k.box("P", 0, 0, 0, 0.74, 0.12, 0.36, rgb(96, 100, 106))
+	k.box("M", 0, 0.12, 0.165, 0.74, 1.38, 0.03, rgb(226, 228, 228))
+	k.box("P", 0, 1.5, 0.05, 0.74, 0.2, 0.05, RED)
+	k.box("P", 0, 1.55, 0.022, 0.6, 0.1, 0.006, YELLOW)
+	for i, y in { 0.12, 0.55, 0.98 } do
+		if i > 1 then
+			k.box("M", 0, y, 0, 0.72, 0.022, 0.32, rgb(236, 238, 238))
+		end
+		k.box("P", 0, y - 0.03, -0.17, 0.3, 0.07, 0.008, YELLOW)
+		local color, band = PACK[k.rng:NextInteger(1, 9)], PACK[k.rng:NextInteger(1, 9)]
+		for row = 0, 1 do
+			for col = -2, 2 do
+				local yy = y + 0.024 + row * 0.165
+				k.box("P", col * 0.136, yy, -0.03, 0.126, 0.16, 0.2, color)
+				k.box("P", col * 0.136, yy + 0.05, -0.132, 0.1, 0.06, 0.006, band)
+			end
+		end
+	end
+end
+
+DEFS.endCap1, DEFS.endCap2, DEFS.endCap3 = endCap, endCap, endCap
+
+-- 과일·채소 매대: 비스듬한 나무 상자 넷
+DEFS.produce = function(k)
+	k.box("W", 0, 0, 0, 1.7, 0.55, 0.85, OAK)
+	k.box("W", 0, 0.55, 0.3, 1.7, 0.16, 0.25, OAK)
+	local goods = {
+		{ rgb(196, 44, 38), 0.085 },
+		{ rgb(232, 132, 36), 0.08 },
+		{ rgb(222, 196, 92), 0.1 },
+		{ rgb(104, 150, 70), 0.13 },
+	}
+	for i, g in goods do
+		local x = (i - 2.5) * 0.42
+		for _, sx in { -0.2, 0.2 } do
+			k.box("W", x + sx, 0.55, -0.02, 0.015, 0.2, 0.8, PINE)
+		end
+		k.box("W", x, 0.55, -0.42, 0.4, 0.1, 0.015, PINE)
+		k.box("P", x, 0.8, 0.41, 0.2, 0.13, 0.008, YELLOW)
+		local dia = g[2] :: number
+		local cols = math.floor(0.38 / dia)
+		for a = 1, cols do
+			for b = 0, 5 do
+				if b * dia < 0.76 then
+					local z = -0.36 + b * dia
+					k.ball(
+						"P",
+						x + (a - (cols + 1) / 2) * dia,
+						0.56 + b * dia * 0.24,
+						z,
+						dia,
+						(g[1] :: Color3):Lerp(WHITE, k.rng:NextNumber(0, 0.12))
+					)
+				end
+			end
+		end
+	end
+end
 
 local function wallShelf(small: boolean)
 	return function(k: Kit)
@@ -1457,15 +1519,30 @@ DEFS.washer = function(k) -- 대형 드럼 세탁기 + 위 건조기
 	end
 end
 
-local function clothes(k: Kit, w: number, y: number, long: number)
-	local n = math.floor(w / 0.075)
-	for i = 0, n - 1 do
-		local x = -w / 2 + 0.05 + i * 0.075
-		local c = PACK[k.rng:NextInteger(1, #PACK)]:Lerp(rgb(120, 116, 112), 0.35)
-		local l = long * k.rng:NextNumber(0.75, 1)
+-- 옷걸이에 걸린 옷: 어깨가 둥글고 소매가 옆으로 처진다. 가끔 바지가 섞인다. cover = 비닐을 씌운 세탁물.
+local function clothes(k: Kit, w: number, y: number, long: number, cover: boolean?)
+	local x = -w / 2 + 0.06
+	while x < w / 2 - 0.05 do
+		local c =
+			PACK[k.rng:NextInteger(1, #PACK)]:Lerp(rgb(96, 94, 96), k.rng:NextNumber(0.35, 0.8))
+		local l = long * k.rng:NextNumber(0.68, 1)
+		local t = k.rng:NextNumber(0.035, 0.06)
 		k.box("M", x, y - 0.06, 0, 0.006, 0.07, 0.006, STEEL)
-		k.box("F", x, y - 0.12, 0, 0.04, 0.05, 0.36, c)
-		k.box("F", x, y - 0.12 - l, 0, 0.05, l, 0.42, c)
+		if k.rng:NextNumber() < 0.25 then
+			k.box("M", x, y - 0.08, 0, 0.012, 0.012, 0.34, STEEL)
+			k.box("F", x, y - 0.08 - l, 0, t * 0.7, l, 0.3, c)
+		else
+			k.box("F", x, y - 0.11, 0, t * 0.8, 0.04, 0.16, c)
+			k.box("F", x, y - 0.15, 0, t, 0.05, 0.32, c)
+			k.box("F", x, y - 0.13 - l, 0, t, l - 0.02, 0.36, c)
+			for _, f in { -1, 1 } do
+				k.box("F", x, y - 0.2 - l * 0.62, f * 0.215, t * 0.8, l * 0.62, 0.075, c)
+			end
+		end
+		if cover and k.rng:NextNumber() < 0.6 then
+			k.box("G", x, y - 0.2 - l, 0, t + 0.03, l + 0.12, 0.53, rgb(232, 240, 246))
+		end
+		x += t + k.rng:NextNumber(0.03, 0.075)
 	end
 end
 
@@ -1480,8 +1557,7 @@ end
 
 DEFS.laundryRail = function(k) -- 비닐 씌운 완성 세탁물 줄(천장 가까이)
 	k.box("M", 0, 2.1, 0, 2.2, 0.035, 0.035, STEEL)
-	clothes(k, 2.1, 2.1, 0.95)
-	k.box("G", 0, 1.05, 0, 2.1, 0.92, 0.47, rgb(236, 244, 250))
+	clothes(k, 2.1, 2.1, 0.95, true)
 end
 
 DEFS.ironTable = function(k)
@@ -1799,6 +1875,13 @@ local COLLIDE: { [string]: any } = {
 	setCafe = "P",
 	setStudy = "P",
 }
+
+for key, draw in SchoolProps.defs do
+	DEFS[key] = draw
+end
+for key, layer in SchoolProps.collide do
+	COLLIDE[key] = layer
+end
 
 local function make(key: string): { BasePart }
 	local bin: { [string]: { BasePart } } = {}

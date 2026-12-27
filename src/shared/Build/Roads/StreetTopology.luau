@@ -9,7 +9,14 @@
 
 local StreetTopology = {}
 
-export type Report = { snapped: number, seamGaps: number, cuts: number, roadNetCuts: number, maxSnapM: number, crosswalksMoved: number? }
+export type Report = {
+	snapped: number,
+	seamGaps: number,
+	cuts: number,
+	roadNetCuts: number,
+	maxSnapM: number,
+	crosswalksMoved: number?,
+}
 
 local function frame(s: any)
 	local vertical = s.vertical == true
@@ -90,7 +97,12 @@ function StreetTopology.resolve(input: { any }, roadNet: { any }?): ({ any }, Re
 	for i = 1, #list do
 		for j = 1, #list do
 			local a, b = list[i], list[j]
-			if i ~= j and (a.vertical == true) == (b.vertical == true) and (a.rotationY or 0) == (b.rotationY or 0) and a.length >= b.length then
+			if
+				i ~= j
+				and (a.vertical == true) == (b.vertical == true)
+				and (a.rotationY or 0) == (b.rotationY or 0)
+				and a.length >= b.length
+			then
 				local la, a0, a1 = uLine(a)
 				local lb, b0, b1 = uLine(b)
 				local gap = math.min(math.abs(b0 - a1), math.abs(a0 - b1))
@@ -138,7 +150,9 @@ function StreetTopology.resolve(input: { any }, roadNet: { any }?): ({ any }, Re
 						local cwKey = if A.vertical == true then "crosswalkZ" else "crosswalkX"
 						local cw = A[cwKey]
 						if type(cw) == "number" then
-							local aCenter = if A.vertical == true then (A.zCenter or 0) else (A.xCenter or 0)
+							local aCenter = if A.vertical == true
+								then (A.zCenter or 0)
+								else (A.xCenter or 0)
 							local along = cw - aCenter
 							local need = B.width / 2 + 1 + 3.4
 							if math.abs(along - pos) < need then
@@ -170,7 +184,12 @@ function StreetTopology.resolve(input: { any }, roadNet: { any }?): ({ any }, Re
 				for _, k in { 1, #pts } do
 					local a0, c0 = toLocal(S, pts[k][1], pts[k][2])
 					local ac = math.abs(c0)
-					if ac >= S.width / 2 - road.width / 2 and ac <= S.width / 2 + (S.sidewalk or 3) + 0.5 and a0 >= -S.length / 2 and a0 <= S.length / 2 then
+					if
+						ac >= S.width / 2 - road.width / 2
+						and ac <= S.width / 2 + (S.sidewalk or 3) + 0.5
+						and a0 >= -S.length / 2
+						and a0 <= S.length / 2
+					then
 						local side = if c0 >= 0 then 1 else -1
 						cutAdd(S, "side", side, a0 - road.width / 2, a0 + road.width / 2)
 						rep.roadNetCuts += 1
@@ -187,7 +206,10 @@ function StreetTopology.resolve(input: { any }, roadNet: { any }?): ({ any }, Re
 							if along >= -S.length / 2 and along <= S.length / 2 then
 								local dl = math.sqrt((a1 - a0) ^ 2 + (c1 - c0) ^ 2)
 								local sinA = math.abs(c1 - c0) / math.max(dl, 1e-6)
-								local half = math.min((road.width / 2) / math.max(sinA, 0.35), road.width * 1.5)
+								local half = math.min(
+									(road.width / 2) / math.max(sinA, 0.35),
+									road.width * 1.5
+								)
 								cutAdd(S, "side", side, along - half, along + half)
 								rep.roadNetCuts += 1
 							end
@@ -217,14 +239,18 @@ function StreetTopology.resolve(input: { any }, roadNet: { any }?): ({ any }, Re
 end
 
 -- Street 구간 양 끝(월드 m): RoadNet 이 이어지는 도로 끝을 여기에 맞춘다(폭·중심선 통일)
-export type StreetEnd = { x: number, z: number, dx: number, dz: number, width: number, name: string }
+export type StreetEnd =
+	{ x: number, z: number, dx: number, dz: number, width: number, name: string }
 function StreetTopology.ends(list: { any }): { StreetEnd }
 	local out: { StreetEnd } = {}
 	for _, s in list do
 		for _, sgn in { -1, 1 } do
 			local ex, ez = toWorld(s, sgn * s.length / 2, 0)
 			local fx, fz = toWorld(s, sgn * (s.length / 2 + 1), 0)
-			table.insert(out, { x = ex, z = ez, dx = fx - ex, dz = fz - ez, width = s.width, name = s.name or "?" })
+			table.insert(
+				out,
+				{ x = ex, z = ez, dx = fx - ex, dz = fz - ez, width = s.width, name = s.name or "?" }
+			)
 		end
 	end
 	return out

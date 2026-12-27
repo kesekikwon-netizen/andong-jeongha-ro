@@ -15,8 +15,20 @@ local ShopPeople = {}
 local SPM = Config.StudsPerMeter
 local HIDDEN = CFrame.new(0, -160, 0)
 local NEAR = 26 * SPM -- 이 안의 가게만 채운다
-local SIT_ID = "rbxassetid://2506281703" -- Roblox 기본 R15 앉기
-local SEAT = 0.46 * SPM
+local SEAT = 0.46 * SPM -- 의자 앉는 면
+local BACK = 0.17 * SPM -- 자리 가운데에서 등받이까지
+-- 앉은 자세(도). 애니메이션을 섞지 않고 관절을 바로 놓아 무릎과 팔이 엉키지 않게 한다
+local SITTING: { [string]: Vector3 } = {
+	LeftHip = Vector3.new(86, 0, -4),
+	RightHip = Vector3.new(86, 0, 4),
+	LeftKnee = Vector3.new(-84, 0, 0),
+	RightKnee = Vector3.new(-84, 0, 0),
+	LeftShoulder = Vector3.new(28, 0, -3),
+	RightShoulder = Vector3.new(28, 0, 3),
+	LeftElbow = Vector3.new(58, 0, 0),
+	RightElbow = Vector3.new(58, 0, 0),
+	Neck = Vector3.new(-6, 0, 0),
+}
 local CAST: { Archetypes.Role } = {
 	"shopkeeper",
 	"shopkeeper",
@@ -42,7 +54,7 @@ local ADULT: { [string]: boolean } = { parent = true, elder = true }
 type Person = {
 	rig: Archetypes.Rig,
 	anim: AnimGraph.Controller,
-	sit: AnimationTrack,
+	joints: { [string]: { motor: Motor6D, rest: CFrame } },
 	spot: Attachment?,
 	seed: number,
 }
@@ -55,15 +67,16 @@ local function build(folder: Instance)
 	for i, role in CAST do
 		local rig = Archetypes.build(folder, role, 4100 + i * 37)
 		rig.rootPart.CFrame = HIDDEN
-		local a = Instance.new("Animation")
-		a.AnimationId = SIT_ID
-		local sit = rig.animator:LoadAnimation(a)
-		sit.Priority = Enum.AnimationPriority.Action
-		sit.Looped = true
+		local joints = {}
+		for _, d in rig.model:GetDescendants() do
+			if d:IsA("Motor6D") then
+				joints[d.Name] = { motor = d, rest = d.C0 }
+			end
+		end
 		table.insert(people, {
 			rig = rig,
 			anim = AnimGraph.new(rig.animator, rig.heightScale),
-			sit = sit,
+			joints = joints,
 			spot = nil,
 			seed = i,
 		})
@@ -71,22 +84,55 @@ local function build(folder: Instance)
 	end
 end
 
+-- 관절을 앉은 자세 또는 원래대로
+local function bend(p: Person, sitting: boolean)
+	for name, angle in SITTING do
+		local j = p.joints[name]
+		if j then
+			-- 사람마다 팔 각도를 조금씩 다르게
+			local own = if string.find(name, "Shoulder") then (p.seed * 7) % 13 - 6 else 0
+			j.motor.C0 = if sitting
+				then j.rest * CFrame.Angles(
+					math.rad(angle.X + own),
+					math.rad(angle.Y),
+					math.rad(angle.Z)
+				)
+				else j.rest
+		end
+	end
+end
+
+-- 허벅지 밑이 앉는 면에, 등이 등받이에 닿는 몸통 자리
+local function seated(p: Person): CFrame
+	local root, hip = p.joints.Root, p.joints.LeftHip
+	local lower = root and root.motor.Part1
+	local thigh = hip and hip.motor.Part1
+	if not (lower and thigh) then
+		return CFrame.new(0, SEAT + p.rig.rootPart.Size.Y / 2, 0)
+	end
+	local pelvis = root.motor.C0 * root.motor.C1:Inverse()
+	local leg = pelvis * hip.motor.C0 * hip.motor.C1:Inverse()
+	local under = leg.Position.Y - thigh.Size.Z / 2
+	local back = pelvis.Position.Z + lower.Size.Z / 2
+	return CFrame.new(0, SEAT - under, BACK - back)
+end
+
 local function place(p: Person, spot: Attachment)
 	p.spot = spot
 	local at = spot.WorldCFrame
 	if spot:GetAttribute("Pose") == "sit" then
 		p.anim:pause()
-		p.sit:Play(0)
-		p.rig.rootPart.CFrame = at * CFrame.new(0, SEAT + p.rig.rootPart.Size.Y / 2, 0)
+		bend(p, true)
+		p.rig.rootPart.CFrame = at * seated(p)
 	else
-		p.sit:Stop(0)
+		bend(p, false)
 		p.rig.rootPart.CFrame = at * CFrame.new(0, p.rig.rootOffsetStuds, 0)
 	end
 end
 
 local function leave(p: Person)
 	p.spot = nil
-	p.sit:Stop(0)
+	bend(p, false)
 	p.anim:pause()
 	p.rig.rootPart.CFrame = HIDDEN
 end

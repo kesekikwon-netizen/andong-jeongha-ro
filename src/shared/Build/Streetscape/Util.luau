@@ -392,7 +392,8 @@ Util.KOREAN_FONT_FALLBACK = "SourceSansBold" -- Font.new 실패 시 Enum.Font �
 
 function Util.applyKoreanFont(t: TextLabel)
 	local ok = pcall(function()
-		t.FontFace = Font.new(Util.KOREAN_FONT_FAMILY, (Enum.FontWeight :: any)[Util.KOREAN_FONT_WEIGHT])
+		t.FontFace =
+			Font.new(Util.KOREAN_FONT_FAMILY, (Enum.FontWeight :: any)[Util.KOREAN_FONT_WEIGHT])
 	end)
 	if not ok then
 		pcall(function()

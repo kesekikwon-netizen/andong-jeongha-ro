@@ -50,17 +50,51 @@ local LOWER: Zone = {
 local cached: { [string]: Content } = {}
 local images: { EditableImage } = {}
 
-local function palette(data: Instance): { number }
-	local packed: { number } = {}
+-- 오래된 벽처럼 보이게: 색을 빼고 콘크리트 쪽으로 바래게 한 색표를 바랜 정도·때 단계마다 미리 만든다
+local FADES = 24
+local STAINS = 4
+local COLOR_KEEP = 0.36 -- 남기는 채도
+local FADE_MIN, FADE_MAX = 0.4, 0.97 -- 콘크리트로 섞이는 비율
+local CONCRETE = { 158, 153, 144 }
+
+local function palette(data: Instance): { { number } }
 	local rgb = string.split((data:FindFirstChild("Palette") :: StringValue).Value, ",")
-	for i = 1, #rgb - 2, 3 do
-		local r, g, b = tonumber(rgb[i]) or 0, tonumber(rgb[i + 1]) or 0, tonumber(rgb[i + 2]) or 0
-		table.insert(packed, bit32.bor(r, bit32.lshift(g, 8), bit32.lshift(b, 16), 0xFF000000))
+	local tables: { { number } } = {}
+	for stain = 0, STAINS - 1 do
+		for step = 0, FADES - 1 do
+			local fade = FADE_MIN + (FADE_MAX - FADE_MIN) * step / (FADES - 1)
+			local dark = 1 - stain * 0.075
+			local packed = table.create(256, 0)
+			for i = 1, #rgb - 2, 3 do
+				local c = {
+					tonumber(rgb[i]) or 0,
+					tonumber(rgb[i + 1]) or 0,
+					tonumber(rgb[i + 2]) or 0,
+				}
+				local grey = c[1] * 0.3 + c[2] * 0.59 + c[3] * 0.11
+				local v = 0xFF000000
+				for k = 1, 3 do
+					local x = grey + (c[k] - grey) * COLOR_KEEP
+					x = (x + (CONCRETE[k] - x) * fade) * dark
+					v = bit32.bor(
+						v,
+						bit32.lshift(math.clamp(math.floor(x + 0.5), 0, 255), 8 * (k - 1))
+					)
+				end
+				packed[(i - 1) // 3 + 1] = v
+			end
+			table.insert(tables, packed)
+		end
 	end
-	return packed
+	return tables
 end
 
-local function decode(data: Instance, colors: { number }, tileId: string, height: number): Content
+local function decode(
+	data: Instance,
+	colors: { { number } },
+	tileId: string,
+	height: number
+): Content
 	local parts: { string } = {}
 	local p = 1
 	while true do
@@ -77,8 +111,48 @@ local function decode(data: Instance, colors: { number }, tileId: string, height
 	assert(buffer.len(index) == count, `graffiti tile {tileId} has a wrong size`)
 
 	local rgba = buffer.create(count * 4)
-	for i = 0, count - 1 do
-		buffer.writeu32(rgba, i * 4, colors[buffer.readu8(index, i) + 1])
+	-- 8픽셀 칸마다 얼룩을 정하고(고리가 이어지도록 원 위에서 잡음을 뽑는다), 빗물 자국은 세로줄로 더한다
+	local upper = string.sub(tileId, 1, 5) == "Upper"
+	local zone = if upper then UPPER else LOWER
+	local tile = (tonumber(string.match(tileId, "%d+$")) or 1) - 1
+	local pxM = zone.tileM / TILE_W
+	local radius = GraffitiWall.RING_M / (2 * math.pi)
+	local CELL = 8
+	local wide = TILE_W // CELL
+	local patch = table.create(wide, 0)
+	local streak = table.create(TILE_W, 0)
+	for x = 0, TILE_W - 1 do
+		local a = (tile * zone.tileM + x * pxM) / radius
+		streak[x + 1] =
+			math.max(0, math.noise(math.cos(a) * radius * 1.7, math.sin(a) * radius * 1.7, 3.3))
+	end
+	for y = 0, height - 1 do
+		local high = zone.topM - y * pxM
+		if y % CELL == 0 then
+			for c = 0, wide - 1 do
+				local a = (tile * zone.tileM + (c + 0.5) * CELL * pxM) / radius
+				local px, pz = math.cos(a) * radius, math.sin(a) * radius
+				patch[c + 1] = 0.42
+					+ math.noise(px / 11, pz / 11, high / 11) * 0.75
+					+ math.noise(px / 2.3, pz / 2.3, high / 3.1 + 40) * 0.5
+			end
+		end
+		-- 빗물은 위에서 내려오며 옅어진다
+		local wet = 0.35 + 0.65 * math.clamp(high / TOP_M, 0, 1)
+		local row = y * TILE_W
+		for x = 0, TILE_W - 1 do
+			local grain = ((x * 7919 + y * 104729) % 97) / 97 - 0.5
+			local rain = streak[x + 1] * wet
+			local f = patch[x // CELL + 1] + rain * 0.5 + grain * 0.13
+			local step = math.clamp(f * FADES // 1, 0, FADES - 1)
+			local stain = math.clamp((rain * 5 + grain * 1.1) // 1, 0, STAINS - 1)
+			local i = row + x
+			buffer.writeu32(
+				rgba,
+				i * 4,
+				colors[stain * FADES + step + 1][buffer.readu8(index, i) + 1]
+			)
+		end
 	end
 	local size = Vector2.new(TILE_W, height)
 	local image = AssetService:CreateEditableImage({ Size = size })

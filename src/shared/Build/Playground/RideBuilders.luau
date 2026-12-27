@@ -1074,8 +1074,8 @@ local function buildTrampoline(
 	)
 	pad.CanTouch = true
 	tagEquip(pad, equipId, "Trampoline")
-	model:SetAttribute(ATTR.BOUNCE_APEX_M, 2.1)
-	pad:SetAttribute(ATTR.BOUNCE_APEX_M, 2.1)
+	model:SetAttribute(ATTR.BOUNCE_APEX_M, 9)
+	pad:SetAttribute(ATTR.BOUNCE_APEX_M, 9)
 	-- 매트 중앙 마크 링 (장식)
 	makeVCyl(
 		ctx,
@@ -1100,7 +1100,7 @@ local function buildTrampoline(
 		"Trampoline",
 		"점프하기"
 	)
-	trig:SetAttribute(ATTR.BOUNCE_APEX_M, 2.1)
+	trig:SetAttribute(ATTR.BOUNCE_APEX_M, 9)
 end
 
 -- ── 6) 평균대 + 징검다리 ─────────────────────────────────────

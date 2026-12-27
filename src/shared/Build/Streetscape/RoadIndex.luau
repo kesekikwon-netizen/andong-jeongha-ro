@@ -86,6 +86,17 @@ local function schoolPolyline(rec: any): { Vector3 }
 	return { (r * CFrame.new(a - pivot)).Position, (r * CFrame.new(b - pivot)).Position }
 end
 
+-- 로드뷰로 확인한 보도 없는 골목: 아스팔트 가장자리에 콘크리트 측구만 있다
+local FLUSH = {
+	["강남3길"] = true,
+	["강남4길"] = true,
+	["강남6길"] = true,
+	["강남7길"] = true,
+	["강남8길"] = true,
+	["강남10길"] = true,
+	["강남11길"] = true,
+}
+
 local function newRoad(
 	id: number,
 	name: string,
@@ -94,6 +105,9 @@ local function newRoad(
 	source: string,
 	walk: number?
 ): Road
+	if FLUSH[name] then
+		walk = 0
+	end
 	local class = Classes.classify(width)
 	if walk ~= nil and source == "net" and walk ~= class.sidewalk then
 		-- 부지 폭에서 구한 보도 폭이 있으면 등급 기본값 대신 쓰고 측구 폭과 정합을 맞춘다
